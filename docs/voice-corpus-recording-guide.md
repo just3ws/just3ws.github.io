@@ -50,32 +50,78 @@ Record these four numbered clips in one sitting at your natural, deliberate
 cadence. Pause 2 full seconds between clips.
 
 ### Clip 1: `01-calm-reflective.wav` (target ~20-25s, main Sound Above tone)
+
 > Take your time with a system, and it starts to tell you its history.
+>
 > The shortcuts people had to take under deadline.
+>
 > The seams they left open for the next engineer.
+>
 > When we slow down and listen to the people who built these rooms, we stop
 > repeating the same mistakes in louder tools.
 
 ### Clip 2: `02-warm-closing.wav` (target ~15-20s, warm grounded outro tone)
+
 > Thank you for spending a few quiet minutes with me today.
+>
 > If you were in those hallways, or if you remember those meetups, I would
 > genuinely love to hear your side of the story.
+>
 > Take care of each other, and keep making room to learn.
 
 ### Clip 3: `03-measured-technical.wav` (target ~20-25s, crisp articulation & numbers)
+
 > Between 2009 and 2015, local user groups met in suburban libraries, diner
 > booths, and office basements across the Chicago area.
+>
 > We compared Ruby on Rails, C sharp, automated tests, and legacy seams.
+>
 > Every transcript and recovered code repository is verified against primary
 > archival snapshots before publication.
 
 ### Clip 4: `04-proper-nouns.wav` (target ~15-20s, exact pronunciations)
+
 > Yougtastic.
+>
 > Just three W's dot com.
+>
 > Software Craftsmanship McHenry County, or S C M C.
+>
 > Software Craftsmanship North America, S C N A.
+>
 > Chicago Alt dot NET, the Wayback Machine, Marcus Parks, Carolina Hidalgo,
 > and Suzi Lindner.
+
+---
+
+## 2b. Optional Sovereign Likeness & Consent Master (~2 minutes, on camera)
+
+If you are recording video at the same time (1080p/4K at 30fps, steady framing,
+clean even key light), capture these three short clips right after Clip 4 so
+you own the full visual + consent master in one sitting:
+
+### Clip 5: `05-silent-base-loop.mov` (60 seconds, silent)
+Sit naturally looking at the lens: relaxed breathing, natural blinks, subtle
+nods, gentle resting smile, shoulders relaxed. Do not speak. (Used as the base
+loop for local lip-sync models like MuseTalk or LivePortrait.)
+
+### Clip 6: `06-multi-angle-head-turn.mov` (30 seconds, silent)
+Slowly turn your head left, back to center, right, back to center, then slight
+tilt up and down. Hold a neutral expression, a warm smile, and a thoughtful
+expression for a few seconds each. (Used for Flux LoRA stills and future 3D
+head avatars.)
+
+### Clip 7: `07-sovereign-consent.mov` (15 seconds, spoken on camera)
+
+> I am Mike Hall.
+>
+> Today is [say today's date].
+>
+> I am recording this master voice and likeness corpus for my own local
+> archival and creative use.
+
+Store this clip alongside a SHA-256 manifest next to your raw master so your
+ownership and consent remain cryptographically provable.
 
 ---
 
