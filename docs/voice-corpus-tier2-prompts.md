@@ -6,6 +6,7 @@ lines. If you stumble on a line, pause 2 seconds and re-read the whole line
 cleanly without stopping the recording.
 
 - **Format:** 48 kHz / 24-bit WAV (mono preferred), no heavy noise gate.
+- **Vocal energy & mood:** Synthesizers mirror your exact mood. Avoid reading solemnly or flatly; picture talking to a friend across a coffee table, smiling slightly, with warm forward momentum.
 - **Upload folder:** `My Drive/ai/media-pipeline/just3ws-mike/the-sound-above/assets/voice-corpus/raw/`
 - **Naming suggestion:** `tier2-block-01.wav` through `tier2-block-05.wav` (or one combined file).
 

@@ -30,9 +30,13 @@ bumps, and rushed pacing. Clean capture matters more than total minutes.
   aggressive de-essing, or heavy compression while recording. Harsh noise gates
   chop off soft breaths and word endings, which creates robotic artifacts in
   synthesized speech.
-- **Pacing & breath (critical):** Speak at your **real, unhurried, grounded
-  pace**. Let pauses breathe. Leave **1.5 to 2 seconds of clean silence**
-  between numbered prompts so automated slicing splits every clip cleanly.
+- **Vocal energy & mood (critical):** Synthesizers mirror the exact mood of your
+  reference clip. Avoid reading solemnly, slowly, or flatly ("eulogy voice").
+  Picture talking to a friend across a coffee table, smiling slightly, with warm
+  forward momentum and natural breaths.
+- **Pacing & silence:** Speak at your real conversational pace (grounded, not
+  rushed and not heavy). Leave **1.5 to 2 seconds of clean silence** between
+  numbered prompts so automated slicing splits every clip cleanly.
 - **Handling stumbles:** Do not stop recording. Pause 2 seconds, take a breath,
   and re-read the entire line cleanly from the start. We keep the clean take
   during slicing.
@@ -62,7 +66,7 @@ cadence. Pause 2 full seconds between clips.
 
 ### Clip 2: `02-warm-closing.wav` (target ~15-20s, warm grounded outro tone)
 
-> Thank you for spending a few quiet minutes with me today.
+> Thank you for spending this time with me.
 >
 > If you were in those hallways, or if you remember those meetups, I would
 > genuinely love to hear your side of the story.
