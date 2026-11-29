@@ -1,0 +1,17 @@
+---
+speaker_map:
+  M1:
+    name: Mike Hall
+    role: Host, Phalanx Duel
+turns:
+- speaker: M1
+  text: 'Phalanx Duel is designed as a hands-on architecture laboratory. At the core
+    sits a pure, zero-I/O TypeScript rules engine :  the single source of truth shared
+    by the authoritative Fastify server, browser client, bots, and replay verifier.
+    Every match runs inside a server-authoritative actor backed by an append-only
+    action ledger and SHA-256 per-turn state hashes. Clients never calculate combat
+    outcomes; they render redacted projections of verified server state.'
+- speaker: M1
+  text: Explore the entire system interactively in the Architecture Library and the
+    live Groma C4 map at phalanxduel.com/library/architecture, including the database
+    ERD, package dependency graph, and OpenAPI directory.

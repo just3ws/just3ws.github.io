@@ -12,7 +12,7 @@ archive_note: "Originally published on ugtastic.com (https://www.ugtastic.com/we
 
 UGtastic is the only site that features video interviews focused on *the people* who help shape technical communities. But we weren’t the only ones thinking about sharing interesting conversations with tech community leaders. In 2013 James reached out to me tell me about his series of email-based interviews with several tech community leaders, primarily in his home country of England. After a holiday break and many emails between us we’re finally able to have James’ contributions published on UGtastic. James brings a new voice and style to UGtastic and is helping set the tone for how we’ll be collaborating with site contributors going forward.
 
-You should also checkout James’ other writing on [jaychesters.tumblr.com](http://jaychesters.tumblr.com/) and follow him on Twitter as [@jameschesters](https://twitter.com/jameschesters). Read his first published UGtastic interview with [Dmitri Grabov](https://www.ugtastic.com/dmitri-grabov-interview/).
+You should also checkout James’ other writing on [jaychesters.tumblr.com](https://jaychesters.tumblr.com/) and follow him on Twitter as [@jameschesters](https://twitter.com/jameschesters). Read his first published UGtastic interview with [Dmitri Grabov](https://www.ugtastic.com/dmitri-grabov-interview/).
 
 Give James a great welcome and thanks for helping tell the story of tech community one interview at a time.
 

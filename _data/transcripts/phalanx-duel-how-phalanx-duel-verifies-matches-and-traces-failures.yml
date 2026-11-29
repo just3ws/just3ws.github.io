@@ -1,0 +1,15 @@
+---
+speaker_map:
+  M1:
+    name: Mike Hall
+    role: Host, Phalanx Duel
+turns:
+- speaker: M1
+  text: In Phalanx Duel, correctness is measured rather than assumed. An implementation-independent
+    combat reference proof checks over two point three million finite combat cases
+    against a pinned digest, backed by mutation tests and property-based fuzzing.
+    Every match action, reconnect, and database query emits native OpenTelemetry spans
+    flowing through the collector to Jaeger for distributed traces and OpenObserve
+    for longitudinal analytics. Before any interface change ships, the automated Playability
+    Gate drives full end-to-end matches from lobby to game over, guaranteeing the
+    arena stays fast, fair, and verifiable.

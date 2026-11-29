@@ -13,4 +13,4 @@ Greg describes how he came to meet and chat with Art, “My dad’s a pastor in 
 Art shares how he came to be a programmer and his experiences in the early days of the tech industry.
 
 - About
-- Latest Posts[](http://www.ugtastic.com)
+- Latest Posts[](https://www.ugtastic.com)

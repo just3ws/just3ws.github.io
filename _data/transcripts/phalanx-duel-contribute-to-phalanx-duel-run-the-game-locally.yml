@@ -1,0 +1,16 @@
+---
+speaker_map:
+  M1:
+    name: Mike Hall
+    role: Host, Phalanx Duel
+turns:
+- speaker: M1
+  text: 'Contributing to Phalanx Duel starts on your host machine with Node 24, pnpm,
+    and Postgres. Clone the repository, run pnpm install and pnpm qa:setup, then launch
+    the full local stack with bin/phx-demo-ctl up. The repository ships with strict
+    guardrails: database environment isolation wrappers protect your development data,
+    the Playability Gate verifies end-to-end matches before UI changes, and Architectural
+    Decision Records document every major design choice. Run pnpm check to validate
+    builds, lint, typechecking, and tests in one command.'
+- speaker: M1
+  text: Whether you improve tactics, docs, clients, or observability, start at phalanxduel.com/contribute.

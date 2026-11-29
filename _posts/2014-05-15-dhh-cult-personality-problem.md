@@ -6,7 +6,7 @@ tags: [UGtastic, Community, Archive]
 archive_note: "Originally published on ugtastic.com (http://www.ugtastic.com:80/dhh-cult-personality-problem/) and recovered from Wayback Machine capture 20140521062543."
 ---
 
-[Tom Stuart](https://twitter.com/tomstuart) gave a very thoughtful lightning talk at [Scottish Ruby Conference 2014](http://2014.scottishrubyconference.com/) with a strongly worded title “The DHH Problem”.
+[Tom Stuart](https://twitter.com/tomstuart) gave a very thoughtful lightning talk at [Scottish Ruby Conference 2014](https://2014.scottishrubyconference.com/) with a strongly worded title “The DHH Problem”.
 
 Tom expresses dismay at the way DHH uses his bully pulpit in the Ruby community to aggressively express his opinions on how things should be done. His bombast and approach seemingly discourages people who might have alternative opinions but remain silent fearing the risk of opposing someone with so much clout in the community. They feel that because DHH is so famous in their community and created a tool that they enjoy using that they may not feel as though they are in a position to disagree publicly.
 
@@ -17,4 +17,4 @@ The problem that Tom describes is not unique to either DHH or Ruby. The problem 
 The problem isn’t DHH or Uncle Bob or any other public figure. The problem is us.
 
 - About
-- Latest Posts[](http://www.ugtastic.com)
+- Latest Posts[](https://www.ugtastic.com)

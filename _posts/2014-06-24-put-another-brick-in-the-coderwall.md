@@ -13,4 +13,4 @@ I remember the first time I heard of Coderwall and being kind of blown away. I r
 Several months ago Matt Deiters and I got in touch through conversations regarding UGtastic. We chatted and he told me that he was looking for someone to help work on a new initiative for Coderwall to prepare it to be opened up on Assembly. Assembly is a new way for developers to launch open-source companies and for developers to build equity in those companies via contributions. Now, after a few months of development we’re finally at a place where Coderwall is finally being opened. Now you can be a part of Coderwall development, make contributions and ultimately start to get paid for your work. I’m very excited to be part of this and hope that you’ll join me in developing Coderwall and all the other cool products being launched onto Assembly. You can join [Assembly](https://assemblymade.com/coderwall) and join me in our [chat room](https://assemblymade.com/coderwall/chat) to learn more and share your ideas on how we can make Coderwall even better for the community and for you.
 
 - About
-- Latest Posts[](http://www.ugtastic.com)
+- Latest Posts[](https://www.ugtastic.com)

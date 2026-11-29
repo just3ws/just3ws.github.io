@@ -13,4 +13,4 @@ Fragmentation at this point might be the best path for the Ruby community. More 
 /rant
 
 - About
-- Latest Posts[](http://www.ugtastic.com)
+- Latest Posts[](https://www.ugtastic.com)

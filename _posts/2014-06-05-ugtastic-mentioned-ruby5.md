@@ -11,4 +11,4 @@ Ruby5 was already one of the few podcasts that I subscribe to so you can imagine
 My favorite quotes from the episode: “It was great.” and “I know I enjoyed it”
 
 - About
-- Latest Posts[](http://www.ugtastic.com)
+- Latest Posts[](https://www.ugtastic.com)

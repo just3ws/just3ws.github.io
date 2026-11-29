@@ -18,11 +18,11 @@ If you’d like to chat, I’ve opened a [HipChat room](https://www.hipchat.com/
 
 **You can also help fund UGtastic via .**
 
-**Edit:** A bunch of older interviews had their embed functionality broken. I’m going back through the old interviews and updating. If you do see a broken interview please shoot an email to [[email protected]](http://www.cloudflare.com/email-protection#90fdf9fbf5d0e5f7e4f1e3e4f9f3bef3fffd), tweet at [@ugtastic](https://twitter.com/ugtastic), or leave a message in the HipChat room and I’ll fix that interview straight-away.
+**Edit:** A bunch of older interviews had their embed functionality broken. I’m going back through the old interviews and updating. If you do see a broken interview please shoot an email to [[email protected]](https://www.cloudflare.com/email-protection#90fdf9fbf5d0e5f7e4f1e3e4f9f3bef3fffd), tweet at [@ugtastic](https://twitter.com/ugtastic), or leave a message in the HipChat room and I’ll fix that interview straight-away.
 
 Sincerely,
 
 Mike Hall
 
 - About
-- Latest Posts[](http://www.ugtastic.com)
+- Latest Posts[](https://www.ugtastic.com)

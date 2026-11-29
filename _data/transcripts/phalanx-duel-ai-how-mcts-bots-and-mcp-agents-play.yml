@@ -1,0 +1,17 @@
+---
+speaker_map:
+  M1:
+    name: Mike Hall
+    role: Host, Phalanx Duel
+turns:
+- speaker: M1
+  text: Phalanx Duel ships with a full ladder of AI opponents, culminating in an adversarial
+    Monte Carlo Tree Search engine. It uses UCB1 selection that flips perspective
+    on opponent turns, tactical rollouts, and board evaluation to beat our heuristic
+    bot cleanly. Want to pit your own AI agent against the engine? The built-in Model
+    Context Protocol server exposes match creation, legal action enumeration, action
+    submission, position evaluation, and full post-match analysis as native MCP tools.
+- speaker: M1
+  text: Whether you train against Champion MCTS in the browser or wire an autonomous
+    agent over MCP, every AI move passes through the exact same server-authoritative
+    rules engine as human players.
