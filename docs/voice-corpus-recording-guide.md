@@ -129,34 +129,48 @@ ownership and consent remain cryptographically provable.
 
 ---
 
-## 3. Tier 2 Full Training Corpus Blueprint (15 to 30 minutes)
+## 3. Four-Register Structure (TTS Routing + Your Own Voice Training)
 
-If Tier 1 gets close and you want a dedicated fine-tuned local model that bakes
-in your exact cadence, weight, and domain vocabulary without `atempo` tweaks:
+This corpus is built around the empirical speech profile in
+[mike-hall-voice-profile.md](mike-hall-voice-profile.md) (11,235 spoken `M1`
+sentences across 341 transcripts). Use the **same four registers** for both
+local TTS synthesis and your own studio voice training:
 
-### Target dataset mix (~150-200 prompts, 5-12 seconds each)
-1. **40% Reflective narrative (~70 lines):** Medium and long sentences with
-   commas, colons, and calm trailing falloffs so the model learns your natural
-   sentence-level melody and breath rhythm.
-2. **20% Questions, lists, and dramatic beats (~35 lines):** Short three-beat
-   sequences (*"What were we arguing about? What held up? What did we lose?"*)
-   and genuine rising-pitch questions so the model does not sound monotone.
-3. **20% Your real domain vocabulary (~35 lines):** Sentences using
-   `Yougtastic`, `just3ws.com`, `SCMC`, `SCNA`, `CDG`, `Rails`, `PostgreSQL`,
-   `Apple Silicon`, `Panoramic View`, years (`2008` through `2026`), and URLs.
-4. **20% Phonetically balanced lines (~35 lines):** Standard phonetically rich
-   sentences (Harvard-sentence style) so rare consonant clusters (`str`, `thr`,
-   `spl`, `ngth`) and vowel glides are cleanly represented.
+1. **Register 1 (`ref-01-conversational.wav`):** *Ramblin' & Amblin'* candor,
+   natural contractions (`that's`, `there's`, `don't`), wry forward momentum.
+2. **Register 2 (`ref-02-interviewer.wav`):** *UGtastic* / *The Sound Above*
+   host warmth, smiling slightly, curious questions, genuine gratitude.
+3. **Register 3 (`ref-03-workbench.wav`):** *Studio Workbench* / *Phalanx Duel*
+   crisp consonants, numbers, concrete systems precision.
+4. **Register 4 (`ref-04-archivist.wav`):** *The Sound Above* / *Marginalia*
+   grounded archival reflection (warm, never solemn or flat).
 
-### How the local training pipeline works (zero cloud upload)
-1. **Capture:** Record 2 or 3 calm 10-minute sessions (short sessions prevent
-   vocal fatigue and keep your voice tone consistent).
-2. **Auto-slice & align:** A local Python script splits on the 2-second pauses,
-   trims dead air while preserving natural breath lead-ins, resamples to 24 kHz
-   mono WAV (`-16 LUFS`), and pairs each clip with its exact prompt text in
-   `metadata.csv` (verified with local Whisper to catch any misread word).
-3. **Train locally on Apple Silicon:** Fine-tune a local speaker/LoRA adapter
-   (e.g., Qwen3-TTS / Chatterbox / Piper VITS) in an isolated `uv` environment
-   using unified memory (~30 to 90 minutes).
-4. **Evaluate:** Run the same "Next-to-Marcus" A/B check at `-14 LUFS` against
-   Tier 1 and your real voice before promoting the model to production bumpers.
+### Leveraging the Corpus for TTS (Zero-Shot + Fine-Tuning)
+- **Zero-shot routing (today, `mlx-audio` Chatterbox Turbo):** Pick the
+  reference WAV that matches the target register instead of forcing one solemn
+  reference onto every script. Always run TTS text through the canonical spoken
+  lexicon (`Yoogtastic`, `just three W's`, `Caroleena Eedahlgo`, `S C M C`,
+  `S C N A`, `C D G`).
+- **Tier 2 local fine-tuning (15-30 min corpus):** Record the 5 blocks in
+  [voice-corpus-tier2-prompts.md](voice-corpus-tier2-prompts.md) (~4-5 min per
+  block) and combine them with existing clean Zoom H2n takes (`dataset-v1`,
+  102 clips / 12.2 min).
+- **Local pipeline (zero cloud upload):**
+  1. **Auto-slice & align:** Split on 1.5-2s pauses, trim handling noise, apply
+     70 Hz high-pass, resample to 24 kHz mono WAV (`-16 LUFS`), and pair with
+     exact transcripts + register tags in `metadata.csv` (Whisper-verified).
+  2. **Train locally on Apple Silicon:** Fine-tune a lightweight speaker/LoRA
+     adapter (Qwen3-TTS / Chatterbox / Piper VITS) in an isolated `uv` venv.
+  3. **Evaluate:** Run the "Next-to-Marcus" A/B test at `-14 LUFS` plus a
+     pronunciation check (`Yoogtastic`, `just three W's`, `Caroleena Eedahlgo`)
+     before promoting to production bumpers.
+
+### Leveraging the Corpus for Your Own Studio Voice Training
+- **Warm up with Block 1 or Block 2** for 2 minutes before recording an episode
+  to drop stiff "script-reading voice" and settle into coffee-table energy.
+- **Use contractions naturally** when reading aloud; if a drafted line says
+  `That is` or `do not` and your mouth wants `That's` or `don't`, say it your
+  way.
+- **Grow the corpus organically (RSI loop):** Every clean studio episode or
+  self-interview adds real, emotionally varied speech back into `dataset-v*`,
+  improving both your live mic comfort and your local voice model over time.

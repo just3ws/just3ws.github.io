@@ -1,173 +1,171 @@
-# Tier 2 Voice Training Corpus: 150 Studio Prompts
+# Tier 2 Voice Training Corpus: 240 Authentic Mike Hall Prompts (v3)
 
-Record in **5 short blocks of 30 lines** (~4-5 minutes per block) so your voice
-stays fresh and consistent. Leave **1.5 to 2 seconds of clean silence** between
-lines. If you stumble on a line, pause 2 seconds and re-read the whole line
-cleanly without stopping the recording.
+Built directly from your own **341 transcripts** (*Ramblin' & Amblin'* monologues + *UGtastic* interviewer turns), `_posts/` (2008-2026), archive interviewees, and working technical stack, calibrated to your real speech profile ([mike-hall-voice-profile.md](mike-hall-voice-profile.md)): natural contractions, 9-to-21-word cadence, all four prosodic registers, and comprehensive coverage of difficult names, jargon, tools, acronyms, and aliases.
 
-- **Format:** 48 kHz / 24-bit WAV (mono preferred), no heavy noise gate.
-- **Vocal energy & mood:** Synthesizers mirror your exact mood. Avoid reading solemnly or flatly; picture talking to a friend across a coffee table, smiling slightly, with warm forward momentum.
+Record in **8 short blocks of 30 lines** (~4-5 minutes per block) so your voice stays fresh. Leave **1.5 to 2 seconds of clean silence** between lines. If you stumble, pause 2 seconds and re-read the whole line cleanly without stopping the recorder.
+
+- **Format:** 48 kHz / 24-bit WAV (Zoom H2n), no heavy noise gate.
+- **Vocal energy:** Picture talking to a friend across a coffee table, smiling slightly, with warm forward momentum. Do not read solemnly or flatly.
 - **Upload folder:** `My Drive/ai/media-pipeline/just3ws-mike/the-sound-above/assets/voice-corpus/raw/`
-- **Naming suggestion:** `tier2-block-01.wav` through `tier2-block-05.wav` (or one combined file).
+- **Naming suggestion:** `tier2-block-01.wav` through `tier2-block-08.wav`.
 
 ---
 
-## Block 1: Reflective & Narrative (Lines 001-030)
+## Block 1: Field-Walk Conversational (Lines 001-030)
 
-Curated from your own writing. Read at your natural, unhurried pace.
+Register 1 (*Ramblin' & Amblin'* cadence). Candid, wry, natural contractions, conversational flow.
 
-- **001:** The superpower was not having a machine think instead of me.
-- **002:** It maps a living conversation without pretending that the map is the territory.
-- **003:** The recordings held, even when the curation infrastructure did not.
-- **004:** I spent months perfecting this archive because technical memory is fragile.
-- **005:** A solo organizer can carry a forum for a month or two.
-- **006:** It did not conduct the experience, verify memories it was not given, or become the author.
-- **007:** The shell does not care about persuasive arguments; it either runs or aborts.
-- **008:** Too many important things stacked up and each one appeared to be asking for priority.
-- **009:** The clip had zero production value, no intro bumper, and no grand distribution strategy.
-- **010:** An aspect does not remove the need for judgment.
-- **011:** Mount it, seat the bead, and put it back into service.
-- **012:** That made the corpus interesting, but it also made it difficult.
-- **013:** The meaning depends on the boundary and the policy.
-- **014:** I could focus on the voice, the words, the timestamps, and the machinery required to process a growing collection.
-- **015:** The recording, timestamp, transcript, speaker label, and correction path should remain connected.
-- **016:** A system changes while we are trying to understand it, so the map we return to is never exactly the map we left.
-- **017:** It was also an early lesson in the difference between starting a community and making one durable.
-- **018:** I did not begin with a business plan or a theory of community operations.
-- **019:** Hiding behind an umbrella brand or a community banner felt much safer.
-- **020:** That was the moment the architecture stopped being a presentation.
-- **021:** A system that only measures whether it is running hot misses the period when it is running unexpectedly cold.
-- **022:** Midwest developers had living proof that you did not have to grovel on Sand Hill Road.
-- **023:** I took ownership of the system and found myself operating as its Principal Engineer before I felt ready for the title.
-- **024:** The transcript corpus available to me does not answer that question.
-- **025:** It is tempting to describe text-native diagrams as a way to automate documentation.
-- **026:** Pick a vendor, install an agent, and wait for dashboards.
-- **027:** The code was treated as disposable wrapping paper around user acquisition metrics.
-- **028:** Together, the shortcut becomes a small ritual: deliberately shift the system toward knowledge.
-- **029:** I kept treating each newly discovered boundary as another part of the system that needed to be solved immediately.
-- **030:** The system had to cross organizational, geographic, technical, and family boundaries at the same time.
-
----
-
-## Block 2: Software Craft & Technical Articulation (Lines 031-060)
-
-Curated from your technical posts. Focus on crisp consonants, numbers, and calm pacing.
-
-- **031:** The Strangler Fig pattern replaces a legacy capability in increments.
-- **032:** Every boundary where data crosses from an untrusted client to internal business logic must have an unambiguous, declarative contract.
-- **033:** Here is why the document model failed under load, and how we pulled off a zero-downtime relational migration.
-- **034:** Forking provided complete memory isolation; if a job leaked memory or crashed with a segmentation fault, the parent worker survived.
-- **035:** Speaker diarization is a separate problem involving speech segments, speaker labels, overlaps, and turn boundaries.
-- **036:** DynamoDB provides single-digit millisecond latency for session reads and writes under heavy traffic spikes.
-- **037:** By the time the background worker picks up the job, the database state may have changed.
-- **038:** Between 2006 and 2014, the software engineering industry went through one of its most innovative eras.
-- **039:** Companies around the world were running multi-million-dollar businesses on Rails monoliths.
-- **040:** Someone had to review their work, merge the good stuff, and help people navigate a large Rails codebase they had never seen before.
-- **041:** In production, a small wrapper can become a useful harness around a system intersection.
-- **042:** Before proposing a target architecture, map the interaction surface, lateral state, runtime topology, and supply-chain boundaries.
-- **043:** Growth squads can then build against a stable facade without touching radioactive legacy code.
-- **044:** We traced how RSpec executes test hooks so teams could write clearer, faster test setups.
-- **045:** I traced the defect to oversized Rails session cookies, added a defensive middleware seam, and moved session storage to DynamoDB.
-- **046:** The architecture needed to work through a reverse firewall negotiation.
-- **047:** Multiple organizations shared candid incident retrospectives detailing runaway cloud bills and unexpected data transfer spikes.
-- **048:** There is a significant cost to pay when querying against expressions.
-- **049:** It was roughly 20 gigabytes by the standards of that era, and moving it from Illinois to Uruguay tested the available bandwidth.
-- **050:** That pattern soon inspired parallel Communities of Practice for event streaming, workflow orchestration, and domain API gateways.
-- **051:** If tests are flaky, test runners are slow, or deployment gates are ambiguous, Enablement treats it as a Sev-1 platform outage.
-- **052:** It named the participants separately, then described caller, callee, and action on each line.
-- **053:** In early 2023, I rebuilt Phalanx Duel from the ground up as a server-authoritative TypeScript monorepo.
-- **054:** The movement demanded that developers reclaim their dignity through test-driven development, pairing, automated testing, and clean architecture.
-- **055:** This was the Battle Vest era of community laptop stickers.
-- **056:** The Fluffle experiment gave that impulse a single-speaker laboratory and a community-shaped collaboration model.
-- **057:** An archived 2007 Ruby-Forum announcement for ChicagoRuby already lists Ray presenting on Radiant CMS.
-- **058:** Matt Deiters was there doing consulting work through ThoughtWorks, and he was doing this Ruby thing I was just hearing about.
-- **059:** Every episode boots against the real local server and React client via Playwright.
-- **060:** Zero permanent local disk footprint means raw masters live in Google Drive and get evicted locally after publication.
+- **001:** Let's see if I can keep myself in frame for this one.
+- **002:** One thing I've learned in professional life is that when a project changes names right as it looks successful, that's a big tell, okay?
+- **003:** You know, if you give people too much stuff all at once, it's overwhelming.
+- **004:** So every single thing that we deal with is run through a filter of our own experiences.
+- **005:** It's the same thing in the industry, or really in anything else you work on.
+- **006:** So, you know, do with that what you will.
+- **007:** They didn't understand that there was real work happening, and it was hard.
+- **008:** No person can keep up with that kind of volume on their own.
+- **009:** And they're all terrified to make a change, yet somehow AI is going to make it okay to make that change.
+- **010:** It was a skeleton team of relatively junior developers responsible for a relatively large system.
+- **011:** Look, if it's just about physical proof, well, that's easy enough to get with basic sensors.
+- **012:** As you can see, I didn't get the job because it's not on my resume.
+- **013:** I mean, I coordinate people and I do stuff and they do stuff, so I'm leading it by staying in the work.
+- **014:** At the same time, I'm just trying to stay aware of what the total situation actually is.
+- **015:** There's a command called whois, and it goes out and tells you who owns the domain.
+- **016:** For example, a real common thing for me to do is I'll start with a simple list.
+- **017:** One sec, hold that thought, because there's another angle here we shouldn't skip.
+- **018:** Fantastic. This is a very iterative process, and now I know I can record as needed.
+- **019:** I'm almost giddy with nerves that the project is finally at this point.
+- **020:** That's the part I'm trying to get my arms around, and it's been eluding me for a long time.
+- **021:** Right, so if we fix the root cause once, we don't have to keep patching around it every week.
+- **022:** Wait a second, let's check the actual file before we guess what's inside it.
+- **023:** Honestly, the playlists are a mess right now, so let's map the whole channel first.
+- **024:** That's a big tell that things aren't going quite as smoothly as they'd like you to believe.
+- **025:** The clip had zero production value, no intro bumper, and no grand distribution strategy.
+- **026:** Mount it, seat the bead, and put it back into service.
+- **027:** Too many important things stacked up, and each one was asking for priority at the same time.
+- **028:** Hiding behind an umbrella brand or a community banner felt a lot safer back then.
+- **029:** I didn't start with a business plan or a grand theory of community operations.
+- **030:** Okay, that works. Let's give it a listen and iterate from there.
 
 ---
 
-## Block 3: Questions, Lists & Inflection (Lines 061-090)
+## Block 2: Interviewer Warmth & Curiosity (Lines 031-060)
 
-Read questions with genuine curiosity and lists with clean, even beats.
+Register 2 (*UGtastic* / *The Sound Above* host voice). Welcoming, curious, smiling slightly, genuine appreciation.
 
-- **061:** What were we arguing about?
-- **062:** What held up?
-- **063:** What did we lose?
-- **064:** Can a new engineer discover the behavior without tracing invisible magic?
-- **065:** What behavior cuts across more than one business boundary?
-- **066:** Which operations should receive it, and which must not?
-- **067:** The practical question is always the same: where is the seam, what crosses it, and who should own the behavior attached there?
-- **068:** Between seeing the wolf and protecting the village, there is another design problem: how does a warning become action?
-- **069:** What if the village failed because it did not want to hear a warning that challenged its sense of safety?
-- **070:** Is software an engineering discipline governed by clinical contracts, or a literary craft governed by clarity and human readability?
-- **071:** When large language models churn out thousands of lines of syntax in seconds, what happens to comprehension?
-- **072:** First available game, or should I be more strategic?
-- **073:** Who is speaking, when did they say it, and what evidence sits beside the claim?
-- **074:** Hallways at conferences. Meetup rooms. Library basements.
-- **075:** Transcribing every recording. Finding the old websites in the Wayback Machine. Tracking down the code people were talking about.
-- **076:** Read the code. Check the logs. Verify the assumption before touching production.
-- **077:** Does the test fail when the contract breaks, and pass when the fix lands?
-- **078:** Why did a room of twenty-five developers keep showing up on the second Wednesday of every month?
-- **079:** Who taught the people who built the frameworks we take for granted today?
-- **080:** If a shortcut is deliberate, name it, document why it is enough for now, and state what triggers the upgrade.
-- **081:** Wait. Did that actually work in 2011, or are we remembering it wrong?
-- **082:** Look closely at the commit history, not just the README.
-- **083:** Are we solving the real bottleneck, or polishing an abstraction nobody asked for?
-- **084:** Three things matter here: passes the tests, reveals intention, and removes duplicate knowledge.
-- **085:** If you were in those rooms, I would love to hear your story. Leave it in the comments.
-- **086:** What changed between 2012 and 2026, and what stayed stubbornly the same?
-- **087:** Before you rewrite the monolith, do you actually know what it does on a Tuesday morning?
-- **088:** Hold on. Let's check the primary source before we repeat that claim.
+- **031:** Hi, this is Mike Hall sitting down with Sergio Pereira at S C N A 2011.
+- **032:** He runs the Chicago Alt dot NET user group, and I'm just going to ask him a few questions about his group.
+- **033:** We'll start off with, well, what is Chicago Alt dot NET?
+- **034:** So, your talk, what was the gist of your talk today?
+- **035:** Can you tell us a little bit about the group, its origins, and kind of where it is today?
+- **036:** How did you first get involved with that community?
+- **037:** So how many meetings do you typically have in a month?
+- **038:** Just back to the meeting format for a second, do you usually meet once a month?
+- **039:** So when you're working with these folks, how does that actually work in practice?
+- **040:** How do you stay ahead of the pack in terms of what's news and what's happening?
+- **041:** So is it a traditional user group, or has it turned into something else?
+- **042:** What was the process that took it from an external Ruby gem into the standard library?
+- **043:** How did that lead to you getting involved on the data side of things?
+- **044:** What do you look for when you're picking a conference location, you know?
+- **045:** So just to kind of bring us to the tail end, you've written a few books as well.
+- **046:** I'm standing here with Obie Fernandez, who just led a panel on the future of Rails jobs.
+- **047:** That's a great point, and it connects right back to what we were hearing in the hallway earlier.
+- **048:** Well, thank you very much for taking the time to sit down with me.
+- **049:** Thank you for taking the time to talk, I really appreciate it.
+- **050:** Thank you for spending this time with me, and thank you to everyone who sat down in front of my camera all those years ago.
+- **051:** If you were in those rooms, I'd love to hear your story. Leave it in the comments.
+- **052:** What were we arguing about? What held up? What did we lose?
+- **053:** Why did a room of twenty-five developers keep showing up on the second Wednesday of every month?
+- **054:** Can a new engineer discover the behavior without tracing invisible magic?
+- **055:** What behavior cuts across more than one business boundary?
+- **056:** Which operations should receive it, and which ones must not?
+- **057:** The practical question is always the same: where's the seam, what crosses it, and who owns the behavior there?
+- **058:** What changed between 2012 and 2026, and what stayed stubbornly the same?
+- **059:** Before you rewrite the monolith, do you actually know what it does on a Tuesday morning?
+- **060:** Take care of each other, and keep reaching for the sound above.
+
+---
+
+## Block 3: Practitioner & Workbench (Lines 061-090)
+
+Register 3 (*Studio Workbench*, *Phalanx Duel*, *Panoramic View*, technical writing). Crisp consonants, calm authority, dry precision.
+
+- **061:** The superpower wasn't having a machine think instead of me.
+- **062:** It maps a living conversation without pretending that the map is the territory.
+- **063:** The shell doesn't care about persuasive arguments; it either runs or aborts.
+- **064:** The Strangler Fig pattern replaces a legacy capability in small, verifiable increments.
+- **065:** Every boundary where data crosses from an untrusted client to internal logic needs an unambiguous contract.
+- **066:** Here's why the document model failed under load, and how we pulled off a zero-downtime relational migration.
+- **067:** Forking gave us complete memory isolation; if a worker leaked or crashed, the parent process survived.
+- **068:** Speaker diarization is a separate problem involving speech segments, speaker labels, overlaps, and turn boundaries.
+- **069:** By the time the background worker picks up the job, the database state may have already changed.
+- **070:** A system that only measures when it's running hot misses the period when it's running unexpectedly cold.
+- **071:** A system changes while we're trying to understand it, so the map we return to is never quite the map we left.
+- **072:** Before proposing a target architecture, map the interaction surface, lateral state, and runtime topology.
+- **073:** In production, a small wrapper can become a useful harness around a risky system intersection.
+- **074:** We traced how RSpec executes test hooks so teams could write clearer, faster test setups.
+- **075:** I traced the defect to oversized Rails session cookies, added a middleware seam, and moved sessions to DynamoDB.
+- **076:** Growth squads can build against a stable facade without touching radioactive legacy code.
+- **077:** If tests are flaky or deployment gates are ambiguous, Enablement treats it as a Sev-1 platform outage.
+- **078:** There's a significant cost to pay when you're querying against unindexed expressions.
+- **079:** You don't even need a screen to play Phalanx Duel.
+- **080:** The front card of every column faces the enemy, and as you can see, it's a two-by-four grid.
+- **081:** In early 2023, I rebuilt Phalanx Duel from the ground up as a server-authoritative TypeScript monorepo.
+- **082:** Every episode boots against the real local server and React client via Playwright.
+- **083:** Zero permanent local disk footprint means raw masters live in Google Drive and get evicted locally after publish.
+- **084:** Every transcript is indexed locally in PostgreSQL with pgvector hybrid search and timestamped YouTube jump links.
+- **085:** The Ponytail Principle keeps speculative abstractions out of single-operator local systems.
+- **086:** Michael Feathers taught us to find legacy seams and pin working behavior with characterization tests first.
+- **087:** Kent Beck's four rules of simple design keep the codebase readable, honest, and small.
+- **088:** Does the test fail when the contract breaks, and pass when the fix lands?
 - **089:** Short feedback loops, clear seams, and honest receipts.
-- **090:** Take care of each other, and keep reaching for the sound above.
+- **090:** Read the code, check the logs, and verify the assumption before touching production.
 
 ---
 
-## Block 4: Core Archive & Domain Vocabulary (Lines 091-120)
+## Block 4: Archive, Community & Exact Pronunciations (Lines 091-120)
 
-Locks in exact pronunciation for your names, projects, years, and URLs.
+Register 4 (*The Sound Above* / *Marginalia*). Warm archival presence + exact pronunciation of every proper noun, year, and URL.
 
 - **091:** Welcome to The Sound Above. I'm Mike Hall.
-- **092:** That project was called Yougtastic.
-- **093:** You can find the full archive and recovered code at just three W's dot com.
-- **094:** Back the work directly at patreon dot com slash just three W's, or see all the ways to support at just three W's dot com slash support.
-- **095:** Software Craftsmanship McHenry County was not abandoned because the work stopped mattering.
-- **096:** We co-founded Software Craftsmanship McHenry County, or S C M C, in late 2009 at Follett Software Company in McHenry, Illinois.
-- **097:** The Software Craftsmanship North America conference, or S C N A, brought practitioners together in Chicago every autumn.
-- **098:** On August 13, 2008, I rode the Metra train from Crystal Lake to my first Chicago Alt dot NET meeting at Redpoint Technologies in the Sears Tower.
-- **099:** On November 19, 2011, at S C N A 2011, I recorded my very first Yougtastic interview with Sergio Pereira.
-- **100:** Sergio contributed twenty-four commits to the Ruby on Rails codebase that ran Chicago Code Camp from 2010 through 2012.
+- **092:** That project was called Yoogtastic.
+- **093:** Yoogtastic means user groups, fantastic, and you can find the archive at just three W's dot com.
+- **094:** My handle is just three W's, spelled J, U, S, T, 3, W, S, literally three of the letter W.
+- **095:** You can back this work directly at patreon dot com slash just three W's, or see all the ways to support at just three W's dot com slash support.
+- **096:** On the music history show No Dogs in Space, Marcus Parks and Caroleena Eedahlgo spent four episodes breaking down the German band Can.
+- **097:** Here's Marcus explaining an idea that stayed with me.
+- **098:** The closing acoustic guitar comes from the original 2013 Yoogtastic jingle created by Suzi Lindner.
+- **099:** Software Craftsmanship McHenry County wasn't abandoned because the work stopped mattering.
+- **100:** We co-founded Software Craftsmanship McHenry County, or S C M C, in late 2009 at Follett Software Company in McHenry, Illinois.
 - **101:** Cloud Developers Group, or C D G, started in McHenry County libraries, Panera Bread, and Duke's Alehouse.
-- **102:** On the music history show No Dogs in Space, Marcus Parks and Carolina Hidalgo spent four episodes breaking down the German band Can.
-- **103:** The closing acoustic guitar comes from the original 2013 Yougtastic jingle created by Suzi Lindner.
-- **104:** Panoramic View is the system-cartography technique; Panoramic View Labs, or P V L, is the initiative built on zdots.
-- **105:** Ramblin' and Amblin' captures unscripted field walks, while Errata digs into corrections and deep dives.
-- **106:** Studio Workbench walks through real engineering tools, audio forensics, and local Apple Silicon pipelines.
-- **107:** Phalanx Duel is a deterministic multiplayer card game built with Conrad Hall.
-- **108:** Marginalia preserves historical channel updates, pronunciation notes, and behind-the-scenes community artifacts.
-- **109:** Every transcript is indexed locally in PostgreSQL with pgvector hybrid search and timestamped YouTube jump links.
-- **110:** The Wayback Machine captures from 2008, 2009, 2010, 2011, 2012, 2013, 2014, and 2015 verify the original links.
-- **111:** Look at 2016 through 2026: the tools changed fast, yet the core engineering habits still carry the load.
-- **112:** We recorded over two hundred working developers at RailsConf 2014, GOTO 2014, GOTO 2015, and S C N A.
-- **113:** James Edward Gray the Second, Sandro Mancuso, Ron Jeffries, Chet Hendrickson, and Sarah Allen all sat down in front of the camera.
-- **114:** Even Andy Lester, Scott Seely, Evan Phoenix, Gil Tene, and Yehuda Katz shared how they built communities and tools.
-- **115:** The Ponytail Principle keeps speculative abstractions out of single-operator local systems.
-- **116:** Michael Feathers taught us to find legacy seams and pin working behavior with characterization tests before refactoring.
-- **117:** Kent Beck's four rules of simple design keep the codebase readable, honest, and small.
-- **118:** Local Apple Silicon transcription, embeddings, and synthesis keep the archive sovereign on hardware I own.
-- **119:** Every episode pairs the original interview with verified transcripts, archival receipts, and recovered repositories.
-- **120:** For years, I wanted to get my arms around that archive, and now the recovery work is ongoing.
+- **102:** Software Craftsmanship North America, or S C N A, brought working practitioners together in Chicago every autumn.
+- **103:** On August 13, 2008, I rode the Metra train from Crystal Lake to my first Chicago Alt dot NET meeting at Redpoint Technologies in the Sears Tower.
+- **104:** On November 19, 2011, at S C N A 2011, I recorded my very first Yoogtastic interview with Sergio Pereira.
+- **105:** Sergio contributed twenty-four commits to the Ruby on Rails codebase that ran Chicago Code Camp from 2010 through 2012.
+- **106:** The recordings held, even when the curation infrastructure didn't.
+- **107:** It was also an early lesson in the difference between starting a community and making one durable.
+- **108:** Midwest developers had living proof that you didn't have to grovel on Sand Hill Road.
+- **109:** This was the Battle Vest era of community laptop stickers.
+- **110:** Panoramic View is the system-cartography technique; Panoramic View Labs, or P V L, is the initiative built on zdots.
+- **111:** Ramblin' and Amblin' captures unscripted field walks, while Errata digs into corrections and deep dives.
+- **112:** Studio Workbench walks through real engineering tools, audio forensics, and local Apple Silicon pipelines.
+- **113:** Marginalia preserves historical channel updates, pronunciation notes, and behind-the-scenes community artifacts.
+- **114:** That 2015 Zoom H2n test sat untouched for eleven years on a two-gigabyte FAT16 SD card.
+- **115:** The Wayback Machine captures from 2008, 2009, 2010, 2011, 2012, 2013, 2014, and 2015 verify the original links.
+- **116:** Look at 2016 through 2026: the tools changed fast, yet the core engineering habits still carry the load.
+- **117:** We recorded over two hundred working developers at RailsConf 2014, GOTO 2014, GOTO 2015, and S C N A.
+- **118:** James Edward Gray the Second, Sandro Mancuso, Ron Jeffries, Chet Hendrickson, and Sarah Allen all sat down in front of the camera.
+- **119:** Andy Lester, Scott Seely, Evan Phoenix, Gil Tene, and Yehuda Katz shared how they built communities and tools.
+- **120:** Transcribing every recording, finding the old websites in the Wayback Machine, and tracking down the code people were talking about.
 
 ---
 
 ## Block 5: Phonetic Balance (Lines 121-150)
 
-Harvard-style phonetically balanced sentences covering every English consonant
-cluster and vowel glide so the voice generalizes cleanly to any future script.
+Harvard-style phonetically balanced sentences covering every English consonant cluster and vowel glide so the voice generalizes cleanly to any future script.
 
 - **121:** The birch canoe slid on the smooth planks.
 - **122:** Glue the sheet to the dark blue background.
-- **123:** It is easy to tell the depth of a well.
+- **123:** It's easy to tell the depth of a well.
 - **124:** These days a chicken leg is a rare dish.
 - **125:** Rice is often served in round bowls.
 - **126:** The juice of lemons makes fine punch.
@@ -195,3 +193,114 @@ cluster and vowel glide so the voice generalizes cleanly to any future script.
 - **148:** The colt reared and threw the tall rider.
 - **149:** It snowed, rained, and hailed the same morning.
 - **150:** Read verse out loud for pleasure.
+
+---
+
+## Block 6: People's Names, Surnames, Companies & Venues (Lines 151-180)
+
+Real interviewees, collaborators, music references, companies, and Chicago/McHenry venues that TTS engines routinely mispronounce.
+
+- **151:** At GOTO 2015, I sat down with Vyacheslav Egorov to talk about benchmarking JavaScript performance.
+- **152:** Attila Szegedi walked through JVM internals and Nashorn design trade-offs at GOTO.
+- **153:** Dmitriy Setrakyan explained how Apache Ignite moved beyond a simple in-memory data grid.
+- **154:** Amitai Schlair shared his work on the NetBSD Foundation board and software craftsmanship.
+- **155:** Igor Polevoy built ActiveWeb and ActiveJDBC to keep Java web development lean and testable.
+- **156:** Andrea Magnorsky talked about GameCraft, game jams, and building welcoming developer communities.
+- **157:** Adrian Cockcroft spoke about cloud architecture, resilience, and conference presentation craft.
+- **158:** Ola Bini shared practical habits for technical speaking and language design.
+- **159:** Yehuda Katz and Tom Dale broke down Ember.js and frontend architecture at RailsConf 2014.
+- **160:** Sandro Mancuso and Tom Brand grew the London Software Craftsmanship Community from the ground up.
+- **161:** Jen Lindner and Milan Dobrota talked about Tribune Tech and hosting local community meetups.
+- **162:** Avdi Grimm, Noel Rappin, and Chad Fowler each brought a distinct craft perspective to Ruby.
+- **163:** Greg Baugues, Hadi Hariri, and Rafael Franca shared candid stories from developer advocacy and open source.
+- **164:** Michael Ficarra dug into CoffeeScript Redux and compiler architecture.
+- **165:** Max De Marzi, Pat Paasch, Clark Sell, and Eric MacAdie all helped anchor regional developer events.
+- **166:** Kevin Zolkiewiecz, Alex Rutkowski, John Jarosz, and Kumar McMillan each sat down for the archive.
+- **167:** Ryan Gerry, Jim Suchy, and Steve Kim were right there in the early McHenry County rooms.
+- **168:** Matt Deiters from ThoughtWorks and Adam Tybor on Spark helped shape my early Chicago Alt dot NET talks.
+- **169:** Michael T. Nygard wrote Release It, and Michael Feathers wrote Working Effectively with Legacy Code.
+- **170:** Sarah Allen, Desi McAdam, Angelique Martin, and Mandi Walls built workshops that brought new developers in.
+- **171:** Daniel X. O'Neil, Charles Oliver Nutter, Richard Schneeman, and Ray Hightower all showed up for community stewardship.
+- **172:** Joel Turnbull, Joel Clermont, Dustin Updyke, Andy Maleh, and Aaron Holbrook round out those conference hallways.
+- **173:** Billy Whited, Ralph Iden, Larry Ullman, and Zach Dennis each brought practical engineering lessons to the tape.
+- **174:** Marcus Parks and Carolina Hidalgo traced how Holger Czukay and Irmin Schmidt left Karlheinz Stockhausen's academy to form Can.
+- **175:** Suzi Lindner recorded the original 2013 Yoogtastic jingle on acoustic guitar.
+- **176:** We hosted meetings at Follett Software Company in McHenry, and at Redpoint Technologies in the Sears Tower.
+- **177:** Commuting through Ogilvie Station from Crystal Lake and walking past Veteran Acres are part of the story.
+- **178:** Early Cloud Developers Group sessions bounced between McHenry County libraries, Panera Bread, and Duke's Alehouse.
+- **179:** At OneMain Financial, SME working groups proved how calm principal engineering scales across teams.
+- **180:** PechaKucha 2013, Chicago Code Camp, RailsConf, RubyConf, and GOTO Chicago all shaped that decade.
+
+---
+
+## Block 7: Tools, Frameworks, Databases, Media DSP & Aliases (Lines 181-210)
+
+Specialized software tools, libraries, dotfiles aliases, and local Apple Silicon media-pipeline components.
+
+- **181:** My personal OS runs across three core dotfiles repos: zdots for zsh, adots for home, and vdots for Neovim.
+- **182:** zdots-ctx manages the local knowledge layer, while Panoramic View Labs, or P V L, is pronounced Pavel.
+- **183:** Pavel is the Panoramic View specialist agent, and all P V L capabilities live inside zdots.
+- **184:** PostgreSQL with pgvector powers hybrid lexical and semantic transcript search alongside SQLite FTS5 and DuckDB.
+- **185:** Rails with ActiveRecord, Solid Queue, RSpec, RuboCop, and Brakeman runs the local media-pipeline control plane.
+- **186:** Earlier in my career I worked heavily with C sharp, NHibernate, NHaml, Spark, Cruise CI, and Alt dot NET.
+- **187:** We compared Rubinius, JRuby, Puma, Sidekiq, Clojure, CoffeeScript, and TypeScript across different eras.
+- **188:** Static site builds run on Jekyll, Liquid templates, SCSS, html-proofer, and Playwright smoke checks.
+- **189:** Docs-as-code exports use D2 topology diagrams, Graphviz DOT lineage, Typst PDFs, Pandoc EPUB3, and Markmap mind maps.
+- **190:** Formal verification checks pipeline invariants with Z3 and SMT-LIB2 proofs in CI.
+- **191:** OpenTelemetry, OTel collectors, Jaeger, Prometheus, and Grafana give us real traces instead of guesswork.
+- **192:** Audio and video restoration leans on ffmpeg, ffprobe, yt-dlp, loudness normalization, and lossless stream copies.
+- **193:** Local Apple Silicon synthesis and transcription run through uv, Python, MLX, mlx-audio, Chatterbox Turbo, and Whisper.
+- **194:** System utilities include Homebrew, mise, launchd, SwiftBar, rsync, 1Password SSH signing, and GitHub Actions.
+- **195:** Codebase mapping uses Graphify, Groma, AnnotateRb, Rails ERD, and Hister for local search.
+- **196:** Cloud and archival integrations connect Google Drive, NotebookLM, Patreon, SoundCloud, YouTube Data API v3, and the Wayback Machine.
+- **197:** CareerOS synchronizes just3ws dot localhost with wwworkremote dot localhost through PeerMutex.
+- **198:** Backlog dot md tracks structured milestones, acceptance criteria, and operator handoffs across repos.
+- **199:** Docker, Kubernetes, KubeCon talks, DynamoDB, and Apache Ignite all sit in the broader systems toolbox.
+- **200:** OBS Studio scenes handle Starting Soon, Monologue Full Camera, and Outro Closing Credits with WebVTT captions.
+- **201:** I captured my studio voice corpus on a Zoom H2n in 48 kilohertz, 24-bit uncompressed PCM WAV.
+- **202:** The 2011 Sergio Pereira interview was recorded in Photo Booth on a 15-inch unibody MacBook Pro.
+- **203:** Fluffle started as a five-Raspberry-Pi transcription cluster before Apple Silicon unified memory changed the math.
+- **204:** Look at WebMCP, Scrapling, MuseTalk, LatentSync, LivePortrait, and Flux LoRAs as local-first experiments.
+- **205:** Use adots-git instead of raw git whenever you touch tracked dotfiles under the home directory.
+- **206:** Run bin slash mp inquire overview, bin slash mp drive sync, and bin slash mp playlists move with dry-run first.
+- **207:** Never bypass 1Password SSH signing, Brakeman audits, or pre-commit static analysis checks.
+- **208:** Store raw video masters in My Drive slash ai slash media-pipeline slash just3ws-mike, never permanently on local NVMe.
+- **209:** Each series target has its own lifecycle queues: staged, hydrating, pending, processing, enriched, blocked, failed, and processed.
+- **210:** When a FileProvider block settles, mp drive evict reclaims local SSD space cleanly.
+
+---
+
+## Block 8: Acronyms, Abbreviations, Shorthands & Technical Jargon (Lines 211-240)
+
+Dense real-world acronyms, abbreviations, units, and practitioner shorthands so the synthesizer learns exact letter-by-letter vs spoken-word boundaries.
+
+- **211:** S C M C is strictly Software Craftsmanship McHenry County, never meetup, movement, or midwest.
+- **212:** Distinguish T D D, B D D, D D D, A O P, and C Q R S without slurring the letters together.
+- **213:** SOLID design covers Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion.
+- **214:** YAGNI, DRY, KISS, and the Ponytail Principle all fight speculative abstractions and premature technical debt.
+- **215:** Track S L O, S L I, and S L A targets alongside B P M N workflows and R A C I ownership matrices.
+- **216:** Single-worker serial concurrency enforces a 1-item W I P limit with strict F I F O queue discipline.
+- **217:** Real-time cockpit telemetry streams over S S E, while queries run across R E S T, GraphQL, and M C P stdio servers.
+- **218:** Serialize structured data cleanly across J S O N, J S O N-L D, Y A M L, T O M L, T S V, C S V, and S Q L.
+- **219:** Parse A S T nodes cleanly in C L I, T U I, and G U I tooling without fragile regex scraping.
+- **220:** Separate L L M, N L P, R A G, T T S, and S T T stages so every boundary is inspectable and testable.
+- **221:** Master broadcast audio to minus 14 L U F S integrated loudness with minus 1.5 d B T P true peak ceiling.
+- **222:** Compare P C M W A V, A A C, M P 3, M O V, H.264, WebVTT, and S R T sidecars across the D S P chain.
+- **223:** Verify archival provenance with S H A-256 checksums, M S-D O S F A T 16 media notes, and U T F-8 encoding.
+- **224:** Guard OAuth scopes, S S H keys, T L S certs, C O R S headers, and C S R F tokens in every service boundary.
+- **225:** Never leak P I I, P H I, or T M I onto public surfaces; run public-surface and T M I audits before release.
+- **226:** Benchmark A T S parseability, S E O schema markup, C R O conversion paths, and Core Web Vitals like L C P and I N P.
+- **227:** Check D A G acyclicity and F S M state transitions before promoting a pipeline change to C I / C D.
+- **228:** When a Sev-1 outage hits production, stop guessing about quarterly E B I T D A and read the stack trace.
+- **229:** Open a P R with characterization tests, keep F/OSS licenses intact, and respect P O S I X file permissions like 0600 and 0700.
+- **230:** Apple Silicon M4 unified memory handles M P S and M L X inference without discrete V R A M transfers.
+- **231:** Local LoRA fine-tuning keeps biometric voice weights on N V M e S S D storage under your own control.
+- **232:** Picture-in-picture, or P i P, host framing avoids full-screen uncanny-valley artifacts next to archival video.
+- **233:** Fair use under 17 U.S.C. 107 protects brief transformative excerpts used for commentary, criticism, and education.
+- **234:** Creative Commons C C B Y-N C-S A tags differ from full commercial rights purchased directly from the artist.
+- **235:** Check quota_exhausted, remaining_units, and video_insert_calls_remaining before the 02:00 C T / 00:00 P T reset.
+- **236:** An R S I loop only avoids model collapse when real human recordings remain the sole ground truth for weight updates.
+- **237:** Always keep O R M queries indexed and verify explain-analyze plans before shipping schema migrations.
+- **238:** Confirm H T T P 200 O K health checks on loopback 127.0.0.1 port 32000 after every launchd restart.
+- **239:** Zero A I attribution means no Co-Authored-By trailers, no generated-with badges, and zero Unicode em dashes.
+- **240:** That's the full vocabulary baseline: clean seams, honest receipts, and real human craft.
