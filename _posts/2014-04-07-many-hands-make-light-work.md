@@ -4,6 +4,8 @@ title: "Many Hands Make Light Work"
 date: 2014-04-07
 tags: [UGtastic, Community, Archive]
 archive_note: "Originally published on ugtastic.com (http://www.ugtastic.com:80/many-hands-make-light-work/) and recovered from Wayback Machine capture 20140428105645."
+original_url: "http://www.ugtastic.com:80/many-hands-make-light-work/"
+earliest_wayback_url: "https://web.archive.org/web/20140428105645/http://www.ugtastic.com:80/many-hands-make-light-work/"
 ---
 
 At the moment there are over 123 video interviews published for UGtastic totaling well over 1300 minutes of content. That’s more than 21 hours of interviews! Each of those interviews needs descriptions, show-notes, transcripts and captioning on top of the basic editing, uploading, and embedding. I have two choices here, give up or ask for help. For a while there I was on the verge of giving up given the sheer size of the task but wanted to give it one more try to ask for your help.

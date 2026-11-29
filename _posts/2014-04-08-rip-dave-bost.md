@@ -4,6 +4,8 @@ title: "RIP Dave Bost"
 date: 2014-04-08
 tags: [UGtastic, Community, Archive]
 archive_note: "Originally published on ugtastic.com (http://www.ugtastic.com:80/rip-dave-bost/) and recovered from Wayback Machine capture 20140515223808."
+original_url: "http://www.ugtastic.com:80/rip-dave-bost/"
+earliest_wayback_url: "https://web.archive.org/web/20140515223808/http://www.ugtastic.com:80/rip-dave-bost/"
 ---
 
 I’m very sad to report that Dave Bost, former Technical Evangelist with Microsoft and significant contributor to the Midwest US tech community, has passed away. Dave was a significant contributor to organizing conferences and user-groups even after leaving Microsoft. He will be missed in the Chicago tech scene. Thanks Dave.

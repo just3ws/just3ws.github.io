@@ -31,6 +31,8 @@ layout: minimal
     {% if page.archive_note %}
     <aside class="archive-note">
       <p><strong>Archive note:</strong> {{ page.archive_note }}</p>
+      {% if page.original_url %}<p><strong>Original article:</strong> <a href="{{ page.original_url }}">{{ page.original_url }}</a></p>{% endif %}
+      {% if page.earliest_wayback_url %}<p><strong>Earliest recovered Wayback snapshot:</strong> <a href="{{ page.earliest_wayback_url }}">View snapshot</a></p>{% endif %}
     </aside>
     {% endif %}
     {% if page.public_curation %}

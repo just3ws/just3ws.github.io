@@ -4,6 +4,8 @@ title: "Welcome James Chesters, Our Newest Author"
 date: 2014-01-24
 tags: [UGtastic, Community, Archive]
 archive_note: "Originally published on ugtastic.com (https://www.ugtastic.com/welcome-james-chesters-to-ugtastic/) and recovered from Wayback Machine capture 20140130035348."
+original_url: "https://www.ugtastic.com/welcome-james-chesters-to-ugtastic/"
+earliest_wayback_url: "https://web.archive.org/web/20140130035348/https://www.ugtastic.com/welcome-james-chesters-to-ugtastic/"
 ---
 
 [](https://www.ugtastic.com/wp-content/uploads/2014/01/jay_chesters2.jpg)

@@ -4,6 +4,8 @@ title: "Why Does UGtastic Exist?"
 date: 2013-08-27
 tags: [UGtastic, Community, Archive]
 archive_note: "Originally published on ugtastic.com (https://www.ugtastic.com/about/why-does-ugtastic-exist/) and recovered from Wayback Machine capture 20131105220517."
+original_url: "https://www.ugtastic.com/about/why-does-ugtastic-exist/"
+earliest_wayback_url: "https://web.archive.org/web/20131105220517/https://www.ugtastic.com/about/why-does-ugtastic-exist/"
 ---
 
 ## Because I ❤ User-Groups!

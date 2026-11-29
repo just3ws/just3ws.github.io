@@ -105,7 +105,10 @@ Cached HTML: `meetups-hard-work.html`.
 
 1. **Public article pages:** One locally rendered page per contribution, with a
    stable just3ws.com permalink, the full recovered text, original author,
-   original publication date, original UGtastic URL, and capture timestamp.
+   original publication date, original UGtastic URL, and the earliest matching
+   locally recovered Wayback snapshot. The archive note must link separately to
+   the original URL and that earliest snapshot; derive the timestamp from the
+   local CDX corpus using a successful HTML capture for the exact legacy path.
 1. **Public archive index:** A browsable UGtastic contributor-writing page that
    links to all nine local pages, identifies each author, and links to the
    relevant original/capture as provenance evidence.

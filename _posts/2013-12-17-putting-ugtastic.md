@@ -4,6 +4,8 @@ title: "Putting the YOU in UGtastic!"
 date: 2013-12-17
 tags: [UGtastic, Community, Archive]
 archive_note: "Originally published on ugtastic.com (https://www.ugtastic.com/putting-ugtastic/) and recovered from Wayback Machine capture 20131217122428."
+original_url: "https://www.ugtastic.com/putting-ugtastic/"
+earliest_wayback_url: "https://web.archive.org/web/20131217122428/https://www.ugtastic.com/putting-ugtastic/"
 ---
 
 **tl;dr** *Help share your tech community story or help contribute to UGtastic by filling out our survey at [http://j.mp/1fiDAjS](https://j.mp/1fiDAjS )*
