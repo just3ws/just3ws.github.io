@@ -112,6 +112,49 @@ Dir.glob(File.join(ROOT, '_posts', '*.*')).sort.each do |f|
   }
 end
 
+# Recovered UGtastic written interviews and essays live in the historical
+# interview corpus, not Jekyll's post collection. Index only explicitly typed
+# article records so inventories and other context documents stay out.
+Dir.glob(File.join(ROOT, 'context', 'interviews-history', 'articles', '*.md')).sort.each do |f|
+  raw = File.read(f)
+  match = raw.match(/\A---\s*\n(.*?)\n---\s*\n?(.*)\z/m)
+  next unless match
+
+  frontmatter = safe_yaml_load(match[1])
+  next unless %w[guest_interview guest_essay].include?(frontmatter['kind'])
+
+  date_str = frontmatter['date'].to_s
+  next unless date_str.match?(/\A\d{4}-\d{2}-\d{2}\z/)
+
+  slug = File.basename(f, '.md').sub(/\A\d{4}-\d{2}-\d{2}-/, '')
+  original_url = frontmatter['original_url'].to_s
+  timestamp = frontmatter['wayback_timestamp'].to_s
+  archived_url = if !original_url.empty? && timestamp.match?(/\A\d{14}\z/)
+    "https://web.archive.org/web/#{timestamp}/#{original_url}"
+  else
+    original_url
+  end
+  body = match[2].to_s
+  clean_excerpt = body.gsub(/<[^>]+>/, ' ').gsub(/\[([^\]]+)\]\([^)]+\)/, '\\1')
+                    .gsub(/[#*_`]/, '').gsub(/\s+/, ' ').strip[0..250]
+
+  posts << {
+    'slug' => slug,
+    'date' => date_str,
+    'year' => date_str[0..3].to_i,
+    'title' => frontmatter['title'] || slug.tr('-', ' ').capitalize,
+    'author' => frontmatter['author'],
+    'kind' => frontmatter['kind'],
+    'categories' => Array(frontmatter['categories']),
+    'tags' => Array(frontmatter['tags']),
+    'excerpt' => clean_excerpt,
+    'url' => archived_url,
+    'original_url' => original_url,
+    'wayback_timestamp' => timestamp,
+    'archive_source_path' => f.delete_prefix("#{ROOT}/")
+  }
+end
+
 # 6. Oral History, Video Assets & Interactive Transcripts (218 transcripts, 217 video assets)
 transcripts_by_id = {}
 Dir.glob(File.join(ROOT, '_data', 'transcripts', '*.yml')).each do |f|
