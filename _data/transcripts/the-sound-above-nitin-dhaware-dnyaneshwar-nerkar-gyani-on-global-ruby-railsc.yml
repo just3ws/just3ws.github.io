@@ -1,0 +1,205 @@
+---
+speaker_map:
+  M1:
+    name: Unattributed voices
+    role: UGtastic archive transcript with speaker attribution pending
+turns:
+- speaker: M1
+  text: |-
+    Hi, it's Mike with Utastic. I'm here at RailsConf 2014
+    again. Now I'm with Nitin, Gaini, and Stunt, who talked
+    about empowering rich internet applications, RIAs, with
+    accessibility. Thank you very much for taking the time to
+    sit here and talk with me.
+- speaker: M1
+  text: |-
+    What was the talk about? I mean,
+    it was kind of in the title, but what was the point? Yeah,
+    the talk was about empowering rich internet applications
+    with accessibility, as you have said. Rich internet
+    applications are the applications which gives you feel like
+    desktop applications.
+- speaker: M1
+  text: |-
+    It has rich widgets, okay, which give
+    you
+    feel exactly like the desktop applications. What was our
+    talk about is empowering these
+    rich internet applications from an accessibility
+    perspective. Now what accessibility is, we
+    are here specifically referring about web accessibility. So
+    according to United Nations, 15% of the
+    global population is having some kind of disability.
+- speaker: M1
+  text: |-
+    So the
+    web content in the rich internet
+    application is not easily accessible for them. So if we
+    want to make it accessible then we need to
+    know certain accessibility compliances. Should we talk
+    about ARIA? Yeah exactly.
+- speaker: M1
+  text: |-
+    So here to add to
+    what Ghani said, when there is rich internet applications
+    there is a lot of dynamic content
+    that is presented on the web, right? So there is JavaScript
+    that comes into picture and all the web
+    components for the menu bars and the accordions and the tap
+    panels. All these widgets which are
+    completely powered with JavaScript. Finally, for screen
+    reading software or assistive technologies
+    that are used by this huge crowd of 15%.
+- speaker: M1
+  text: |-
+    15% is not small,
+    it's almost like 1 billion people. Yeah. And that's a huge number of people who might be using
+    such technologies. And for them, it's like
+    to make all these dynamic applications make them feel the
+    same way as a sighted person would.
+- speaker: M1
+  text: |-
+    And so for that we
+    need to add certain attributes or certain rules or certain
+    dynamic code snippets so that it can be accessible. Right. And it's not only about serving the disabled
+    community, which is like 15%, but it's also about
+    spreading a wider group because each other person is
+    disabled at some given point of time. Right.
+- speaker: M1
+  text: |-
+    And there's a gamut. I mean, as you can see, you
+    guys have reduced or no vision. So your experience
+    from the web, even from I have vision is radically
+    different. But there's also people that have
+    different color blindness and people who don't realize.
+- speaker: M1
+  text: |-
+    Yeah. Even disability which comes with the aging as well,
+    that is also one kind of disability. There is dyslexia. Yeah.
+- speaker: M1
+  text: |-
+    And people who cannot actually try
+    and like, they can understand things,
+    but to read and understand becomes a challenge. So even
+    there, the way your text should be,
+    rather content should be presented, that differs. So there
+    are a lot of cognitive as well as vision,
+    as well as hearing a lot of ideas to it, but the main gist
+    is that it's not about just disability for sure. So when you're talking about web frameworks, was there a
+    specific framework you were discussing,
+    or was it just generally, these are things that all the
+    frameworks should be doing?
+- speaker: M1
+  text: |-
+    Yeah. Actually, we were discussing about Rails, but this
+    topic can be applied to other frameworks as well. Actually, this is a very generic topic, to be honest. The
+    web accessibility has to be implemented
+    across the frameworks, but since it's a Rails conference,
+    some of the demonstration that we
+    showed in the talk were specifically for the Rails course
+    in Rails.
+- speaker: M1
+  text: |-
+    So the intention behind coming
+    here and delivering a speech was spreading that awareness
+    within this Rails community, so that
+    the Rails core itself can be made accessible. And Rails can
+    put forth an example before the web world,
+    that yes, this is the way a framework can be made
+    accessible actually. Well, I can understand the
+    front-end frameworks definitely improving, but what was
+    something maybe that, because I always think of
+    Rails more about the back-end. I don't think too much like
+    that, even though it's a web framework and it
+    generates HTML, that's kind of a secondary function from my
+    perspective.
+- speaker: M1
+  text: |-
+    But what was something though that was
+    specific to Rails that would have been? Yeah. Now, to answer that, you know, there are generators
+    that we use in Rails, right? Form generators,
+    simple form, and things like that.
+- speaker: M1
+  text: |-
+    Oh. Which are always used for the UI app side. Yeah. There is
+    bootstrapping that is used.
+- speaker: M1
+  text: |-
+    Ultimately,
+    because it's a web framework, and although there is a lot
+    of things that are made easier on the back-end,
+    ultimately, your application is going to be rendered to the
+    browser, right? So that's going to come into
+    picture eventually. So that part of the Rails is something
+    that we were trying to influence, or we were trying to
+    convince people that that can be a place where we can start
+    looking at,
+    when you say form for a field, that field is generated
+    along with its label, just from a single function call,
+    right? Well, so you're talking more about those generators that
+    come with Rails.
+- speaker: M1
+  text: |-
+    Yeah, yeah. And that they use good standards by default. Exactly. They use standards by default, but we can actually add some
+    more aspects to it, or override certain aspects,
+    so that we also generate more accessible widgets or UI
+    components by default.
+- speaker: M1
+  text: |-
+    In the morning, we happened to talk with one of the Rails
+    core members, and we had a discussion with
+    him that we can together work in making Rails core itself
+    accessible, so that when we
+    release the next Rails core version, it should come with
+    accessibility implemented, embedded into it. That would be a beautiful thing to come out of the
+    conference, that coming at these conferences,
+    it isn't just talking about ideas, it's actually changing
+    what's happening inside of it. So, but just to ask, I've heard, you know, Brian Hogan does
+    a, wrote a book, Web Accessibility Guidelines,
+    I can't remember the exact title, but it was a book about
+    web accessibility, and he's talked about
+    this topic before, and I know he's mentioned different
+    front-end frameworks, like Angular and Ember. So, if I'm a developer, and I'm looking at building a
+    single-page app, what one right now do you
+    recommend, kind of, is there a specific, you know, Angular
+    or Ember, or that's kind of,
+    seems to be doing that the most, right?
+- speaker: M1
+  text: |-
+    Like one-page app, as in, all the tabs and all that are
+    rendered in single-page and dynamically changed, right? So, there is one by whatsock.com, W-H-E-S-O-C-K, that is a
+    framework that people, but that's purely a
+    JavaScript framework. Right. Yeah, so, but if you want to have some CMS and the content
+    and all that being managed behind it,
+    that would need certain integration, and a lot of coded.
+- speaker: M1
+  text: |-
+    So,
+    we have been using certain
+    widgets out of those whatsock.com APIs. It's published by
+    Brian Garavinta, who works with SSB
+    BART group. And that's a client-side framework which can be
+    used to develop those one-page,
+    single-page apps. In fact, whatsock.com, the site itself,
+    is a single-page app.
+- speaker: M1
+  text: |-
+    So, that's a site, somebody who's trying to understand what
+    a good implementation of an
+    accessible framework could look like, and they can use that
+    for a reference. Exactly, as a reference we can. Okay. Well, thank you very
+    much for taking the time to speak with me.
+- speaker: M1
+  text: |-
+    I
+    appreciate it. Thank you. Thank you very much. Thank you.
+- speaker: M1
+  text: Thank you. Thank you. Thank you, man. Thank you.
+- speaker: M1
+  text: Likewise. User groups with lots to say, interviews, and more. No way! Sharing
+    great ideas in the tech community.
+- speaker: M1
+  text: |-
+    Fascinating conversations, a plethora of information. Find
+    out for yourself today at
+    euketastic.com.

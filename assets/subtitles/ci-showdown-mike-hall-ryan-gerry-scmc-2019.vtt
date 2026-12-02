@@ -1,0 +1,4780 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.370
+All right, so let's talk about two CI systems. But first of
+
+00:00:06.370 --> 00:00:12.120
+all I want to talk about my background with CI just so you
+
+00:00:12.120 --> 00:00:19.190
+know where I'm coming from. So I started using it in 2007
+
+00:00:19.190 --> 00:00:26.000
+with ThoughtWorks open source product called Cruise Control.
+
+00:00:26.000 --> 00:00:29.980
+Some of you may know of it. It had a
+
+00:00:29.980 --> 00:00:32.980
+web interface and it had a fun XML configuration system.
+
+00:00:32.980 --> 00:00:36.060
+This was back in the day where XML was considered to be
+
+00:00:36.060 --> 00:00:40.020
+like high art so that was how you configured it. And then
+
+00:00:40.020 --> 00:00:46.080
+in 2008-2010 I worked with different proprietary systems
+
+00:00:46.080 --> 00:00:51.760
+and then starting in 2011 I started working with self-hosted
+
+00:00:51.760 --> 00:00:55.440
+Jenkins. I was like blown away by how easy it was to
+
+00:00:55.440 --> 00:00:59.210
+configure at that point based on what I had seen in the
+
+00:00:59.210 --> 00:00:59.960
+past. And
+
+00:00:59.960 --> 00:01:04.950
+then in 2014 I started a new job and they were using CircleCI.
+
+00:01:04.950 --> 00:01:08.180
+And again I was blown away by how easy it was. Like every
+
+00:01:08.180 --> 00:01:11.580
+time I came back to it every system was getting better. And
+
+00:01:11.580 --> 00:01:17.680
+then in 2018 my company started releasing various open
+
+00:01:17.680 --> 00:01:22.520
+source libraries and for that we decided to use TravisCI to
+
+00:01:22.520 --> 00:01:26.470
+try something else out and see if it maybe was a better fit.
+
+00:01:26.470 --> 00:01:28.020
+So I started using Travis.
+
+00:01:29.940 --> 00:01:33.480
+So the format of my talk is really going to be giving you
+
+00:01:33.480 --> 00:01:36.980
+some corporate background information and each of these
+
+00:01:36.980 --> 00:01:40.560
+companies and then majority of the time we're going to look
+
+00:01:40.560 --> 00:01:43.370
+at example projects and teach. And as a side note you're
+
+00:01:43.370 --> 00:01:46.470
+going to get a tour of some of the Blue Marble payroll open
+
+00:01:46.470 --> 00:01:48.160
+source packages.
+
+00:01:48.160 --> 00:01:58.050
+Alright so start with Travis. So they were founded in
+
+00:01:58.050 --> 00:01:59.920
+Berlin in 2011.
+
+00:01:59.920 --> 00:02:05.780
+It was a little hard to find funding information for them.
+
+00:02:05.780 --> 00:02:09.810
+I couldn't find any evidence of like private capital being
+
+00:02:09.810 --> 00:02:12.760
+injected but I would imagine they had to have had some but
+
+00:02:12.760 --> 00:02:16.490
+I couldn't find any evidence of that. But in 2012 they did
+
+00:02:16.490 --> 00:02:29.900
+have a crowdfunding campaign where they raised $134,000.
+
+00:02:29.900 --> 00:02:34.920
+On their website they had 15 employees. Crunchbase says
+
+00:02:34.920 --> 00:02:37.510
+they have 51 to 100 but that gets a little bit more
+
+00:02:37.510 --> 00:02:40.510
+complicated and we'll get into that in a second. According
+
+00:02:40.510 --> 00:02:45.620
+to them they have 900,000 open source projects, 600,000
+
+00:02:45.620 --> 00:02:48.860
+users and they have some you know knowable open source
+
+00:02:48.860 --> 00:02:51.960
+projects that are using them. Ruby on Rails and the Ruby
+
+00:02:51.960 --> 00:02:54.080
+language are two of the biggest.
+
+00:02:54.080 --> 00:02:59.880
+They have an active GitHub repo. If you go look there.
+
+00:02:59.880 --> 00:03:02.530
+In theory you could actually run your own Travis CI
+
+00:03:02.530 --> 00:03:05.930
+instance. I don't think many people do or at least there's
+
+00:03:05.930 --> 00:03:08.790
+not a lot of people writing about it online but I don't see
+
+00:03:08.790 --> 00:03:13.220
+why you couldn't if you if you had the desire to.
+
+00:03:13.220 --> 00:03:17.190
+The thing that I, the biggest thing I learned was they were
+
+00:03:17.190 --> 00:03:20.260
+actually acquired in January of this year by a Houston
+
+00:03:20.260 --> 00:03:23.250
+based company named Idara and there's actually some
+
+00:03:23.250 --> 00:03:28.120
+suspicion that they had some engineering layoffs after that
+
+00:03:28.120 --> 00:03:29.860
+acquisition.
+
+00:03:29.860 --> 00:03:33.010
+Yeah, that is kind of a corporate situation. So I, again I
+
+00:03:33.010 --> 00:03:36.300
+don't know if this like 50 to 100 employees is reflective
+
+00:03:36.300 --> 00:03:42.940
+of the new company or how that all works but that's what I'm
+
+00:03:42.940 --> 00:03:43.200
+basically aware of.
+
+00:03:43.200 --> 00:03:47.830
+In terms of the feature set, they support Linux, MacOS and
+
+00:03:47.830 --> 00:03:50.170
+Windows. They do both x86 and ARM CPUs for Linux. I think
+
+00:03:50.170 --> 00:03:51.740
+they only do x86 for the other two. You can bring your own
+
+00:03:51.740 --> 00:03:53.230
+custom Docker engine if you want to but you can't really do
+
+00:03:53.230 --> 00:03:53.860
+that with Linux.
+
+00:03:53.860 --> 00:03:53.860
+I think they only do x86 for the other two. You can bring
+
+00:03:53.860 --> 00:03:53.860
+your own custom Docker engine if you want to but you can't
+
+00:03:53.860 --> 00:03:53.900
+really do that with Linux.
+
+00:03:53.900 --> 00:03:53.900
+I think they only do x86 for the other two. You can bring
+
+00:03:53.900 --> 00:03:53.900
+your own custom Docker engine if you want to but you can't
+
+00:03:53.900 --> 00:03:53.900
+really do that with Linux.
+
+00:03:53.900 --> 00:03:53.900
+I think they only do x86 for the other two. You can bring
+
+00:03:53.900 --> 00:03:53.900
+your own custom Docker engine if you want to but you can't
+
+00:03:53.900 --> 00:03:53.920
+really do that with Linux.
+
+00:03:59.860 --> 00:03:59.860
+I think they only do x86 for the other two. You can bring
+
+00:03:59.860 --> 00:03:59.860
+your own custom Docker engine if you want to but you can't
+
+00:03:59.860 --> 00:03:59.880
+really do that with Linux.
+
+00:03:59.880 --> 00:03:59.880
+I think they only do x86 for the other two. You can bring
+
+00:03:59.880 --> 00:03:59.880
+your own custom Docker engine if you want to but you can't
+
+00:03:59.880 --> 00:03:59.900
+really do that with Linux.
+
+00:03:59.900 --> 00:03:59.900
+I think they only do x86 for the other two. You can bring
+
+00:03:59.900 --> 00:03:59.900
+your own custom Docker engine if you want to but you can't
+
+00:03:59.900 --> 00:03:59.900
+really do that with Linux.
+
+00:03:59.900 --> 00:03:59.900
+I think they only do x86 for the other two. You can bring
+
+00:03:59.900 --> 00:03:59.900
+your own custom Docker engine if you want to but you can't
+
+00:03:59.900 --> 00:03:59.920
+really do that with Linux.
+
+00:03:59.920 --> 00:03:59.920
+I think they only do x86 for the other two. You can bring
+
+00:03:59.920 --> 00:03:59.920
+your own custom Docker engine if you want to but you can't
+
+00:03:59.920 --> 00:03:59.960
+really do that with Linux.
+
+00:03:59.960 --> 00:03:59.960
+I think they only do x86 for the other two. You can bring
+
+00:03:59.960 --> 00:03:59.960
+your own custom Docker engine if you want to but you can't
+
+00:03:59.960 --> 00:04:00.000
+really do that with Linux.
+
+00:04:18.120 --> 00:04:18.120
+I think they only do x86 for the other two. You can bring
+
+00:04:18.120 --> 00:04:18.120
+your own custom Docker engine if you want to but you can't
+
+00:04:18.120 --> 00:04:18.280
+really do that with Linux.
+
+00:04:18.280 --> 00:04:18.280
+I think they only do x86 for the other two. You can bring
+
+00:04:18.280 --> 00:04:18.280
+your own custom Docker engine if you want to but you can't
+
+00:04:18.280 --> 00:04:18.320
+really do that with Linux.
+
+00:04:18.320 --> 00:04:18.320
+I think they only do x86 for the other two. You can bring
+
+00:04:18.320 --> 00:04:18.320
+your own custom Docker engine if you want to but you can't
+
+00:04:18.320 --> 00:04:18.360
+really do that with Linux.
+
+00:04:18.360 --> 00:04:18.360
+I think they only do x86 for the other two. You can bring
+
+00:04:18.360 --> 00:04:18.360
+your own custom Docker engine if you want to but you can't
+
+00:04:18.360 --> 00:04:18.420
+really do that with Linux.
+
+00:04:18.420 --> 00:04:18.420
+I think they only do x86 for the other two. You can bring
+
+00:04:18.420 --> 00:04:18.420
+your own custom Docker engine if you want to but you can't
+
+00:04:18.420 --> 00:04:18.480
+really do that with Linux.
+
+00:04:18.480 --> 00:04:18.480
+I think they only do x86 for the other two. You can bring
+
+00:04:18.480 --> 00:04:18.480
+your own custom Docker engine if you want to but you can't
+
+00:04:18.480 --> 00:04:18.520
+really do that with Linux.
+
+00:04:48.120 --> 00:04:51.160
+open sourced it called Dave Holliday's Reader.
+
+00:04:51.160 --> 00:04:54.140
+So I'm gonna do a demo of the Node module
+
+00:04:54.140 --> 00:04:55.240
+so you get a sense of what it does,
+
+00:04:55.240 --> 00:04:58.180
+but the Ruby wrapper is, I don't know if you like it.
+
+00:04:59.760 --> 00:05:01.200
+Okay, so this is the Node module.
+
+00:05:01.200 --> 00:05:06.160
+So it lists holidays for a ton of different countries.
+
+00:05:06.160 --> 00:05:09.800
+And so we're looking at Canada, and it looks like the UK.
+
+00:05:11.960 --> 00:05:13.760
+So it does different regions as well.
+
+00:05:13.760 --> 00:05:17.860
+So it's interesting to note that in Northern Ireland,
+
+00:05:17.860 --> 00:05:19.800
+they celebrate.
+
+00:05:19.800 --> 00:05:20.820
+- March, Wednesday.
+
+00:05:20.820 --> 00:05:23.760
+- Yeah, March, Wednesday, because apparently
+
+00:05:23.760 --> 00:05:26.020
+the Dutch invaded Ireland, I think,
+
+00:05:26.020 --> 00:05:27.860
+during the British Civil War,
+
+00:05:27.860 --> 00:05:29.220
+but I haven't gotten that far
+
+00:05:29.220 --> 00:05:31.720
+in the Revolution podcast, I'm not sure.
+
+00:05:31.720 --> 00:05:33.220
+Pretty sure that's what happened.
+
+00:05:34.580 --> 00:05:37.060
+So anyway, this Node module, the way it works
+
+00:05:37.060 --> 00:05:39.600
+is that it actually defines a grammar
+
+00:05:39.600 --> 00:05:42.540
+that you can use to specify a holiday.
+
+00:05:42.540 --> 00:05:47.600
+So the dropdown for the year only goes out to 2026.
+
+00:05:47.600 --> 00:05:49.920
+For the year 3000, it would project it out.
+
+00:05:49.920 --> 00:05:52.900
+So it's support for Gregorian calendar,
+
+00:05:52.900 --> 00:05:55.680
+some Jewish calendars, Islamic calendars.
+
+00:05:55.680 --> 00:05:57.620
+So it has a lot of calendar support built in,
+
+00:05:57.620 --> 00:05:59.780
+so you can define the rules for the holidays
+
+00:05:59.780 --> 00:06:01.480
+using those different calendars.
+
+00:06:01.480 --> 00:06:02.940
+So that's the way it works.
+
+00:06:02.940 --> 00:06:04.700
+So it's a pretty cool thing.
+
+00:06:04.700 --> 00:06:05.780
+I'm actually a co-maintainer,
+
+00:06:05.780 --> 00:06:08.000
+but I did not write the majority of it.
+
+00:06:08.000 --> 00:06:10.660
+So, but anyway, what I did write
+
+00:06:10.660 --> 00:06:12.420
+was the Ruby wrapper on top of that.
+
+00:06:12.420 --> 00:06:13.880
+So that's what we will be looking at
+
+00:06:13.880 --> 00:06:16.260
+for our example project.
+
+00:06:17.340 --> 00:06:22.340
+Alright, so here is our first sort of simple travesty I
+
+00:06:22.340 --> 00:06:22.340
+wrote.
+
+00:06:25.060 --> 00:06:27.340
+This is actually what's on master of that Ruby gem
+
+00:06:27.340 --> 00:06:29.340
+if you were to look at it now.
+
+00:06:29.340 --> 00:06:31.280
+So I'll break this down a little bit.
+
+00:06:31.280 --> 00:06:32.760
+But both of these systems,
+
+00:06:33.780 --> 00:06:34.940
+do you want me to turn down the lights?
+
+00:06:34.940 --> 00:06:37.200
+Is that, I don't know if you can see it.
+
+00:06:37.200 --> 00:06:38.180
+- I think we need to dip 'em.
+
+00:06:38.180 --> 00:06:39.000
+- Yeah.
+
+00:06:43.080 --> 00:06:44.460
+- The video won't care.
+
+00:06:44.460 --> 00:06:47.080
+- Yeah, the video won't care, you will.
+
+00:06:47.080 --> 00:06:47.920
+Okay.
+
+00:06:49.660 --> 00:06:52.600
+- Both systems use YAML as their way
+
+00:06:52.600 --> 00:06:54.760
+to configure your build, essentially.
+
+00:06:55.960 --> 00:06:57.580
+So let's kind of walk through it.
+
+00:06:57.580 --> 00:07:01.180
+So the first part is saying this is a Ruby project
+
+00:07:01.180 --> 00:07:04.840
+and we're gonna cache the bundler dependencies
+
+00:07:04.840 --> 00:07:05.800
+and the YARN dependencies.
+
+00:07:05.800 --> 00:07:10.580
+So bundler is Ruby's package manager.
+
+00:07:10.580 --> 00:07:14.400
+And since this project is a wrapper for a node module,
+
+00:07:14.400 --> 00:07:16.800
+that's why I'm using YARN 'cause I'm keeping track
+
+00:07:16.800 --> 00:07:19.300
+of the JavaScript dependencies with that.
+
+00:07:19.300 --> 00:07:22.080
+So that's YARN's package manager for node.
+
+00:07:23.960 --> 00:07:27.560
+And then I am running this against four different
+
+00:07:27.560 --> 00:07:30.660
+Ruby versions just to make sure that it works on all those.
+
+00:07:30.660 --> 00:07:33.520
+I mean, the gem spec, one of those gems
+
+00:07:33.520 --> 00:07:34.920
+is that it works with .
+
+00:07:34.920 --> 00:07:37.260
+So I'm testing all these versions.
+
+00:07:39.600 --> 00:07:42.200
+And then this is, before it runs it,
+
+00:07:42.200 --> 00:07:46.420
+it installs the bundler gem, which is, again, a package,
+
+00:07:46.420 --> 00:07:48.020
+a package manager, which doesn't ship
+
+00:07:48.020 --> 00:07:49.560
+with some of the older Rubys.
+
+00:07:49.560 --> 00:07:51.240
+And then I have a setup script
+
+00:07:51.240 --> 00:07:55.260
+that does some node building stuff.
+
+00:07:55.260 --> 00:07:59.020
+And then the actual script of the test suite
+
+00:07:59.020 --> 00:08:03.660
+is to run regspec, which runs all my unit tests in Ruby,
+
+00:08:03.660 --> 00:08:05.180
+and then it also runs RuboCop,
+
+00:08:05.180 --> 00:08:07.040
+which is a static linting tool for Ruby,
+
+00:08:07.040 --> 00:08:08.520
+just to make sure I'm using good style
+
+00:08:08.520 --> 00:08:10.560
+and that sort of thing.
+
+00:08:10.560 --> 00:08:12.360
+That's pretty much it.
+
+00:08:12.360 --> 00:08:16.140
+So when you actually run it, this is what the UI looks like.
+
+00:08:16.140 --> 00:08:20.800
+And let's kind of zoom in a little bit here.
+
+00:08:20.800 --> 00:08:21.700
+So this is the top.
+
+00:08:21.700 --> 00:08:23.780
+So we can get a bunch of metadata about the build.
+
+00:08:23.780 --> 00:08:26.940
+This is on the master branch.
+
+00:08:26.940 --> 00:08:33.480
+We see a commit message and the runtime, when it was run,
+
+00:08:33.480 --> 00:08:37.020
+commit shot, and boom, push the commit.
+
+00:08:37.020 --> 00:08:40.660
+And then actually below this, this is the job information.
+
+00:08:40.660 --> 00:08:43.620
+So it actually runs four separate jobs,
+
+00:08:43.620 --> 00:08:45.760
+one for each of those Ruby versions.
+
+00:08:45.760 --> 00:08:48.360
+And it just runs the entire suite on each of those
+
+00:08:48.360 --> 00:08:49.320
+instances
+
+00:08:49.320 --> 00:08:50.240
+to get the runtime.
+
+00:08:50.240 --> 00:08:51.660
+So you can drill into each of those
+
+00:08:51.660 --> 00:08:55.880
+and see the output of everything there.
+
+00:08:55.880 --> 00:09:00.560
+So if we look at how this gem is set up right now
+
+00:09:00.560 --> 00:09:04.740
+in the master branch, it's actually not ideal.
+
+00:09:04.740 --> 00:09:09.440
+So it's not ideal because the gemfile.lock is checked.
+
+00:09:09.440 --> 00:09:12.000
+And some of you might be thinking, gemfile.what?
+
+00:09:12.000 --> 00:09:15.380
+So all this is is a file that--
+
+00:09:15.380 --> 00:09:18.360
+it explicitly states the exact versions
+
+00:09:18.360 --> 00:09:21.380
+of all your dependencies and all their dependencies and so
+
+00:09:21.380 --> 00:09:22.620
+on.
+
+00:09:22.620 --> 00:09:25.540
+So it's a snapshot of your dependency graph.
+
+00:09:25.540 --> 00:09:29.130
+So if you're used to know, this is Ruby's version of the
+
+00:09:29.130 --> 00:09:29.900
+ARM.
+
+00:09:29.900 --> 00:09:33.860
+There's other things like this in other systems.
+
+00:09:33.860 --> 00:09:35.980
+Now, normally, this is something you want to use.
+
+00:09:35.980 --> 00:09:37.780
+If you're an application, you want to check this in
+
+00:09:37.780 --> 00:09:39.620
+so that it's reproducible, so it's not just,
+
+00:09:39.620 --> 00:09:42.820
+it works on my machine, but not someone's machine.
+
+00:09:42.820 --> 00:09:45.000
+The problem about using it for a gem
+
+00:09:45.000 --> 00:09:47.280
+is that it's too much precision.
+
+00:09:47.280 --> 00:09:52.180
+I don't know, as the gem author, what someone else's
+
+00:09:52.180 --> 00:09:52.920
+application
+
+00:09:52.920 --> 00:09:54.600
+is going to have installed.
+
+00:09:54.600 --> 00:09:58.140
+I do have some minimum requirements of certain gems,
+
+00:09:58.140 --> 00:10:02.960
+so a certain gem that this library needs.
+
+00:10:02.960 --> 00:10:06.820
+But those might not be exactly what someone else has.
+
+00:10:06.820 --> 00:10:08.760
+And they're really--
+
+00:10:08.760 --> 00:10:11.080
+I'll just show you real quick so you get an idea of what
+
+00:10:11.080 --> 00:10:12.120
+the gem spec looks like.
+
+00:10:14.620 --> 00:10:16.840
+I think this is a little bit bigger here.
+
+00:10:16.840 --> 00:10:18.780
+OK.
+
+00:10:18.780 --> 00:10:22.240
+Here's the gem spec.
+
+00:10:22.240 --> 00:10:25.360
+So this is how a gem specifies its dependencies.
+
+00:10:25.360 --> 00:10:27.500
+It says, add dependency, and there's
+
+00:10:27.500 --> 00:10:29.500
+a gem name and the version number.
+
+00:10:29.500 --> 00:10:31.180
+And these are all development dependencies
+
+00:10:31.180 --> 00:10:32.860
+that I would need to develop it.
+
+00:10:32.860 --> 00:10:34.500
+But when you actually install this gem,
+
+00:10:34.500 --> 00:10:37.020
+it doesn't install any of these, right?
+
+00:10:37.020 --> 00:10:39.940
+But if you were to install this date holidays reader gem,
+
+00:10:39.940 --> 00:10:43.100
+it would actually install access hashable, caution, and OS.
+
+00:10:43.100 --> 00:10:44.240
+And I'm saying for--
+
+00:10:44.620 --> 00:10:48.120
+access hashable needs to be roughly version-- at least
+
+00:10:48.120 --> 00:10:49.240
+version one.
+
+00:10:49.240 --> 00:10:51.000
+And OS needs to be at least version one.
+
+00:10:51.000 --> 00:10:53.980
+But version two doesn't work, for example.
+
+00:10:53.980 --> 00:10:57.760
+But I may have tested it with OS version 1.1,
+
+00:10:57.760 --> 00:11:00.640
+but someone else might be running 1.2, and it might break.
+
+00:11:00.640 --> 00:11:02.560
+And I might not know that as library author,
+
+00:11:02.560 --> 00:11:05.200
+because my gem file dot lock is too specific.
+
+00:11:05.200 --> 00:11:07.320
+The whole point is I want to kind of know
+
+00:11:07.320 --> 00:11:08.980
+what the range of possibilities are.
+
+00:11:11.980 --> 00:11:12.740
+OK.
+
+00:11:12.740 --> 00:11:14.240
+So--
+
+00:11:14.240 --> 00:11:19.980
+So, yeah, too much precision.
+
+00:11:19.980 --> 00:11:22.080
+You generally don't want to check in the lock file for
+
+00:11:22.080 --> 00:11:23.120
+libraries.
+
+00:11:23.120 --> 00:11:24.840
+You do want to check in for applications.
+
+00:11:24.840 --> 00:11:27.190
+And if you're interested in more of a discussion around
+
+00:11:27.190 --> 00:11:27.420
+this,
+
+00:11:27.420 --> 00:11:29.940
+I have a link to a blog post that goes into more detail.
+
+00:11:29.940 --> 00:11:31.180
+But that's the gist of it.
+
+00:11:31.180 --> 00:11:33.930
+Basically, too much precision, so we don't want that in
+
+00:11:33.930 --> 00:11:35.760
+this case.
+
+00:11:35.760 --> 00:11:36.400
+OK.
+
+00:11:36.400 --> 00:11:39.520
+So here's my goals that I want to keep in mind
+
+00:11:39.520 --> 00:11:42.830
+as I remove this lock file, and specifically around my CI
+
+00:11:42.830 --> 00:11:43.360
+build.
+
+00:11:44.240 --> 00:11:48.760
+So I do want to discover, in the future,
+
+00:11:48.760 --> 00:11:52.560
+using CI, when a new version of one of my dependencies
+
+00:11:52.560 --> 00:11:54.980
+is released that breaks this library.
+
+00:11:54.980 --> 00:11:58.060
+And in theory, if everyone is following SemVer,
+
+00:11:58.060 --> 00:11:59.100
+that should never happen.
+
+00:11:59.100 --> 00:12:00.300
+But people make mistakes.
+
+00:12:00.300 --> 00:12:00.980
+That's all right.
+
+00:12:00.980 --> 00:12:02.700
+The point is to discover it sooner
+
+00:12:02.700 --> 00:12:07.180
+before users of this gen do.
+
+00:12:07.180 --> 00:12:09.700
+I want to keep things reproducible, right?
+
+00:12:09.700 --> 00:12:12.240
+The lock file is great because it is reproducible.
+
+00:12:12.240 --> 00:12:13.580
+I know exactly what was there.
+
+00:12:13.580 --> 00:12:14.660
+It's great.
+
+00:12:14.660 --> 00:12:18.040
+And then it's handy because I still
+
+00:12:18.040 --> 00:12:19.260
+want the speed of my build.
+
+00:12:19.260 --> 00:12:25.820
+I don't want it to slow down by not caching.
+
+00:12:25.820 --> 00:12:28.140
+And I do want to clean it up, so I do want to remove it
+
+00:12:28.140 --> 00:12:29.500
+from Git.
+
+00:12:29.500 --> 00:12:30.000
+All right.
+
+00:12:30.000 --> 00:12:31.980
+So here's my solution.
+
+00:12:31.980 --> 00:12:34.340
+In order to discover dependency changes that
+
+00:12:34.340 --> 00:12:37.840
+could break things, I want to run a build monthly
+
+00:12:37.840 --> 00:12:41.800
+with the latest versions of everything.
+
+00:12:41.800 --> 00:12:43.060
+And for reproducibility, I want to save it.
+
+00:12:43.060 --> 00:12:47.240
+I want to save that gen file.lock off so that if something
+
+00:12:47.240 --> 00:12:49.340
+does break, I can just pull it down from CI,
+
+00:12:49.340 --> 00:12:52.740
+try it on my machine, and be able to reproduce it there.
+
+00:12:52.740 --> 00:12:54.480
+And then for speed, we're going to continue
+
+00:12:54.480 --> 00:12:56.340
+caching the gen dependencies.
+
+00:12:56.340 --> 00:12:58.240
+And yeah, we're going to remove that file.
+
+00:12:58.240 --> 00:13:00.940
+So we're going to beat that cleanup goal.
+
+00:13:00.940 --> 00:13:01.440
+All right.
+
+00:13:01.440 --> 00:13:03.580
+So here's how we're going to do it in Travis CI.
+
+00:13:03.580 --> 00:13:06.740
+We're going to use the artifact add-on.
+
+00:13:06.740 --> 00:13:09.040
+We're going to put this at the bottom of our file.
+
+00:13:09.040 --> 00:13:11.400
+And we're going to say that we are going to save the gen
+
+00:13:11.400 --> 00:13:12.140
+file.lock as an artifact.
+
+00:13:12.140 --> 00:13:12.640
+All right.
+
+00:13:13.060 --> 00:13:13.560
+Cool.
+
+00:13:13.560 --> 00:13:15.400
+And we're going to add the gen file.lock.
+
+00:13:15.400 --> 00:13:17.400
+We're going to delete the gen file.lock from the project
+
+00:13:17.400 --> 00:13:19.680
+and add it.
+
+00:13:19.680 --> 00:13:21.980
+So after we did that setup, we need
+
+00:13:21.980 --> 00:13:25.560
+to go into the Travis CI UI, go into the settings
+
+00:13:25.560 --> 00:13:26.300
+for the project.
+
+00:13:26.300 --> 00:13:30.900
+We need to give it some Amazon S3 details.
+
+00:13:30.900 --> 00:13:33.540
+So the way this whole artifact thing works
+
+00:13:33.540 --> 00:13:37.440
+is all it really does is just uploads your files to S3.
+
+00:13:37.440 --> 00:13:40.380
+And if you don't know, S3 is just an Amazon service
+
+00:13:40.380 --> 00:13:42.060
+for storing files.
+
+00:13:42.060 --> 00:13:42.560
+All right.
+
+00:13:42.560 --> 00:13:43.060
+Cool.
+
+00:13:43.060 --> 00:13:45.960
+So give it the bucket, the S3 bucket, the region.
+
+00:13:45.960 --> 00:13:50.600
+And we give it some authentication secrets.
+
+00:13:50.600 --> 00:13:53.480
+And then after we do that, when we do our build,
+
+00:13:53.480 --> 00:13:55.320
+we can just kind of drill in at the end of it.
+
+00:13:55.320 --> 00:13:56.400
+And it says, OK, cool.
+
+00:13:56.400 --> 00:14:00.540
+We uploaded the gen file.lock to that location.
+
+00:14:00.540 --> 00:14:04.040
+So I can go back there and pull it down and reduce any
+
+00:14:04.040 --> 00:14:06.340
+issues.
+
+00:14:06.340 --> 00:14:08.800
+The other thing I can do is maybe a year from now,
+
+00:14:08.800 --> 00:14:09.960
+I'm developing this gem.
+
+00:14:09.960 --> 00:14:13.060
+And it isn't working locally, but it worked a lot of time.
+
+00:14:13.060 --> 00:14:14.200
+It builds on CI.
+
+00:14:14.200 --> 00:14:17.360
+So I can go back to CI and pull down that last working gem
+
+00:14:17.360 --> 00:14:17.860
+file.lock.
+
+00:14:20.960 --> 00:14:24.160
+So in general, that worked pretty well.
+
+00:14:24.160 --> 00:14:26.920
+The other thing I did is you could go into the UI
+
+00:14:26.920 --> 00:14:29.000
+and you can say, run this build every month.
+
+00:14:29.000 --> 00:14:31.240
+So it runs it every month automatically
+
+00:14:31.240 --> 00:14:33.160
+to go through this whole gem process.
+
+00:14:36.460 --> 00:14:38.620
+If you remember back to one of the first slides,
+
+00:14:38.620 --> 00:14:42.760
+there was a step where I said, please cache my bundler.
+
+00:14:43.060 --> 00:14:46.400
+Or stop, which is all my gems.
+
+00:14:46.400 --> 00:14:48.400
+That cache expires after 28 days.
+
+00:14:48.400 --> 00:14:49.780
+So if I run it monthly, it should
+
+00:14:49.780 --> 00:14:53.500
+be good in terms of hopefully not hitting that cache.
+
+00:14:53.500 --> 00:14:55.940
+And I do get a fresh build that pulls down all my
+
+00:14:55.940 --> 00:14:57.840
+dependencies.
+
+00:14:57.840 --> 00:15:01.320
+So some pitfalls around this, though.
+
+00:15:01.320 --> 00:15:03.000
+I wasn't thrilled with it.
+
+00:15:03.000 --> 00:15:03.740
+It sort of worked.
+
+00:15:06.400 --> 00:15:10.240
+So there's no organization level variables in their UI.
+
+00:15:10.240 --> 00:15:12.960
+All the variables in terms of the S3,
+
+00:15:12.960 --> 00:15:17.220
+you have to specify it on every repo.
+
+00:15:17.220 --> 00:15:19.920
+Which if you're just developing a few open source things
+
+00:15:19.920 --> 00:15:21.760
+on your own, probably not a big deal at all.
+
+00:15:21.760 --> 00:15:24.260
+But my company has 29 open source repos.
+
+00:15:24.260 --> 00:15:26.140
+So if we want to rotate our credentials,
+
+00:15:26.140 --> 00:15:30.940
+I'm going to have to write a script to do a lot of that.
+
+00:15:30.940 --> 00:15:33.900
+And then you have to do the AWS setup yourself, which
+
+00:15:33.900 --> 00:15:34.860
+isn't too bad.
+
+00:15:34.860 --> 00:15:36.660
+But I had to think of things like, OK,
+
+00:15:36.660 --> 00:15:38.920
+I probably want to auto kernel files.
+
+00:15:38.920 --> 00:15:42.860
+And the other bug with this currently is that that link
+
+00:15:42.860 --> 00:15:45.120
+that you saw, only I can go to that.
+
+00:15:45.120 --> 00:15:46.860
+Or people on my team can go to that.
+
+00:15:46.860 --> 00:15:49.280
+Someone on the internet can't go to that S3 bucket
+
+00:15:49.280 --> 00:15:51.200
+because I haven't made it world readable yet.
+
+00:15:51.200 --> 00:15:52.660
+And I have to think that through carefully
+
+00:15:52.660 --> 00:15:54.820
+so that I only make that world readable and not
+
+00:15:54.820 --> 00:15:55.960
+my company's other buckets.
+
+00:15:55.960 --> 00:15:58.420
+So there's some work I need to do still in order
+
+00:15:58.420 --> 00:16:00.760
+to get that fully a good solution.
+
+00:16:03.700 --> 00:16:07.600
+But let's go to one of Travis's superpowers.
+
+00:16:07.600 --> 00:16:09.580
+And these are build matrices.
+
+00:16:09.580 --> 00:16:12.760
+So this is really easy to do in Travis.
+
+00:16:12.760 --> 00:16:15.600
+So in this example, we had a one-dimensional matrix
+
+00:16:15.600 --> 00:16:18.080
+or an array of rubies that we built on.
+
+00:16:18.080 --> 00:16:20.520
+So it's pretty simple in terms of that.
+
+00:16:20.520 --> 00:16:22.960
+But sometimes you need more variation.
+
+00:16:22.960 --> 00:16:27.000
+So my company, we have a gem called db-active-record.
+
+00:16:27.000 --> 00:16:32.140
+And what this does is it's a plug-in to another gem, which
+
+00:16:32.140 --> 00:16:37.660
+is used to generate ad hoc SQL queries.
+
+00:16:37.660 --> 00:16:42.660
+And this gem supports ActiveRecords version 5 and 6,
+
+00:16:42.660 --> 00:16:45.400
+which makes the build interesting, as we'll see.
+
+00:16:45.400 --> 00:16:47.940
+So this is the build matrix we want to have.
+
+00:16:47.940 --> 00:16:50.820
+We want to support these four ruby versions.
+
+00:16:50.820 --> 00:16:56.130
+And on ActiveRecord 5, we can support all four ruby
+
+00:16:56.130 --> 00:16:56.520
+versions.
+
+00:16:56.520 --> 00:17:00.300
+But ActiveRecord 6 does not support 2.3 and 2.4.
+
+00:17:00.300 --> 00:17:02.960
+So we really only want to build 2.5 and 2.6.
+
+00:17:02.960 --> 00:17:04.500
+So there's really six possibilities
+
+00:17:04.500 --> 00:17:06.360
+we want to build in this matrix.
+
+00:17:06.360 --> 00:17:09.740
+And Travis makes this surprisingly easy.
+
+00:17:09.740 --> 00:17:12.560
+So all we really need to do is--
+
+00:17:12.560 --> 00:17:16.060
+if you add these environment variables
+
+00:17:16.060 --> 00:17:19.380
+after this ruby version section, it basically
+
+00:17:19.380 --> 00:17:23.660
+computes these times those, right?
+
+00:17:23.660 --> 00:17:26.360
+So you sort of get a cross product of these things.
+
+00:17:26.360 --> 00:17:30.360
+And then remember, we did want to exclude these two things.
+
+00:17:30.360 --> 00:17:33.520
+So then you can say, OK, then exclude these two things
+
+00:17:33.520 --> 00:17:36.240
+from the build matrix, and it just does it.
+
+00:17:36.240 --> 00:17:38.920
+So really easily, you can build that out.
+
+00:17:38.920 --> 00:17:42.460
+And it just knows what to do, and when you set that up,
+
+00:17:42.460 --> 00:17:47.100
+you get all six combinations, which is pretty cool.
+
+00:17:47.100 --> 00:17:50.860
+And the way we handle the gem file is, I think there's a--
+
+00:17:50.860 --> 00:17:52.960
+yeah, we have this AR version environment variable
+
+00:17:52.960 --> 00:17:54.620
+that gets passed to the build, and that's
+
+00:17:54.620 --> 00:17:55.700
+how it knows what to do.
+
+00:17:58.240 --> 00:18:01.660
+OK, so that's it for Travis for now,
+
+00:18:01.660 --> 00:18:04.740
+unless there's any questions about it.
+
+00:18:04.740 --> 00:18:08.620
+Does that mean you're limited to a two-dimensional matrix?
+
+00:18:08.620 --> 00:18:12.360
+As far as I know, yes, but I've never tried a cube.
+
+00:18:12.360 --> 00:18:12.860
+Yeah.
+
+00:18:16.100 --> 00:18:18.560
+I actually have a question on your IDE.
+
+00:18:18.560 --> 00:18:20.360
+When you were showing different lines,
+
+00:18:20.360 --> 00:18:22.480
+it was like a git lane that was showing.
+
+00:18:22.480 --> 00:18:23.420
+Oh, yeah, yeah, yeah.
+
+00:18:23.420 --> 00:18:24.000
+What was that?
+
+00:18:24.000 --> 00:18:27.780
+Oh, yeah, so I'll go back to an example here.
+
+00:18:27.780 --> 00:18:29.260
+Well, here, I'll just go to it.
+
+00:18:29.260 --> 00:18:30.260
+Yes, it was.
+
+00:18:30.260 --> 00:18:31.300
+It was Visual Studio.
+
+00:18:31.300 --> 00:18:31.940
+Yeah, VS Code.
+
+00:18:31.940 --> 00:18:36.240
+There's a plug-in.
+
+00:18:36.240 --> 00:18:38.900
+I can't find it here.
+
+00:18:38.900 --> 00:18:40.980
+It's a good one, yeah, because you could just be on any
+
+00:18:40.980 --> 00:18:41.220
+line,
+
+00:18:41.220 --> 00:18:42.260
+and it'll-- not only does it give you
+
+00:18:42.260 --> 00:18:45.040
+the blame, but it has this little pop-up.
+
+00:18:45.040 --> 00:18:48.340
+So I can go to the commit or look at the changes.
+
+00:18:48.340 --> 00:18:51.800
+And it's something-- I'll find it real quick.
+
+00:18:51.800 --> 00:18:52.300
+Let's see.
+
+00:18:52.300 --> 00:18:53.300
+What is the package name?
+
+00:18:53.300 --> 00:18:53.800
+Here we go.
+
+00:18:58.220 --> 00:18:58.720
+Git lens.
+
+00:18:58.720 --> 00:18:59.880
+That's a good one.
+
+00:18:59.880 --> 00:19:02.340
+Yep, that's a good one.
+
+00:19:02.340 --> 00:19:10.200
+OK, any other Travis questions?
+
+00:19:10.200 --> 00:19:12.000
+OK, so we're going to be building on that.
+
+00:19:12.000 --> 00:19:14.300
+So we've done that with CircleCI.
+
+00:19:14.300 --> 00:19:15.620
+Just get to the right place.
+
+00:19:20.760 --> 00:19:22.080
+Oh, I have a question, actually.
+
+00:19:22.080 --> 00:19:22.580
+Yeah.
+
+00:19:22.580 --> 00:19:27.530
+So is it possible to limit which branches and things are
+
+00:19:27.530 --> 00:19:27.960
+built?
+
+00:19:30.900 --> 00:19:34.520
+I believe so, although I've never done that with Travis.
+
+00:19:34.520 --> 00:19:37.110
+I've done it with Circle, but I haven't had the need for
+
+00:19:37.110 --> 00:19:37.440
+Travis.
+
+00:19:37.440 --> 00:19:39.340
+I think in the UI you can specify that.
+
+00:19:39.340 --> 00:19:41.880
+I'm pretty sure you can.
+
+00:19:41.880 --> 00:19:46.120
+OK, let's talk about CircleCI.
+
+00:19:46.120 --> 00:19:50.240
+OK, now let's talk about CircleCI.
+
+00:19:50.240 --> 00:19:52.840
+So my background with this, just to dig into it,
+
+00:19:52.840 --> 00:19:55.320
+started using it in 2014.
+
+00:19:55.320 --> 00:19:56.740
+It was really turnkey back then.
+
+00:19:56.740 --> 00:19:58.640
+But like I said earlier, it was the easiest
+
+00:19:58.640 --> 00:20:01.400
+CI system I had ever used.
+
+00:20:01.400 --> 00:20:02.800
+So I changed jobs.
+
+00:20:02.800 --> 00:20:04.320
+I'm now working at Blue Marble.
+
+00:20:04.320 --> 00:20:07.900
+So I got done with CircleCI in 2017.
+
+00:20:07.900 --> 00:20:10.600
+And that was around the time they were switching versions,
+
+00:20:10.600 --> 00:20:10.640
+which
+
+00:20:10.640 --> 00:20:11.540
+I'll get into more.
+
+00:20:11.540 --> 00:20:16.920
+So about the company, they were founded in 2011, again.
+
+00:20:16.920 --> 00:20:19.560
+They're a VC-founded value company.
+
+00:20:19.560 --> 00:20:22.940
+They've had $115 and 1/2 million in investment.
+
+00:20:22.940 --> 00:20:26.000
+And about a year ago, my YouTube stream
+
+00:20:26.000 --> 00:20:28.140
+got started getting bombarded with their ads.
+
+00:20:28.140 --> 00:20:30.100
+And they were like high-quality, produced ads.
+
+00:20:30.100 --> 00:20:34.360
+And I thought, huh, they must have gotten some cash yet.
+
+00:20:34.360 --> 00:20:36.980
+So they have money to spare in terms of advertising budget,
+
+00:20:36.980 --> 00:20:38.120
+at least.
+
+00:20:38.120 --> 00:20:41.420
+They have 250-plus employees.
+
+00:20:41.420 --> 00:20:45.360
+And according to them, they have $2.5 million
+
+00:20:45.360 --> 00:20:48.620
+monthly open-source jobs.
+
+00:20:48.620 --> 00:20:52.720
+Yeah, so I don't know how you compare that exactly
+
+00:20:52.720 --> 00:20:53.680
+to the projects thing.
+
+00:20:53.680 --> 00:20:56.780
+But that's what they're reporting anyway.
+
+00:20:56.780 --> 00:21:02.480
+So their feature set is bigger.
+
+00:21:02.480 --> 00:21:05.300
+So they support Linux, Windows, iOS, Android.
+
+00:21:08.900 --> 00:21:10.660
+I believe they also support Mac OS.
+
+00:21:10.660 --> 00:21:11.300
+I think that's--
+
+00:21:11.300 --> 00:21:14.680
+I think that was an omission on my part.
+
+00:21:14.680 --> 00:21:17.240
+But unlike Travis, they only support
+
+00:21:17.240 --> 00:21:21.460
+x86, or technically N64, CPU architectures
+
+00:21:21.460 --> 00:21:22.520
+for Linux and Windows.
+
+00:21:25.460 --> 00:21:28.120
+You can bring your own Docker image.
+
+00:21:28.120 --> 00:21:30.620
+Oh, and this is really a killer feature,
+
+00:21:30.620 --> 00:21:35.120
+especially when you're testing your own app using
+
+00:21:35.120 --> 00:21:37.160
+some full-stack framework.
+
+00:21:37.160 --> 00:21:40.220
+You can actually connect to the remote build machines.
+
+00:21:40.220 --> 00:21:41.180
+So you can actually--
+
+00:21:41.180 --> 00:21:43.880
+you can just log in, you can forward an x window session
+
+00:21:43.880 --> 00:21:47.640
+if you want to see a browser-based test happening.
+
+00:21:47.640 --> 00:21:50.480
+So when you get into a complicated situation,
+
+00:21:50.480 --> 00:21:53.480
+it's very, very helpful to be able to do this.
+
+00:21:53.480 --> 00:21:56.640
+I don't have many demos of this, which
+
+00:21:56.640 --> 00:21:58.820
+is why I'm kind of playing it up now.
+
+00:21:58.820 --> 00:22:00.500
+But it's really a handy thing.
+
+00:22:00.500 --> 00:22:04.560
+And the way it works is you can rebuild the job.
+
+00:22:04.560 --> 00:22:06.800
+And one of the options is rebuild with SSH.
+
+00:22:06.800 --> 00:22:09.140
+And then they give you connection information.
+
+00:22:09.140 --> 00:22:11.060
+And you have basically 10 minutes to connect to it.
+
+00:22:11.060 --> 00:22:13.160
+And you can stay on for longer than that.
+
+00:22:13.160 --> 00:22:15.300
+But that's kind of how it works.
+
+00:22:15.300 --> 00:22:18.320
+So you just accidentally press that, it eventually times
+
+00:22:18.320 --> 00:22:19.560
+out.
+
+00:22:19.560 --> 00:22:21.380
+Again, they have a free open source option,
+
+00:22:21.380 --> 00:22:24.300
+which I'll get into more detail on.
+
+00:22:24.300 --> 00:22:26.180
+They have this thing called Workflows, which
+
+00:22:26.180 --> 00:22:28.880
+allows you to combine different builds together.
+
+00:22:28.880 --> 00:22:30.860
+And there's more on that later.
+
+00:22:30.860 --> 00:22:33.780
+And then they have a marketplace for open source orbs,
+
+00:22:33.780 --> 00:22:37.820
+which are essentially packages of common functionality.
+
+00:22:37.820 --> 00:22:40.940
+We'll dive deeper into that.
+
+00:22:40.940 --> 00:22:42.960
+They support both GitHub and Bitbucket.
+
+00:22:42.960 --> 00:22:46.480
+I think Travis only supports GitHub.
+
+00:22:46.480 --> 00:22:49.780
+They do have a command line plant that's really handy.
+
+00:22:49.780 --> 00:22:52.880
+And that command line plant allows you to do local builds.
+
+00:22:52.880 --> 00:22:57.680
+And they have native support for build artifacts.
+
+00:22:57.680 --> 00:23:00.180
+So pricing.
+
+00:23:00.180 --> 00:23:01.180
+Used to be really simple.
+
+00:23:01.180 --> 00:23:02.260
+It's a little bit more complicated now.
+
+00:23:02.260 --> 00:23:03.340
+It's not terrible.
+
+00:23:03.340 --> 00:23:04.760
+But when I was doing the research,
+
+00:23:04.760 --> 00:23:07.640
+I was a little overwhelmed.
+
+00:23:07.640 --> 00:23:10.820
+So the old pricing--
+
+00:23:10.820 --> 00:23:12.700
+it was for October of this year.
+
+00:23:12.700 --> 00:23:14.500
+If I'd just given this presentation earlier,
+
+00:23:14.500 --> 00:23:16.220
+it would have been easier--
+
+00:23:16.220 --> 00:23:18.000
+was based on containers.
+
+00:23:18.000 --> 00:23:21.500
+And the freemium was that you got one build container,
+
+00:23:21.500 --> 00:23:25.160
+and you have 2,500 minutes a month on that build container.
+
+00:23:25.160 --> 00:23:29.000
+So you didn't have any parallelization of your builds.
+
+00:23:29.000 --> 00:23:31.780
+And then for $50 more a month, you
+
+00:23:31.780 --> 00:23:33.540
+could get another Docker container.
+
+00:23:33.540 --> 00:23:36.040
+It just kind of went off that way.
+
+00:23:36.040 --> 00:23:39.000
+So if you were under this pricing model,
+
+00:23:39.000 --> 00:23:40.700
+you're still under it as of right
+
+00:23:40.700 --> 00:23:45.300
+now, so my company's still under this model.
+
+00:23:45.300 --> 00:23:48.680
+And in their new model, it's based on credits.
+
+00:23:48.680 --> 00:23:51.320
+And one of the advantages of the new model
+
+00:23:51.320 --> 00:23:54.140
+is that parallelism happens automatically,
+
+00:23:54.140 --> 00:23:58.080
+how you have your workflows configured.
+
+00:23:58.080 --> 00:24:01.220
+And I'll start with a free tier and work my way up.
+
+00:24:01.220 --> 00:24:05.500
+So in the free tier, you get 2,500 credits per week.
+
+00:24:05.500 --> 00:24:08.020
+And one credit gets you so many resources.
+
+00:24:08.020 --> 00:24:10.580
+So this is a snapshot of the table that
+
+00:24:10.580 --> 00:24:11.200
+explains that.
+
+00:24:11.200 --> 00:24:14.780
+So it's kind of like you're getting AWS pricing here.
+
+00:24:14.780 --> 00:24:18.680
+So for example, if you have a small instance with one CPU
+
+00:24:18.680 --> 00:24:21.020
+and two gigs of memory, that would be five credits per
+
+00:24:21.020 --> 00:24:21.320
+minute.
+
+00:24:21.320 --> 00:24:23.540
+It just goes on up from there.
+
+00:24:23.540 --> 00:24:26.360
+I think that if you don't specify in your build,
+
+00:24:26.360 --> 00:24:27.580
+you get a medium.
+
+00:24:27.580 --> 00:24:31.200
+So it's basically 10 credits a minute.
+
+00:24:31.200 --> 00:24:34.340
+So I'm not going to go through this whole table,
+
+00:24:34.340 --> 00:24:35.900
+but you can see it on the website.
+
+00:24:35.900 --> 00:24:37.760
+And it's fairly complicated.
+
+00:24:37.760 --> 00:24:40.460
+But the basic idea is that more powerful machines,
+
+00:24:40.460 --> 00:24:42.920
+more credits per minute.
+
+00:24:42.920 --> 00:24:45.840
+They do have this feature called Docker caching, which
+
+00:24:45.840 --> 00:24:47.060
+I don't fully understand.
+
+00:24:47.060 --> 00:24:51.880
+But in order to use that, it's like 200 credits per use.
+
+00:24:51.880 --> 00:24:56.780
+So I think the idea there is that you
+
+00:24:56.780 --> 00:24:59.180
+can speed up your builds by caching things
+
+00:24:59.180 --> 00:25:00.320
+in different Docker layers.
+
+00:25:00.320 --> 00:25:01.720
+But I didn't go too deep into it.
+
+00:25:04.560 --> 00:25:07.740
+In the paid tier, so it's per seat, right?
+
+00:25:07.740 --> 00:25:10.340
+So $50 a month gives you three users.
+
+00:25:10.340 --> 00:25:13.820
+And $15 a month per user beyond that.
+
+00:25:13.820 --> 00:25:15.540
+That doesn't give you any credits, though.
+
+00:25:15.540 --> 00:25:19.100
+So you have to pay $15 per every 2,500 credits.
+
+00:25:19.100 --> 00:25:20.900
+So if you have a small team of three people,
+
+00:25:20.900 --> 00:25:24.580
+you're paying $30 a month for the three users and the 2,500
+
+00:25:24.580 --> 00:25:25.800
+credits.
+
+00:25:25.800 --> 00:25:29.740
+Credits do roll over for one year.
+
+00:25:29.740 --> 00:25:32.780
+And then for open source, it's more generous.
+
+00:25:32.780 --> 00:25:36.120
+So apparently you get 400,000 credits for Linux
+
+00:25:36.120 --> 00:25:37.680
+containers per month.
+
+00:25:37.680 --> 00:25:40.220
+And if you ask them--
+
+00:25:40.220 --> 00:25:44.400
+they will give you 25,000 credits per month for macOS
+
+00:25:44.400 --> 00:25:45.900
+builds.
+
+00:25:45.900 --> 00:25:48.980
+So from what I have read, they seem--
+
+00:25:48.980 --> 00:25:51.140
+if you need more than this or something special,
+
+00:25:51.140 --> 00:25:53.440
+they seem like they'd be willing to work with you.
+
+00:25:53.440 --> 00:25:54.680
+But you have to talk to them.
+
+00:25:57.420 --> 00:26:02.420
+Interesting thing to note, my company's open source repos
+
+00:26:02.420 --> 00:26:04.980
+are not giving 400,000 credits per month.
+
+00:26:04.980 --> 00:26:07.200
+And before the presentation, I didn't
+
+00:26:07.200 --> 00:26:09.510
+want to go into the settings and change my billing
+
+00:26:09.510 --> 00:26:10.100
+preference.
+
+00:26:10.100 --> 00:26:11.520
+And fear that I would mess it up.
+
+00:26:11.520 --> 00:26:13.480
+But I think if I do that, or reach out to them,
+
+00:26:13.480 --> 00:26:15.200
+they'll-- I'm on the free tier right now.
+
+00:26:15.200 --> 00:26:17.900
+So I think if I ask them, they'll give me the 400,000.
+
+00:26:17.900 --> 00:26:21.140
+But I don't need it yet anyway.
+
+00:26:21.140 --> 00:26:23.480
+OK.
+
+00:26:23.480 --> 00:26:25.520
+So version 2, I kind of touched on this a little bit.
+
+00:26:25.520 --> 00:26:28.140
+So when I first started, it was version 1.
+
+00:26:28.140 --> 00:26:29.780
+And the nice thing about version 1
+
+00:26:29.780 --> 00:26:33.140
+was that they would take a look at your project.
+
+00:26:33.140 --> 00:26:36.980
+And they would say, oh, I see a gem file.
+
+00:26:36.980 --> 00:26:38.540
+I see these other files.
+
+00:26:38.540 --> 00:26:39.980
+This must be a Ruby project.
+
+00:26:39.980 --> 00:26:41.880
+Let me just configure this bill for you
+
+00:26:41.880 --> 00:26:43.300
+based on sensible defaults.
+
+00:26:43.300 --> 00:26:44.480
+And you can tweak it.
+
+00:26:44.480 --> 00:26:47.930
+But the nice thing about it was, you pointed it at your
+
+00:26:47.930 --> 00:26:48.260
+project,
+
+00:26:48.260 --> 00:26:50.840
+and it pretty much figured out what to do.
+
+00:26:50.840 --> 00:26:52.700
+Version 2 is not that.
+
+00:26:52.700 --> 00:26:57.080
+But it is very flexible and powerful.
+
+00:26:57.080 --> 00:27:00.440
+But it is more complex.
+
+00:27:00.440 --> 00:27:03.680
+And they actually sunset its support for version 1
+
+00:27:03.680 --> 00:27:07.520
+in the fall of 2018.
+
+00:27:07.520 --> 00:27:09.860
+So let's look at our first.
+
+00:27:09.860 --> 00:27:14.000
+Again, using that same Ruby gem.
+
+00:27:14.000 --> 00:27:17.640
+So we're using version 2.
+
+00:27:17.640 --> 00:27:19.240
+We talked about that.
+
+00:27:19.240 --> 00:27:21.040
+So we have a build job.
+
+00:27:21.040 --> 00:27:23.340
+And you have to specify the Docker image.
+
+00:27:23.340 --> 00:27:27.780
+So in this case, we're using a certain version of Ruby.
+
+00:27:27.780 --> 00:27:31.900
+And it also has node there, because for this project,
+
+00:27:31.900 --> 00:27:33.380
+I need node as well.
+
+00:27:33.380 --> 00:27:35.740
+Buster, that refers to the version
+
+00:27:35.740 --> 00:27:38.540
+of Debian, which uses 20 story characters as the name.
+
+00:27:38.540 --> 00:27:39.740
+So you can go to their Wikipedia page.
+
+00:27:39.740 --> 00:27:40.820
+And figure out what that is.
+
+00:27:40.820 --> 00:27:45.340
+This is basically the latest version that's out.
+
+00:27:45.340 --> 00:27:47.300
+Notice that I'm using a CircleCI image.
+
+00:27:47.300 --> 00:27:48.140
+You don't have to.
+
+00:27:48.140 --> 00:27:50.240
+You can use your own image.
+
+00:27:50.240 --> 00:27:52.900
+They do provide convenience images for you, though.
+
+00:27:52.900 --> 00:27:55.280
+So it was convenient for me to use this combination.
+
+00:27:55.280 --> 00:27:57.500
+So I did.
+
+00:27:57.500 --> 00:28:00.140
+So yeah, the steps are pretty straightforward.
+
+00:28:00.140 --> 00:28:01.880
+Check out my code.
+
+00:28:01.880 --> 00:28:03.740
+Install my gem dependencies.
+
+00:28:03.740 --> 00:28:04.740
+Or sorry, install bundler.
+
+00:28:04.740 --> 00:28:06.860
+Then install my gem dependencies.
+
+00:28:06.860 --> 00:28:09.620
+Then run RuboCop to make sure my source code is good.
+
+00:28:09.620 --> 00:28:15.020
+And then these next two steps in the Travis version,
+
+00:28:15.020 --> 00:28:16.380
+I had them rolled up in a script.
+
+00:28:16.380 --> 00:28:17.960
+But I blew them out here.
+
+00:28:17.960 --> 00:28:20.860
+So I need to run yarn to install my node dependencies.
+
+00:28:20.860 --> 00:28:25.400
+And then I need to actually build my project.
+
+00:28:25.400 --> 00:28:28.040
+And then I run my unit tests.
+
+00:28:28.040 --> 00:28:30.060
+Just as a side note with this gem, the way it works
+
+00:28:30.060 --> 00:28:32.480
+is there's two modes you can run the gem in.
+
+00:28:32.480 --> 00:28:33.500
+You can run it in--
+
+00:28:33.500 --> 00:28:39.500
+I have node installed, and I have the date, holidays gem,
+
+00:28:39.500 --> 00:28:40.500
+installed on my server.
+
+00:28:40.500 --> 00:28:42.440
+So just call into that directly.
+
+00:28:42.440 --> 00:28:45.040
+Otherwise, I ship a binary of that compiled for you.
+
+00:28:45.040 --> 00:28:46.740
+So if you don't have node installed on your server,
+
+00:28:46.740 --> 00:28:48.720
+it just calls into the binary that ships with the gem.
+
+00:28:48.720 --> 00:28:50.580
+So that's what's actually being built here.
+
+00:28:50.580 --> 00:28:55.060
+It's that binary of that node stuff.
+
+00:28:55.060 --> 00:28:58.840
+OK, so let's at least look at sort of a side by side.
+
+00:28:58.840 --> 00:29:02.140
+This is not an equal comparison.
+
+00:29:02.140 --> 00:29:05.450
+And the reason it's not equal is because the Travis does
+
+00:29:05.450 --> 00:29:05.780
+more
+
+00:29:05.780 --> 00:29:07.800
+because it's actually building on four different versions
+
+00:29:07.800 --> 00:29:09.380
+of Ruby.
+
+00:29:09.380 --> 00:29:11.760
+It's only building on 265.
+
+00:29:11.760 --> 00:29:13.760
+We'll get into how to do that on surface CI,
+
+00:29:13.760 --> 00:29:16.100
+but I want to point out that that's
+
+00:29:16.100 --> 00:29:17.760
+the one thing that's different.
+
+00:29:17.760 --> 00:29:20.740
+The other thing that's different is this surface CI build
+
+00:29:20.740 --> 00:29:24.440
+is not doing any caching of node modules or gem
+
+00:29:24.440 --> 00:29:26.000
+dependencies.
+
+00:29:30.160 --> 00:29:32.700
+All right, so what does the first build look like in UI?
+
+00:29:32.700 --> 00:29:35.160
+I'm actually going to go here.
+
+00:29:35.160 --> 00:29:39.260
+The screenshots are mostly internet broke.
+
+00:29:39.260 --> 00:29:43.880
+So what it looks like, there is a new UI
+
+00:29:43.880 --> 00:29:46.960
+that I'm not going to be showing tonight, but it's there.
+
+00:29:46.960 --> 00:29:51.080
+It's not quite baked, in my opinion.
+
+00:29:51.080 --> 00:29:53.940
+So again, you have your basic build metadata,
+
+00:29:53.940 --> 00:29:56.900
+and then it just shows you the specific steps.
+
+00:29:56.900 --> 00:30:00.200
+You can drill into the steps to see what the output is.
+
+00:30:00.200 --> 00:30:02.440
+Let's go to something a little bit more interesting.
+
+00:30:02.440 --> 00:30:06.920
+So here's my test output.
+
+00:30:06.920 --> 00:30:09.140
+And then if something fails, it'll be in red.
+
+00:30:09.140 --> 00:30:12.240
+And it'll expand that step for you.
+
+00:30:12.240 --> 00:30:14.400
+We'll get into more of these tabs as we go on,
+
+00:30:14.400 --> 00:30:17.740
+but there's a lot that's going on there, too.
+
+00:30:17.740 --> 00:30:21.460
+So going back to this.
+
+00:30:24.860 --> 00:30:28.380
+Yeah, so we looked at that.
+
+00:30:28.380 --> 00:30:30.460
+All right, so let's dig into some of the features.
+
+00:30:30.460 --> 00:30:34.680
+So the local operations are super helpful.
+
+00:30:34.680 --> 00:30:37.840
+So there is a command line interface that you can install.
+
+00:30:37.840 --> 00:30:39.020
+So it's the CircleCI command.
+
+00:30:39.020 --> 00:30:42.260
+And so one of the things that's really handy
+
+00:30:42.260 --> 00:30:44.520
+is you can say, CircleCI config check.
+
+00:30:44.520 --> 00:30:46.760
+And if there's something wrong with your YAML file,
+
+00:30:46.760 --> 00:30:51.020
+you'll know before you push it up to the server
+
+00:30:51.020 --> 00:30:52.940
+and the build fails.
+
+00:30:52.940 --> 00:30:57.500
+So it'll catch obvious syntax-type things.
+
+00:30:57.500 --> 00:30:59.320
+You can also run the entire build locally.
+
+00:30:59.320 --> 00:31:01.340
+So if you say CircleCI local execute,
+
+00:31:01.340 --> 00:31:03.680
+it'll actually go through the same exact steps
+
+00:31:03.680 --> 00:31:04.820
+that I showed you in the UI.
+
+00:31:04.820 --> 00:31:06.500
+So it can be handy as well.
+
+00:31:06.500 --> 00:31:08.900
+And it actually literally downloads Docker,
+
+00:31:08.900 --> 00:31:10.980
+images, runs every step.
+
+00:31:10.980 --> 00:31:13.500
+But the bad thing about this is that it doesn't ignore the
+
+00:31:13.500 --> 00:31:13.820
+cache.
+
+00:31:13.820 --> 00:31:15.940
+And I'll talk about the cache a little bit more later.
+
+00:31:15.940 --> 00:31:19.200
+But if you are using caching, these local builds
+
+00:31:19.200 --> 00:31:21.440
+are going to be slowly ignored.
+
+00:31:21.440 --> 00:31:25.040
+I wish it didn't, but it does.
+
+00:31:25.040 --> 00:31:28.200
+Yeah, so speaking of caching, let's talk about that.
+
+00:31:28.200 --> 00:31:31.900
+So their caching system is fairly complex.
+
+00:31:31.900 --> 00:31:33.840
+It's all based on caching keys.
+
+00:31:33.840 --> 00:31:38.780
+So you can define your cache keys based on these things.
+
+00:31:38.780 --> 00:31:40.520
+So you can check some of the files.
+
+00:31:40.520 --> 00:31:41.720
+You can use the branch name.
+
+00:31:41.720 --> 00:31:44.660
+You can use the build number.
+
+00:31:44.660 --> 00:31:47.160
+You can use the revision from version control.
+
+00:31:47.160 --> 00:31:49.800
+There's a set of environment variables you can use.
+
+00:31:49.800 --> 00:31:53.080
+But these are only the CircleCI environment variables.
+
+00:31:53.080 --> 00:31:55.060
+You can't use an arbitrary environment variable,
+
+00:31:55.060 --> 00:31:59.020
+which is a little confusing.
+
+00:31:59.020 --> 00:32:00.760
+You can include build parameters in this,
+
+00:32:00.760 --> 00:32:03.180
+which I'll touch on more later, a timestamp,
+
+00:32:03.180 --> 00:32:04.840
+and then the system architecture, which
+
+00:32:04.840 --> 00:32:07.460
+is basically OS plus CPU type.
+
+00:32:07.460 --> 00:32:08.660
+So you can see that they want to be
+
+00:32:08.660 --> 00:32:11.230
+supporting some more CPU types, because they even mentioned
+
+00:32:11.230 --> 00:32:11.420
+it.
+
+00:32:11.420 --> 00:32:17.540
+But right now, they're just, at least for Linux, only x86.
+
+00:32:17.540 --> 00:32:22.160
+These cache entries do expire after 30 days.
+
+00:32:22.160 --> 00:32:25.020
+So it's basically a key and then a zipped up directory
+
+00:32:25.020 --> 00:32:27.180
+is the way these things work.
+
+00:32:29.740 --> 00:32:35.340
+So let's add caching to the Ruby gem dependencies for this
+
+00:32:35.340 --> 00:32:35.700
+build.
+
+00:32:38.540 --> 00:32:41.580
+The checkout is the same.
+
+00:32:41.580 --> 00:32:44.740
+What I'm doing in Linux 17 is I'm actually
+
+00:32:44.740 --> 00:32:47.760
+saving the Ruby version to a file.
+
+00:32:47.760 --> 00:32:49.380
+And I'm using t to print it out as well,
+
+00:32:49.380 --> 00:32:53.420
+so I can see it in the output of the build.
+
+00:32:53.420 --> 00:32:56.940
+Now, again, I can't just run an arbitrary shell command.
+
+00:32:56.940 --> 00:32:58.040
+Sorry, let's back up.
+
+00:32:58.040 --> 00:33:00.640
+So the first thing is we're going to try to restore the
+
+00:33:00.640 --> 00:33:01.040
+cache.
+
+00:33:01.040 --> 00:33:04.530
+If we find a hit with this key, then we'll try to download
+
+00:33:04.530 --> 00:33:04.960
+it.
+
+00:33:04.960 --> 00:33:08.420
+So the key is just a string with these special variables.
+
+00:33:08.420 --> 00:33:11.680
+All the things interpolated in.
+
+00:33:11.680 --> 00:33:16.660
+So I'm using sort of my own version.
+
+00:33:16.660 --> 00:33:18.200
+There's no way to delete cache keys,
+
+00:33:18.200 --> 00:33:20.580
+so they recommend they put some sort of versioning in them.
+
+00:33:20.580 --> 00:33:23.490
+So if you need to invalidate it, you'll just change this to
+
+00:33:23.490 --> 00:33:25.340
+0.2.
+
+00:33:25.340 --> 00:33:28.440
+So I'm basically saying, let's look at the architecture.
+
+00:33:28.440 --> 00:33:30.180
+Let's do a checksum of the Ruby version
+
+00:33:30.180 --> 00:33:31.800
+and a checksum of the gem spec.
+
+00:33:31.800 --> 00:33:34.640
+And for this project, this should be sufficient to say
+
+00:33:34.640 --> 00:33:37.660
+that nothing has changed with the gem dependencies we
+
+00:33:37.660 --> 00:33:38.300
+shouldn't
+
+00:33:38.300 --> 00:33:42.680
+have to install them from scratch.
+
+00:33:42.680 --> 00:33:47.290
+Now, one thing to point out here is if you're using an
+
+00:33:47.290 --> 00:33:48.500
+application,
+
+00:33:48.500 --> 00:33:50.720
+you would want to do a checksum of the gem file .lock,
+
+00:33:50.720 --> 00:33:53.480
+but we've talked about why we're not doing that for the
+
+00:33:53.480 --> 00:33:54.620
+library.
+
+00:33:54.620 --> 00:33:58.640
+OK, so you try to restore the cache if the key matches
+
+00:33:58.640 --> 00:34:00.620
+an existing entry.
+
+00:34:00.620 --> 00:34:03.080
+And then you always just try bundle install.
+
+00:34:03.080 --> 00:34:06.020
+If you do get a cache hit and it downloads the--
+
+00:34:06.020 --> 00:34:08.180
+so take a step back.
+
+00:34:08.180 --> 00:34:10.760
+What this is doing is this bundle install
+
+00:34:10.760 --> 00:34:13.460
+is saying put all the gem dependencies in this vendor
+
+00:34:13.460 --> 00:34:14.860
+bundle directory.
+
+00:34:14.860 --> 00:34:18.830
+So if there is a cache hit, it'll basically download the
+
+00:34:18.830 --> 00:34:19.240
+cache,
+
+00:34:19.240 --> 00:34:21.680
+unzip it into vendor bundle, and then this bundle
+
+00:34:21.680 --> 00:34:24.400
+install is basically going to say, yeah, everything's there,
+
+00:34:24.400 --> 00:34:26.860
+and it's going to happen really quickly.
+
+00:34:26.860 --> 00:34:29.420
+And then what you do at the end is you say,
+
+00:34:29.420 --> 00:34:32.060
+OK, we've gone through this work of building this stuff up,
+
+00:34:32.060 --> 00:34:34.220
+so now let's save it under this key,
+
+00:34:34.220 --> 00:34:38.060
+and let's upload everything under vendor bundle.
+
+00:34:38.060 --> 00:34:38.560
+Right?
+
+00:34:38.560 --> 00:34:41.320
+So that's kind of how it all lines up.
+
+00:34:45.440 --> 00:34:48.500
+So your first build would prime the cache.
+
+00:34:48.500 --> 00:34:49.840
+So this is that first build.
+
+00:34:49.840 --> 00:34:52.360
+So if we look at the restoring cache step,
+
+00:34:52.360 --> 00:34:55.280
+it says no cache is found for this key.
+
+00:34:55.280 --> 00:34:58.860
+And you can see the key kind of exploded out there.
+
+00:34:58.860 --> 00:35:02.560
+And notice that this bundle install takes 16 seconds, right,
+
+00:35:02.560 --> 00:35:04.060
+because it's actually doing stuff.
+
+00:35:04.060 --> 00:35:07.940
+But then it saves the cache.
+
+00:35:07.940 --> 00:35:10.620
+Because it's new.
+
+00:35:10.620 --> 00:35:14.820
+Build number two, this time it has found a hit.
+
+00:35:14.820 --> 00:35:17.940
+So it downloads a 16-megabyte zip file.
+
+00:35:17.940 --> 00:35:20.060
+It expands it into vendor bundle.
+
+00:35:20.060 --> 00:35:21.520
+Now look at this bundle install.
+
+00:35:21.520 --> 00:35:22.640
+It only takes two seconds.
+
+00:35:22.640 --> 00:35:24.260
+So we can save some time.
+
+00:35:24.260 --> 00:35:26.880
+And it isn't going to save the cache,
+
+00:35:26.880 --> 00:35:30.060
+because it already knows that it exists at that key.
+
+00:35:30.060 --> 00:35:31.980
+So very much do it yourself.
+
+00:35:36.060 --> 00:35:37.820
+One thing to note about this is that--
+
+00:35:37.820 --> 00:35:41.520
+is that you don't have to do this yourself every time.
+
+00:35:41.520 --> 00:35:46.180
+There are these open source that do this for you.
+
+00:35:46.180 --> 00:35:47.860
+I'm just really picky about this.
+
+00:35:47.860 --> 00:35:49.440
+And I don't-- I've looked at the ones
+
+00:35:49.440 --> 00:35:52.460
+that are there for Ruby caching.
+
+00:35:52.460 --> 00:35:56.820
+And they don't meet my specific needs.
+
+00:35:56.820 --> 00:35:59.280
+They do a decent job if you're just doing an application
+
+00:35:59.280 --> 00:35:59.380
+where
+
+00:35:59.380 --> 00:36:02.740
+you do have that gem file that lock.
+
+00:36:02.740 --> 00:36:06.500
+But for what I needed, I'm kind of ruling my own.
+
+00:36:06.500 --> 00:36:07.700
+I'm planning on putting this--
+
+00:36:07.700 --> 00:36:09.900
+creating an open source org out of this.
+
+00:36:09.900 --> 00:36:12.240
+But I haven't done it yet.
+
+00:36:12.240 --> 00:36:13.320
+OK.
+
+00:36:13.320 --> 00:36:15.520
+So the build array.
+
+00:36:15.520 --> 00:36:17.720
+Remember, in the Travis CI version,
+
+00:36:17.720 --> 00:36:20.470
+we were building on three or four different versions of
+
+00:36:20.470 --> 00:36:20.980
+Ruby.
+
+00:36:20.980 --> 00:36:24.060
+We're going to do the same thing here.
+
+00:36:24.060 --> 00:36:24.560
+All right.
+
+00:36:24.560 --> 00:36:26.540
+So we need to take a little digression
+
+00:36:26.540 --> 00:36:28.320
+and talk about workflows in CircleCI,
+
+00:36:28.320 --> 00:36:30.940
+because that's how we're going to do this.
+
+00:36:30.940 --> 00:36:34.100
+So right now, up till now, we've just
+
+00:36:34.100 --> 00:36:36.620
+been dealing with one particular job.
+
+00:36:36.620 --> 00:36:37.580
+And on this image--
+
+00:36:37.580 --> 00:36:40.160
+that would just be, like, one of these boxes.
+
+00:36:40.160 --> 00:36:42.680
+So workflows allow multiple jobs to run.
+
+00:36:42.680 --> 00:36:44.380
+They can be sequentially or parallel.
+
+00:36:44.380 --> 00:36:46.900
+Like, these two are parallel, obviously.
+
+00:36:46.900 --> 00:36:49.960
+And if you want, you can even have a manual, like,
+
+00:36:49.960 --> 00:36:51.640
+human intervention approval step.
+
+00:36:51.640 --> 00:36:54.000
+So, like, if you wanted a human to actually press
+
+00:36:54.000 --> 00:36:57.040
+a button to deploy it, you could do that with workflows as
+
+00:36:57.040 --> 00:36:57.400
+well.
+
+00:36:57.400 --> 00:36:58.140
+I've never done it.
+
+00:36:58.140 --> 00:37:00.320
+I just know it exists.
+
+00:37:00.320 --> 00:37:06.140
+So here's a fairly complicated one from their documentation.
+
+00:37:06.140 --> 00:37:07.460
+OK.
+
+00:37:07.460 --> 00:37:09.740
+I'm going to use this for our multiple Ruby versions.
+
+00:37:09.740 --> 00:37:12.080
+And the way that we're going to do it
+
+00:37:12.080 --> 00:37:14.660
+is we're going to parameterize the Ruby version
+
+00:37:14.660 --> 00:37:17.220
+number in the job, and we're going
+
+00:37:17.220 --> 00:37:21.080
+to create a workflow to create three jobs in parallel.
+
+00:37:21.080 --> 00:37:22.460
+This is how we're going to do it.
+
+00:37:22.460 --> 00:37:25.980
+First step is we need to do the parameterization.
+
+00:37:25.980 --> 00:37:32.620
+So in our build job, we're going to say we have a parameter,
+
+00:37:32.620 --> 00:37:35.080
+and it's Ruby version, and it's a string.
+
+00:37:35.080 --> 00:37:37.340
+And then in our Docker--
+
+00:37:37.340 --> 00:37:39.720
+line, where we install our Docker image,
+
+00:37:39.720 --> 00:37:42.020
+we're actually going to put that parameter in here.
+
+00:37:42.020 --> 00:37:44.130
+So it's just going to pull down whatever image is
+
+00:37:44.130 --> 00:37:44.900
+identified
+
+00:37:44.900 --> 00:37:48.580
+with this Ruby version.
+
+00:37:48.580 --> 00:37:50.960
+And then we're going to add a new section
+
+00:37:50.960 --> 00:37:55.320
+to the bottom of our YAML file, which is called workflows.
+
+00:37:55.320 --> 00:37:58.040
+So we're basically going to say, OK, we're
+
+00:37:58.040 --> 00:37:59.940
+going to run three jobs, and we're going to--
+
+00:37:59.940 --> 00:38:03.060
+I gave them names just so it's easier in UI to see.
+
+00:38:03.060 --> 00:38:05.000
+And all you're doing is just specifying
+
+00:38:05.000 --> 00:38:07.220
+what this parameter is going to have in it, right?
+
+00:38:07.220 --> 00:38:11.240
+These are just parameters into that new, modified build job.
+
+00:38:13.920 --> 00:38:14.420
+OK.
+
+00:38:14.420 --> 00:38:15.720
+So this is what it looks like.
+
+00:38:19.040 --> 00:38:21.220
+So yeah, they're stacked here, right?
+
+00:38:21.220 --> 00:38:23.540
+That's showing us they're running in parallel.
+
+00:38:23.540 --> 00:38:25.760
+And they all worked in this build, so cool.
+
+00:38:25.760 --> 00:38:27.380
+So this is kind of like, we're back up
+
+00:38:27.380 --> 00:38:29.300
+to where we were in Travis CI at this point.
+
+00:38:33.260 --> 00:38:35.980
+Taking a step back, this could be further optimized, right?
+
+00:38:35.980 --> 00:38:37.100
+I could have done something more
+
+00:38:37.100 --> 00:38:42.060
+like this, where I just ran the tests in the three
+
+00:38:42.060 --> 00:38:44.720
+different Ruby versions, but I could have done the build
+
+00:38:44.720 --> 00:38:48.560
+steps in a separate job, just to make it a little bit more
+
+00:38:48.560 --> 00:38:49.600
+efficient.
+
+00:38:49.600 --> 00:38:51.080
+So I may do that later, but I just
+
+00:38:51.080 --> 00:38:52.760
+want to point out that, with workflows,
+
+00:38:52.760 --> 00:38:54.120
+something like that is possible.
+
+00:38:57.640 --> 00:38:59.220
+OK, this is where it gets fun.
+
+00:38:59.220 --> 00:39:01.460
+How does this actually work?
+
+00:39:01.460 --> 00:39:04.940
+So let's take a look.
+
+00:39:04.940 --> 00:39:06.980
+So now that I've added the workflows,
+
+00:39:06.980 --> 00:39:11.100
+I actually have to tell it at the top of my file--
+
+00:39:11.100 --> 00:39:12.620
+I should have included that here--
+
+00:39:12.620 --> 00:39:16.180
+that I'm using version 2.1, not 2.0.
+
+00:39:16.180 --> 00:39:17.740
+So if I try a local execute, I'm going
+
+00:39:17.740 --> 00:39:20.380
+to get this nice error message.
+
+00:39:20.380 --> 00:39:22.280
+Can't do it under this version.
+
+00:39:22.280 --> 00:39:24.660
+You should try a CircleCI config process.
+
+00:39:24.660 --> 00:39:28.240
+So of course, I tried it, right?
+
+00:39:28.240 --> 00:39:32.100
+So yeah, you just give it the path to your CircleCI.eml
+
+00:39:32.100 --> 00:39:32.780
+file,
+
+00:39:32.780 --> 00:39:36.860
+and then you get a bunch of output that looks like this.
+
+00:39:36.860 --> 00:39:43.680
+I'm going to try to make it a little smaller,
+
+00:39:43.680 --> 00:39:46.440
+just so we can sort of see them side by side.
+
+00:39:46.440 --> 00:39:52.040
+So on the left is my new config file, so version 2.1.
+
+00:39:52.040 --> 00:39:54.260
+I have my parameters in my job.
+
+00:39:54.260 --> 00:39:57.460
+I have my workflows defined at the bottom.
+
+00:39:57.460 --> 00:40:00.580
+This is the output of running that process command.
+
+00:40:00.580 --> 00:40:03.800
+So notice that version's 2, and everything's all static.
+
+00:40:03.800 --> 00:40:06.450
+I don't see any parameters here, so if we collapse these
+
+00:40:06.450 --> 00:40:06.740
+jobs
+
+00:40:06.740 --> 00:40:12.920
+down at a 2.4, 2.5, 2.6, and then my workflow section.
+
+00:40:12.920 --> 00:40:16.680
+So all it's really doing is just templatizing the YAML
+
+00:40:16.680 --> 00:40:18.720
+and just filling in parameters, and it
+
+00:40:18.720 --> 00:40:23.460
+knows to create these three static fields.
+
+00:40:23.460 --> 00:40:27.860
+So you see the Ruby version statically there,
+
+00:40:27.860 --> 00:40:29.800
+the Ruby version statically there.
+
+00:40:29.800 --> 00:40:31.380
+So that's all it's really doing, right?
+
+00:40:31.380 --> 00:40:32.960
+It's just a macro system.
+
+00:40:36.620 --> 00:40:39.900
+So this is going to get a little bit more interesting
+
+00:40:39.900 --> 00:40:44.150
+as we build on this, but that's kind of the magic of the
+
+00:40:44.150 --> 00:40:44.220
+work
+
+00:40:44.220 --> 00:40:44.720
+plus.
+
+00:40:47.640 --> 00:40:51.000
+OK, so I did misspeak.
+
+00:40:51.000 --> 00:40:53.460
+We are not to the point where we're with Travis.
+
+00:40:53.460 --> 00:40:56.200
+We haven't dealt with the jump file lock yet.
+
+00:40:56.200 --> 00:40:58.740
+So just as a reminder, libraries should not
+
+00:40:58.740 --> 00:41:01.000
+check independency lock files.
+
+00:41:01.000 --> 00:41:02.900
+We have these goals with it, so this
+
+00:41:02.900 --> 00:41:06.500
+is how we're going to accomplish that in CircleCI.
+
+00:41:06.500 --> 00:41:08.780
+So for the discovery, we're going
+
+00:41:08.780 --> 00:41:12.340
+to run a monthly workflow with the latest dependencies.
+
+00:41:12.340 --> 00:41:15.680
+We're going to save the gem_plot_lock as an artifact.
+
+00:41:15.680 --> 00:41:17.820
+We're going to continue caching the gem_dependencies
+
+00:41:17.820 --> 00:41:19.880
+in the default workflow.
+
+00:41:19.880 --> 00:41:22.940
+And we're still going to be able to remove the prompt
+
+00:41:22.940 --> 00:41:23.200
+source
+
+00:41:23.200 --> 00:41:26.300
+control, which is good.
+
+00:41:26.300 --> 00:41:30.560
+So let's walk through that.
+
+00:41:30.560 --> 00:41:31.940
+So the first thing is we're going
+
+00:41:31.940 --> 00:41:35.260
+to create a new job parameter called use_bundler_cache.
+
+00:41:35.260 --> 00:41:36.380
+It's going to default to true.
+
+00:41:36.380 --> 00:41:38.620
+It's going to be Boolean.
+
+00:41:38.620 --> 00:41:42.080
+And we're going to make our caching more complex.
+
+00:41:42.080 --> 00:41:45.100
+So we're going to say only do this caching
+
+00:41:45.100 --> 00:41:50.060
+if use_bundler_cache is true.
+
+00:41:50.060 --> 00:41:51.800
+So in our monthly build, where I want
+
+00:41:51.800 --> 00:41:53.720
+to use the latest and greatest for everything
+
+00:41:53.720 --> 00:41:57.440
+and purposely not use the cache, this is going to be false.
+
+00:41:57.440 --> 00:41:59.900
+So it's basically not going to do anything with caching.
+
+00:41:59.900 --> 00:42:02.200
+Bundle install is going to get the latest and greatest
+
+00:42:02.200 --> 00:42:03.140
+from the internet.
+
+00:42:06.260 --> 00:42:08.660
+And oh, yeah, we need to save the gem_lock.lock.
+
+00:42:08.660 --> 00:42:11.020
+So all you have to say is store artifacts.
+
+00:42:11.020 --> 00:42:13.260
+And there's a path to it.
+
+00:42:13.260 --> 00:42:15.920
+And this is our new--
+
+00:42:15.920 --> 00:42:18.000
+so at the bottom of the workflows,
+
+00:42:18.000 --> 00:42:21.000
+we're creating another workflow called Monthly Gem Dependency
+
+00:42:21.000 --> 00:42:22.460
+Refresh Check.
+
+00:42:22.460 --> 00:42:26.220
+And it's triggered based on schedule.
+
+00:42:26.220 --> 00:42:28.400
+So using our crontab format, we're
+
+00:42:28.400 --> 00:42:30.460
+going to run this on the first of every month.
+
+00:42:36.140 --> 00:42:42.100
+And we're going to tell it not to use bundle_cache.
+
+00:42:42.100 --> 00:42:43.280
+And let's take a look at it.
+
+00:42:47.420 --> 00:42:47.920
+All right.
+
+00:42:47.920 --> 00:42:48.760
+So here's our workflow.
+
+00:42:48.760 --> 00:42:51.620
+And again, it's only running in 2.6, so it's a little
+
+00:42:51.620 --> 00:42:52.700
+simpler.
+
+00:42:52.700 --> 00:42:57.180
+So if we zoom into it, now it's doing its thing.
+
+00:42:57.180 --> 00:42:57.860
+It's all green.
+
+00:42:57.860 --> 00:42:58.780
+That's good.
+
+00:42:58.780 --> 00:43:03.760
+Oh, notice there's no steps here about checking the cache.
+
+00:43:03.760 --> 00:43:06.020
+And the bundle install took 17 seconds.
+
+00:43:06.020 --> 00:43:08.100
+So it actually did stuff.
+
+00:43:08.100 --> 00:43:11.340
+It's installing stuff.
+
+00:43:11.340 --> 00:43:13.200
+Now, the nice thing is the artifacts--
+
+00:43:13.200 --> 00:43:15.020
+you just go into this Artifacts tab.
+
+00:43:15.020 --> 00:43:16.360
+You can drill into this.
+
+00:43:16.360 --> 00:43:19.580
+And there's a gem_lock right there.
+
+00:43:19.580 --> 00:43:21.780
+So nice and easy to get here.
+
+00:43:21.780 --> 00:43:26.420
+And I think you can get to this on a public interface.
+
+00:43:26.420 --> 00:43:28.100
+Since this is an open source project,
+
+00:43:28.100 --> 00:43:29.680
+you might as well change the build as well.
+
+00:43:33.060 --> 00:43:33.560
+All right.
+
+00:43:35.900 --> 00:43:39.320
+So this is just what I showed you.
+
+00:43:39.320 --> 00:43:39.820
+OK.
+
+00:43:39.820 --> 00:43:43.620
+So let's talk about another feature that's kind of nice.
+
+00:43:43.620 --> 00:43:44.980
+You can get formatted test results.
+
+00:43:48.040 --> 00:43:51.240
+So let's break a test to see that it's working.
+
+00:43:51.240 --> 00:43:55.900
+So we have a class called locale,
+
+00:43:55.900 --> 00:43:58.620
+which you can set the location of where you're at
+
+00:43:58.620 --> 00:44:01.220
+to figure out what holidays you want.
+
+00:44:01.220 --> 00:44:04.820
+So this test is saying that you can get holidays back
+
+00:44:04.820 --> 00:44:05.780
+in a specific blanket.
+
+00:44:05.780 --> 00:44:06.800
+It's a language.
+
+00:44:06.800 --> 00:44:08.720
+I've purposely broken it.
+
+00:44:08.720 --> 00:44:10.400
+It should say es.
+
+00:44:10.400 --> 00:44:11.720
+And I've broken it into en.
+
+00:44:11.720 --> 00:44:17.940
+So it's going to return New Year's instead of Año Nuevo.
+
+00:44:17.940 --> 00:44:20.120
+And then here's the result after I set this up.
+
+00:44:20.120 --> 00:44:22.220
+So we get this nice little thing at the top.
+
+00:44:22.220 --> 00:44:25.600
+I'll actually go over it in UI.
+
+00:44:25.600 --> 00:44:28.120
+We get this nice little summary at the top that has the
+
+00:44:28.120 --> 00:44:28.760
+test.
+
+00:44:28.760 --> 00:44:30.220
+And if we hit More, we can actually
+
+00:44:30.220 --> 00:44:35.660
+see what it expected and what it got.
+
+00:44:35.660 --> 00:44:40.200
+And then they actually have stats you get on your tests.
+
+00:44:40.200 --> 00:44:45.780
+So this test has failed three times in history.
+
+00:44:45.780 --> 00:44:46.760
+This is the speed of it.
+
+00:44:46.760 --> 00:44:52.680
+So some nice little analysis things are available, too.
+
+00:44:52.680 --> 00:44:55.640
+But the nice thing is this is in your face at the top.
+
+00:44:55.640 --> 00:44:57.440
+Otherwise, if you don't do this, you
+
+00:44:57.440 --> 00:44:59.880
+have to scroll down here and take a look at the build
+
+00:44:59.880 --> 00:45:00.920
+output,
+
+00:45:00.920 --> 00:45:03.720
+which for a larger project can get kind of cumbersome
+
+00:45:03.720 --> 00:45:05.540
+because this can get kind of big.
+
+00:45:05.540 --> 00:45:08.780
+So a nice little feature.
+
+00:45:08.780 --> 00:45:10.060
+This is how we set it up.
+
+00:45:14.460 --> 00:45:22.760
+So our test suite needs to know how to store Jane in XML.
+
+00:45:22.760 --> 00:45:26.120
+And we need to let CircleCI know about that XML.
+
+00:45:26.120 --> 00:45:30.000
+And that's what it parses to show you that nice display.
+
+00:45:30.000 --> 00:45:32.060
+So the first thing we'll do for our Ruby project
+
+00:45:32.060 --> 00:45:35.420
+is pull in the RSpec, Jane, and formatter gem.
+
+00:45:35.420 --> 00:45:38.580
+RSpec is a testing assertion library.
+
+00:45:38.580 --> 00:45:41.780
+And we're going to modify how we run our tests
+
+00:45:41.780 --> 00:45:47.680
+to tell RSpec to produce this XML file.
+
+00:45:47.680 --> 00:45:51.040
+And then we need to tell CircleCI that, oh, by the way,
+
+00:45:51.040 --> 00:45:53.180
+the test results are in the test results directory.
+
+00:45:57.140 --> 00:45:59.660
+And really, that's all there is to it.
+
+00:45:59.660 --> 00:46:04.200
+One thing that's annoying about Travis is that this was
+
+00:46:04.200 --> 00:46:05.300
+requested back in 2011.
+
+00:46:05.300 --> 00:46:08.380
+And if you go and look at the issue, it is closed.
+
+00:46:08.380 --> 00:46:09.640
+So on your face there.
+
+00:46:12.320 --> 00:46:14.300
+OK.
+
+00:46:14.300 --> 00:46:15.340
+Let's talk about orbs.
+
+00:46:19.380 --> 00:46:21.700
+So orbs are just an open source repository
+
+00:46:21.700 --> 00:46:22.580
+to kind of build stuff.
+
+00:46:22.580 --> 00:46:24.620
+So here's like-- you can search for them
+
+00:46:24.620 --> 00:46:30.740
+and see what's out there, the whole registry of them.
+
+00:46:30.740 --> 00:46:32.820
+What I'd like to show is something that I built.
+
+00:46:32.820 --> 00:46:35.180
+So I have a simple orb that--
+
+00:46:35.180 --> 00:46:38.860
+it notifies Microsoft Teams of the build status, right?
+
+00:46:38.860 --> 00:46:41.250
+It sends a little message that says it's succeeded or
+
+00:46:41.250 --> 00:46:41.940
+failed.
+
+00:46:41.940 --> 00:46:44.180
+Microsoft Teams is Microsoft's answer to Slack.
+
+00:46:47.060 --> 00:46:51.000
+So this is what we need to do to incorporate this orb
+
+00:46:51.000 --> 00:46:51.880
+into our project.
+
+00:46:51.880 --> 00:46:53.420
+We need to configure security.
+
+00:46:53.420 --> 00:46:57.080
+We need to tell it how to connect to our Teams channel.
+
+00:46:57.080 --> 00:46:59.660
+We need to import the orb into our project.
+
+00:46:59.660 --> 00:47:02.240
+We need to call the steps that are supplied by the orb.
+
+00:47:02.240 --> 00:47:05.060
+And we need to include the security context.
+
+00:47:05.060 --> 00:47:09.760
+In our jobs, which I'll get to more in a bit.
+
+00:47:09.760 --> 00:47:10.260
+All right.
+
+00:47:10.260 --> 00:47:12.600
+So let's do the security part first.
+
+00:47:12.600 --> 00:47:15.480
+So if you go to your project settings in the CircleCI,
+
+00:47:15.480 --> 00:47:18.760
+there's a context thing.
+
+00:47:18.760 --> 00:47:20.940
+So I created one called orb global.
+
+00:47:20.940 --> 00:47:24.160
+And once you go in here, you can actually
+
+00:47:24.160 --> 00:47:29.000
+specify environment variables and secrets in this place.
+
+00:47:29.000 --> 00:47:33.700
+Very similar to how Previz did it, but it applies to any
+
+00:47:33.700 --> 00:47:34.940
+project
+
+00:47:34.940 --> 00:47:36.360
+that opts into it, right?
+
+00:47:36.360 --> 00:47:39.540
+So for all my 29 open source reports,
+
+00:47:39.540 --> 00:47:43.660
+when they get converted to this, when and if they do,
+
+00:47:43.660 --> 00:47:46.320
+we'll just all opt them into the security context
+
+00:47:46.320 --> 00:47:50.560
+if we need to rotate the MS Teams Webhook URL
+
+00:47:50.560 --> 00:47:54.300
+credential in one place.
+
+00:47:54.300 --> 00:47:57.000
+And as you can see, they're going to the enterprise.
+
+00:47:57.000 --> 00:47:59.620
+You can add members to groups.
+
+00:47:59.620 --> 00:48:02.520
+You can make it more complicated in terms of the setup
+
+00:48:02.520 --> 00:48:03.120
+there.
+
+00:48:03.120 --> 00:48:04.820
+You can even have different security contexts.
+
+00:48:04.820 --> 00:48:08.880
+So it's fairly complicated in terms of what you can do
+
+00:48:08.880 --> 00:48:10.360
+there.
+
+00:48:10.360 --> 00:48:11.120
+All right.
+
+00:48:11.120 --> 00:48:13.980
+So back to our code.
+
+00:48:13.980 --> 00:48:15.640
+So at the top, we're going to say,
+
+00:48:15.640 --> 00:48:17.140
+this is the orb we're going to use.
+
+00:48:17.140 --> 00:48:18.940
+We're going to use status MS Teams.
+
+00:48:18.940 --> 00:48:22.680
+Here's where it's defined at and the version of it.
+
+00:48:22.680 --> 00:48:26.620
+And then at the end of our build, we're going to say,
+
+00:48:26.620 --> 00:48:28.700
+hey, report the build status.
+
+00:48:28.700 --> 00:48:31.260
+And by the way, here's my Webhook URL
+
+00:48:31.260 --> 00:48:34.700
+that we configured in that secret section.
+
+00:48:34.700 --> 00:48:38.740
+And then in the job to use it, we
+
+00:48:38.740 --> 00:48:42.220
+do need to tell it to use that for global context
+
+00:48:42.220 --> 00:48:43.120
+that we can find it.
+
+00:48:43.120 --> 00:48:46.720
+It's like the package for the secrets.
+
+00:48:46.720 --> 00:48:49.220
+And then there you go.
+
+00:48:49.220 --> 00:48:51.380
+So once we have it set up, we get this nice message
+
+00:48:51.380 --> 00:48:56.460
+in Teams that has a bunch of information about this build.
+
+00:48:56.460 --> 00:48:56.960
+Oh, yeah.
+
+00:48:56.960 --> 00:48:58.620
+I do want to show you this example build,
+
+00:48:58.620 --> 00:49:04.580
+because this is kind of an interesting configuration.
+
+00:49:04.580 --> 00:49:11.100
+So remember the blown out version of the file,
+
+00:49:11.100 --> 00:49:17.580
+like this thing over here, where it was compiled down
+
+00:49:17.580 --> 00:49:19.260
+with all the macros applied?
+
+00:49:19.260 --> 00:49:20.920
+So you can actually get that in the UI.
+
+00:49:20.920 --> 00:49:24.560
+So if you go to Configuration, you can do the same thing.
+
+00:49:24.560 --> 00:49:29.580
+So our last version where this was all blown out
+
+00:49:29.580 --> 00:49:33.660
+was 72 lines of YAML.
+
+00:49:33.660 --> 00:49:34.460
+This is like 400.
+
+00:49:34.460 --> 00:49:39.000
+Because what it does is it literally inlines that orb
+
+00:49:39.000 --> 00:49:40.840
+into your test, which I'll show you in a minute.
+
+00:49:40.840 --> 00:49:44.440
+But just to see the length, 418 lines of YAML.
+
+00:49:44.440 --> 00:49:47.400
+So it's doing a lot.
+
+00:49:47.400 --> 00:49:50.560
+Did I mention version 2 is more complex than 1?
+
+00:49:50.560 --> 00:49:53.940
+Anyway, so we take a look at this.
+
+00:49:53.940 --> 00:49:57.240
+Again, we have our Ruby 2.4, Ruby 2.5, Ruby 2.6.
+
+00:49:57.240 --> 00:50:00.080
+That is repeated three times.
+
+00:50:00.080 --> 00:50:03.140
+This stuff up here is pretty much what we had.
+
+00:50:03.140 --> 00:50:04.340
+We're dealing with some caching.
+
+00:50:04.340 --> 00:50:07.360
+We have some build steps.
+
+00:50:07.360 --> 00:50:08.780
+We have our RSpec stuff.
+
+00:50:08.780 --> 00:50:10.860
+But this is the orb, right?
+
+00:50:10.860 --> 00:50:17.200
+In our config, it looked like-- check out the right version.
+
+00:50:21.100 --> 00:50:25.660
+In our config, it looked like, make the call to the orb
+
+00:50:25.660 --> 00:50:27.160
+and pass in this secret.
+
+00:50:27.160 --> 00:50:30.180
+But when it actually does all the macro resolution
+
+00:50:30.180 --> 00:50:34.220
+to actually execute it on CircleCI, it just inlines
+
+00:50:34.220 --> 00:50:35.220
+the orb, right?
+
+00:50:35.220 --> 00:50:38.440
+So this is the source code that handles sending a message
+
+00:50:38.440 --> 00:50:39.340
+to MS Teams.
+
+00:50:39.340 --> 00:50:43.780
+And it goes on for like, what, 50 lines or something?
+
+00:50:43.780 --> 00:50:52.040
+So every one of these builds is now 103 lines long-ish.
+
+00:50:52.040 --> 00:50:56.580
+So it's complicated, but I guess if we look at the source
+
+00:50:56.580 --> 00:50:56.640
+code,
+
+00:50:56.640 --> 00:51:00.040
+it's a little bit higher level, at least, right?
+
+00:51:00.040 --> 00:51:02.740
+We don't have to get down to this low level
+
+00:51:02.740 --> 00:51:04.100
+until we really want to.
+
+00:51:04.100 --> 00:51:09.500
+Yeah, so that's how the orb actually works.
+
+00:51:09.500 --> 00:51:12.860
+And thank you.
+
+00:51:10.000 --> 00:51:15.700
+Thank you, and if you live in McHenry County please take
+
+00:51:15.700 --> 00:51:16.300
+the broadband
+
+00:51:16.300 --> 00:51:23.500
+survey. That's the same thing, QR code form. So there is a
+
+00:51:23.500 --> 00:51:25.780
+non-profit that wants
+
+00:51:25.780 --> 00:51:31.090
+to bring community fiber to the county, so you can help
+
+00:51:31.090 --> 00:51:32.080
+them out by taking the
+
+00:51:32.080 --> 00:51:46.990
+survey. Any questions about CircleCI or any of that stuff?
+
+00:51:46.990 --> 00:51:49.480
+If you run local, does it use your
+
+00:51:49.480 --> 00:51:54.240
+credits? It does not use your credits if you run local.
+
+00:51:54.240 --> 00:52:01.760
+Which do you enjoy using more? I actually
+
+00:52:01.760 --> 00:52:09.870
+enjoy CircleCI more. I can customize it more. I mean over
+
+00:52:09.870 --> 00:52:10.760
+the years I've
+
+00:52:10.760 --> 00:52:15.000
+gone up the learning curve, so I've sort of taken a hit.
+
+00:52:15.000 --> 00:52:19.820
+But you know this example is a
+
+00:52:19.820 --> 00:52:23.740
+little funny because it's a simple gem. It has like three
+
+00:52:23.740 --> 00:52:26.900
+things to do. But if
+
+00:52:26.900 --> 00:52:30.650
+you're dealing with a production application, these things
+
+00:52:30.650 --> 00:52:31.440
+can be really handy.
+
+00:52:31.440 --> 00:52:36.240
+I think you know for me, if it's a production application,
+
+00:52:36.240 --> 00:52:38.520
+if I have full stack tests against it that are actually
+
+00:52:38.520 --> 00:52:39.120
+executing
+
+00:52:39.120 --> 00:52:42.120
+things in the browser, if I didn't have the ability to SSH
+
+00:52:42.120 --> 00:52:44.120
+into that, at certain
+
+00:52:44.120 --> 00:52:47.270
+times like I don't know what I'd do. Like you can with
+
+00:52:47.270 --> 00:52:48.320
+those systems like take
+
+00:52:48.320 --> 00:52:51.890
+screenshots and save off things, but there have been times
+
+00:52:51.890 --> 00:52:53.940
+where that has literally saved me a ton of time.
+
+00:52:53.940 --> 00:53:00.720
+But you know if you have a simple, if you have a few open
+
+00:53:00.720 --> 00:53:01.120
+source
+
+00:53:01.120 --> 00:53:05.170
+repos, Travis CI is really the best game for me. So in my
+
+00:53:05.170 --> 00:53:08.830
+mind like Travis CI is a lot closer to what CircleCI
+
+00:53:08.830 --> 00:53:13.520
+version 1 was.
+
+00:53:13.520 --> 00:53:18.390
+Maybe a more basic question. Do you run this manually or is
+
+00:53:18.390 --> 00:53:21.440
+it triggered to run when you commit to master?
+
+00:53:21.440 --> 00:53:26.650
+Oh yeah, these are all, generally they're configured to run
+
+00:53:26.650 --> 00:53:30.800
+every commit to every branch. But you can change that.
+
+00:53:30.800 --> 00:53:35.200
+In both systems, right? In CircleCI you create a workflow
+
+00:53:35.200 --> 00:53:37.340
+that has a branch built in.
+
+00:53:37.340 --> 00:53:42.200
+So an example of that that I use is on our production
+
+00:53:42.200 --> 00:53:44.240
+application we run all the
+
+00:53:44.240 --> 00:53:49.450
+tests on every commit, but we only package it up for
+
+00:53:49.450 --> 00:53:50.060
+deployment on
+
+00:53:50.060 --> 00:53:53.660
+certain branches. So a workflow is like, most of the time
+
+00:53:53.660 --> 00:54:00.480
+people get one job to run, but some branches get two.
+
+00:54:00.480 --> 00:54:06.420
+But Travis, they launched as a, they were like the first
+
+00:54:06.420 --> 00:54:08.980
+hosted provider that was
+
+00:54:08.980 --> 00:54:12.320
+explicitly created for open source projects. That's why you
+
+00:54:12.320 --> 00:54:15.280
+see like a matrix because it was about libraries that
+
+00:54:15.280 --> 00:54:17.720
+needed to test against multiple versions.
+
+00:54:17.720 --> 00:54:23.890
+There's no way of anything, but we did really well with the
+
+00:54:23.890 --> 00:54:25.720
+advances.
+
+00:54:25.720 --> 00:54:28.160
+They still do a good job with simple project names.
+
+00:54:28.160 --> 00:54:30.160
+Right.
+
+00:54:30.160 --> 00:54:41.350
+All right. Thank you very much. So, yeah. One of the very
+
+00:54:41.350 --> 00:54:51.280
+minimalist format. Has anybody heard of GitLab? Okay, most
+
+00:54:51.280 --> 00:54:54.080
+of you have heard of it. It's a, it's a, I shouldn't say
+
+00:54:54.080 --> 00:54:57.730
+direct competitor to GitHub, but it's a direct competitor
+
+00:54:57.730 --> 00:54:58.700
+to GitHub.
+
+00:54:58.700 --> 00:55:05.620
+But it's a full service platform. It isn't just CICD or
+
+00:55:05.620 --> 00:55:11.140
+just Git repo management, but it's also project management,
+
+00:55:11.140 --> 00:55:14.780
+scheduling, issue management, all of that. And it comes in
+
+00:55:14.780 --> 00:55:17.820
+a couple different flavors. You can have a, it has an
+
+00:55:17.820 --> 00:55:20.760
+enterprise edition version, which you can pay money and
+
+00:55:20.760 --> 00:55:23.660
+host it yourself on your own hardware. You also have a
+
+00:55:23.660 --> 00:55:26.540
+community edition. Same thing, except it's a little bit
+
+00:55:26.540 --> 00:55:28.240
+more pared down feature side.
+
+00:55:28.700 --> 00:55:33.440
+You can have a hosted solution, which also does include
+
+00:55:33.440 --> 00:55:40.650
+some CI capabilities. But mostly it's a, it's a, it's a
+
+00:55:40.650 --> 00:55:46.010
+complete solution for everything from doing the equivalent
+
+00:55:46.010 --> 00:55:51.670
+of CircleCI to managing your day-to-day project needs. But
+
+00:55:51.670 --> 00:55:56.690
+it's a lot more integrated. So there's my motorcycle signage.
+
+00:55:56.690 --> 00:55:57.320
+It's great.
+
+00:55:58.700 --> 00:56:00.900
+So they work through a couple different concepts. They have
+
+00:56:00.900 --> 00:56:04.510
+the concept of a pipeline, which is kind of like what you're
+
+00:56:04.510 --> 00:56:07.360
+seeing with the workflow in CircleCI.
+
+00:56:07.360 --> 00:56:11.260
+You're going to have a series of stops that result in an
+
+00:56:11.260 --> 00:56:17.220
+artifact being generated. Their term is pipeline, but it
+
+00:56:17.220 --> 00:56:23.500
+has a much deeper integration. You can use GitLab to just
+
+00:56:23.500 --> 00:56:26.760
+do the CI.
+
+00:56:26.760 --> 00:56:30.790
+So if you have, let's say, a GitHub repo, or you have some
+
+00:56:30.790 --> 00:56:34.470
+other internal projects, and you wanted to host your own,
+
+00:56:34.470 --> 00:56:37.210
+something like you should be able to do with Jenkins, you
+
+00:56:37.210 --> 00:56:40.950
+can do the same thing with GitLab, where it can, it can
+
+00:56:40.950 --> 00:56:45.100
+pull in and sync the projects in.
+
+00:56:45.640 --> 00:56:49.400
+So you can just do this, the CI builds.
+
+00:56:50.400 --> 00:56:54.430
+Configuration is stored in YAML. So if you looked at Travis,
+
+00:56:54.430 --> 00:56:56.520
+CircleCI, everybody does it now.
+
+00:56:56.760 --> 00:56:59.360
+You have the YAML configuration right inside of the repo.
+
+00:56:59.900 --> 00:57:05.660
+The point of that, though, is for keeping the build scripts
+
+00:57:05.660 --> 00:57:09.260
+in sync with your code.
+
+00:57:10.080 --> 00:57:12.210
+Back in the old days of Jenkins and things like that, you
+
+00:57:12.210 --> 00:57:15.520
+had to have all your configuration in some UI, or TeamRunner,
+
+00:57:15.520 --> 00:57:17.400
+or Cruise, Cruise Control.
+
+00:57:17.800 --> 00:57:20.980
+That would be an external configuration outside of the repo.
+
+00:57:20.980 --> 00:57:24.140
+So if your project changes significantly, well, now you've
+
+00:57:24.140 --> 00:57:25.980
+got to go over here and...
+
+00:57:26.760 --> 00:57:30.320
+Mess around with this script, but you want to keep, let's
+
+00:57:30.320 --> 00:57:32.680
+say, two versions of your project code.
+
+00:57:32.680 --> 00:57:35.560
+So now you have to have two versions of the script that you're
+
+00:57:35.560 --> 00:57:39.400
+maintaining over here, in two versions of the repo.
+
+00:57:40.140 --> 00:57:43.940
+By putting the YAML files inside of the projects, you can
+
+00:57:43.940 --> 00:57:46.820
+build off of different branches, or tags, or whatever,
+
+00:57:47.740 --> 00:57:49.740
+without having that...
+
+00:57:50.040 --> 00:57:54.680
+Actually, or having it juggling your projects.
+
+00:57:54.680 --> 00:57:56.520
+So, you described these...
+
+00:57:56.760 --> 00:57:59.340
+Pipelines with these YAML files, much like what you saw
+
+00:57:59.340 --> 00:58:03.760
+with Travis and CircleCI.
+
+00:58:06.260 --> 00:58:08.620
+Their term is "jobs."
+
+00:58:08.620 --> 00:58:10.620
+"Jobs" use a "runner."
+
+00:58:10.620 --> 00:58:12.620
+Runners are...
+
+00:58:14.780 --> 00:58:17.180
+You can think of them like docker images. They do have some
+
+00:58:17.180 --> 00:58:21.140
+docker image you can spin up, just like with CircleCI.
+
+00:58:21.140 --> 00:58:24.140
+While it's a runner, it's just basically an environment.
+
+00:58:24.140 --> 00:58:26.140
+It could be a macOS environment. It could be a Windows
+
+00:58:26.140 --> 00:58:26.140
+environment.
+
+00:58:26.760 --> 00:58:32.760
+It could be a Linux environment.
+
+00:58:32.760 --> 00:58:35.760
+I bet they have others for ARM and stuff like that.
+
+00:58:35.760 --> 00:58:37.760
+Because it is an open source...
+
+00:58:37.760 --> 00:58:39.760
+One thing is GitLab is open source.
+
+00:58:39.760 --> 00:58:42.880
+So, if there's a need for it out there, then probably
+
+00:58:42.880 --> 00:58:44.760
+somebody is up for it.
+
+00:58:44.760 --> 00:58:48.760
+Here's an example of the UI.
+
+00:58:48.760 --> 00:58:53.160
+I kind of regret that I took screenshots from our real
+
+00:58:53.160 --> 00:58:54.760
+project, because I had to, kind of, at the last minute,
+
+00:58:54.760 --> 00:58:54.760
+realize,
+
+00:58:54.760 --> 00:58:57.830
+"You know, I got a lot of SHAs and things like that. I
+
+00:58:57.830 --> 00:59:00.760
+probably shouldn't leave those in there."
+
+00:59:00.760 --> 00:59:03.760
+This is an example of one of our projects, though.
+
+00:59:03.760 --> 00:59:08.300
+This is representing our main flagship product from the
+
+00:59:08.300 --> 00:59:09.760
+company I work for.
+
+00:59:09.760 --> 00:59:11.760
+And here, I'm looking at our pipelines for you.
+
+00:59:11.760 --> 00:59:15.760
+So, I'm inside of a project, looking at the pipelines.
+
+00:59:15.760 --> 00:59:19.100
+And we've had several jobs that were kicked off for one
+
+00:59:19.100 --> 00:59:19.760
+pipeline.
+
+00:59:19.760 --> 00:59:22.760
+You can see this one job has still got some...
+
+00:59:22.760 --> 00:59:24.760
+I mean, excuse me.
+
+00:59:24.760 --> 00:59:28.760
+This pipeline has got a few jobs still running.
+
+00:59:28.760 --> 00:59:32.760
+And each one of those jobs is defined in the list out there.
+
+00:59:32.760 --> 00:59:36.550
+You can actually just look and see the process on the state
+
+00:59:36.550 --> 00:59:39.760
+of each one of our jobs as they're running.
+
+00:59:39.760 --> 00:59:43.760
+Which I'll show this in real time in a few moments.
+
+00:59:43.760 --> 00:59:48.760
+Very similar output to what you see inside of Travis.
+
+00:59:48.760 --> 00:59:50.760
+I like CircleCI's breakdown.
+
+00:59:50.760 --> 00:59:55.060
+But this is more like Travis, where you're just going to
+
+00:59:55.060 --> 00:59:59.060
+see a full dump, just as if you ran the script locally from
+
+00:59:59.060 --> 01:00:00.760
+your machine.
+
+01:00:00.760 --> 01:00:05.770
+Here, you can see it's running with GitLab multi-runner,
+
+01:00:05.770 --> 01:00:08.760
+which is kind of a generic runner interface.
+
+01:00:08.760 --> 01:00:12.760
+And it's running our steps, calling in the repository,
+
+01:00:12.760 --> 01:00:16.760
+checking out the shop or the branch that we're working on.
+
+01:00:16.760 --> 01:00:18.760
+We don't need our sub-modules.
+
+01:00:18.760 --> 01:00:21.760
+So it's just going through the usual recipe of steps.
+
+01:00:21.760 --> 01:00:26.300
+Again, a lot of these CI tools use the same metaphors for
+
+01:00:26.300 --> 01:00:28.760
+dealing with everything.
+
+01:00:28.760 --> 01:00:32.380
+So if you've worked with Travis, the configuration might be
+
+01:00:32.380 --> 01:00:33.760
+a little bit different.
+
+01:00:33.760 --> 01:00:37.510
+But it's going to be the same basic end result, same thing
+
+01:00:37.510 --> 01:00:38.760
+with CircleCI.
+
+01:00:38.760 --> 01:00:41.760
+They ultimately do the same basic job.
+
+01:00:41.760 --> 01:00:44.760
+Just different UIs for managing that.
+
+01:00:44.760 --> 01:00:46.760
+Schedules.
+
+01:00:46.760 --> 01:00:50.330
+I didn't know CircleCI had that schedule process, so I was
+
+01:00:50.330 --> 01:00:51.760
+all excited about it.
+
+01:00:51.760 --> 01:00:54.760
+I even gave it its own slide, because I love it.
+
+01:00:54.760 --> 01:01:00.990
+Being able to generate things like your weekly snapshot for
+
+01:01:00.990 --> 01:01:02.760
+odds of a jar that you're sharing.
+
+01:01:02.760 --> 01:01:06.390
+You need to do some integration testing with an external
+
+01:01:06.390 --> 01:01:06.760
+team.
+
+01:01:06.760 --> 01:01:12.760
+You can have your latest artifacts generated from that.
+
+01:01:12.760 --> 01:01:14.760
+So this is really handy for not just being --
+
+01:01:14.760 --> 01:01:18.760
+reactive to changes in your environment.
+
+01:01:18.760 --> 01:01:21.010
+Not just being reactive to somebody did a commit or
+
+01:01:21.010 --> 01:01:24.760
+somebody pushed some changes or manually kicked off.
+
+01:01:24.760 --> 01:01:30.760
+But letting some of your automation happen via the CI tools.
+
+01:01:30.760 --> 01:01:32.760
+Charts.
+
+01:01:32.760 --> 01:01:35.760
+Who doesn't love charts with lines and numbers and stuff?
+
+01:01:35.760 --> 01:01:38.760
+I just thought that was fun.
+
+01:01:38.760 --> 01:01:42.760
+This, though, what I want to point out is this was actually
+
+01:01:42.760 --> 01:01:42.760
+--
+
+01:01:42.760 --> 01:01:45.760
+these charts actually are useful.
+
+01:01:45.760 --> 01:01:49.890
+We had a problem with our builds where they were taking an
+
+01:01:49.890 --> 01:01:51.760
+exceptionally long time to run.
+
+01:01:51.760 --> 01:01:53.760
+And it was getting --
+
+01:01:53.760 --> 01:01:57.760
+we had done an upgrade on MySQL.
+
+01:01:57.760 --> 01:01:59.760
+And we had broken --
+
+01:01:59.760 --> 01:02:03.760
+basically, it turned out there was a configuration change
+
+01:02:03.760 --> 01:02:08.760
+in MySQL that was causing our builds to go very slow.
+
+01:02:08.760 --> 01:02:10.760
+And we couldn't figure out what it was.
+
+01:02:10.760 --> 01:02:15.900
+We figured out and had our ops team do the optimization and
+
+01:02:15.900 --> 01:02:16.760
+fix the configuration.
+
+01:02:16.760 --> 01:02:22.070
+And you can see, for the same code, the build times go down
+
+01:02:22.070 --> 01:02:23.760
+dramatically.
+
+01:02:23.760 --> 01:02:29.440
+But that was very useful for us to be able to just get an
+
+01:02:29.440 --> 01:02:33.770
+idea of the health of the builds that we were doing for our
+
+01:02:33.770 --> 01:02:34.760
+project.
+
+01:02:34.760 --> 01:02:36.760
+And that's it for slides.
+
+01:02:36.760 --> 01:02:38.760
+I'm not going to spend too much time there.
+
+01:02:38.760 --> 01:02:41.760
+I'm going to pop over to some source code.
+
+01:02:41.760 --> 01:02:47.500
+And this I'm going to stop recording because I'm actually
+
+01:02:47.500 --> 01:02:50.760
+showing the source code for our work.
+
+01:02:50.760 --> 01:02:53.760
+This one's pretty simple, as you can see.
+
+01:02:53.760 --> 01:02:58.760
+I have a gitlab-ci.yml file.
+
+01:02:58.760 --> 01:03:06.040
+And it is basically the same thing you've seen with Travis
+
+01:03:06.040 --> 01:03:07.760
+in Circle.
+
+01:03:07.760 --> 01:03:10.640
+We have some before steps that we do to stop our
+
+01:03:10.640 --> 01:03:11.760
+environments.
+
+01:03:11.760 --> 01:03:19.760
+We have some specs that we run.
+
+01:03:19.760 --> 01:03:21.760
+But basically, the same thing.
+
+01:03:21.760 --> 01:03:25.760
+We're going to have a set of jobs that are going to be run
+
+01:03:25.760 --> 01:03:36.760
+and define our build output.
+
+01:03:36.760 --> 01:03:37.300
+And we're going to have a set of jobs that are going to be
+
+01:03:37.300 --> 01:03:37.760
+run and define our build output.
+
+01:03:37.760 --> 01:03:38.300
+And we're going to have a set of jobs that are going to be
+
+01:03:38.300 --> 01:03:38.760
+run and define our build output.
+
+01:03:38.760 --> 01:03:39.300
+And we're going to have a set of jobs that are going to be
+
+01:03:39.300 --> 01:03:39.760
+run and define our build output.
+
+01:03:39.760 --> 01:03:43.070
+So, one nice thing that I like about gitlab versus working
+
+01:03:43.070 --> 01:03:46.300
+with just CI and tools like CircleCI and Travis is that you
+
+01:03:46.300 --> 01:03:48.760
+have so many different places to go.
+
+01:03:48.760 --> 01:03:53.850
+One nice thing that I like about gitlab versus working with
+
+01:03:53.850 --> 01:03:58.710
+just CI and tools like CircleCI and Travis is that you have
+
+01:03:58.710 --> 01:04:01.760
+so many different places to go.
+
+01:04:01.760 --> 01:04:02.350
+If you want to see the state of my latest merge request,
+
+01:04:02.350 --> 01:04:02.760
+you can go to my website.
+
+01:04:02.760 --> 01:04:03.350
+If you want to see the state of my latest merge request,
+
+01:04:03.350 --> 01:04:03.760
+you can go to my website.
+
+01:04:03.760 --> 01:04:04.350
+If you want to see the state of my latest merge request,
+
+01:04:04.350 --> 01:04:04.760
+you can go to my website.
+
+01:04:04.760 --> 01:04:08.680
+latest merge request, they like to use merge requests, it's
+
+01:04:08.680 --> 01:04:11.440
+called pull request in GitHub. If I want to see, you know,
+
+01:04:11.440 --> 01:04:13.660
+how my build is going for
+
+01:04:16.100 --> 01:04:17.720
+my
+
+01:04:17.720 --> 01:04:21.290
+merge request, I don't have to go to another tool and
+
+01:04:21.290 --> 01:04:21.880
+another site.
+
+01:04:21.880 --> 01:04:25.000
+I hope that this provider has some kind of integration to
+
+01:04:25.000 --> 01:04:26.100
+show me some status.
+
+01:04:26.780 --> 01:04:30.170
+Because this is a kind of a one-stop-shop solution, I can
+
+01:04:30.170 --> 01:04:30.520
+see
+
+01:04:31.300 --> 01:04:34.680
+everything about the state of my project just by navigating
+
+01:04:34.680 --> 01:04:35.100
+into it.
+
+01:04:35.580 --> 01:04:40.500
+I can go into my repo. I can see some work that's been done.
+
+01:04:41.380 --> 01:04:44.060
+I can come down into my CI/CD build.
+
+01:04:44.800 --> 01:04:49.650
+I can go into a merge request. I can look at, let's see,
+
+01:04:49.650 --> 01:04:51.560
+some special logforces are coming up.
+
+01:04:51.980 --> 01:04:54.320
+There's nothing going to be in here that's going to be
+
+01:04:55.540 --> 01:04:59.720
+inappropriate to see. But I can see I have a merge request
+
+01:04:59.720 --> 01:05:00.540
+here.
+
+01:05:01.040 --> 01:05:03.880
+I have some checklists just like you would on GitHub.
+
+01:05:04.880 --> 01:05:08.370
+But down here is where it gets interesting, is I can start
+
+01:05:08.370 --> 01:05:12.220
+to see a request to merge.
+
+01:05:12.740 --> 01:05:15.420
+I can see the pipeline is passed with warnings.
+
+01:05:16.280 --> 01:05:18.280
+Come over here, I can click on
+
+01:05:19.100 --> 01:05:21.480
+this icon to see which
+
+01:05:22.520 --> 01:05:26.620
+of the jobs for the pipeline that's being executed for this
+
+01:05:27.780 --> 01:05:30.300
+merge request. I can drill into that.
+
+01:05:30.780 --> 01:05:34.350
+I can jump down. I can see, okay, this one failed with exit
+
+01:05:34.350 --> 01:05:37.100
+status one. We've been having some product problems with
+
+01:05:37.100 --> 01:05:37.240
+our
+
+01:05:38.400 --> 01:05:42.880
+Webpack configuration, but it's not a deal-breaker for this
+
+01:05:43.920 --> 01:05:47.880
+particular merge. So that way it was just marked as being
+
+01:05:47.880 --> 01:05:51.660
+passed with warnings. We're not going to stop this specific
+
+01:05:51.660 --> 01:05:52.520
+job.
+
+01:05:53.440 --> 01:05:56.830
+I can kick off, I'm not going to do it right now, but I can
+
+01:05:56.830 --> 01:05:57.320
+kick off
+
+01:05:58.200 --> 01:06:00.760
+other manual steps where if you wanted to
+
+01:06:00.760 --> 01:06:04.060
+push the development or staging, you can kick those off
+
+01:06:04.060 --> 01:06:07.820
+right from here and watch those as they process.
+
+01:06:10.000 --> 01:06:13.500
+Come over, and I can see also all my history of
+
+01:06:13.960 --> 01:06:17.090
+the different jobs that have run for this project. I can
+
+01:06:17.090 --> 01:06:20.940
+see what's running right now. I can see
+
+01:06:21.280 --> 01:06:23.280
+what's passed, what's failed.
+
+01:06:23.460 --> 01:06:25.460
+They do have the ability to,
+
+01:06:25.720 --> 01:06:30.500
+if I have a running job that's failed, I can SSH it.
+
+01:06:30.500 --> 01:06:32.500
+I can SSH into that job,
+
+01:06:32.840 --> 01:06:34.440
+which is very handy.
+
+01:06:34.440 --> 01:06:37.810
+They have the same basic features of being able to cache
+
+01:06:37.810 --> 01:06:39.220
+artifacts, bundler,
+
+01:06:39.820 --> 01:06:45.500
+node, NPM cache, all that stuff. One thing that I've not
+
+01:06:45.500 --> 01:06:46.860
+dug into at all though,
+
+01:06:47.420 --> 01:06:50.640
+but we're hoping to do, we have our own cloud
+
+01:06:51.320 --> 01:06:55.480
+host that is provided, that we lease,
+
+01:06:56.000 --> 01:06:59.820
+that's called Mojo Host. They have OpenShift, and that's
+
+01:06:59.820 --> 01:07:00.340
+what we use
+
+01:07:00.340 --> 01:07:02.660
+to deploy and build out our VMs.
+
+01:07:03.000 --> 01:07:08.000
+But the one catch, so each runner has its own VM that we
+
+01:07:08.000 --> 01:07:09.220
+just basically true.
+
+01:07:09.220 --> 01:07:13.960
+So we have a pool of VMs that when a job kicks off,
+
+01:07:14.900 --> 01:07:19.180
+we just say, okay, what's the next free VM? Use that one.
+
+01:07:19.580 --> 01:07:23.180
+But in future versions of OpenShift, they're going to be
+
+01:07:23.180 --> 01:07:24.700
+able to support auto scaling.
+
+01:07:24.780 --> 01:07:28.160
+So one of the nice things is you can do kind of like with
+
+01:07:28.160 --> 01:07:30.160
+CircleCI where you can define
+
+01:07:30.180 --> 01:07:34.180
+the amount of parallelism. You can say, I have this
+
+01:07:34.180 --> 01:07:35.780
+Kubernetes cluster.
+
+01:07:36.180 --> 01:07:42.620
+Here's the image to clone, spin up a new Docker container
+
+01:07:42.620 --> 01:07:45.740
+for me and run my tests inside of that.
+
+01:07:46.380 --> 01:07:48.610
+But we're not able to leverage that, so I really can't
+
+01:07:48.610 --> 01:07:50.220
+speak much about it yet.
+
+01:07:50.700 --> 01:07:53.860
+But it's one of the big selling points.
+
+01:07:55.860 --> 01:07:59.450
+Coming down here, I also want to actually take a step and
+
+01:07:59.450 --> 01:08:00.020
+go back
+
+01:08:00.020 --> 01:08:05.580
+and show, inside of the merge request, one of the things
+
+01:08:05.580 --> 01:08:08.900
+that I do like the most is being able to see.
+
+01:08:12.900 --> 01:08:15.780
+So it doesn't have many things in the pipeline to show, but
+
+01:08:15.780 --> 01:08:22.420
+there, oops, okay, nothing in there.
+
+01:08:23.380 --> 01:08:27.500
+It's a much richer experience for dealing with diffs.
+
+01:08:27.540 --> 01:08:29.020
+I can see them side by side.
+
+01:08:29.860 --> 01:08:39.850
+So they have a very much more developer-friendly, I feel,
+
+01:08:39.850 --> 01:08:46.460
+close-knit integration between what I'm doing in automation
+
+01:08:46.500 --> 01:08:52.160
+of my code and being able to see the changes as I'm working
+
+01:08:52.160 --> 01:08:57.980
+with it, so there, that's all I really have to say.
+
+01:08:58.820 --> 01:08:59.700
+Any questions?
+
+01:08:59.700 --> 01:09:04.800
+That morning thing is kind of nice because it's not just
+
+01:09:04.800 --> 01:09:05.300
+binary.
+
+01:09:05.340 --> 01:09:07.300
+Like, how do you define something as a warning?
+
+01:09:08.660 --> 01:09:15.660
+Let's go over to that is the webpack, a lot of failure.
+
+01:09:15.700 --> 01:09:17.140
+It's basically just a lot of failure.
+
+01:09:18.540 --> 01:09:19.380
+Oh, okay.
+
+01:09:19.460 --> 01:09:19.940
+Yeah.
+
+01:09:20.460 --> 01:09:26.300
+And you can define the pipeline to go, you know, much like
+
+01:09:26.300 --> 01:09:28.540
+a makefile, I can have next independence.
+
+01:09:29.540 --> 01:09:33.700
+You can type, or if you ever dealt with rake, or you can
+
+01:09:33.700 --> 01:09:38.180
+define that this rake task depends on another rake task
+
+01:09:38.220 --> 01:09:41.390
+we completed before in our makefile, or you can have that
+
+01:09:41.390 --> 01:09:42.700
+dependency graph.
+
+01:09:42.740 --> 01:09:44.020
+You can do the same thing.
+
+01:09:44.060 --> 01:09:46.860
+We don't really leverage that too much.
+
+01:09:46.900 --> 01:09:53.480
+Our builds are pretty shallow, but we do have some here in,
+
+01:09:53.480 --> 01:09:58.340
+say, build except on master.
+
+01:09:58.380 --> 01:09:59.380
+We're not going to.
+
+01:09:59.380 --> 01:10:02.260
+We're not going to run this when there's somebody pushing
+
+01:10:02.260 --> 01:10:03.500
+something up to master.
+
+01:10:06.980 --> 01:10:09.900
+Yeah, so that's, that's, that's that.
+
+01:10:12.980 --> 01:10:14.620
+You said this is open source?
+
+01:10:14.660 --> 01:10:16.860
+Oh, yeah, yeah, this is.
+
+01:10:16.900 --> 01:10:19.900
+So what are you running, what are you running this on?
+
+01:10:19.940 --> 01:10:23.740
+Well, we have a enterprise edition, so that's like the
+
+01:10:23.740 --> 01:10:29.180
+premium support, all that extra stuff, but we run daemons
+
+01:10:29.220 --> 01:10:31.220
+on our own hardware.
+
+01:10:31.260 --> 01:10:36.470
+They do have, you know, like a direct competitor to GitHub
+
+01:10:36.470 --> 01:10:37.260
+online.
+
+01:10:37.300 --> 01:10:40.100
+As a matter of fact, when GitHub got acquired by Microsoft,
+
+01:10:40.100 --> 01:10:42.820
+it was a massive migration.
+
+01:10:42.860 --> 01:10:48.070
+Yeah, and I did, this was a few months ago, but I set up a
+
+01:10:48.070 --> 01:10:51.220
+GitLab instance.
+
+01:10:51.260 --> 01:10:55.220
+It was a little bit pricey to do it manually in DigitalOcean
+
+01:10:55.220 --> 01:10:58.820
+because I had to have two servers, but what they want you
+
+01:10:58.820 --> 01:10:59.020
+to do is they say,
+
+01:10:59.060 --> 01:11:02.660
+if you're going to run your own GitLab, the bare minimum
+
+01:11:02.660 --> 01:11:08.540
+for the community edition is 8 megabytes, 8 gigabytes.
+
+01:11:08.580 --> 01:11:18.350
+It's 8 gigabytes with at least, I think it was four CPU
+
+01:11:18.350 --> 01:11:19.140
+units.
+
+01:11:19.180 --> 01:11:24.490
+I had that and then a, so that's for the GitLab repo itself,
+
+01:11:24.490 --> 01:11:28.860
+for the, you know, the primary interface, you know,
+
+01:11:28.900 --> 01:11:34.620
+you're on GitLab getting all of this.
+
+01:11:34.660 --> 01:11:39.350
+To do the runners, though, they suggested at least having
+
+01:11:39.350 --> 01:11:42.740
+one separate runner, which could be whatever you need for
+
+01:11:42.740 --> 01:11:44.020
+your specific project,
+
+01:11:44.060 --> 01:11:49.870
+but it got to be a little bit pricey to run that on hosted
+
+01:11:49.870 --> 01:11:51.380
+hardware.
+
+01:11:51.420 --> 01:11:54.180
+But if I was just running it in my own house, it's, well,
+
+01:11:54.180 --> 01:11:56.180
+it's free, and it was not hard to set up.
+
+01:11:56.220 --> 01:11:58.700
+It took me about a day to go through their configuration.
+
+01:11:58.740 --> 01:12:03.020
+That's one thing that I really like about GitLab, is they
+
+01:12:03.020 --> 01:12:10.690
+have fantastic documentation on how to set up, how the
+
+01:12:10.690 --> 01:12:12.460
+runners work.
+
+01:12:12.500 --> 01:12:17.190
+Let's see, just go into this CI reference, you can see that
+
+01:12:17.190 --> 01:12:20.460
+it's very well documented.
+
+01:12:20.500 --> 01:12:25.870
+It's a little intimidating, but there are some more
+
+01:12:25.870 --> 01:12:28.540
+friendly startup guides.
+
+01:12:28.580 --> 01:12:34.200
+Before you dig into the bottles of configuration, but it's
+
+01:12:34.200 --> 01:12:40.500
+like the Emacs of online code management.
+
+01:12:40.540 --> 01:12:43.240
+It does everything, and that's one of their big goals, is
+
+01:12:43.240 --> 01:12:50.420
+to be a complete, full-stop, developer-oriented interface.
+
+01:12:50.460 --> 01:12:56.440
+I've been pretty happy, I mean, this, working at SK has
+
+01:12:56.440 --> 01:12:58.420
+been my first time
+
+01:12:58.420 --> 01:13:03.380
+using GitLab aside from my own personal experimentation.
+
+01:13:03.420 --> 01:13:06.600
+And it's just continually been impressive, and they're
+
+01:13:06.600 --> 01:13:08.260
+always pushing out patches.
+
+01:13:08.300 --> 01:13:12.870
+We actually have to kind of gateway our upgrades, because
+
+01:13:12.870 --> 01:13:14.900
+we were pushing too far too fast,
+
+01:13:14.940 --> 01:13:17.940
+and it was like every other day we were doing an update.
+
+01:13:17.980 --> 01:13:21.950
+So I don't know what version we're on right now, but we're
+
+01:13:21.950 --> 01:13:23.660
+just a few behind.
+
+01:13:23.700 --> 01:13:28.220
+It's, they also have a pretty interesting community.
+
+01:13:28.260 --> 01:13:34.030
+That you can complain to, and you can make, not just
+
+01:13:34.030 --> 01:13:36.700
+complaints, but you can contribute to.
+
+01:13:36.740 --> 01:13:44.330
+GitLab repo, I've gone in, like for one thing that I haven't,
+
+01:13:44.330 --> 01:13:46.740
+right, they have snippets.
+
+01:13:46.780 --> 01:13:49.850
+And snippets are great, I mean, we all use gists, right, gists
+
+01:13:49.850 --> 01:13:50.900
+are fantastic.
+
+01:13:50.940 --> 01:13:52.950
+But the thing about gists is you can have more than one
+
+01:13:52.950 --> 01:13:53.340
+file.
+
+01:13:53.380 --> 01:13:57.420
+So if I'm saying, oh, here's an example of something I'm
+
+01:13:57.420 --> 01:13:58.060
+doing, and it's got a SQL file,
+
+01:13:58.100 --> 01:14:05.840
+and a bash file, I might have that instead of one gist, but
+
+01:14:05.840 --> 01:14:06.940
+there's two files.
+
+01:14:06.980 --> 01:14:13.600
+Unfortunately with GitLab, they only support one file at a
+
+01:14:13.600 --> 01:14:14.620
+time.
+
+01:14:14.660 --> 01:14:17.830
+But after much nagging and pleading and complaining on
+
+01:14:17.830 --> 01:14:19.580
+their issue board,
+
+01:14:19.620 --> 01:14:25.400
+they finally agreed to make, to add multi-file gists to
+
+01:14:25.400 --> 01:14:27.900
+their, or multi-file snippets
+
+01:14:27.940 --> 01:14:33.660
+to their, to their, to their primary offering.
+
+01:14:33.700 --> 01:14:40.580
+So, yeah, it's, it's been a pretty easy, especially if you're
+
+01:14:40.580 --> 01:14:41.500
+used to GitHub,
+
+01:14:41.540 --> 01:14:46.460
+to transition over to GitLab.
+
+01:14:46.500 --> 01:14:53.180
+So the for money services are for GitLab.com?
+
+01:14:53.220 --> 01:14:56.650
+Well, you can pay for the Enterprise Edition, but like what
+
+01:14:56.650 --> 01:14:57.740
+we're looking at here is
+
+01:14:57.780 --> 01:15:03.320
+they're hosted, this is their managed, self-managed, this
+
+01:15:03.320 --> 01:15:04.380
+is what we use.
+
+01:15:04.420 --> 01:15:07.190
+So we have the premium, I think it is, so that you can see
+
+01:15:07.190 --> 01:15:10.860
+it's just $19.99, $19 per month.
+
+01:15:10.900 --> 01:15:16.220
+But where we make our savings is by running our own CI
+
+01:15:16.220 --> 01:15:17.540
+servers.
+
+01:15:17.580 --> 01:15:20.550
+We already have our own infrastructure, so we just run our
+
+01:15:20.550 --> 01:15:21.820
+own CI servers.
+
+01:15:21.860 --> 01:15:27.580
+We're not bound to how many instances, we already have more,
+
+01:15:27.620 --> 01:15:34.010
+capacity than we were using, so for us it was just much
+
+01:15:34.010 --> 01:15:35.460
+cheaper to go this way.
+
+01:15:35.500 --> 01:15:39.880
+But even if you do start off with their free edition, they
+
+01:15:39.880 --> 01:15:43.220
+do offer 2,000 pipeline minutes per month.
+
+01:15:43.260 --> 01:15:46.420
+So if you just wanted to get started, I don't think it
+
+01:15:46.420 --> 01:15:49.460
+matters if it's public or private at that point either.
+
+01:15:49.500 --> 01:15:54.730
+So, so the GitLab source code that's open source to get
+
+01:15:54.730 --> 01:15:57.420
+down on that, is that modular?
+
+01:15:57.460 --> 01:16:04.010
+Or do you just want to start with a repo and not have all
+
+01:16:04.010 --> 01:16:16.580
+the added features of a CI or CD?
+
+01:16:16.620 --> 01:16:27.300
+Like for me, all I did was I set up their instance, let's
+
+01:16:27.300 --> 01:16:27.300
+see, I think all I had to do was install
+
+01:16:27.300 --> 01:16:34.300
+Yeah, I ran this, this basically this script that bootstraps
+
+01:16:34.300 --> 01:16:36.340
+the environment for you.
+
+01:16:36.380 --> 01:16:42.580
+Let's see where that takes us.
+
+01:16:42.620 --> 01:16:45.940
+Let's see where the repo is.
+
+01:16:45.980 --> 01:16:51.660
+They probably have an installer that is in there somewhere.
+
+01:16:51.700 --> 01:16:56.160
+Yeah, they actually have it, it's bundled off through the
+
+01:16:56.160 --> 01:16:57.100
+app package.
+
+01:16:57.140 --> 01:17:10.320
+But, I'm sure their source code is somewhere out there,
+
+01:17:10.320 --> 01:17:12.220
+right?
+
+01:17:12.260 --> 01:17:15.900
+Yeah, here's their, it's a read-only mirror of GitLab with
+
+01:17:15.900 --> 01:17:17.780
+all the proprietary code.
+
+01:17:17.820 --> 01:17:22.020
+I'm not sure what's removed from the proprietary stuff.
+
+01:17:22.060 --> 01:17:25.940
+But this is our, this used to be out there, community
+
+01:17:25.940 --> 01:17:26.940
+edition.
+
+01:17:26.980 --> 01:17:31.340
+Our development has moved to here.
+
+01:17:31.380 --> 01:17:36.850
+Okay, yeah, so if you go to GitLab dashboard, GitLab, you
+
+01:17:36.850 --> 01:17:43.140
+can get to the lots and lots of source code.
+
+01:17:43.180 --> 01:17:48.140
+So, any other questions?
+
+01:17:48.180 --> 01:17:52.640
+Do you know, so a long time ago, back in 2009, I used an
+
+01:17:52.640 --> 01:17:56.780
+open source product, GitLab HQ, is that the same thing?
+
+01:17:56.820 --> 01:17:58.980
+I don't know.
+
+01:17:59.020 --> 01:18:00.860
+Okay.
+
+01:18:00.900 --> 01:18:07.700
+Probably, it's probably something that suits somebody.
+
+01:18:07.740 --> 01:18:10.820
+Yeah, it looks like it.
+
+01:18:10.860 --> 01:18:13.300
+Looks like the mirror now.
+
+01:18:13.340 --> 01:18:16.220
+Yeah, it's community edition.
+
+01:18:16.260 --> 01:18:23.240
+Yeah, it's the same, they probably just rebranded it at
+
+01:18:23.240 --> 01:18:25.420
+some point, that's all.
+
+01:18:25.460 --> 01:18:26.620
+Yeah, it's...
+
+01:18:26.660 --> 01:18:29.390
+It's super easy to get started, but a little bit pricey, if
+
+01:18:29.390 --> 01:18:35.020
+you want to self-host, playing around with it in the free
+
+01:18:35.020 --> 01:18:37.860
+version is worth checking out.
+
+01:18:37.900 --> 01:18:40.590
+And they do have a migration, some might, I don't think I
+
+01:18:40.590 --> 01:18:44.420
+heard it, but they do have migration guides for if you want
+
+01:18:44.420 --> 01:18:52.090
+to get off of Microsoft GitHub and move to Freedom, or
+
+01:18:52.090 --> 01:18:56.460
+whatever fancy, fun, trendy thing
+
+01:18:56.500 --> 01:18:59.580
+and call it the States, I don't know.
+
+01:18:59.620 --> 01:19:00.740
+Thank you.

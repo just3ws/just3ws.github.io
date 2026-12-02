@@ -1,0 +1,349 @@
+---
+speaker_map:
+  M1:
+    name: Unattributed voices
+    role: UGtastic archive transcript with speaker attribution pending
+turns:
+- speaker: M1
+  text: |-
+    Hi, it's Mike with UQtastic. I'm here at GoToConf 2014 and
+    I'm standing here with Leslie and Alberto who gave a talk
+    on building distributed systems and sharing some of the
+    lessons they learned building their platform for Amplify. It's an education platform that they're promoting and
+    sharing here at GoToConf. Thank you very much for taking the time to speak with me.
+- speaker: M1
+  text: |-
+    Leslie, can you tell us a little bit about where this talk
+    came from and how? Sure. Well, I think right now we're a young company. We
+    started in May of 2012, so we've only been around for two
+    years and we really want to help people understand what Amplify
+    is all about, not as a product, but as a technology company.
+- speaker: M1
+  text: |-
+    I think that, and GoToCon specifically has some great
+    developers here and engineers looking at new technologies
+    and here to learn about things and so we wanted to share
+    our experiences because I think that the platform that we've
+    built is very unique. The challenges that we've, the challenges we've faced are
+    unique but also can be extended to a lot of others, um, um,
+    situations, right? And so by sharing those experiences, people learn about
+    what we're doing and hopefully are interested in what we're
+    doing because we think it's really exciting. We're building, we're, you know, we're building a mobile
+    platform for education.
+- speaker: M1
+  text: |-
+    We're trying to change education. We're trying to make it better. Um, we're trying to help
+    introduce technology in the classroom, help teachers, help
+    students, engage students and things like that. And then at the same time, help engineers learn from what
+    we've done in terms of taking it up a level to say, not
+    just, not just specifically what we've done, but how do you
+    take that up a level and apply it to just any distributed
+    systems that you're creating or any mobile systems.
+- speaker: M1
+  text: |-
+    And so that's sort of how we got there. And I think that,
+    um, you know, we've had the opportunity to, to learn a lot
+    along the way and just want to share that sharing
+    experience is certainly, uh, was one of our goals and, uh,
+    especially because what we are doing at amplify in terms of
+    technology, uh, it, it's just not easy. We are trying to do, uh, things that, uh, no one actually
+    ever did before. Introducing like tablets, uh, and, uh, in
+    a way that we are introducing, uh, it's, it's very unique
+    and we have like a distributed system with individual
+    machines that needs to be working in a reliable way, fast
+    way.
+- speaker: M1
+  text: |-
+    So that's, that's really exciting. And that's what we
+    are doing. So let's just take a step back and say, what was the title
+    of the talk? Because one thing at this conference, there
+    are really long titles.
+- speaker: M1
+  text: |-
+    Right. So the title of the talk is creating just, um,
+    collaborative distributed systems for education. Okay. I think, I think that's it.
+- speaker: M1
+  text: |-
+    We had, we had a hard
+    time remembering. Yeah. And the, the, the, the system you're describing
+    though, that was, uh, a bunch of tablets that are
+    connecting to a central server and, uh, the tablets are,
+    kids have the tablets at the right at their classroom and
+    the teacher has kind of a central master tablet and admin
+    tablet. Sure.
+- speaker: M1
+  text: |-
+    So can I, can I describe it a little bit? So, um, we
+    consider, consider it to be a platform. So we support one-to-one initiatives in, in schools. So one-to-one
+    initiative is where a school or district purchases tablets
+    for all of the students and all the teachers in the
+    district.
+- speaker: M1
+  text: |-
+    And then they can use it throughout all of their classes. So when kids come into, when, when kids turn on the tablet,
+    we know who they are, we know which classes they're in. We sort of customize the tablet for them. And then when
+    they go into class, the teacher, the teacher knows that
+    they're in the class, their teachers tablet.
+- speaker: M1
+  text: |-
+    And so they can start the class. And once the teacher
+    starts the class, sort of creates a connection between them
+    so that they can share out activities and do lessons and,
+    and sort of be more collaborative in the class. But also, um, it's also a platform, right? So we can, it's
+    an Android device that people can load different
+    educational apps onto and use through, use, um, games and
+    different things throughout their school day, um, in class,
+    out of class.
+- speaker: M1
+  text: |-
+    Um, they can use it for email and all sorts
+    of things. Yeah. In addition to that, I think what, uh, makes, uh, the
+    amplify tablet, uh, different from other technologies in
+    the classroom, uh, in the past, we used to have like
+    computers in the classroom or even like other, uh, device
+    types in, in, in the classroom, but kids get distracted
+    very easily. And, and, and part of what, what we're doing on top of this
+    platform is, uh, it's, it's, it's allowed to the teacher,
+    uh, have control of the class.
+- speaker: M1
+  text: |-
+    So if, if, if a student, uh, uh, if you just leave them
+    with like an Android device, you're going to be teaching
+    math and they're going to get distracted by playing Angry
+    Birds. Right. You don't want that, right? Yeah.
+- speaker: M1
+  text: |-
+    So you have like a focus mode and then there's, and
+    the teacher can control that. If I'm teaching about volcanoes and then I say, I, let's
+    watch a video about volcanoes and you have like maybe a two
+    minutes, uh, which, uh, explains how lava works and all
+    that. And then after that, uh, I want to do like an activity
+    about that. So I press eyes on teacher students won't be able to
+    actually interact with tablet because I'm actually talking
+    and, uh, I don't want you to be distracted with other
+    things in the tablet.
+- speaker: M1
+  text: |-
+    And so that's really, so what the, so what the, the, our
+    talk was focused on was sort of the cultural, the technical
+    and architectural challenges as well as the security
+    challenges. We have, we have, um, some, some things that are really
+    specific to the education, um, space because we're dealing
+    with, with minors and, and, and, and their information. So we have, um, we have some particular issues around
+    security that we have to deal with and then the messaging,
+    how we message between these tablets and then how we, how
+    we manage the state between the tablets. So, so our, our, our talk was very much focused on the, the
+    technical implementation as well as the, the cultural
+    issues that are specific to the education industry.
+- speaker: M1
+  text: |-
+    And to touch on the, the security, one of the things you,
+    we had an earlier conversation was about how you handle the
+    interaction with, uh, student data. Uh, can you describe what, what it is that, that you do to
+    help ensure the integrity of, of the student data? Sure. Do you want to talk about this?
+- speaker: M1
+  text: |-
+    Yeah, I, I, I, I can certainly talk about that. So, the student, the student information, and that's what
+    we consider, uh, PII. So, um, uh, personally identifiable information. Yeah.
+- speaker: M1
+  text: |-
+    Uh, and that's kind of what Tim Bray talked about in
+    this talk is, is being able to get that kind of information
+    about kids. Yeah. And, uh, we, in, in, in, in terms of implementation,
+    the way that we do that, even from, from the tablet
+    perspective, all the data is encrypted. We use, like, uh, libraries such as, um, uh, SQL Cypher
+    that goes on top of SQL, like, it's very, being very
+    technical here.
+- speaker: M1
+  text: |-
+    So, all the data is encrypted, uh, both in the server and
+    on the, on the tablet, and the way that we communicate, it's
+    all encrypted. So, even, even for us, like, developers, sometimes we want
+    troubleshooting, but we don't have, like, the data. Yeah. It's like, oh, that's so hard to, so that's why you
+    have to be trying to collect metrics and, uh, everything,
+    but we cannot expose the student data anywhere.
+- speaker: M1
+  text: |-
+    That's interesting because, because, uh, one of the
+    concerns with, uh, another company, uh, people had worried
+    about GitHub, uh, being able to read private repos, and,
+    and that even at, uh, at your company, you can't read the
+    data, the private data. Right. So, I mean, it's, it's encrypted. When we log
+    information, we were very careful to make sure that there's
+    no PII in it, and, and, and we review the logs,
+    and we review the information.
+- speaker: M1
+  text: |-
+    Um, so, we take PII very
+    seriously at, at Amplify. I think it's been, it's actually
+    been in the news a lot lately, just because there, there is
+    a, um, a lot of focus on education technology, and people
+    are trying to figure out how they can use the data to make
+    the education better. But at the same time, there's a,
+    there's a balance, right? Because then people are concerned,
+    but we don't want you to use our data.
+- speaker: M1
+  text: |-
+    Or how are you going to use it? And so, for, for us, we
+    would, it's, it's our responsibility to make sure that that
+    data is, is protected and secured. And, and, and that's why
+    we also, when we're working with third parties or outside
+    vendors, we really, we really, um, try not to send them any,
+    any, um, personal information unless they've signed
+    agreements with us and with the school to approve that,
+    that kind of transaction. And, uh, when you were describing the, the actual
+    distributed system, we talked about the clients sitting in
+    the, uh, in the students' hands, the client admin level in
+    the teachers' hands.
+- speaker: M1
+  text: |-
+    But what is, what is, uh, what is the
+    further distributed? Is it, is it a central service that
+    you manage? Is it like a software as a service kind of
+    thing? Or is that, um, something that gets installed at the,
+    the, uh, site of the school?
+- speaker: M1
+  text: |-
+    Right. So our servers are, are cloud-based. So they're in,
+    in EC2. And then we have, we're actually working on, um, uh,
+    content delivery server that would be deployed in all of
+    the schools.
+- speaker: M1
+  text: |-
+    Because one of the, um, one of the constraints that we have
+    to deal with at schools is really limited bandwidth. So you
+    have, now you're, you're increasing the bandwidth
+    utilization at the schools by giving everyone tablets that
+    they're using all day. And so that puts a lot of strain on their network. So in
+    order to sort of balance that out, we've started building
+    out a content delivery server that would be able to cache
+    content and then be deployed at the schools that would sort
+    of optimize the bandwidth a little bit better.
+- speaker: M1
+  text: |-
+    But right now it's, it's all cloud-based. Um, we've started
+    to deploy the servers in a few schools, but it's still, um,
+    in the beginning stages. And, uh, in the, in the classroom, uh, when, uh, when we
+    have the tablets in the classroom of teachers and students,
+    we have like the concept of, uh, the teacher tablet to
+    being the, the, the, the, the server. So to improve the communication and reliability, uh, but we
+    have all the data also asynchronous being synced with the
+    server.
+- speaker: M1
+  text: |-
+    So we got class flow. It's something that's really
+    important. Uh, if, uh, if the, if the teacher doesn't, uh,
+    lose the class, uh, class flow for whatever reason, uh,
+    they're going to just not use the tablet. So that's why we have like this kind of hybrid solution
+    where we have like the messaging happening in the classroom
+    and asynchronous in the server whenever.
+- speaker: M1
+  text: |-
+    Okay. So not everything has gone proxy through the cloud. It's, it's some of those interactions you keep local, which
+    should probably even be more secure because that's less of
+    a surface area. Shandy schools network.
+- speaker: M1
+  text: |-
+    Yeah. Yeah. And, uh, you know, one
+    thing's from the cloud. Everybody has their own private
+    database.
+- speaker: M1
+  text: |-
+    That's what I'm presuming. Do they have everybody has their own private databases? That's, that's gotta be a pretty interesting technical
+    challenge. I'm managing so many, you know, rolling out updates to all
+    those databases.
+- speaker: M1
+  text: |-
+    Is there anything you can describe about like your, your
+    DevOps kind of process or, or, or, or how that you manage
+    that? I mean, you said you use EC2, but it doesn't sound like it's
+    an easy configuration by any stretch of the imagination. So they're laughing. So I know it's not.
+- speaker: M1
+  text: |-
+    Yeah. I was just trying to elaborate like, and how we could
+    explain that better, but, uh, sure. I mean, we don't have
+    set, we don't have sort of separate databases. We have a MySQL database for, for everything that's up in
+    the servers.
+- speaker: M1
+  text: |-
+    And then on the, on the tablets, they have
+    their own database. Okay. And so the, the, the, the challenge is actually
+    rolling out updates to the, to the tablets, I think is the
+    bigger challenge for us. Yeah.
+- speaker: M1
+  text: |-
+    Because the student information is kept within the
+    school, the stuff that's up in the cloud is just
+    application, right? Um, no, it's both. So we, so we actually, we integrate with
+    the school's information system. So we pull all of that
+    information into our servers and those servers are, you
+    know, encrypted and we actually, um, do column level
+    encryption on the PII to ensure it's, it's extra safe.
+- speaker: M1
+  text: |-
+    Yeah. And, and then the communication between the server
+    and the tablets is encrypted. So, so we do have, we do have
+    student information, but it's, it's encrypted. Now, if somebody is a parent looking at, at the solution
+    and they're looking to go to their school board and say,
+    Hey, maybe this might be something to check out or they'd
+    like to just learn more about it.
+- speaker: M1
+  text: |-
+    I'm sure they can go to amplify, uh, dot com, amplify.com
+    slash tablets, slash tablets. And, uh, if, and you described that you're in Android. So
+    if you're hiring, you're probably looking for Android
+    developers. Um, we are, we, we hire full stack developers.
+- speaker: M1
+  text: |-
+    Um, I think
+    that there's lots of stacks. Sure. We're an, I mean, we do, we're an Android shop. So
+    Android experience is definitely preferred, but I think
+    also mobile technology moves so fast.
+- speaker: M1
+  text: |-
+    We really need good engineers, right? Good engineers that
+    are passionate about mobile that are interested in Android. Um, we also have web portals that are built in rails. So we,
+    you know, rails experience is also, um, is also appreciated.
+- speaker: M1
+  text: |-
+    We're actually doing a big training in July to help train
+    our developers that don't necessarily have Android
+    experience. Because we found that, um, because what we're building is
+    so much more complex than your typical mobile app. Right. You have mobile app developers that, that don't have the
+    depth of experience.
+- speaker: M1
+  text: |-
+    And then you have engineers that have great depth, but don't
+    have the, the Android experience. Yeah. They just need to hone up on this one specific topic. Yeah.
+- speaker: M1
+  text: |-
+    Yeah. Yeah. And, uh, talking about the Android, it's like one
+    thing to build an app and what we are, as Leslie mentioned,
+    we are building like a platform. So we have like a different, we have like the, the, the UI
+    front end for Android.
+- speaker: M1
+  text: |-
+    And then we have like the backend for Android on the server
+    side, we do play, uh, Java, even Scala. Uh, we have like
+    angular JS for, for, um, and, um, for the web. Uh, so it's all sort of different technology data and data
+    scientists. That's something that we really like data driven.
+- speaker: M1
+  text: |-
+    So we have to do those analysis as well. And we, we, we, we need those kind of, uh, skills. And even DevOps people that have a lot of skills in DevOps. I mean, we, we actually are in a really cool position at Amplify
+    because we own the hardware.
+- speaker: M1
+  text: |-
+    We can push updates to our tablets, um, every day. Um, even right now we do it once a day, but we definitely
+    strive for a sort of a continuous delivery environment. Where we can be constantly pushing updates. It's really unique in the mobile space.
+- speaker: M1
+  text: |-
+    So people that have experience doing continuous delivery
+    that want to kind of take it to a different level. We, we would love to see those kinds of people, um, coming
+    to Amplify as well. Great. Well, thank you very much for being here to speak
+    with me.
+- speaker: M1
+  text: Thank you. User groups with lots to say, interviews and more. No way. Sharing
+    great ideas in the tech community.
+- speaker: M1
+  text: Fascinating conversations, a plethora of information. Find out for yourself
+    today at yuketastic.com.
