@@ -205,21 +205,22 @@ unpublished unless Mike explicitly requests publication.
 
 ## Additional Funding & Affiliate Options for Consideration
 
-Candidate support mechanisms not yet enabled, kept here for future evaluation:
+Sequenced checklist of remaining low-overhead support options (already completed: Fly.io referral `https://fly.io/r/5x3bbrza` added to `/support/`, `phalanxduel.com`, and `.github/FUNDING.yml` across `just3ws.github.io`, `phalanxduel/game`, and `phalanxduel/site`):
 
-* **Stack & Infrastructure Referrals**:
-  * **Neon (Postgres)**: Already cited alongside Fly.io in `support.md` as an out-of-pocket cost; check the Neon console for an active referral or open-source/creator credit link.
-  * **Other Daily-Driver Tools**: Any paid infrastructure actually in use (Backblaze B2, domain registrars, Tailscale, or AI/dev tools with referral credits) as a short "Tools I use" block on `/support/`.
-  * **`.github/FUNDING.yml` `custom:`**: Add `https://fly.io/r/5x3bbrza` to the `custom:` list in `.github/FUNDING.yml` across `just3ws.github.io`, `phalanxduel/game`, and `phalanxduel/site` so it surfaces in GitHub's Sponsor modal.
-* **Open-Source & Ecosystem Funding**:
-  * **thanks.dev**: Passive dependency-tree funding once linked to GitHub (`@just3ws` / `@phalanxduel`).
-  * **Open Collective or GitHub Sponsors Infrastructure Tier**: Transparent earmarked bucket for Phalanx Duel server hosting and tournament prize pools, or an "Infrastructure Sponsor" credit tier.
-* **Game & Creator Channels**:
-  * **Itch.io listing for Phalanx Duel**: Free browser/desktop listing pointing to `play.phalanxduel.com` with "Name your own price" tipping.
-  * **YouTube Super Thanks & Channel Memberships** (`@just3ws-mike`): Native one-click tipping under *Ramblin' & Amblin'*, *The Sound Above*, and *Phalanx Duel* videos once eligible under YPP.
-  * **Pay-What-You-Want Digital Artifacts** (Patreon Shop / itch.io): One-time-effort artifacts with no recurring schedule, such as a Phalanx Duel printable rules zine / print-and-play deck (or print-on-demand via The Game Crafter), or compiled PDF/EPUB collections of *Panoramic View* case studies and *The Sound Above* transcripts.
-* **Lightweight Underwriting**:
-  * **Archive / Episode Underwriting**: An "Episode / Transcript Underwriter" closing credit for *The Sound Above* and the interview archive, aligned with the existing attribution model.
+1. **Check Neon for a referral or creator/OSS credit link**:
+   * Log into the Neon console and check if your account has a referral URL or open-source credit program.
+   * If yes, add it next to Fly.io in `_data/patreon_campaign.yml` (`funding_channels`) and `phalanxduel/site/support.md`.
+2. **Link `thanks.dev` to `@just3ws` and `@phalanxduel`**:
+   * Sign in at `thanks.dev` with GitHub to claim passive dependency-tree funding for published packages.
+   * Once claimed, uncomment/set `thanks_dev: <username>` in `.github/FUNDING.yml` across `just3ws.github.io`, `phalanxduel/game`, and `phalanxduel/site`.
+3. **Create an Itch.io listing for Phalanx Duel**:
+   * Publish a free listing pointing to `https://play.phalanxduel.com` with "Name your own price" tipping enabled.
+4. **Enable YouTube Super Thanks & Channel Memberships (`@just3ws-mike`)** (later, once eligible under YPP):
+   * Turn on Super Thanks for *Ramblin' & Amblin'*, *The Sound Above*, and *Phalanx Duel* videos.
+5. **Hold for later (only if already producing the artifact or running prize pools)**:
+   * **Pay-What-You-Want Digital Artifacts** (Patreon Shop / itch.io): Phalanx Duel printable rules zine / print-and-play deck (or print-on-demand via The Game Crafter), or compiled PDF/EPUB collections of *Panoramic View* case studies and *The Sound Above* transcripts.
+   * **Open Collective / GitHub Sponsors Infrastructure Tier**: Earmarked bucket for Phalanx Duel server hosting and tournament prize pools.
+   * **Archive / Episode Underwriting**: An "Episode / Transcript Underwriter" closing credit for *The Sound Above* and the interview archive.
 
 ## References
 
