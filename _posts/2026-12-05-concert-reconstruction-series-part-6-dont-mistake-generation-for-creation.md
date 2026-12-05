@@ -24,7 +24,7 @@ Before the Salt Shed concert ever happened, another small terminal project plant
 
 ## How Fixing Power-Line Hum Sparked the Whole Idea
 
-A while back, I had outdoor recordings ruined by electromagnetic interference from high-voltage transmission lines: 60 Hz hum, electrical corona arcing crackle, and audio/video sync drift. Instead of throwing the footage away or paying for some black-box cleanup service, I built a local skill (`video-audio-dehum-sync`) around `ffmpeg`, `ffprobe`, and `bc`.
+A while back, I had outdoor recordings ruined by electromagnetic interference from 345kV high-voltage transmission lines: 60 Hz hum, electrical corona arcing crackle, and audio/video sync drift. Instead of throwing the footage away or paying for some black-box cleanup service, I built a local skill (`video-audio-dehum-sync`) around `ffmpeg`, `ffprobe`, and `bc`, which I documented in [Under the High-Tension Wires](/ai/2026/10/12/under-the-high-tension-wires-building-deterministic-tools-from-nondeterministic-systems/) and [The Mirage of Competence: Sovereign Verification, Field Re-Tests, and the Meters vs Yards Trap](/ai/2026/10/20/the-mirage-of-competence-sovereign-verification-and-the-meters-vs-yards-trap/).
 
 That little project taught me three habits that carried straight into the Angine de Poitrine reconstruction:
 
@@ -34,9 +34,9 @@ That little project taught me three habits that carried straight into the Angine
 
 Once you realize what `ffmpeg` and a bit of signal math can actually do on a laptop, your brain starts looking at other problems differently. That is how a pocketed phone at The Salt Shed turned into a 76-minute synchronized 4-cam show.
 
-## Capability Can Feel Like Competence (Keep Your Wits About You)
+## The Mirage of Competence: Capability Can Feel Like Mastery
 
-Now here is the honest part I don't want anybody to miss.
+This is where the Salt Shed concert reconstruction ties directly back into my [Mirage of Competence](/ai/2026/10/20/the-mirage-of-competence-sovereign-verification-and-the-meters-vs-yards-trap/) articles.
 
 These AI coding tools can do an astonishing amount of work in a short time. They bring capabilities that can **feel like competence**. Watching a terminal spit out GCC-PHAT cross-correlation scripts, 64-bin logarithmic FFT radial rings, `gbrp` screen-blended `ffmpeg` filtergraphs, and resumable YouTube uploads makes it dangerously easy to start believing you are suddenly a mastering engineer, a film editor, or a DSP scientist.
 
