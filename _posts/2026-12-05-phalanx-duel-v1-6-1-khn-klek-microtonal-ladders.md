@@ -16,6 +16,12 @@ description: "Phalanx Duel v1.6.1 ships 4-tier Glicko-2 ladders (including Monte
 
 **Phalanx Duel v1.6.1 is live at [play.phalanxduel.com](https://play.phalanxduel.com) and [phalanxduel.com](https://phalanxduel.com).**
 
+<div class="video-embed">
+  <iframe src="https://www.youtube.com/embed/3_zq9QjqHKU" title="Phalanx Duel v1.6.1: Khn &amp; Klek Card Backs, Microtonal Audio &amp; Signup Flow" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+</div>
+
+*Watch on YouTube: [youtu.be/3_zq9QjqHKU](https://youtu.be/3_zq9QjqHKU) · [Phalanx Duel Playlist](https://www.youtube.com/playlist?list=PLHenvAZhJjHo)*
+
 Over the past week I've been shipping a major milestone for Phalanx Duel (`v1.6.0` → `v1.6.1`) right alongside writing the [Concert Reconstruction Series](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) after standing dead center at The Salt Shed for **Angine de Poitrine** on November 30. Those two tracks just collided in the best way.
 
 ## What's New in v1.6.0 & v1.6.1
