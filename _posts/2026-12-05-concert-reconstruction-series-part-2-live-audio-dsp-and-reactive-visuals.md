@@ -14,7 +14,7 @@ tags: [concert-reconstruction, ffmpeg, audio-dsp, visualizations, python, salt-s
 description: "Part 2 of a 3-part series: using 15-second A/B tests to clean up clipped live-room phone audio in FFmpeg, layer band-matched reactive visualizations, and fix four real video-pipeline bugs."
 ---
 
-*Part 2 of 3 in the Concert Reconstruction Series · [Part 1: Inspiration & Master Clock Sync](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) · [Part 3: Attribution, Publishing & Reusable Skills](/2026/12/05/concert-reconstruction-series-part-3-attribution-publishing-and-reusable-skills.html) · Watch the `v2` Unlisted Reconstruction: [youtu.be/JVIZdnBr6IY](https://youtu.be/JVIZdnBr6IY)*
+*Part 2 of 4 in the Concert Reconstruction Series · [Part 1: Pre-Conception & Master Clock Sync](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) · [Part 3: Attribution, Publishing & Reusable Skills](/2026/12/05/concert-reconstruction-series-part-3-attribution-publishing-and-reusable-skills.html) · [Part 4: Shoestring Toolchain & Camera-Age Reality](/2026/12/05/concert-reconstruction-series-part-4-shoestring-toolchain-and-surveillance-reality.html) · Watch `v2` (Unlisted): [youtu.be/JVIZdnBr6IY](https://youtu.be/JVIZdnBr6IY)*
 
 <div class="video-embed">
   <iframe src="https://www.youtube.com/embed/JVIZdnBr6IY?start=3127" title="Angine de Poitrine - Sarniezz 4-Cam Climax with Center Lissajous and Radial FFT Ring (v2)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
