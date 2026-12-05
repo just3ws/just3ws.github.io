@@ -10,6 +10,8 @@ description: Authors and structures authentic spoken teleprompter rundowns, narr
 
 Use this skill when drafting, editing, or workshopping broadcast scripts, spoken teleprompter copy, YouTube titles, and video descriptions across the three core video archetypes for Mike Hall (Staff Software Engineer, UGtastic Creator, and SCMC Co-Founder).
 
+**Canonical Voice Reference**: Always ground spoken scripts in `docs/mike-voice-codex.md` (pre-AI essays + unscripted *Ramblin' & Amblin'* / PechaKucha speech, `en_US` idioms, natural contractions, and zero AI watchlist drift).
+
 ---
 
 ## 🎙️ Core Philosophy: Practitioner-Honest Spoken Voice

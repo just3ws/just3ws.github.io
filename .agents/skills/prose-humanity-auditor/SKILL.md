@@ -7,6 +7,8 @@ description: Audits technical prose across site Markdown, YAML data, resume, and
 
 Use this skill whenever authoring, editing, or evaluating resume content, case studies, technical summaries, executive pitch briefs, or website copy on `just3ws.com`. It ensures all writing is **human-centered, neuroinclusive, plain-spoken, and free of hyper-clinical AI jargon**.
 
+**Canonical Voice Reference**: Always cross-check against `docs/mike-voice-codex.md` (pre-AI ground truth, `en_US` spelling, Chicagoland Gen-X blue-collar pragmatist cadence, natural contractions, vocabulary watchlist, and 5-question pre-publish blink test).
+
 Treat the archive and the hiring surface differently. A personal passage can be
 TMI without being harmful or improper. Preserve the author's voice and the
 historical record when the detail is theirs to tell. Recommend subtraction or

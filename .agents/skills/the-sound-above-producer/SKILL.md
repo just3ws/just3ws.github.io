@@ -12,7 +12,7 @@ Standardizes weekly production of **The Sound Above** (`@just3ws-mike`, playlist
 This skill is organized into four focused guides:
 1. **[SCHEMA_SPECIFICATION.md](SCHEMA_SPECIFICATION.md)**: Exhaustive technical schema for `_data/episodes/episode-NN.yml`, validation contracts, and field mappings across Jekyll surfaces, OBS overlays, and Textream files.
 2. **[RESEARCH_GUIDE.md](RESEARCH_GUIDE.md)**: Deep research methodology for oral-history rewatches (transcript forensics, ear-checking phonetic mishearings, Wayback CDX HTTP 200 capture recovery, git commit forensics, and framing the 2026 AI-era echo).
-3. **[SCRIPTING_PLAYBOOK.md](SCRIPTING_PLAYBOOK.md)**: Spoken voice guidelines for Mike Hall (first-person singular, sibilant cluster smoothing, 2-3 sentence breath blocks, `showParagraphDividers = 1`), 6-act broadcast arc, and unscripted Errata prompt formulation.
+3. **[SCRIPTING_PLAYBOOK.md](SCRIPTING_PLAYBOOK.md)**: Spoken voice guidelines for Mike Hall (first-person singular, sibilant cluster smoothing, 2-3 sentence breath blocks, `showParagraphDividers = 1`, grounded in `docs/mike-voice-codex.md`), 6-act broadcast arc, and unscripted Errata prompt formulation.
 4. **[REFERENCE.md](REFERENCE.md)**: Quick CLI cheat sheet for preparation, validation, and media-pipeline closeout.
 
 ---

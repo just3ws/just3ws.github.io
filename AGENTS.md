@@ -22,6 +22,9 @@ Before changing this repository:
    role calibration and interview positioning strategies.
 4. Read `docs/style-guide-and-canonical-naming.md` for permanent canonical naming,
    casing, and compound word standards across all content, data, and transcripts.
+5. Read `docs/mike-voice-codex.md` before writing, editing, or auditing first-person
+   essays, blog posts, video descriptions, or spoken teleprompter scripts (`en_US`,
+   Chicagoland Gen-X blue-collar pragmatist voice calibrated to pre-AI originals).
 
 Do not treat this repository as an isolated Jekyll checkout. Its installed
 localhost site is part of Mike's local system and is a required verification
