@@ -16,7 +16,7 @@
         "@type": "ListItem",
         "position": 1,
         "name": {{ page.breadcrumb_root_name | default: "Home" | jsonify }},
-        "item": "{{ site_url }}{{ page.breadcrumb_root_url | default: "/home/" }}"
+        "item": "{{ site_url }}{{ page.breadcrumb_root_url | default: "/" }}"
       }
       {% if page.breadcrumb_parent_name and page.breadcrumb_parent_url %}
       ,{

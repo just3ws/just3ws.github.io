@@ -95,12 +95,22 @@
 
   <footer class="site-footer no-print">
     <div class="footer-container">
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/writing/">Writing</a>
+        <a href="/case-studies/">Work</a>
+        <a href="/series/the-sound-above/">Series</a>
+        <a href="/interviews/">Archive</a>
+        <a href="/resume/">Résumé</a>
+        <a href="https://www.youtube.com/@just3ws-mike" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://phalanxduel.com" target="_blank" rel="noopener">Phalanx Duel</a>
+        <a href="https://www.patreon.com/c/just3ws" target="_blank" rel="noopener">Patreon</a>
+        <a href="/support/">Support</a>
+        <a href="/contact/">Contact</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
       <p>
         &copy; {{ "now" | date: "%Y" }} Mike Hall.
-        <span class="footer-meta-divider">•</span>
-        <a href="/support/">Support</a>
-        <span class="footer-meta-divider">•</span>
-        <a href="/privacy/">Privacy</a>
         {% assign build = site.data.build_info | default: site.build_info %}
         {% if build %}
           <span class="footer-meta-divider">•</span>

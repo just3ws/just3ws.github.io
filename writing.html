@@ -13,22 +13,56 @@ permalink: /writing/
     <h2 class="title">A long-running archive of engineering craftsmanship, quiet technical stewardship, and practical lessons from production systems.</h2>
   </header>
 
-  <!-- Featured Series Spotlight: AI Competence & Verification -->
-  <section class="series-spotlight" style="background: var(--color-bg-card, #ffffff); border: 1px solid var(--color-border, #e3dfd7); border-left: 4px solid var(--color-primary, #0f766e); border-radius: 0 var(--radius-md, 0.5rem) var(--radius-md, 0.5rem) 0; padding: 1.5rem 1.75rem; margin-bottom: 2.5rem; box-shadow: var(--shadow-sm, 0 2px 8px rgba(30, 35, 42, 0.04));">
-    <div style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-primary, #0f766e); margin-bottom: 0.35rem; font-family: var(--font-sans-ui, system-ui, sans-serif);">
-      Featured Systems Investigation
+  <!-- Featured Series Shelf -->
+  <section class="writing-series-shelf" aria-labelledby="writing-series-title">
+    <div class="writing-series-header">
+      <p class="leadership-section-index">Featured Series &amp; Deep Dives</p>
+      <h2 id="writing-series-title">Multi-part investigations and ongoing shows.</h2>
     </div>
-    <h2 style="font-size: 1.45rem; font-weight: 800; margin: 0 0 0.5rem; color: var(--color-heading, #0f172a);">
-      <a href="/series/ai-competence/" style="color: inherit; text-decoration: none;">AI Competence &amp; Independent Verification</a>
-    </h2>
-    <p style="font-size: 0.95rem; line-height: 1.6; color: var(--color-text, #1e232a); margin: 0 0 1rem;">
-      A three-part empirical investigation into frontier AI models, false fluency, and physical domain boundaries. Grounded in forensic audio recovery under 345,000-volt high-tension transmission lines, out-of-sample field re-tests, the digital theremin metaphor, and autonomous storage hygiene on a finite 228 GB MacBook Air.
-    </p>
-    <div style="display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; font-weight: 700;">
-      <a href="/series/ai-competence/" style="color: var(--color-primary, #0f766e); text-decoration: none;">Explore Curriculum &amp; Provenance &rarr;</a>
-      <a href="/ai/2026/10/12/under-the-high-tension-wires-building-deterministic-tools-from-nondeterministic-systems/" style="color: var(--color-text-muted, #525866); text-decoration: underline;">Part 1: High-Tension Wires</a>
-      <a href="/ai/2026/10/20/the-mirage-of-competence-sovereign-verification-and-the-meters-vs-yards-trap/" style="color: var(--color-text-muted, #525866); text-decoration: underline;">Part 2: The Meters vs Yards Trap</a>
-      <a href="/ai/2026/10/20/the-digital-theremin-attention-bleed-and-the-uncanny-boundary/" style="color: var(--color-text-muted, #525866); text-decoration: underline;">Part 3: The Digital Theremin</a>
+
+    <div class="writing-series-grid">
+      <article class="writing-series-card">
+        <p class="writing-series-tag">7-Part Essay + Video</p>
+        <h3><a href="/2026/12/05/concert-reconstruction-series-part-7-the-arrow-and-the-moon.html">The Arrow and the Moon: Concert Reconstruction Series</a></h3>
+        <p>Syncing 22 fan-shot clips from The Salt Shed into one time-locked show on a MacBook Air, auditing every token and dollar, and separating generation from creation.</p>
+        <div class="writing-series-links">
+          <a href="/2026/12/05/concert-reconstruction-series-part-7-the-arrow-and-the-moon.html">Read Part 7 Summary &rarr;</a>
+          <a href="/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html">Start at Part 1</a>
+          <a href="/2026/12/05/concert-reconstruction-series-part-5-total-cost-and-token-audit.html">Part 5: Cost Audit</a>
+        </div>
+      </article>
+
+      <article class="writing-series-card">
+        <p class="writing-series-tag">3-Part Empirical Study</p>
+        <h3><a href="/series/ai-competence/">AI Competence &amp; Independent Verification</a></h3>
+        <p>Testing frontier AI models against physical domain boundaries: audio recovery under 345,000-volt transmission lines, false fluency, and the digital theremin metaphor.</p>
+        <div class="writing-series-links">
+          <a href="/series/ai-competence/">Explore Curriculum &rarr;</a>
+          <a href="/ai/2026/10/12/under-the-high-tension-wires-building-deterministic-tools-from-nondeterministic-systems/">Part 1: High-Tension Wires</a>
+          <a href="/ai/2026/10/20/the-mirage-of-competence-sovereign-verification-and-the-meters-vs-yards-trap/">Part 2: Meters vs Yards</a>
+        </div>
+      </article>
+
+      <article class="writing-series-card">
+        <p class="writing-series-tag">4-Part Community Series</p>
+        <h3><a href="/2026/11/27/geekfest-at-omf-part-1-lineage-charter-and-zero-friction-design.html">Geekfest@OMF: Sustainable Engineering Communities</a></h3>
+        <p>How a zero-friction internal brown-bag grew into a durable community of practice with early local-first AI demos, OpenTelemetry talks, and a clean handoff.</p>
+        <div class="writing-series-links">
+          <a href="/2026/11/27/geekfest-at-omf-part-1-lineage-charter-and-zero-friction-design.html">Read Part 1 &rarr;</a>
+          <a href="/2026/11/27/integrating-panoramic-view-with-ai-prompts-specs-context-and-proofs.html">Panoramic View + Z3 Proofs</a>
+        </div>
+      </article>
+
+      <article class="writing-series-card">
+        <p class="writing-series-tag">Oral History &amp; Craft</p>
+        <h3><a href="/series/the-sound-above/">The Sound Above &amp; Craftsmanship History</a></h3>
+        <p>Weekly oral-history rewatches, 200+ practitioner interviews, and human-authored essays on quiet leadership and community stewardship.</p>
+        <div class="writing-series-links">
+          <a href="/series/the-sound-above/">The Sound Above &rarr;</a>
+          <a href="/2026/08/28/strong-enough-to-be-gentle/">Strong Enough to be Gentle</a>
+          <a href="/chicago-craftsmanship/">Chicago Craftsmanship</a>
+        </div>
+      </article>
     </div>
   </section>
 

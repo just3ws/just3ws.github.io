@@ -4,72 +4,37 @@ primary:
     href: /
     mode: exact
   items:
-    - label: Résumé
-      href: /resume/
-      mode: prefix
-      children:
-        - label: Full Résumé (ATS Canon)
-          href: /resume/
-        - label: Staff Systems Architect
-          href: /resumes/mike-hall-staff-systems-architect/
-        - label: Staff Platform Lead
-          href: /resumes/mike-hall-staff-platform-lead/
-        - label: Observability & Resilience
-          href: /resumes/mike-hall-observability-resilience-specialist/
-        - label: Founding Staff Engineer (AI)
-          href: /resumes/mike-hall-founding-staff-engineer/
-        - label: Senior Ruby on Rails
-          href: /resumes/mike-hall-senior-ruby-rails-contractor/
-        - label: LinkedIn Profile Mapping
-          href: /linkedin/
-    - label: Work
-      href: /case-studies/
-      mode: prefix
     - label: Writing
       href: /writing/
       mode: prefix
-    - label: The Sound Above
+    - label: Work
+      href: /case-studies/
+      mode: prefix
+    - label: Series
       href: /series/the-sound-above/
       mode: prefix
       children:
-        - label: "📺 Series Curriculum & Rewatch"
+        - label: "📺 The Sound Above (Oral History)"
           href: /series/the-sound-above/
         - label: "🎬 Ep 01: Sergio Pereira on Alt.NET"
           href: /series/the-sound-above/episode-01/
+        - label: "🔧 Studio Workbench (Process Cinema)"
+          href: /series/studio-workbench/
+        - label: "🎙️ Ramblin' & AImblin'"
+          href: /series/ramblin-aimblin/
         - label: "🧭 AI Competence & Verification"
           href: /series/ai-competence/
+        - label: "🎸 Concert Reconstruction (7-Part Series)"
+          href: /2026/12/05/concert-reconstruction-series-part-7-the-arrow-and-the-moon.html
+        - label: "▶️ YouTube Channel (@just3ws-mike)"
+          href: https://www.youtube.com/@just3ws-mike
+        - label: "🃏 Play Phalanx Duel"
+          href: https://phalanxduel.com
+        - label: "🎛️ Dehum Audio Workbench"
+          href: /dehum/dashboard.html
         - label: "🗂️ Season One Working Outline"
           href: /youtube/dashboard/
           localhost_only: true
-    - label: Studio Workbench
-      href: /series/studio-workbench/
-      mode: prefix
-      children:
-        - label: "🎬 Process Cinema Overview"
-          href: /series/studio-workbench/
-        - label: "🚢 Ep 01: The Ship of Theseus"
-          href: /series/studio-workbench/ship-of-theseus/
-        - label: "📻 Ep 02: The Fluffle Cluster"
-          href: /series/studio-workbench/fluffle-cluster/
-        - label: "📜 Ep 03: The Lost Coderwall Guides"
-          href: /series/studio-workbench/the-lost-coderwall-guides/
-        - label: "⚡ Ep 04: Testing the Audio Fix"
-          href: /ai/2026/10/12/under-the-high-tension-wires-building-deterministic-tools-from-nondeterministic-systems/
-        - label: "🗺️ Ep 01 Briefing: Ship of Theseus"
-          href: /docs/studio-workbench-ship-of-theseus-briefing/
-        - label: "📐 Ep 02 Briefing: Fluffle & 7 Mermaids"
-          href: /docs/studio-workbench-fluffle-theseus-briefing/
-        - label: "🖼️ Ep 02 Canvas: Fluffle Architecture"
-          href: /series/studio-workbench/fluffle-cluster/#fluffle-canvas-map
-        - label: "🔍 Ep 03 Briefing: Coderwall Archaeology"
-          href: /docs/studio-workbench-coderwall-briefing/
-        - label: "📝 Fluffle Retrospective Essay"
-          href: /2026/10/16/the-fluffle-precursor-distributed-whisper-and-the-dead-rabbit-cluster.html
-        - label: "🎛️ Dehum Audio Workbench"
-          href: /dehum/dashboard.html
-    - label: "Ramblin' & AImblin'"
-      href: /series/ramblin-aimblin/
-      mode: prefix
     - label: Archive
       href: /interviews/
       mode: prefix
@@ -90,6 +55,24 @@ primary:
           href: /archive-atlas/
         - label: 🤖 AI Syntheses (Quarantined)
           href: /ai/
+    - label: Résumé
+      href: /resume/
+      mode: prefix
+      children:
+        - label: Full Résumé (ATS Canon)
+          href: /resume/
+        - label: Staff Systems Architect
+          href: /resumes/mike-hall-staff-systems-architect/
+        - label: Staff Platform Lead
+          href: /resumes/mike-hall-staff-platform-lead/
+        - label: Observability & Resilience
+          href: /resumes/mike-hall-observability-resilience-specialist/
+        - label: Founding Staff Engineer (AI)
+          href: /resumes/mike-hall-founding-staff-engineer/
+        - label: Senior Ruby on Rails
+          href: /resumes/mike-hall-senior-ruby-rails-contractor/
+        - label: LinkedIn Profile Mapping
+          href: /linkedin/
     - label: Contact
       href: /contact/
       mode: prefix

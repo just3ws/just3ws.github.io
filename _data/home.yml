@@ -1,38 +1,173 @@
 hero:
-  headline: "I make difficult production systems understandable and safe to change."
+  eyebrow: "Mike Hall | Writing, Systems & Oral History"
+  headline: "Building systems, writing down what actually works, and keeping the history intact."
   lede: >-
-    I am a Staff Software Engineer who helps teams modernize valuable systems
-    they cannot afford to rewrite. I trace opaque production behavior, hidden
-    coupling, distributed failures, and risky transactional workflows to make
-    the next safe decision visible.
+    I am a Staff Software Engineer, writer, and community archivist out of
+    Chicagoland. This site is my workshop: essays on software craft and AI
+    limits, independent tools and games, 200+ practitioner interviews, and
+    the career record that ties it together.
   actions:
-    - label: "📄 Read Full Résumé (ATS)"
-      href: "/resume/"
+    - label: "Read the Writing"
+      href: "/writing/"
       style: "primary"
-    - label: "See the Work"
-      href: "/case-studies/"
+    - label: "Explore Projects"
+      href: "#active-projects"
       style: "secondary"
-    - label: "Get in touch"
-      href: "/contact/"
+    - label: "View Résumé"
+      href: "/resume/"
       style: "subtle"
 
+featured_series:
+  label: "Featured Series"
+  title: "Long-form investigations and ongoing shows."
+  text: >-
+    Multi-part essays, live audio and video builds, and oral-history rewatches.
+    Each series shows the receipts, the tools, and the tradeoffs along the way.
+  items:
+    - tag: "7-Part Essay + Video"
+      title: "The Arrow and the Moon: Concert Reconstruction Series"
+      summary: >-
+        How 22 fan-shot clips from The Salt Shed became one time-locked show on a
+        MacBook Air, what it actually cost in tokens and dollars, and why AI is
+        the arrow pointing at the moon, not the moon itself.
+      primary_label: "Read Part 7 Summary"
+      primary_href: "/2026/12/05/concert-reconstruction-series-part-7-the-arrow-and-the-moon.html"
+      secondary_label: "Start at Part 1"
+      secondary_href: "/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html"
+    - tag: "Oral History Series"
+      title: "The Sound Above"
+      summary: >-
+        Revisiting a decade of unscripted conversations with working software
+        engineers, community organizers, and craft pioneers, pairing the original
+        video with modern engineering context.
+      primary_label: "Watch & Read the Series"
+      primary_href: "/series/the-sound-above/"
+      secondary_label: "Browse All Interviews"
+      secondary_href: "/interviews/"
+    - tag: "Empirical Field Study"
+      title: "AI Competence & Independent Verification"
+      summary: >-
+        Testing frontier models against real physical boundaries: electrical hum
+        under 345,000-volt power lines, false fluency, the digital theremin
+        metaphor, and why verification beats vibes.
+      primary_label: "Explore the Study"
+      primary_href: "/series/ai-competence/"
+      secondary_label: "Dehum Workbench"
+      secondary_href: "/dehum/dashboard.html"
+    - tag: "Process Cinema"
+      title: "Studio Workbench & Ramblin' & AImblin'"
+      summary: >-
+        Working in the open on local-first media pipelines, distributed Whisper
+        clusters, archive archaeology, and plain-spoken reflections from the
+        walk and the desk.
+      primary_label: "Studio Workbench"
+      primary_href: "/series/studio-workbench/"
+      secondary_label: "Ramblin' & AImblin'"
+      secondary_href: "/series/ramblin-aimblin/"
+
+selected_essays:
+  label: "Start Here"
+  title: "Selected Essays"
+  items:
+    - title: "The Arrow and the Moon (Concert Reconstruction Summary)"
+      note: "What it actually takes to create something new with AI tools without mistaking generation for creation."
+      href: "/2026/12/05/concert-reconstruction-series-part-7-the-arrow-and-the-moon.html"
+      meta: "Dec 2026 · Essay & Video Script"
+    - title: "Integrating Panoramic View Into Any System"
+      note: "Combining reasoning, specs, AI prompts, and Z3 proofs to make opaque production systems legible."
+      href: "/2026/11/27/integrating-panoramic-view-with-ai-prompts-specs-context-and-proofs.html"
+      meta: "Nov 2026 · Systems Architecture"
+    - title: "Geekfest@OMF: Building a Zero-Friction Engineering Community"
+      note: "How a practical internal brown-bag grew into a durable community of practice and clean handoff."
+      href: "/2026/11/27/geekfest-at-omf-part-1-lineage-charter-and-zero-friction-design.html"
+      meta: "Nov 2026 · 4-Part Series"
+    - title: "Strong Enough to be Gentle"
+      note: "A tribute to Peter Cullen and the lesson that real leadership is quiet strength, restraint, and care."
+      href: "/2026/08/28/strong-enough-to-be-gentle/"
+      meta: "Aug 2026 · Human-Authored"
+    - title: "System Cartography: Mapping a 10-Year Monolith"
+      note: "How to trace a decade of undocumented dependencies so teams can modernize without a rewrite."
+      href: "/2026/08/29/system-cartography-how-to-map-a-ten-year-old-monolith.html"
+      meta: "Aug 2026 · Case Study"
+
+projects:
+  label: "Active Projects & Stewardship"
+  title: "Things I build, run, and preserve."
+  text: >-
+    Software engineering is only part of the picture. These are the ongoing
+    systems, games, methods, and archives I actively maintain outside any single
+    job title.
+  items:
+    - category: "Tactical Systems Engine"
+      title: "Phalanx: Duel"
+      summary: >-
+        A live tactical card game built around deterministic state transitions,
+        replay verification, and bounded agent workflows. Play a match in the
+        browser or inspect the open-source TypeScript engine.
+      link_label: "Play at phalanxduel.com"
+      href: "https://phalanxduel.com"
+      secondary_label: "GitHub Repo"
+      secondary_href: "https://github.com/phalanxduel/phalanxduel"
+    - category: "YouTube Channel"
+      title: "Mike Hall on YouTube (@just3ws-mike)"
+      summary: >-
+        Ramblin' & AImblin' field notes, The Sound Above oral-history rewatches,
+        Studio Workbench process cinema, and live engineering walkthroughs.
+      link_label: "Watch on YouTube"
+      href: "https://www.youtube.com/@just3ws-mike"
+      secondary_label: "Studio Workbench"
+      secondary_href: "/series/studio-workbench/"
+    - category: "System Cartography"
+      title: "Panoramic View Labs"
+      summary: >-
+        A practical investigation method and local-first toolkit for mapping
+        what a business expects against what production code actually does.
+      link_label: "See Case Studies"
+      href: "/case-studies/"
+      secondary_label: "Panoramic View"
+      secondary_href: "/panoramic-view/"
+    - category: "Community Oral History"
+      title: "UGtastic & SCMC Archives"
+      summary: >-
+        Searchable transcripts, videos, and speaker records preserving Chicago
+        Software Craftsmanship history and 200+ practitioner conversations.
+      link_label: "Enter the Archive"
+      href: "/interviews/"
+      secondary_label: "SCMC History"
+      secondary_href: "/scmc/"
+
+resume_callout:
+  eyebrow: "Career & Experience"
+  title: "Looking for the formal résumé?"
+  text: >-
+    My résumé is part of this body of work, not the whole of it. If you are
+    evaluating me for a Staff Software Engineer role, platform modernization
+    effort, or technical leadership engagement, the canonical ATS résumé,
+    tailored tracks, and production case studies are one click away.
+  primary_label: "Read Full Résumé (ATS)"
+  primary_href: "/resume/"
+  secondary_label: "Role-Specific Tracks"
+  secondary_href: "/resumes/"
+  tertiary_label: "Get in Touch"
+  tertiary_href: "/contact/"
+
 visitor_paths:
-  - title: "I am hiring or evaluating a technical leader"
-    text: "See the problem class, production evidence, and career scope in one pass."
-    label: "Work and career"
-    href: "/resume/"
-  - title: "I want to see your working style and values"
-    text: "Read about my background, how I work with teams, and community history."
-    label: "About me"
-    href: "/about/"
-  - title: "I want to see platform architecture and systems proof"
-    text: "Deep case studies in legacy modernization, distributed tracing, and database archaeology."
-    label: "Case studies"
+  - title: "I want to read your latest thinking"
+    text: "Essays on AI limits, software craftsmanship, engineering communities, and systems architecture."
+    label: "Browse Writing"
+    href: "/writing/"
+  - title: "I want to see what you build"
+    text: "Phalanx: Duel, Panoramic View Labs, Studio Workbench, and production case studies."
+    label: "See Projects & Work"
     href: "/case-studies/"
-  - title: "I am here for the history"
-    text: "Browse talks, interviews, communities, and the evidence preserved around them."
-    label: "Enter the archive"
-    href: "/archive-atlas/"
+  - title: "I am here for the oral history"
+    text: "200+ practitioner interviews, SCMC history, and The Sound Above rewatch series."
+    label: "Enter the Archive"
+    href: "/interviews/"
+  - title: "I am hiring or evaluating a Staff Engineer"
+    text: "Canonical ATS résumé, tailored role tracks, and verified production scope in one pass."
+    label: "View Résumé"
+    href: "/resume/"
 
 operating_pattern:
   label: "What I do"
@@ -72,11 +207,12 @@ method:
     - "Where do those views agree, diverge, or remain unknown?"
 
 evidence_intro:
-  label: "Architecture Retrospectives"
-  title: "Proof that the work changes outcomes."
+  label: "Engineering Proof"
+  title: "Production problems I have untangled."
   text: >-
-    Each case study starts with a problem people recognize, explains the useful
-    intervention, and shows the outcome that made the next decision easier.
+    Selected architecture retrospectives from real production systems: the
+    problem people recognized, the intervention, and the outcome that made the
+    next decision easier.
 
 evidence:
   - context: "Monolith Modernization"
@@ -114,9 +250,9 @@ evaluation:
 
 evaluation_paths:
   - number: "01"
-    title: "Full Résumé & ATS Exports"
-    text: "Canonical ATS plain-text parse, structured JSON-LD credentials, and a focused career history."
-    href: "/resume/"
+    title: "Writing & Long-Form Series"
+    text: "Essays on AI limits, software craftsmanship, concert reconstruction, and practical systems work."
+    href: "/writing/"
   - number: "02"
     title: "Architecture & Systems Case Studies"
     text: "Deep production retrospectives on distributed tracing, monolithic Rails modernization, and zero-downtime database archaeology."
@@ -126,34 +262,37 @@ evaluation_paths:
     text: "Searchable transcripts and practitioner interviews with software pioneers (Uncle Bob Martin, DHH, Rich Hickey, Corey Haines) and community organizers."
     href: "/interviews/"
   - number: "04"
-    title: "Phalanx: Duel (Tactical Systems Engine)"
-    text: "Deterministic state transitions, replay validation, and bounded agent workflows in a real-time tactical card platform."
-    href: "https://github.com/phalanxduel/phalanx-duel"
+    title: "Full Résumé & ATS Exports"
+    text: "Canonical ATS plain-text parse, structured JSON-LD credentials, and a focused career history."
+    href: "/resume/"
 
 public_record:
-  label: "Public work"
+  label: "Public Archive"
   title: "Documenting the craft over time."
   text: >-
-    I have written technical guides, spoken at conferences, founded grassroots engineering communities (SCMC, Geekfest@OMF),
+    I have written technical guides, spoken at conferences, co-founded grassroots
+    engineering communities (Software Craftsmanship McHenry County, Geekfest@OMF),
     and recorded oral histories of modern software development.
   links:
-    - label: "Architecture Retrospectives"
+    - label: "All Writing"
       href: "/writing/"
     - label: "Conversation Archive"
       href: "/interviews/"
-    - label: "Ask the Archive AI"
+    - label: "Chicago Craftsmanship History"
+      href: "/chicago-craftsmanship/"
+    - label: "Ask the Archive"
       href: "/ask/"
     - label: "Corpus Intelligence"
       href: "/intelligence/"
 
 contact:
-  eyebrow: "Open to Staff Software Engineering Roles"
-  title: "Navigating a difficult platform transition?"
+  eyebrow: "Say Hello"
+  title: "Working on something interesting or untangling a hard system?"
   text: >-
-    I am open to full-time Staff Software Engineering roles where platform reliability,
-    system cartography, and safe modernization matter. If your team is untangling
-    a complex production system, let's talk.
+    Whether you want to talk about an essay, compare notes on community history,
+    or discuss a Staff Software Engineering role where platform reliability and
+    safe modernization matter, drop me a line.
   primary_label: "Get in touch"
   primary_href: "/contact/"
-  secondary_label: "Read my resume"
+  secondary_label: "Read my résumé"
   secondary_href: "/resume/"

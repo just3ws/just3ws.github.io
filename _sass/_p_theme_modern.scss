@@ -12,19 +12,30 @@
 }
 
 body {
-  background-color: #f8fafc;
-  font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+  background-color: var(--color-bg-base, #{$paper-canvas});
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   line-height: $line-height-base;
-  letter-spacing: -0.011em;
-  color: $nord0;
+  letter-spacing: 0;
+  color: var(--color-text-main, #{$ink-main});
 }
 
-/* Progressive Loading & Weighted Entrance Animations */
+/* Calm focus outlines for keyboard navigation */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-primary, #{$teal-craftsman});
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Subtle entrance only when motion is allowed */
 @keyframes heroWeightEntrance {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -32,8 +43,10 @@ body {
   }
 }
 
-.page, article, .editorial-card, .speaker-profile-card, .position {
-  animation: heroWeightEntrance 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-card, .speaker-profile-card {
+    animation: heroWeightEntrance 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
 }
 
 .header-container, .main-container, .footer-container {
@@ -86,11 +99,11 @@ body.fluid-canvas {
   top: 0;
   z-index: 300;
   margin: 0 0 2rem;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px) saturate(180%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
-  border-bottom: 1px solid rgba(216, 222, 233, 0.8);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  background: rgba(250, 248, 245, 0.92);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border-bottom: 1px solid var(--color-border, #{$border-book});
+  box-shadow: 0 1px 2px rgba(30, 35, 42, 0.04);
   max-width: 100%;
   width: 100%;
   box-sizing: border-box;
