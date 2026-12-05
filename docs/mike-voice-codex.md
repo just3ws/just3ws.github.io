@@ -1,7 +1,14 @@
 # Mike Hall Voice & Writing Codex
 
 **Scope**: Canonical reference for all first-person essays, blog posts, case studies, video descriptions, and spoken scripts published under Mike Hall's byline (`just3ws.com`, YouTube `@just3ws-mike`, *The Sound Above*, *Ramblin' & Amblin'*).
-**Evidence Base**: Calibrated directly from Mike's unscripted *Ramblin' & Amblin'* transcripts, *The Sound Above* Ep 1 broadcast script, hand-written essays (including *Strong Enough to be Gentle*, 2026-08-28), and direct conversational phrasing.
+**Evidence Base (Pre-AI Ground Truth Only)**: Calibrated strictly from **pre-AI hand-written essays (`_posts/2012-*` through `_posts/2015-*`, using `## Original text` only and excluding any later `## Retrospective` blocks)** plus **unscripted spoken recordings** (Table XI PechaKucha `2014-05-11-tybci24m.md`, UGtastic interviews, and unscripted *Ramblin' & Amblin'* walk transcripts). Never calibrate voice from AI-assisted 2025-2026 technical posts or generated summaries.
+
+### Pre-AI Corpus Signatures (Verified Verbatim Patterns)
+- **Scene-setting & direct address**: *"Let's paint the scene."*, *"First a small plug for my user-group community."*, *"What can this mean for how we typically structure..."*
+- **Conversational escalation**: *"the community is big. I mean, big. Tens of millions of people big."*
+- **Plainspoken Midwest phrasing**: *"people who are just flat-out interesting"*, *"it really boils down to..."*, *"It's a lot of fun and we always learn something"*, *"This is amateur hour. We're going to get together and have some fun."*
+- **Service & community focus**: *"how to help make a piece of the world a little better for techies and everyday people."*
+- **Pragmatic `tl;dr`**: Comfortable opening an actionable post with a one-line `**tl;dr**` when readers just want the point up front.
 
 ---
 
