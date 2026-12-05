@@ -30,6 +30,8 @@ A language model does not wake up in the morning, stub its toe on a cold floor, 
 
 As Damien Walker described it, an LLM is a **lossy compression of human thought**. When we prompt it, we are hearing echoes of those thoughts from angles we could not have heard before. That new angle can be genuinely eye-opening, and it can still be useful. They are still echoes.
 
+Remember how light works: the color green does not actually exist inside a leaf. Green is simply what is left over from a photon that bounced off the leaf and reached your eye. What comes back from an LLM is a lot like that. It is real light, and it can tell you a great deal about the surface it bounced off of, as long as you never confuse the leftover reflection for the leaf itself.
+
 Sometimes, when you throw those runes, what lands is a straight-up hallucination: a confident, fluent pattern that looks right at a glance and falls apart the second you test it against physical reality. I saw that firsthand when an AI invented a quartz-clock drift story for audio that was really just sitting under 345,000-volt power lines.
 
 Other times, something genuinely interesting happens. Across decades of human work, there are thousands of disparate, incomplete ideas sitting in separate rooms. Nobody had the time or the cross-disciplinary vocabulary to read all of them at once. When the model pulls pieces from two or three of those corners into one configuration, it can surface a connection that feels brand new.
