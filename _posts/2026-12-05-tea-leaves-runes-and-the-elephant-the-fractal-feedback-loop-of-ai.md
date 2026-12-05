@@ -28,7 +28,7 @@ That is not a knock on the tool. It is just an honest description of what the to
 
 A language model does not wake up in the morning, stub its toe on a cold floor, and wonder why the world works the way it does. Every weight inside it was shaped by what human beings already wrote down, argued about, sketched in notebooks, published in papers, and left behind in codebases.
 
-As Damien Walker described it, an LLM is a **lossy compression of human thought**. When we prompt it, we are hearing echoes of those thoughts from angles we could not have heard before. That new angle can be genuinely eye-opening, and it can still be useful. They are still echoes.
+As [Damien Walter](#further-listening) described it, an LLM is a **lossy compression of human thought**. When we prompt it, we are hearing echoes of those thoughts from angles we could not have heard before. That new angle can be genuinely eye-opening, and it can still be useful. They are still echoes.
 
 Remember how light works: the color green does not actually exist inside a leaf. Green is simply what is left over from a photon that bounced off the leaf and reached your eye. What comes back from an LLM is a lot like that. It is real light, and it can tell you a great deal about the surface it bounced off of, as long as you never confuse the leftover reflection for the leaf itself.
 
@@ -71,3 +71,15 @@ When the runes land in an interesting shape, it takes human judgment to tell the
 The magic isn't that the machine knows the answer. The real gift, if we keep our wits about us, is that a mirror built out of everything humanity has written down can help humans find each other across the noise.
 
 The echoes are in the machine. The understanding, the verification, and the realization that it's an elephant are still ours.
+
+---
+
+## Further Listening {#further-listening}
+
+Here is the conversation with **Damien Walter** on *The Living Philosophy* Podcast (#20: *AI Is Capitalism*), where he lays out the idea of large language models as a lossy compression of human thought (especially around [33:18](https://www.youtube.com/watch?v=JTrus7uOzTY&t=1998s), *"LLMs as a low-resolution JPEG of human knowledge"*):
+
+<div class="video-embed">
+  <iframe src="https://www.youtube.com/embed/JTrus7uOzTY" title="Damien Walter: AI Is Capitalism (The Living Philosophy #20)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+</div>
+
+*Watch on YouTube: [🎙️#20 Damien Walter: AI Is Capitalism (The Living Philosophy)](https://www.youtube.com/watch?v=JTrus7uOzTY) · Damien Walter's channel: [@DamienWalter](https://www.youtube.com/@DamienWalter)*
