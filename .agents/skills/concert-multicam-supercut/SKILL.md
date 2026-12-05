@@ -25,7 +25,7 @@ Companion specialist agent contract: `docs/agents/concert-reconstruction-archivi
    - Stage temporary downloads and intermediate segments in `/tmp/<show-slug>-v<N>/` (never write large scratch intermediates inside Google Drive FileProvider).
    - Use **single-generation encoding**: burn per-segment `.ass` overlays directly inside each segment's single `h264_videotoolbox` (`6M`) pass and join all segments with a lossless `-c copy` concat. Delete downloaded source clips with reference-counted cleanup as soon as their last segment finishes, keeping peak `/tmp` usage under `7 GiB`.
    - Always pass `--socket-timeout 20 --retries 5 --fragment-retries 5` to `yt-dlp` and download clips sequentially (never heavy parallel downloads that trigger YouTube throttling).
-   - **Eviction Guard**: Before releasing local primary storage for a Google Drive file, verify `fileproviderctl evaluate "<path>"` reports `isUploaded = 1` and `isUploading = 0`. Never evict an in-flight upload.
+   - **Eviction Guard**: Before releasing local primary storage for a Google Drive file, verify `fileproviderctl evaluate "<path>"` reports `isUploaded = 1` and `isUploading = 0`. Never evict an in-flight upload. Once confirmed uploaded, run `~/github.com/just3ws/media-pipeline/bin/mp-drive evict` (which scans `_external_archive/` with the same `isUploaded = 1 && isUploading = 0` guard via `FileManager.default.evictUbiquitousItem`).
 4. **Zero Em Dashes & Sole Authorship**:
    - Use plain hyphens or colons in all titles, descriptions, scripts, and docs. Never include AI attribution.
 
