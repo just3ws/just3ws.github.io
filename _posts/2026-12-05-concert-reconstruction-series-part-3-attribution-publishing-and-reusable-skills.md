@@ -4,9 +4,9 @@ title: "Concert Reconstruction Series, Part 3: Crediting Everybody Who Hit Recor
 date: 2026-12-05 08:10:00 -0600
 permalink: /2026/12/05/concert-reconstruction-series-part-3-attribution-publishing-and-reusable-skills.html
 canonical_url: https://www.just3ws.com/2026/12/05/concert-reconstruction-series-part-3-attribution-publishing-and-reusable-skills.html
-ai_generated: false
+ai_assisted: true
 human_led: true
-source_kind: organic-practitioner-essay
+source_kind: ai-augmented-human-led
 robots: index,follow
 sitemap: true
 categories: [craftsmanship, media, automation]

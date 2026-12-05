@@ -4,9 +4,9 @@ title: "Concert Reconstruction Series, Part 2: Restoring Live-Room Audio and Lay
 date: 2026-12-05 08:05:00 -0600
 permalink: /2026/12/05/concert-reconstruction-series-part-2-live-audio-dsp-and-reactive-visuals.html
 canonical_url: https://www.just3ws.com/2026/12/05/concert-reconstruction-series-part-2-live-audio-dsp-and-reactive-visuals.html
-ai_generated: false
+ai_assisted: true
 human_led: true
-source_kind: organic-practitioner-essay
+source_kind: ai-augmented-human-led
 robots: index,follow
 sitemap: true
 categories: [craftsmanship, media, engineering]
