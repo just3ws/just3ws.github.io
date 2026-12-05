@@ -67,7 +67,7 @@ They are powerful, yes, **and every ounce of their power depends on real tools b
 
 An LLM didn't play a single note, solder a single cable, write `libavfilter`, or stand dead center on the floor at The Salt Shed.
 
-Angine de Poitrine and zouz were amazing that night **because they actually mastered their craft**. They didn't sit down and prompt, *"Write me a song that's heavy while also light and fun."* They put in the real hours to master the guitar, the drums, the pedals, and everything Khn is hopping around and juggling live on stage, including a double-neck bass and microtonal guitar. Their sound, their lockstep timing, and their entire look are products of human effort and human ingenuity.
+Angine de Poitrine and zouz were amazing that night **because they actually mastered their craft**. They didn't sit down and prompt, *"Write me a song that's heavy while also light and fun."* They put in the real hours to master the guitar, the drums, the pedals, and everything Khn is hopping around and juggling live on stage, including a double-neck bass and microtonal guitar. And look over at Klek on drums: I can see that his setup is just as sophisticated and bespoke, contributing just as much to that unmistakable sound, even though I don't have the drumming background to name everything that makes it work. Recognizing that gap is part of the same lesson: understanding the limits of your own ability to comprehend. Their sound, their lockstep timing, and their entire look are products of human effort and human ingenuity.
 
 These AI tools are powerful, and they are only meaningful if you bring your own creativity, judgment, and imagination to them. Use them, push them, and learn what they can and can't do. Respect the real craft underneath them.
 
