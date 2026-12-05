@@ -1,0 +1,237 @@
+{% assign home = site.data.home %}
+{% assign profile = site.data.resume.profile %}
+{% assign archive_status = site.data.archive_status.summary %}
+
+<article class="page leadership-home workshop-home">
+
+  <!-- Editorial Workshop Hero -->
+  <header class="workshop-hero">
+    <p class="leadership-eyebrow">{{ home.hero.eyebrow | default: profile.title }}</p>
+    <h1>{{ home.hero.headline }}</h1>
+    <p class="leadership-lede">{{ home.hero.lede }}</p>
+    <div class="leadership-actions" aria-label="Primary site navigation">
+      {% for action in home.hero.actions %}
+        <a class="leadership-action leadership-action-{{ action.style }}" href="{{ action.href }}">{{ action.label }}</a>
+      {% endfor %}
+    </div>
+  </header>
+
+  <!-- 01 / Featured Series -->
+  <section class="workshop-series" aria-labelledby="featured-series-title">
+    <div class="leadership-section-heading">
+      <p class="leadership-section-index">01 / {{ home.featured_series.label }}</p>
+      <h2 id="featured-series-title">{{ home.featured_series.title }}</h2>
+      <p>{{ home.featured_series.text }}</p>
+    </div>
+
+    <div class="workshop-series-grid">
+      {% for series in home.featured_series.items %}
+        <article class="workshop-card">
+          <p class="leadership-evidence-context">{{ series.tag }}</p>
+          <h3><a href="{{ series.primary_href }}">{{ series.title }}</a></h3>
+          <p class="workshop-card-summary">{{ series.summary }}</p>
+          <div class="workshop-card-links">
+            <a class="workshop-link-primary" href="{{ series.primary_href }}">{{ series.primary_label }} <span aria-hidden="true">→</span></a>
+            {% if series.secondary_href %}
+              <a class="workshop-link-secondary" href="{{ series.secondary_href }}">{{ series.secondary_label }}</a>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 02 / Latest Writing & Selected Essays -->
+  <section class="workshop-writing" aria-labelledby="latest-writing-title">
+    <div class="leadership-section-heading workshop-heading-row">
+      <div>
+        <p class="leadership-section-index">02 / Writing &amp; Ideas</p>
+        <h2 id="latest-writing-title">Fresh from the desk and places to start.</h2>
+      </div>
+      <a class="workshop-all-link" href="/writing/">Browse full writing archive <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="workshop-writing-grid">
+      <div class="workshop-writing-col">
+        <h3 class="workshop-col-title">Latest Dispatches</h3>
+        <ul class="workshop-post-list">
+          {% assign shown_count = 0 %}
+          {% for post in site.posts %}
+            {% if post.ai_generated != true and shown_count < 6 %}
+              <li class="workshop-post-item">
+                <div class="workshop-post-meta">
+                  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+                  <span class="workshop-provenance{% if post.ai_assisted %} is-ai-assisted{% endif %}">
+                    {% if post.ai_assisted %}AI-assisted human-led{% else %}Human-authored{% endif %}
+                  </span>
+                </div>
+                <a class="workshop-post-link" href="{{ post.url }}">{{ post.title }}</a>
+                {% if post.description %}
+                  <p class="workshop-post-excerpt">{{ post.description }}</p>
+                {% endif %}
+              </li>
+              {% assign shown_count = shown_count | plus: 1 %}
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="workshop-writing-col">
+        <h3 class="workshop-col-title">{{ home.selected_essays.label }}: {{ home.selected_essays.title }}</h3>
+        <ul class="workshop-post-list">
+          {% for essay in home.selected_essays.items %}
+            <li class="workshop-post-item">
+              <div class="workshop-post-meta">
+                <span>{{ essay.meta }}</span>
+              </div>
+              <a class="workshop-post-link" href="{{ essay.href }}">{{ essay.title }}</a>
+              <p class="workshop-post-excerpt">{{ essay.note }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / Active Projects & Stewardship -->
+  <section id="active-projects" class="workshop-projects" aria-labelledby="active-projects-title">
+    <div class="leadership-section-heading">
+      <p class="leadership-section-index">03 / {{ home.projects.label }}</p>
+      <h2 id="active-projects-title">{{ home.projects.title }}</h2>
+      <p>{{ home.projects.text }}</p>
+    </div>
+
+    <div class="workshop-projects-grid">
+      {% for project in home.projects.items %}
+        <article class="workshop-project-card">
+          <p class="leadership-evidence-context">{{ project.category }}</p>
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.summary }}</p>
+          <div class="workshop-card-links">
+            <a class="workshop-link-primary" href="{{ project.href }}"{% if project.href contains 'http' %} target="_blank" rel="noopener"{% endif %}>{{ project.link_label }} <span aria-hidden="true">↗</span></a>
+            {% if project.secondary_href %}
+              <a class="workshop-link-secondary" href="{{ project.secondary_href }}"{% if project.secondary_href contains 'http' %} target="_blank" rel="noopener"{% endif %}>{{ project.secondary_label }}</a>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 04 / Engineering Proof (Production Case Studies) -->
+  <section class="leadership-evidence" aria-labelledby="evidence-title">
+    <div class="leadership-section-heading workshop-heading-row">
+      <div>
+        <p class="leadership-section-index">04 / {{ home.evidence_intro.label }}</p>
+        <h2 id="evidence-title">{{ home.evidence_intro.title }}</h2>
+        <p>{{ home.evidence_intro.text }}</p>
+      </div>
+      <a class="workshop-all-link" href="/case-studies/">All case studies <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="leadership-evidence-list">
+      {% for item in home.evidence %}
+        <article>
+          <p class="leadership-evidence-context">{{ item.context }}</p>
+          <h3>{{ item.title }}</h3>
+          <dl class="leadership-evidence-proof">
+            <div><dt>Problem</dt><dd>{{ item.problem }}</dd></div>
+            <div><dt>Intervention</dt><dd>{{ item.intervention }}</dd></div>
+            <div><dt>Result</dt><dd>{{ item.result }}</dd></div>
+          </dl>
+          <a href="{{ item.href }}">{{ item.link_label }} <span aria-hidden="true">→</span></a>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Method: Panoramic View -->
+  <section class="leadership-method" aria-labelledby="home-method-title">
+    <div class="leadership-method-copy">
+      <p class="leadership-eyebrow">{{ home.method.eyebrow }}</p>
+      <h2 id="home-method-title">{{ home.method.title }}</h2>
+      <p>{{ home.method.lede }}</p>
+      <p class="leadership-actor-note">{{ home.method.actor_note }}</p>
+      <p class="leadership-method-note">{{ home.method.evidence_note }}</p>
+      <ul class="leadership-method-questions" aria-label="Panoramic View governing questions">
+        {% for question in home.method.questions %}
+          <li>{{ question }}</li>
+        {% endfor %}
+      </ul>
+      <p class="leadership-method-formula" aria-label="Modernization operating formula">{{ home.method.formula }}</p>
+    </div>
+
+    <div class="leadership-wave" aria-hidden="true">
+      <div class="leadership-horizon">
+        <span>enter</span>
+        <span>choose</span>
+        <span>commit</span>
+        <span>result</span>
+        <span>exit</span>
+      </div>
+      <div class="leadership-wave-field">
+        <span class="leadership-layer">interface</span>
+        <span class="leadership-layer">application</span>
+        <span class="leadership-layer">services</span>
+        <span class="leadership-layer">data</span>
+        <i class="leadership-wave-line wave-one"></i>
+        <i class="leadership-wave-line wave-two"></i>
+        <i class="leadership-wave-line wave-three"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / Public Archive & Oral History -->
+  <section class="leadership-record" aria-labelledby="public-record-title">
+    <div>
+      <p class="leadership-section-index">05 / {{ home.public_record.label }}</p>
+      <h2 id="public-record-title">{{ home.public_record.title }}</h2>
+    </div>
+    <div>
+      <p>{{ home.public_record.text }} The current index contains {{ archive_status.interviews_total }} interviews across {{ archive_status.video_assets_total }} recorded assets.</p>
+      <nav class="leadership-record-links" aria-label="Public technical record">
+        {% for item in home.public_record.links %}
+          <a href="{{ item.href }}">{{ item.label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </section>
+
+  <!-- 06 / Support the Independent Work -->
+  {% assign campaign = site.data.patreon_campaign %}
+  <section class="workshop-support" aria-labelledby="support-work-title">
+    <div class="leadership-section-heading workshop-heading-row">
+      <div>
+        <p class="leadership-section-index">06 / Support the Work</p>
+        <h2 id="support-work-title">Keep the workbench, archive, and servers running.</h2>
+        <p>The essays, YouTube series, Phalanx Duel, and 200+ interview archive stay free for everyone. If you got something useful out of them, a coin in the case helps cover hosting, storage, and compute.</p>
+      </div>
+      <a class="workshop-all-link" href="/support/">All ways to support <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="workshop-support-grid">
+      {% for channel in campaign.funding_channels %}
+        {% unless channel.id == "engagements" %}
+          <article class="workshop-support-card">
+            <p class="leadership-evidence-context">{{ channel.badge }}</p>
+            <h3>{{ channel.name }}</h3>
+            <p>{{ channel.description }}</p>
+            <a class="workshop-link-primary" href="{{ channel.url }}"{% if channel.url contains 'http' %} target="_blank" rel="noopener"{% endif %}>{{ channel.action_label }} <span aria-hidden="true">↗</span></a>
+          </article>
+        {% endunless %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Dedicated Career & Resume Band -->
+  <footer class="leadership-contact workshop-resume-callout" aria-labelledby="resume-callout-title">
+    <p class="leadership-eyebrow">{{ home.resume_callout.eyebrow }}</p>
+    <h2 id="resume-callout-title">{{ home.resume_callout.title }}</h2>
+    <p>{{ home.resume_callout.text }}</p>
+    <div class="leadership-actions">
+      <a class="leadership-action leadership-action-primary" href="{{ home.resume_callout.primary_href }}">{{ home.resume_callout.primary_label }}</a>
+      <a class="leadership-action leadership-action-secondary" href="{{ home.resume_callout.secondary_href }}">{{ home.resume_callout.secondary_label }}</a>
+      <a class="leadership-action leadership-action-subtle" href="{{ home.resume_callout.tertiary_href }}">{{ home.resume_callout.tertiary_label }}</a>
+    </div>
+  </footer>
+</article>
