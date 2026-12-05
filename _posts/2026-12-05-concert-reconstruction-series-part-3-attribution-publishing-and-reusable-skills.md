@@ -16,6 +16,10 @@ description: "Part 3 of a 3-part series: gratitude-first attribution, staying un
 
 *Part 3 of 3 in the Concert Reconstruction Series · [Part 1: Inspiration & Master Clock Sync](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) · [Part 2: Live-Room Audio DSP & Reactive Visuals](/2026/12/05/concert-reconstruction-series-part-2-live-audio-dsp-and-reactive-visuals.html) · Watch the `v2` Unlisted Reconstruction: [youtu.be/JVIZdnBr6IY](https://youtu.be/JVIZdnBr6IY)*
 
+<div class="video-embed">
+  <iframe src="https://www.youtube.com/embed/JVIZdnBr6IY" title="Angine de Poitrine with zouz at The Salt Shed (2026-11-30) [v2 Synchronized Multi-Perspective Reconstruction]" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+</div>
+
 A community concert reconstruction is supposed to be fun. The whole point of pulling scattered fan videos together is to celebrate the bands, the venue, and the people who were in the room with you.
 
 In [Part 1](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) and [Part 2](/2026/12/05/concert-reconstruction-series-part-2-live-audio-dsp-and-reactive-visuals.html), I covered synchronization, audio restoration, and band-matched visual layers. This final part covers how I handled attribution, YouTube publishing, archive safety, and codifying the workflow into reusable agent skills so I can run it again on an older archival show from years ago.

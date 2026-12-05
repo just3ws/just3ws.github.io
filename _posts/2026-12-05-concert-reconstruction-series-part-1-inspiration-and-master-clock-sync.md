@@ -16,6 +16,10 @@ description: "Part 1 of a 3-part series: the full story from pre-conception at T
 
 *Part 1 of 3 in the Concert Reconstruction Series · [Part 2: Live-Room Audio DSP & Reactive Visuals](/2026/12/05/concert-reconstruction-series-part-2-live-audio-dsp-and-reactive-visuals.html) · [Part 3: Attribution, Publishing & Reusable Skills](/2026/12/05/concert-reconstruction-series-part-3-attribution-publishing-and-reusable-skills.html) · Watch the `v2` Unlisted Reconstruction: [youtu.be/JVIZdnBr6IY](https://youtu.be/JVIZdnBr6IY)*
 
+<div class="video-embed">
+  <iframe src="https://www.youtube.com/embed/JVIZdnBr6IY" title="Angine de Poitrine with zouz at The Salt Shed (2026-11-30) [v2 Synchronized Multi-Perspective Reconstruction]" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+</div>
+
 ## 1. Pre-Conception: Standing Dead Center and Keeping My Phone Pocketed
 
 On November 30, 2026, I stood dead center on the floor at The Salt Shed in Chicago for Night 2 of **Angine de Poitrine** with opener **zouz**. I stayed planted in that exact spot from before the house lights went down through the final encore and the walk out into the hall. The stage lights were centered, the PA stereo image was centered, and I stayed centered in the middle of the room taking it all in.

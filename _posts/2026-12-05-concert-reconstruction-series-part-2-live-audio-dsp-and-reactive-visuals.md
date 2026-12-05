@@ -16,6 +16,10 @@ description: "Part 2 of a 3-part series: using 15-second A/B review gates to res
 
 *Part 2 of 3 in the Concert Reconstruction Series · [Part 1: Inspiration & Master Clock Sync](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) · [Part 3: Attribution, Publishing & Reusable Skills](/2026/12/05/concert-reconstruction-series-part-3-attribution-publishing-and-reusable-skills.html) · Watch the `v2` Unlisted Reconstruction: [youtu.be/JVIZdnBr6IY](https://youtu.be/JVIZdnBr6IY)*
 
+<div class="video-embed">
+  <iframe src="https://www.youtube.com/embed/JVIZdnBr6IY?start=3127" title="Angine de Poitrine - Sarniezz 4-Cam Climax with Center Lissajous and Radial FFT Ring (v2)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+</div>
+
 Once [Part 1](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) locked 19 fan-shot clips onto a single `48 kHz` clock (`v1`), the next goal was to elevate the reconstruction from a raw sync proof into something genuinely enjoyable to watch and listen to end to end.
 
 Rather than guessing for two hours on a full 76-minute encode, I enforced a strict **15-second A/B review gate** before touching the full show: render a 15-second comparison clip covering the band transition and a 4-cam climax (`-v2-ab-preview.mp4`), watch and listen closely, iterate with strictly incremented preview versions (`-r2`), and only launch the full `-v2.mp4` render once both eyes and ears sign off.
