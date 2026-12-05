@@ -65,11 +65,13 @@ They are powerful, yes, **and every ounce of their power depends on real tools b
 - **The musicians and crew**, Angine de Poitrine (Khn and Klek), zouz, and the sound and lighting folks at The Salt Shed, who actually created the art in the room.
 - **Choose Joy with CJ and the 11 fans** who stood there, hit record, and shared their angles so the rest of us could relive the night together.
 
-An LLM didn't play a single note, solder a single cable, write `libavfilter`, or stand dead center on the floor at The Salt Shed. It helped wire together the real work of real people inside the constraints of a modest laptop.
+An LLM didn't play a single note, solder a single cable, write `libavfilter`, or stand dead center on the floor at The Salt Shed.
 
-Use these tools. Push them. Learn what they can and can't do. Respect the craft underneath them.
+Angine de Poitrine and zouz were amazing that night **because they actually mastered their craft**. They didn't sit down and prompt, *"Write me a song that's heavy while also light and fun."* They put in the real hours to master the guitar, the drums, the pedals, and everything Khn is hopping around and juggling live on stage, including a double-neck bass and microtonal guitar. Their sound, their lockstep timing, and their entire look are products of human effort and human ingenuity.
 
-Just don't mistake generation for creation.
+These AI tools are powerful, and they are only meaningful if you bring your own creativity, judgment, and imagination to them. Use them, push them, and learn what they can and can't do. Respect the real craft underneath them.
+
+Just don't confuse them for true mastery. Don't mistake generation for creation.
 
 ---
 
