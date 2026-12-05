@@ -44,6 +44,27 @@ Two numbers jump right off that table:
 1. **91.0% Prompt-Cache Hit Rate (`95.5%` in the main `v2` session)**: Out of `155.78M` total prompt tokens read across 681 model turns, **`141.74M` were served from prompt cache** and only `14.04M` were uncached fresh input tokens. Keeping work inside long, focused sessions with clean `/compact` checkpoints kept token burn dramatically lower than starting cold every time.
 2. **Only `500.8K` Output Tokens Total**: Half a million output tokens produced the entire synchronization pipeline, two full 76-minute renders (`v1` and `v2`), two DSP-restored audio tracks, two 15-second A/B previews, a reusable agent skill and specialist contract, a Voice Codex, and this five-part article series.
 
+### High Burn vs. Slow Burn: Daily Peaks and Valleys
+
+Token burn was not flat across the five days. Exploratory search and setup burned the most fresh input tokens; once the scripts were running locally on the MacBook Air, fresh token burn dropped by **87%** while local CPU and network I/O did the heavy lifting:
+
+| UTC Date | Phase | Turns | Tool Calls | Fresh Input | Cached Input | Output Tokens | What Was Actually Running |
+|---|---|---:|---:|---:|---:|---:|---|
+| **2026-12-02** | **Peak 1: Discovery & Bundle** | 246 | 329 | 7,993,992 | 62,176,359 | 132,968 | YouTube search, Night 2 filtering, *Ramblin' & Amblin'* asset bundle |
+| **2026-12-03** | **Valley: Waiting on Uploads** | 54 | 43 | 3,174,662 | 19,335,538 | 28,905 | Slow burn while giving Night 2 concertgoers time to upload clips |
+| **2026-12-04** | **Peak 2: `v1` + `v2` Build** | 242 | 273 | 1,839,440 | 25,798,590 | 236,957 | Highest output day (sync, `v1`, `v2` A/B `r1`/`r2`, bug fixes); **0 AI tokens** during 3h FFmpeg + 3h YouTube upload |
+| **2026-12-05** | **Peak 3: Codify & Publish** | 146 | 166 | 1,050,905 | 36,953,419 | 113,187 | **97.2% cache hit rate** while writing skills, Voice Codex, and Parts 1–5 |
+
+```mermaid
+xychart-beta
+    title "Daily Fresh Input Burn (Millions of Tokens) vs. Output (Thousands)"
+    x-axis ["Dec 2 (Discovery)", "Dec 3 (Wait)", "Dec 4 (v1+v2 Build)", "Dec 5 (Codify+Publish)"]
+    y-axis "Fresh Input Tokens (Millions)" 0 --> 9
+    bar [7.99, 3.17, 1.84, 1.05]
+```
+
+Notice the quiet valleys that don't show up in token counts at all: while `ffmpeg` spent hours chewing through 42 segments on Apple Silicon, or while `YoutubeClient` streamed `3.35 GiB` up to YouTube for three hours straight, **AI token burn dropped to zero** except for brief 30-minute health pings.
+
 ## 2. Where the Work Actually Went: 799 Local Tool Calls
 
 This wasn't a chatbot writing paragraphs in a browser window. The agent spent most of its turns running real local tools on my MacBook Air:
@@ -69,7 +90,39 @@ Weekly Limit Consumed:  53.04%  (Across ALL of my repos and tasks this week)
 
 Read that again. That `53.04%` consumed figure includes **everything else** I worked on across my repositories during the same week (not just the concert reconstruction). The entire concert pipeline, `v1` + `v2` renders, audio DSP, YouTube upload, reusable skills, and five articles fit comfortably inside **less than half of one weekly consumer allowance**, with `46.96%` still sitting on the table and more than three days left before refresh.
 
-## 4. The Total Out-of-Pocket Receipt
+## 4. Storage, Bandwidth, and Local CPU Ledger
+
+### Storage Footprint: Google Drive vs. Local MacBook Air SSD
+
+- **Google Drive Archive (`angine-2026-11-30-supercut/`)**: **`69` files, `9.664 GiB` total**
+  - Root renders & manifests (`v1` `5.50 GiB`, `v2` `3.35 GiB`, both `.m4a` tracks `349.5 MiB`, both A/B previews `37.2 MiB`, descriptions/plans): **13 files · `9.229 GiB`**
+  - `raw/` cached source clips & audio: **39 files · `0.429 GiB`**
+  - `session-archive/` (scripts, skill, diff plans, full JSONL conversation logs): **17 files · `0.006 GiB`**
+- **Local MacBook Air SSD (`228 GiB` APFS container)**:
+  - **Before `v2`**: `7.5` to `8.6 GiB` free
+  - **Peak during `v2` encode**: dipped to **`5.2 GiB` free** (`~3.4 GiB` in `/tmp/angine-supercut-v2/segments/`)
+  - **After completion** (`/tmp` wiped, `v1` auto-evicted `isDownloaded = 0`, `v2` uploaded `isUploaded = 1`): **`12.0 GiB` free** (net `+3.4` to `+4.5 GiB` *more* free local space than when we started).
+
+### Bandwidth Ledger (Bytes Down vs. Bytes Up)
+
+- **Downloaded (`~3.4` to `4.0 GiB` total)**: 19 YouTube video clips + `48 kHz` Opus master across `v1` (`~1.8 GiB`) and `v2` (`~1.6 GiB` video-only `<=1080p` streams, including `~50 MB` pulled at `33 KB/s` on a cellular hotspot before pausing to save quota).
+- **Uploaded (`~12.6` to `15.0 GiB` total)**: `v1` (`5.50 GiB`, including one Google Drive `canceled_uploads` recovery retry), `v2` (`3.35 GiB`), both `.m4a` tracks + previews + logs (`~0.4 GiB`) to Google Drive, plus the **`3.35 GiB` resumable upload** to YouTube (`JVIZdnBr6IY`) sharing cable upstream at `~2.7 MB/s`, plus 9 small `git push` commits (`< 1 MB`) to GitHub.
+- **Total round-trip transfer**: **`~16` to `19 GiB`**.
+
+### Local Tool Duration and CPU Utilization
+
+- **`ffmpeg 9.1` (`h264_videotoolbox` + 6-stage audio DSP + `gbrp` screen blend)**: Ran at **`190%` to `381%` CPU** (roughly 2 to 4 of the Apple M4's 10 cores) across **~`2.5` to `3.5` hours** of active local encoding across `v1`, `v2`, and the 15-second A/B previews.
+- **`scipy` two-stage audio sync (100 Hz onset + GCC-PHAT)**: ~`2` to `3` minutes of local CPU.
+- **`YoutubeClient` resumable upload (`3.35 GiB`)**: **3 hours 7 minutes wall clock** (`20:45` to `23:52 CST` on cable sharing upstream with Google Drive), consuming just **`0.4%` CPU** (`1m 23s` total CPU time).
+- **`jekyll build` + pre-push validation gates** (531 Markdown files, 391 transcripts, 223 posts): ~`10.5` seconds per build.
+
+## 5. Iterations, Out-of-Pocket Cost, and Knowing When to Ship
+
+From the first Night 2 playlist search on December 1 to the live five-part series on December 5, this took **5 concrete media iterations** (`v1` initial -> `v1` duplicate-free re-render -> `v2-ab-preview` `r1` visual fixes -> `v2-ab-preview-r2` audio DSP cleanup -> `v2` full single-gen master + `unlisted` publish) and **7 editorial passes** (standalone draft -> 3-part series -> pre-conception log arc -> inline YouTube embeds -> pre-AI Voice Codex rewrite -> honest `ai-augmented-human-led` metadata fix -> Parts 4 and 5).
+
+Could we keep going? Of course. `v3` spatial room geometry is already specced out in `V3-SPATIAL-SYMMETRY-PLAN.md`, and there is always another transition or camera grade you could tighten. That is the oldest rule in shipping anything: **you have to know when to call it good, publish it, and let people enjoy the show.**
+
+### The Total Out-of-Pocket Receipt
 
 | Cost Category | Actual Usage | Incremental Out-of-Pocket Cost |
 |---|---|---|
@@ -87,7 +140,7 @@ flowchart LR
     PIPE --> OUT3["Reusable Skill + Agent + Voice Codex + 5-Part Series"]
 ```
 
-## 5. Why Publishing the Receipt Matters
+## 6. Why Publishing the Receipt Matters
 
 If you only show the finished video, people assume it took either a film studio or a magic black-box video generator. Showing the actual receipt cuts through both myths.
 
