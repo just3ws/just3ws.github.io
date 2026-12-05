@@ -197,6 +197,8 @@ All brand identity and media channel artwork adhere to strict aspect ratio and s
 
 ## 9. Author Voice, Locale (`en_US`), & Chicagoland Cultural Rooting
 
+Full voice specification, transcript-grounded cadence rules, vocabulary watchlist, and pre-publish blink test: **[docs/mike-voice-codex.md](mike-voice-codex.md)**.
+
 All first-person essays, blog posts, case studies, video scripts, and descriptions written under Mike Hall's byline must reflect his authentic regional, generational, and linguistic voice.
 
 1. **Strict `en_US` Spelling & Grammar**:
