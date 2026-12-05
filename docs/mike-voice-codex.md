@@ -106,3 +106,17 @@ Before publishing any article or script under Mike Hall's name, check:
 3. **Bullet-list check**: Did I use paragraphs for storytelling and reserve bullet lists for real inventories?
 4. **Watchlist scan**: Zero em dashes, zero UK spellings, zero AI/corporate drift words (`elevate`, `corroborated`, `deterministic`, `leveraging`, `tapestry`)?
 5. **PII check**: Regional and blue-collar voice intact, zero exact DOB / street addresses / private map links?
+
+---
+
+## 6. Local Voice Training Corpus Integration (In Progress)
+
+This written/spoken Codex pairs directly with Mike's local Apple Silicon voice-training corpus:
+
+- **Recording Guide**: [docs/voice-corpus-recording-guide.md](voice-corpus-recording-guide.md)
+- **Tier 2 Prompt Deck**: [docs/voice-corpus-tier2-prompts.md](voice-corpus-tier2-prompts.md) (`250` authentic prompts across 9 blocks, including Block 9 added `2026-12-05` for Chicagoland blue-collar pragmatism, live music, and *The Arrow and the Moon* cadence)
+- **Raw Capture Location**: `~/ai/media-pipeline/just3ws-mike/the-sound-above/assets/voice-corpus/raw/`
+- **Current Recorded Status (`2026-12-05`)**:
+  - `H2N_SD-2026-11-28/STEREO/FOLDER01/`: **10 Zoom H2n WAV takes** (`ZOOM0002.WAV` through `ZOOM0011.WAV`, SHA-256 verified in `SHA256SUMS.txt`).
+  - **Next Recording Needed**: Continue recording remaining Tier 2 blocks (`tier2-block-01.wav` through `tier2-block-09.wav`, targeting 15-30 minutes clean studio WAV) and re-record *The Sound Above* Episode 1 using the polished `obs/teleprompter/episode-01.textream`.
+

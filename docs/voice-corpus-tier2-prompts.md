@@ -304,3 +304,20 @@ Dense real-world acronyms, abbreviations, units, and practitioner shorthands so 
 - **238:** Confirm H T T P 200 O K health checks on loopback 127.0.0.1 port 32000 after every launchd restart.
 - **239:** Zero A I attribution means no Co-Authored-By trailers, no generated-with badges, and zero Unicode em dashes.
 - **240:** That's the full vocabulary baseline: clean seams, honest receipts, and real human craft.
+
+---
+
+## Block 9: Blue-Collar Pragmatism, Live Music & Generation vs. Creation (Lines 241-250)
+
+Added `2026-12-05` to align the Tier 2 local voice corpus with [mike-voice-codex.md](mike-voice-codex.md) (Chicagoland Gen-X cadence, contractions, short punches, and natural spoken rhythm).
+
+- **241:** My mom taught me to volunteer to help other people, and my dad taught me how to help people through my work.
+- **242:** When the plug is pulled, all you have left is what you generated, and you better know how to maintain it.
+- **243:** It's like being handed a car when you don't know anything about vehicle maintenance; it won't be long before you're broken down.
+- **244:** Standing dead center at The Salt Shed, I started seeing all those raised phones as a kaleidoscope of the show.
+- **245:** Might as well make lemonade when handed lemons and build a kaleidoscope of a video out of it.
+- **246:** I can drive fifty-five miles an hour in a car, but that doesn't mean I can walk that fast.
+- **247:** I can fly in a plane, and that doesn't mean I'm going to hop up into the clouds.
+- **248:** These are enabling tools, and like the arrow pointing at the moon, they are not the moon.
+- **249:** Humans are real, AI is a tool created by humans, and true creation still requires mastery.
+- **250:** Don't mistake generation for creation, and I hope everyone had fun.
