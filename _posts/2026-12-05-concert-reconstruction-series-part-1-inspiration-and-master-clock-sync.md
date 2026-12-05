@@ -26,7 +26,7 @@ On November 30, 2026, I stood dead center on the floor at The Salt Shed in Chica
 
 I kept my phone in my pocket for both sets. I snapped two quick pre-show stills (`19:23` and `19:34 CST`) and shot one 12-second clip of the crowd heading out after Angine de Poitrine left the stage (`22:14 CST`). During the music itself, I didn't want to watch the show through a screen, especially when dozens of phones were already held up between the crowd and the stage.
 
-If you go to packed shows these days, you know the deal. All those raised phones block sightlines and take a bite out of the room for everybody behind them. Standing there, though, I remember thinking: all these people are filming the show from every angle in the building, probably getting better shots than I'd get from my pocket. Might as well make lemonade when handed lemons.
+If you go to packed shows these days, you know the deal. All those raised phones block sightlines and take a bite out of the room for everybody behind them. Standing there, though, I started seeing all those glowing screens as a kaleidoscope of the show. All these people were filming from every angle in the building, probably getting better shots than I'd get from my pocket. Might as well make lemonade when handed lemons and build a kaleidoscope of a video out of it.
 
 ## How This Actually Started (Dec 1 and Dec 2)
 
