@@ -127,6 +127,7 @@ a hold, not an invitation to invent a smoother explanation.
 27. `editorial-fact-checker` ✓ - Audit and verify technical claims, historical dates, conference venues, software names, and audio/DSP contracts against ground truth across video scripts, dossiers, and site documentation.
 28. `career-datalake-researcher` ✓ - Query the local knowledge system, video transcripts, and CareerOS datalake across 218 transcribed interviews, 28 engineering roles, 185 writings, and 132 technologies.
 29. `ecosystem-datalake-steward` ✓ - Manage, query, and maintain the ecosystem datalake across SQLite3 FTS5, DuckDB analytical views, JSONL streams, and timeline events spanning all 4 GitHub organizations (@just3ws, @ugtastic, @wwworkremote, @phalanxduel).
+30. `concert-multicam-supercut` ✓ - Curate, synchronize, restore, render, and publish time-locked multi-perspective concert reconstructions with full attribution, strict version incrementing, and Google Drive / `media-pipeline` integration (`docs/agents/concert-reconstruction-archivist.md`).
 
 
 ## Career Datalake & MCP Server Interface
