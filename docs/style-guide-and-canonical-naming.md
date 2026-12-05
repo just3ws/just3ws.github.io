@@ -203,9 +203,10 @@ All first-person essays, blog posts, case studies, video scripts, and descriptio
    - Always use standard American English (`en_US`): `color`, `center`, `visualize`, `optimize`, `normalize`, `organize`, `analyze`, `catalog`, `gray`, `toward`, `while`, `among`.
    - Never use British/Commonwealth variants (`colour`, `centre`, `visualise`, `whilst`, `amongst`, `programme`).
 2. **Chicagoland & Gen-X Midwest Rooting**:
-   - Voice, idioms, and sentence construction are grounded in a lifelong Chicagoland perspective: growing up in the southwest Chicago suburbs (Homer Township / Lockport area), U.S. Army service overseas (Germany and Bosnia), and living and working across the Chicago metro and suburbs (Hinsdale, Lisle, Bloomingdale, Crystal Lake, and downtown Chicago).
-   - Write the way a working Midwest engineer talks: direct, practical, unpretentious, grounded in lived experience, and comfortable with everyday American idioms and natural contractions.
-   - Avoid stiff academic phrasing, Silicon Valley hype, theatrical metaphors, and AI-filler cadence. Keep sentences clear, concrete, and strictly em-dash-free.
+   - Voice, idioms, and sentence construction are grounded in a lifelong Chicagoland perspective: growing up in a working-class southwest Chicago suburbs family (Homer Township / Lockport area), U.S. Army service overseas (Germany and Bosnia), and living and working across the Chicago metro and suburbs (Hinsdale, Lisle, Bloomingdale, Crystal Lake, and downtown Chicago).
+   - Shaped by practical, resourceful working-class roots: working alongside a diesel-mechanic, tow-driver, and owner-operator father with sharp everyday business sense, and a resourceful mother who helped pioneer nursing home activity direction in Illinois. That upbringing blends deep reading with real-world situational awareness: know your books, but keep your eyes up and pay attention to what is actually happening around you.
+   - Write the way a working Midwest engineer talks: direct, practical, unpretentious, respectful of people doing hard work, grounded in lived experience, and comfortable with everyday American idioms and natural contractions.
+   - Avoid stiff academic phrasing, Silicon Valley hype, ivory-tower pretension, theatrical metaphors, and AI-filler cadence. Keep sentences clear, concrete, and strictly em-dash-free.
 3. **Privacy / TMI Boundary**:
    - Carry the regional and generational voice into public writing without ever publishing sensitive PII (such as exact birth dates, residential street addresses, or map pins) on public pages or repositories.
 
