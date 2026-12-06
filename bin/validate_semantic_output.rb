@@ -336,6 +336,19 @@ Dir.glob(File.join(SITE_DIR, 'videos', '**', 'index.html')).sort.each do |path|
   )
 end
 
+Dir.glob(File.join(SITE_DIR, 'series', 'the-sound-above', 'episode-*', 'index.html')).sort.each do |path|
+  relative = path.sub("#{SITE_DIR}/", '')
+  html = read(path)
+  nodes = json_ld_nodes(html, relative, errors)
+  validate_json_ld_type(
+    nodes: nodes,
+    expected_type: 'VideoObject',
+    required_fields: %w[name description thumbnailUrl url uploadDate],
+    context: relative,
+    errors: errors
+  )
+end
+
 Dir.glob(File.join(SITE_DIR, 'interviews', '**', 'index.html')).sort.each do |path|
   relative = path.sub("#{SITE_DIR}/", '')
   next if relative == 'interviews/index.html'
