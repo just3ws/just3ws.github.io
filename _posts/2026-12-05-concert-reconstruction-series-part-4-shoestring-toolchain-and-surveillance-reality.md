@@ -11,7 +11,7 @@ robots: index,follow
 sitemap: true
 categories: [craftsmanship, media, engineering, privacy]
 tags: [concert-reconstruction, ffmpeg, apple-silicon, antigravity, media-pipeline, mermaid, privacy, surveillance, ai-literacy]
-description: "Part 4 of a 4-part series: the full hardware, toolchain, and constraint audit behind building a 76-minute multi-cam concert reconstruction on a fanless MacBook Air during train commutes, plus why understanding these tools matters in an age of ubiquitous cameras."
+description: "Part 4 of a 7-part series: the full hardware, toolchain, and constraint audit behind building a 76-minute multi-cam concert reconstruction on a fanless MacBook Air during train commutes, plus why understanding these tools matters in an age of ubiquitous cameras."
 ---
 
 *Part 4 of 7 in the Concert Reconstruction Series · [Part 1: Pre-Conception & Sync](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) · [Part 2: Audio DSP & Visuals](/2026/12/05/concert-reconstruction-series-part-2-live-audio-dsp-and-reactive-visuals.html) · [Part 3: Attribution & Skills](/2026/12/05/concert-reconstruction-series-part-3-attribution-publishing-and-reusable-skills.html) · [Part 5: The Real Receipt](/2026/12/05/concert-reconstruction-series-part-5-total-cost-and-token-audit.html) · [Part 6: Generation vs. Creation](/2026/12/05/concert-reconstruction-series-part-6-dont-mistake-generation-for-creation.html) · [Part 7: The Arrow and the Moon](/2026/12/05/concert-reconstruction-series-part-7-the-arrow-and-the-moon.html) · Watch `v2` (Unlisted): [youtu.be/JVIZdnBr6IY](https://youtu.be/JVIZdnBr6IY)*
@@ -20,7 +20,7 @@ description: "Part 4 of a 4-part series: the full hardware, toolchain, and const
   <iframe src="https://www.youtube.com/embed/JVIZdnBr6IY" title="Angine de Poitrine with zouz at The Salt Shed (2026-11-30) [v2 Synchronized Multi-Perspective Reconstruction]" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
 </div>
 
-When people see a 76-minute synchronized 4-cam concert reconstruction with audio-reactive visuals, the first assumption is usually one of two things: either I spent a week cutting it by hand in Premiere, or I dropped a bunch of clips into some cloud AI video generator like Sora and hit Go.
+When people see a 76-minute synchronized 4-cam concert reconstruction with audio-reactive visuals, they usually assume one of two things. Either I spent a week cutting it by hand in Premiere, or I dropped a bunch of clips into some cloud AI video generator like Sora and hit Go.
 
 Neither is true.
 
@@ -43,7 +43,7 @@ No GPU rack. No studio render farm. No enterprise cloud pipeline. Here is the ex
 | **Acquisition & Metadata** | `yt-dlp 2026.11.23`, `exiftool 13.55`, macOS `caffeinate -i` | Sequential clip downloads with socket timeouts, EXIF timestamps, sleep prevention |
 | **Publishing & Search** | Local `media-pipeline` Rails app (`ruby 4.0.9`, `YoutubeClient`) | YouTube playlist search/audit, resumable `unlisted` upload (`3,429 MB`), playlist insert |
 
-Notice what the AI actually did and didn't do. It didn't hallucinate video. It acted like a tireless terminal pair-programmer: searching YouTube for Night 2 uploads, writing Python cross-correlation scripts, diagnosing why `blend=all_mode=screen` turned black into magenta in YUV, inspecting extracted spot-check frames, catching a `9,118`-character YouTube description before wasting API quota, and recovering a canceled `5.50 GiB` Google Drive upload out of DriveFS's `canceled_uploads/` directory.
+Notice what the AI actually did and didn't do. It didn't hallucinate video. It acted like a tireless terminal pair-programmer: searching YouTube for Night 2 uploads, writing Python cross-correlation scripts, and diagnosing why `blend=all_mode=screen` turned black into magenta in YUV. It also inspected extracted spot-check frames, caught a `9,118`-character YouTube description before wasting API quota, and recovered a canceled `5.50 GiB` Google Drive upload out of DriveFS's `canceled_uploads/` directory.
 
 ## Toolchain Architecture and Dataflow
 
@@ -61,17 +61,17 @@ flowchart LR
     DSP -->|"42 Single-Gen 6M Segments"| CONCAT["FFmpeg Lossless -c copy Concat"]
     CONCAT -->|"3.35 GiB v2 MP4 + 174.8 MB M4A"| GDRIVE["Google Drive FileProvider (isUploaded=1 Guard)"]
     GDRIVE -->|"Resumable Upload + Chapters"| MP
-    MP -->|"Unlisted JVIZdnBr6IY + Playlist Insert"| PUB["YouTube + just3ws.com 4-Part Series"]
+    MP -->|"Unlisted JVIZdnBr6IY + Playlist Insert"| PUB["YouTube + just3ws.com 7-Part Series"]
 ```
 
 ## Real-World Constraints and Failure Recovery
 
 Building on a real laptop while commuting means real friction. None of this happened in a clean lab. Over five days (Nov 30 through Dec 5), the pipeline hit every messy edge case you'd expect:
 
-- **Tiny SSD headroom**: With only `5.2` to `8.6 GiB` free on a 256 GB MacBook Air, `v1`'s two-pass `10M` workflow nearly ran out of room. Switching `v2` to single-generation `6M` encoding with per-segment `.ass` burn-in, reference-counted `/tmp` clip deletion, and a 3-second lossless `-c copy` concat kept peak scratch space under `7 GiB`.
+- **Tiny SSD headroom**: With only `5.2` to `8.6 GiB` free on a 256 GB MacBook Air, `v1`'s two-pass `10M` workflow nearly ran out of room. In `v2`, I switched to single-generation `6M` encoding with per-segment `.ass` burn-in, reference-counted `/tmp` clip deletion, and a 3-second lossless `-c copy` concat. That kept peak scratch space under `7 GiB`.
 - **Google Drive FileProvider timeouts**: When DriveFS was uploading `v1` (`5.50 GiB`) or paused on a cellular hotspot, reading cloud-evicted files from Google Drive threw `Operation timed out`. Staging `48 kHz` Opus master audio directly in `/tmp` removed the FileProvider bottleneck completely.
-- **Hotspot reality**: On the train or away from cable, cellular hotspot bandwidth dropped to ~`1 MB/min` (`33 KB/s`). Because every segment was cached in `/tmp/angine-supercut-v2/segments/`, I simply paused the job on hotspot, kept all 34 completed segments intact, and resumed back on cable internet to finish the last 8 segments in two minutes.
-- **Hung sockets and Mac sleep**: One YouTube download hung on a dropped socket (`0% CPU` for 40 minutes) until I added `--socket-timeout 20 --retries 5`, and macOS idle sleep paused an encode until I wrapped the run in `caffeinate -i`.
+- **Hotspot reality**: On the train or away from cable, cellular hotspot bandwidth dropped to ~`1 MB/min` (`33 KB/s`). Every segment was cached in `/tmp/angine-supercut-v2/segments/`. I paused the job on hotspot, kept all 34 completed segments intact, and resumed back on cable internet to finish the last 8 segments in two minutes.
+- **Hung sockets and Mac sleep**: One YouTube download hung on a dropped socket (`0% CPU` for 40 minutes) until I added `--socket-timeout 20 --retries 5`. On top of that, macOS idle sleep paused an encode until I wrapped the run in `caffeinate -i`.
 
 Here is the actual statechart of the workflow, including the real failure-recovery loops we codified into `concert-reconstruction-archivist.md`:
 
@@ -101,7 +101,7 @@ Look at what it took to build this:
 - Public, shaky, handheld phone clips uploaded by strangers from random spots in a dark room.
 - Free open-source command-line tools (`ffmpeg`, `scipy`, `yt-dlp`, `Pillow`) stitched together by a consumer AI coding agent during train commutes.
 
-With just *that*, we aligned 19 independent cameras to millisecond precision on one master clock, stripped out clipping and scratches, isolated individual drum hits to drive visual triggers, spotted a single person (me) standing in the middle of a packed floor from a panoramic crowd sweep, and laid the mathematical groundwork (`v3`) to map every camera's exact `(x, y)` coordinates in the room.
+With just *that*, we aligned 19 independent cameras to millisecond precision on one master clock and stripped out clipping and scratches. We isolated individual drum hits to drive visual triggers, spotted a single person (me) in a packed floor crowd sweep, and laid the math (`v3`) to map every camera's exact `(x, y)` coordinates in the room.
 
 Now scale that thought up one notch.
 
@@ -115,7 +115,7 @@ flowchart TD
 
 Imagine what is already possible for organizations that **own the venue**, control fixed high-resolution security cameras with known geometry, pull clean feeds straight off the soundboard, and aren't limited to one laptop on a shoestring budget.
 
-If a consumer CLI agent and open-source math can reconstruct a live room from strangers' shaky phone uploads between commuter train stops, then near-real-time multi-camera correlation, acoustic localization, and crowd-level tracking on a real budget isn't science fiction. It is commodity plumbing.
+If a consumer CLI agent and open-source math can reconstruct a live room from strangers' shaky phone uploads between train stops, near-real-time tracking on a real budget isn't science fiction. It's commodity plumbing.
 
 My parents taught me to read deeply, *and* to keep my head up and pay attention to the world around me. That is why I build these projects in the open and write down how they actually work. For better or for worse, this concert reconstruction is a concrete, hands-on example of what AI tooling can already put together in a couple of evenings.
 
@@ -123,4 +123,4 @@ Yes, it is a blast to make lemonade out of a room full of raised phones and reli
 
 ---
 
-*Series Index: [Part 1: Pre-Conception & Sync](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) · [Part 2: Audio DSP & Visuals](/2026/12/05/concert-reconstruction-series-part-2-live-audio-dsp-and-reactive-visuals.html) · [Part 3: Attribution & Reusable Skills](/2026/12/05/concert-reconstruction-series-part-3-attribution-publishing-and-reusable-skills.html) · **Part 4: Shoestring Toolchain & Camera-Age Reality** · Watch `v2` (Unlisted): [youtu.be/JVIZdnBr6IY](https://youtu.be/JVIZdnBr6IY)*
+*Series Index: [Part 1: Pre-Conception & Sync](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) · [Part 2: Audio DSP & Visuals](/2026/12/05/concert-reconstruction-series-part-2-live-audio-dsp-and-reactive-visuals.html) · [Part 3: Attribution & Skills](/2026/12/05/concert-reconstruction-series-part-3-attribution-publishing-and-reusable-skills.html) · **Part 4: Shoestring Toolchain** · [Part 5: The Real Receipt](/2026/12/05/concert-reconstruction-series-part-5-total-cost-and-token-audit.html) · [Part 6: Generation vs. Creation](/2026/12/05/concert-reconstruction-series-part-6-dont-mistake-generation-for-creation.html) · [Part 7: The Arrow and the Moon](/2026/12/05/concert-reconstruction-series-part-7-the-arrow-and-the-moon.html) · Watch `v2` (Unlisted): [youtu.be/JVIZdnBr6IY](https://youtu.be/JVIZdnBr6IY)*

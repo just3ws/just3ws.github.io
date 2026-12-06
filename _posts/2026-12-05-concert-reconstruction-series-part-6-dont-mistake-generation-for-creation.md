@@ -11,7 +11,7 @@ robots: index,follow
 sitemap: true
 categories: [craftsmanship, media, engineering, philosophy]
 tags: [concert-reconstruction, ffmpeg, audio-dsp, ai-literacy, craftsmanship, dehum, perspective]
-description: "Part 6 of a 6-part series: how an earlier FFmpeg power-line dehum project inspired the Salt Shed concert reconstruction, why AI capability can feel like competence without being mastery, and why you should never mistake generation for creation."
+description: "Part 6 of a 7-part series: how an earlier FFmpeg power-line dehum project inspired the Salt Shed concert reconstruction, why AI capability can feel like competence without being mastery, and why you should never mistake generation for creation."
 ---
 
 *Part 6 of 7 in the Concert Reconstruction Series · [Part 1: Pre-Conception & Sync](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) · [Part 2: Audio DSP & Visuals](/2026/12/05/concert-reconstruction-series-part-2-live-audio-dsp-and-reactive-visuals.html) · [Part 3: Attribution & Skills](/2026/12/05/concert-reconstruction-series-part-3-attribution-publishing-and-reusable-skills.html) · [Part 4: Shoestring Toolchain](/2026/12/05/concert-reconstruction-series-part-4-shoestring-toolchain-and-surveillance-reality.html) · [Part 5: The Real Receipt](/2026/12/05/concert-reconstruction-series-part-5-total-cost-and-token-audit.html) · [Part 7: The Arrow and the Moon](/2026/12/05/concert-reconstruction-series-part-7-the-arrow-and-the-moon.html) · Watch `v2` (Unlisted): [youtu.be/JVIZdnBr6IY](https://youtu.be/JVIZdnBr6IY)*
@@ -24,7 +24,7 @@ Before the Salt Shed concert ever happened, another small terminal project plant
 
 ## How Fixing Power-Line Hum Sparked the Whole Idea
 
-A while back, I had outdoor recordings ruined by electromagnetic interference from 345kV high-voltage transmission lines: 60 Hz hum, electrical corona arcing crackle, and audio/video sync drift. Instead of throwing the footage away or paying for some black-box cleanup service, I built a local skill (`video-audio-dehum-sync`) around `ffmpeg`, `ffprobe`, and `bc`, which I documented in [Under the High-Tension Wires](/ai/2026/10/12/under-the-high-tension-wires-building-deterministic-tools-from-nondeterministic-systems/) and [The Mirage of Competence: Sovereign Verification, Field Re-Tests, and the Meters vs Yards Trap](/ai/2026/10/20/the-mirage-of-competence-sovereign-verification-and-the-meters-vs-yards-trap/).
+A while back, I had outdoor recordings ruined by electromagnetic interference from 345kV high-voltage transmission lines: 60 Hz hum, electrical corona arcing crackle, and audio/video sync drift. Instead of throwing the footage away or paying for some black-box cleanup service, I built a local skill (`video-audio-dehum-sync`) around `ffmpeg`, `ffprobe`, and `bc`. I documented that work in [Under the High-Tension Wires](/ai/2026/10/12/under-the-high-tension-wires-building-deterministic-tools-from-nondeterministic-systems/) and [The Mirage of Competence: Sovereign Verification, Field Re-Tests, and the Meters vs Yards Trap](/ai/2026/10/20/the-mirage-of-competence-sovereign-verification-and-the-meters-vs-yards-trap/).
 
 That little project taught me three habits that carried straight into the Angine de Poitrine reconstruction:
 
@@ -42,7 +42,7 @@ These AI coding tools can do an astonishing amount of work in a short time. They
 
 You aren't. And neither am I.
 
-What you actually are, when you use these tools well, is someone who can **work within the limitations of a system to plumb its capabilities and possibilities**. You still have to keep your wits and perspective about you. You still have to notice when `blend=all_mode=screen` turns black into a bright magenta square, hear when `zouz` is clipping at `+0.21 dB`, stop a `1 MB/min` hotspot download before it burns your data cap, catch a `9,118`-character YouTube description before it bounces off the API, and call out a frontmatter tag when it misrepresents how a post was written.
+What you actually are, when you use these tools well, is someone who can **work within the limitations of a system to plumb its capabilities and possibilities**. You still have to keep your wits and perspective about you. You still have to notice when `blend=all_mode=screen` turns black into a bright magenta square and hear when `zouz` is clipping at `+0.21 dB`. You still have to stop a `1 MB/min` hotspot download before it burns your data cap, catch a `9,118`-character YouTube description before it bounces off the API, and call out a frontmatter tag when it misrepresents how a post was written.
 
 ## The Car Maintenance Test
 
@@ -50,7 +50,7 @@ Here is the blue-collar truth about generated code and generated pipelines:
 
 **When the plug is pulled, all you have left is what you generated. And you better be able to understand it.**
 
-Otherwise, it is like being handed a car you have to maintain when you don't know a single thing about vehicle maintenance. You might feel great driving it off the lot, but it won't be long before you're broken down on the side of the road staring at a hood you don't know how to open.
+Otherwise, it's like being handed a car you have to maintain when you don't know a single thing about vehicle maintenance. You might feel great driving it off the lot, but it won't be long before you're broken down on the side of the road staring at a hood you don't know how to open.
 
 I grew up working alongside a diesel mechanic and tow-truck owner-operator. I know what happens when somebody runs a rig they don't understand and never learned how to inspect. Having an AI agent write 900 lines of Python and `ffmpeg` glue for you is a huge lever, **if** you read what it built, test it with your own eyes and ears, and know how to fix it when a socket hangs or a codec misbehaves.
 
@@ -75,4 +75,4 @@ Just don't confuse them for true mastery. Don't mistake generation for creation.
 
 ---
 
-*Complete 6-Part Series: [Part 1: Pre-Conception & Sync](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) · [Part 2: Audio DSP & Visuals](/2026/12/05/concert-reconstruction-series-part-2-live-audio-dsp-and-reactive-visuals.html) · [Part 3: Attribution & Skills](/2026/12/05/concert-reconstruction-series-part-3-attribution-publishing-and-reusable-skills.html) · [Part 4: Shoestring Toolchain](/2026/12/05/concert-reconstruction-series-part-4-shoestring-toolchain-and-surveillance-reality.html) · [Part 5: The Real Receipt](/2026/12/05/concert-reconstruction-series-part-5-total-cost-and-token-audit.html) · **Part 6: Don't Mistake Generation for Creation** · Watch `v2` (Unlisted): [youtu.be/JVIZdnBr6IY](https://youtu.be/JVIZdnBr6IY)*
+*Series Index: [Part 1: Pre-Conception & Sync](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) · [Part 2: Audio DSP & Visuals](/2026/12/05/concert-reconstruction-series-part-2-live-audio-dsp-and-reactive-visuals.html) · [Part 3: Attribution & Skills](/2026/12/05/concert-reconstruction-series-part-3-attribution-publishing-and-reusable-skills.html) · [Part 4: Shoestring Toolchain](/2026/12/05/concert-reconstruction-series-part-4-shoestring-toolchain-and-surveillance-reality.html) · [Part 5: The Real Receipt](/2026/12/05/concert-reconstruction-series-part-5-total-cost-and-token-audit.html) · **Part 6: Don't Mistake Generation for Creation** · [Part 7: The Arrow and the Moon](/2026/12/05/concert-reconstruction-series-part-7-the-arrow-and-the-moon.html) · Watch `v2` (Unlisted): [youtu.be/JVIZdnBr6IY](https://youtu.be/JVIZdnBr6IY)*

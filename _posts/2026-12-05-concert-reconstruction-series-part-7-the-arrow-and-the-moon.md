@@ -32,9 +32,9 @@ On November 30, I went to The Salt Shed in Chicago to see **Angine de Poitrine**
 
 The next evening, purely for fun, I put together a YouTube playlist of Night 2 fan clips. The morning after that, I walked and recorded a *Ramblin' & Amblin'* episode about the show. Then an idea clicked: what if I lined up every fan recording to the exact same millisecond on one unbroken master audio track and built a single synchronized multi-cam show?
 
-Working mostly on the train commuting to and from work, on a fanless MacBook Air with less than nine gigabytes of free disk space, I prompted Google Antigravity CLI to automate and orchestrate local open-source tools: `ffmpeg`, `scipy`, `yt-dlp`, `Pillow`, `exiftool`, and my local Rails `media-pipeline`. No generative video. Not a single fake frame. Just real tools gluing together real footage from 11 fans, Choose Joy with CJ's unbroken audio, and my own pre-show and post-show clips.
+Working mostly on the train commuting to and from work, on a fanless MacBook Air with less than nine gigabytes of free disk space, I prompted Google Antigravity CLI to orchestrate local open-source tools: `ffmpeg`, `scipy`, `yt-dlp`, `Pillow`, `exiftool`, and my local Rails `media-pipeline`. No generative video. Not a single fake frame. Just real tools gluing together real footage from 11 fans, Choose Joy with CJ's unbroken audio, and my own pre-show and post-show clips.
 
-I cut a `v1` baseline, listened to the phone-mic clipping and scratches, ran a 15-second A/B test to dial in six stages of audio restoration, added band-matched reactive visuals, credited everybody who hit record with exact start-and-stop timestamps and links back to their channels, and published `v2` unlisted into the playlist.
+I cut a `v1` baseline and listened to the phone-mic clipping and scratches. Then I ran a 15-second A/B test to dial in six stages of audio restoration, added band-matched reactive visuals, and credited everybody who hit record with exact timestamps and channel links before publishing `v2` unlisted.
 
 And I published the whole receipt: 136 prompts, 799 local tool calls, a 91% prompt-cache hit rate, about one penny of electricity, and less than half of one weekly consumer quota.
 
@@ -48,31 +48,31 @@ The product is real. It is tangible. You can press play, hear the cleaned audio,
 
 Yes, you get out what you put in, and describing what you want clearly matters. But the amplitude, the automatic error correction, and the constant guidance from the AI compensate for a tremendous amount. It *feels* like competence. So you have to stop and ask yourself the uncomfortable questions:
 
-- Is this competence, or is it a self-correcting capability leveraging existing solutions on my behalf, like an instruction guide where the guide actually gets up and does the work?
+- Is this competence, or is it a self-correcting capability using existing solutions on my behalf, like an instruction guide where the guide actually gets up and does the work?
 - Did I actually learn anything?
 - Did I actually create anything, or did I just describe?
 - At what point is the tail wagging the dog, and what does that even mean anymore?
 
-I cannot think of a real precedent for this level of mirage of competence in human history. Even the most sophisticated tutorial ever written still required you to *do the thing* with your own hands. You still had to feel where the saw bound up or where the code broke. That is why I think AI is so alluring to the ultrawealthy: their lives have already been a mirage of competence, propped up by the support and enablement of millions of people doing the real work underneath them. Sitting at a keyboard with an agentic harness gives a taste of that same sensation, and if you aren't grounded, it can make you lightheaded and disassociated from the actual process.
+I can't think of a real precedent for this level of mirage of competence in human history. Even the most sophisticated tutorial ever written still required you to *do the thing* with your own hands. You still had to feel where the saw bound up or where the code broke. That's why I think AI is so alluring to the ultrawealthy: their lives have already been a mirage of competence, propped up by millions of people doing the real work underneath them. Sitting at a keyboard with an agentic harness gives a taste of that same sensation. If you aren't grounded, it can make you lightheaded and disassociated from the actual process.
 
 Here is the catch: **the most value you get from AI is when you already have a strong process, and strong process comes from mastery.**
 
 I built my mastery in my domain *before* AI. As a Staff Engineer and a trainer helping working developers find their footing, I have seen over and over how good process is the difference between slop and a working solution. Before AI, though, there was always a human being who had to hit the friction, come to a realization, and grow during the work. With AI, if that mastery isn't already there, the tool does not magically supply it. It amplifies the slop just as fast as it amplifies the solution.
 
-Working with AI feels like riding in a **cognitive self-driving car**. It cruises smoothly down the highway until it hits a situation it cannot handle, or you look up and realize it misunderstood a prompt and is now taking the offramp as an onramp. Suddenly you have to grab the wheel.
+Working with AI feels like riding in a **cognitive self-driving car**. It cruises smoothly down the highway until it hits a situation it can't handle, or you look up and realize it misunderstood a prompt and is taking the offramp as an onramp. Suddenly you have to grab the wheel.
 
 At that exact moment, only two questions matter:
 
 1. **Can you still drive?**
 2. **Did you ever actually tell it where you were going to begin with?**
 
-Not everyone can be an electrician. Knowing how to flip a breaker or describe where you want an outlet is not the same thing as knowing what is live inside the panel when something starts arcing. Software, audio, and systems are no different.
+Not everyone can be an electrician. Knowing how to flip a breaker or describe where you want an outlet isn't the same thing as knowing what's live inside the panel when something starts arcing. Software, audio, and systems are no different.
 
 ## Two Questions You Should Walk Away With
 
 If you take nothing else from this series, sit with two questions.
 
-First: **if one guy on a MacBook Air commuting on a train can sync 19 shaky public phone clips, clean up the audio, and spot himself in a panoramic crowd sweep on a shoestring budget, what can organizations with fixed 4K security cameras, soundboard feeds, and real budgets do in near real time?** Learning how these tools actually work isn't just a fun weekend hobby. It is how you keep your eyes open in a world full of cameras.
+First: **if one guy on a MacBook Air commuting on a train can sync 19 shaky public phone clips, clean up the audio, and spot himself in a crowd sweep on a shoestring budget, what can organizations with fixed 4K security cameras, soundboard feeds, and real budgets do in near real time?** Learning how these tools actually work isn't just a fun weekend hobby. It's how you keep your eyes open in a world full of cameras.
 
 Second: **when you hear somebody say "programming is dead" or "humans aren't going to make things anymore," look closely at what it actually took to build this.**
 

@@ -11,7 +11,7 @@ robots: index,follow
 sitemap: true
 categories: [craftsmanship, media, engineering]
 tags: [concert-reconstruction, ffmpeg, audio-dsp, visualizations, python, salt-shed, angine-de-poitrine, zouz]
-description: "Part 2 of a 3-part series: using 15-second A/B tests to clean up clipped live-room phone audio in FFmpeg, layer band-matched reactive visualizations, and fix four real video-pipeline bugs."
+description: "Part 2 of a 7-part series: using 15-second A/B tests to clean up clipped live-room phone audio in FFmpeg, layer band-matched reactive visualizations, and fix four real video-pipeline bugs."
 ---
 
 *Part 2 of 7 in the Concert Reconstruction Series · [Part 1: Pre-Conception & Sync](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) · [Part 3: Attribution & Skills](/2026/12/05/concert-reconstruction-series-part-3-attribution-publishing-and-reusable-skills.html) · [Part 4: Shoestring Toolchain](/2026/12/05/concert-reconstruction-series-part-4-shoestring-toolchain-and-surveillance-reality.html) · [Part 5: The Real Receipt](/2026/12/05/concert-reconstruction-series-part-5-total-cost-and-token-audit.html) · [Part 6: Generation vs. Creation](/2026/12/05/concert-reconstruction-series-part-6-dont-mistake-generation-for-creation.html) · [Part 7: The Arrow and the Moon](/2026/12/05/concert-reconstruction-series-part-7-the-arrow-and-the-moon.html) · Watch `v2` (Unlisted): [youtu.be/JVIZdnBr6IY](https://youtu.be/JVIZdnBr6IY)*
@@ -22,11 +22,11 @@ description: "Part 2 of a 3-part series: using 15-second A/B tests to clean up c
 
 Once [Part 1](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) locked 19 fan-shot clips onto one `48 kHz` clock (`v1`), I wanted to take it from a rough sync test to something you actually want to sit through and enjoy from start to finish.
 
-I wasn't going to burn two hours rendering a 76-minute show blind. Before touching the full cut, I built a 15-second A/B preview (`-v2-ab-preview.mp4`) covering the transition from zouz into Angine de Poitrine and the 4-cam *Sarniezz* climax. Watch it, listen to it, fix what bugs you, increment to `-r2`, and only kick off the full `-v2.mp4` render once both your eyes and ears are happy.
+I wasn't going to burn two hours rendering a 76-minute show blind. Before touching the full cut, I built a 15-second A/B preview (`-v2-ab-preview.mp4`) covering the band transition and the 4-cam *Sarniezz* climax. Watch it, listen to it, and fix what bugs you. Increment to `-r2`, and only kick off the full `-v2.mp4` render once both your eyes and ears are happy.
 
 ## Cleaning Up Live-Room Peaks and Scratches
 
-When I listened to the first 15-second preview (`r1`), the sync was locked, but phone-mic overload jumped right out: harsh peaks, little capsule scratches, and upper-mid fizz whenever the kick drum or cymbals slammed inside The Salt Shed.
+When I listened to the first 15-second preview (`r1`), the sync was locked, but phone-mic overload jumped right out. Every time the kick drum or cymbals slammed inside The Salt Shed, I heard harsh peaks, little capsule scratches, and upper-mid fizz.
 
 Running `ffmpeg`'s `astats` filter backed up what my ears were hearing. The `zouz` opener was peaking at **`+0.21 dB`** (literally clipping past digital zero), and *Sarniezz* was right up at **`-0.79 dB`** with mic-capsule crackle.
 
@@ -60,7 +60,7 @@ For **zouz**, a heavy noise-rock opener, I ran a `20-100 Hz` sub-bass oscillosco
 
 Between the two bands, I built a 2.5-second monochrome **polka-dot iris wipe** in Python (Pillow) driven by the crowd-swell RMS volume. It bridges `zouz - Seuls` into `Angine de Poitrine - Angor` and nods directly to Khn and Klek's polka-dot costumes.
 
-For **Angine de Poitrine**, I paired a monochrome Lissajous stereo phase scope (`avectorscope=m=lissajous`) with a custom `320x320` 64-bin logarithmic radial FFT spectrum ring (instant attack, 7-frame decay). On 4-cam quad grids like *Sarniezz*, that ring sits dead center on the `2x2` crosshair (`960, 540`). It gives all four angles a shared visual pulse without covering Khn or Klek, while subtle per-camera `eq` and `colorbalance` tweaks keep mismatched phone sensors looking like they belong in the same room.
+For **Angine de Poitrine**, I paired a monochrome Lissajous stereo phase scope (`avectorscope=m=lissajous`) with a custom `320x320` 64-bin radial FFT spectrum ring (instant attack, 7-frame decay). On 4-cam quad grids like *Sarniezz*, that ring sits dead center on the `2x2` crosshair (`960, 540`). It gives all four angles a shared visual pulse without covering Khn or Klek. Subtle per-camera `eq` and `colorbalance` tweaks keep mismatched phone sensors looking like they belong in the same room.
 
 ## Four Real Bugs We Hit and Fixed
 
@@ -69,6 +69,6 @@ Working on a real laptop with tight SSD space and real `ffmpeg` quirks taught fo
 1. **The YUV Magenta Box**: In `ffmpeg`, `blend=all_mode=screen` defaults to YUV, where pure black (`U=0, V=0`) turns into a bright magenta square. Converting both inputs to `format=gbrp` before `blend=all_mode=screen` makes black 100% transparent.
 2. **Don't Consume a Grid Stream Twice Without `split=2`**: Cropping a `320x320` patch from a `2x2` grid and overlaying the blended patch back onto that same grid requires `format=gbrp,split=2[grid1][grid2]`. Skipping `split=2` made the whole quad grid vanish behind the center ring on the first test.
 3. **`rgbashift` Expression Depth**: Chaining 120 `between(t, ...)` windows into `rgbashift`'s `enable` expression blew up `AVFilterGraph` (`Cannot allocate memory`). Capping it to the top 24 strongest snare hits (`>= 1.2s` apart) fixed the parser and made the accents hit harder anyway.
-4. **Single-Generation Encoding Saves Disk, Time, and Quality**: In `v1`, rendering 41 intermediate `10M` segments and then re-encoding the whole 76-minute video a second time just to burn `.ass` subtitles took twice as long and needed `11+ GiB` of scratch space. In `v2`, burning each segment's `.ass` overlays directly inside a single `6M` `h264_videotoolbox` pass, deleting downloaded source clips as soon as their last segment finished, and joining all 42 segments with a 3-second lossless `-c copy` concat kept peak scratch space under `7 GiB`, cut the final master from `5.50 GiB` to **`3.35 GiB`**, and avoided a second generation of video compression.
+4. **Single-Generation Encoding Saves Disk, Time, and Quality**: In `v1`, I rendered 41 intermediate `10M` segments and re-encoded the whole 76-minute video a second time just to burn `.ass` subtitles. That took twice as long and needed `11+ GiB` of scratch space. In `v2`, I burned each segment's `.ass` overlays inside a single `6M` `h264_videotoolbox` pass, deleted downloaded source clips as soon as their last segment finished, and joined all 42 segments with a 3-second lossless `-c copy` concat. That kept peak scratch space under `7 GiB`, cut the master from `5.50 GiB` to **`3.35 GiB`**, and avoided a second generation of compression.
 
-With `v2` looking sharp and sounding clean, the last piece was publishing it the right way, crediting everybody who filmed with exact timestamps, and packaging the whole workflow so I can run it again on an older archival show. That's [Part 3](/2026/12/05/concert-reconstruction-series-part-3-attribution-publishing-and-reusable-skills.html).
+With `v2` looking sharp and sounding clean, the last piece was publishing it the right way. I needed to credit everybody who filmed with exact timestamps and package the workflow so I can run it again on an older archival show. That's [Part 3](/2026/12/05/concert-reconstruction-series-part-3-attribution-publishing-and-reusable-skills.html).

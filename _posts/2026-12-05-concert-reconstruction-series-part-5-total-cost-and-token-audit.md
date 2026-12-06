@@ -11,7 +11,7 @@ robots: index,follow
 sitemap: true
 categories: [craftsmanship, media, engineering, economics]
 tags: [concert-reconstruction, antigravity, gemini, token-audit, economics, ffmpeg, media-pipeline, mermaid]
-description: "Part 5 of a 5-part series: an exact, receipt-backed audit of the models, tokens, prompt-cache hit rates, tool calls, weekly quota, and real-world dollar cost required to build and publish a 76-minute multi-cam concert reconstruction on a MacBook Air."
+description: "Part 5 of a 7-part series: an exact, receipt-backed audit of the models, tokens, prompt-cache hit rates, tool calls, weekly quota, and real-world dollar cost required to build and publish a 76-minute multi-cam concert reconstruction on a MacBook Air."
 ---
 
 *Part 5 of 7 in the Concert Reconstruction Series · [Part 1: Pre-Conception & Sync](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) · [Part 2: Audio DSP & Visuals](/2026/12/05/concert-reconstruction-series-part-2-live-audio-dsp-and-reactive-visuals.html) · [Part 3: Attribution & Skills](/2026/12/05/concert-reconstruction-series-part-3-attribution-publishing-and-reusable-skills.html) · [Part 4: Shoestring Toolchain](/2026/12/05/concert-reconstruction-series-part-4-shoestring-toolchain-and-surveillance-reality.html) · [Part 6: Generation vs. Creation](/2026/12/05/concert-reconstruction-series-part-6-dont-mistake-generation-for-creation.html) · [Part 7: The Arrow and the Moon](/2026/12/05/concert-reconstruction-series-part-7-the-arrow-and-the-moon.html) · Watch `v2` (Unlisted): [youtu.be/JVIZdnBr6IY](https://youtu.be/JVIZdnBr6IY)*
@@ -26,7 +26,7 @@ In [Part 4](/2026/12/05/concert-reconstruction-series-part-4-shoestring-toolchai
 
 No hand-waving and no guessed numbers. Every figure below was parsed directly out of the local `transcript_full.jsonl` session logs (`59f4e50c` and `926148d9`) covering December 1 through December 5, 2026.
 
-## 1. Exact Model and Token Audit (From Harness Logs)
+## Exact Model and Token Audit (From Harness Logs)
 
 I started this effort on **Gemini 4 Hydrogen (`gemini-4-hydrogen-medium`)** on December 1 (playlist curation, *Ramblin' & Amblin'* bundling, and the initial `v1` baseline) and switched mid-stream to **Gemini 4 Neon (`gemini-4-neon-medium`)** during the `v2` DSP/visual polish, unlisted YouTube publish, skill codification, and article series.
 
@@ -41,12 +41,12 @@ Filtering the harness logs strictly to the concert-effort timestamps (December 1
 
 Two numbers jump right off that table:
 
-1. **91.0% Prompt-Cache Hit Rate (`95.5%` in the main `v2` session)**: Out of `155.78M` total prompt tokens read across 681 model turns, **`141.74M` were served from prompt cache** and only `14.04M` were uncached fresh input tokens. Keeping work inside long, focused sessions with clean `/compact` checkpoints kept token burn dramatically lower than starting cold every time.
-2. **Only `500.8K` Output Tokens Total**: Half a million output tokens produced the entire synchronization pipeline, two full 76-minute renders (`v1` and `v2`), two DSP-restored audio tracks, two 15-second A/B previews, a reusable agent skill and specialist contract, a Voice Codex, and this five-part article series.
+1. **91.0% Prompt-Cache Hit Rate (`95.5%` in the main `v2` session)**: Out of `155.78M` total prompt tokens read across 681 model turns, **`141.74M` came from prompt cache**. Only `14.04M` were uncached fresh input tokens. Keeping work inside long, focused sessions with clean `/compact` checkpoints kept token burn way lower than starting cold every time.
+2. **Only `500.8K` Output Tokens Total**: Half a million output tokens produced the whole synchronization pipeline, two full 76-minute renders (`v1` and `v2`), and two DSP-restored audio tracks. It also covered two 15-second A/B previews, a reusable skill and specialist contract, a Voice Codex, and this seven-part article series.
 
 ### High Burn vs. Slow Burn: Daily Peaks and Valleys
 
-Token burn was not flat across the five days. Exploratory search and setup burned the most fresh input tokens; once the scripts were running locally on the MacBook Air, fresh token burn dropped by **87%** while local CPU and network I/O did the heavy lifting:
+Token burn wasn't flat across the five days. Exploratory search and setup burned the most fresh input tokens. Once the scripts were running locally on the MacBook Air, fresh token burn dropped by **87%** while local CPU and network I/O did the heavy lifting:
 
 | UTC Date | Phase | Turns | Tool Calls | Fresh Input | Cached Input | Output Tokens | What Was Actually Running |
 |---|---|---:|---:|---:|---:|---:|---|
@@ -65,7 +65,7 @@ xychart-beta
 
 Notice the quiet valleys that don't show up in token counts at all: while `ffmpeg` spent hours chewing through 42 segments on Apple Silicon, or while `YoutubeClient` streamed `3.35 GiB` up to YouTube for three hours straight, **AI token burn dropped to zero** except for brief 30-minute health pings.
 
-## 2. Where the Work Actually Went: 799 Local Tool Calls
+## Where the Work Actually Went: 799 Local Tool Calls
 
 This wasn't a chatbot writing paragraphs in a browser window. The agent spent most of its turns running real local tools on my MacBook Air:
 
@@ -79,7 +79,7 @@ xychart-beta
 
 Nearly **half of all 799 tool calls (`397`) were `run_command`** invocations driving `ffmpeg`, `ffprobe`, `yt-dlp`, `scipy`, `exiftool`, `fileproviderctl`, `jekyll`, `git`, and my local `media-pipeline` Rails runner. Another `99` were `read_file` calls inspecting source code, logs, and extracted video frames for visual spot-checks. Only `20` were `search_web` calls verifying Night 2 concert dates and uploads.
 
-## 3. Account Quota Snapshot: Not Even Half a Week's Allowance
+## Account Quota Snapshot: Not Even Half a Week's Allowance
 
 Right after finishing Part 4, with **zero weekly quota refreshes** since I started this video effort on December 1, here is the exact meter on my Google Antigravity CLI account (`GEMINI MODELS` group: Gemini 4 Neon, Carbon, Hydrogen, and Orchestrators):
 
@@ -88,9 +88,9 @@ Weekly Limit Remaining: 46.96%  (Refreshes in 3d 8h 56m)
 Weekly Limit Consumed:  53.04%  (Across ALL of my repos and tasks this week)
 ```
 
-Read that again. That `53.04%` consumed figure includes **everything else** I worked on across my repositories during the same week (not just the concert reconstruction). The entire concert pipeline, `v1` + `v2` renders, audio DSP, YouTube upload, reusable skills, and five articles fit comfortably inside **less than half of one weekly consumer allowance**, with `46.96%` still sitting on the table and more than three days left before refresh.
+Read that again. That `53.04%` consumed figure includes **everything else** I worked on across my repos during the same week, not just the concert reconstruction. The whole concert pipeline, both renders, audio DSP, YouTube upload, reusable skills, and the article series fit inside **less than half of one weekly consumer allowance**. That still left `46.96%` on the table with over three days before refresh.
 
-## 4. Storage, Bandwidth, and Local CPU Ledger
+## Storage, Bandwidth, and Local CPU Ledger
 
 ### Storage Footprint: Google Drive vs. Local MacBook Air SSD
 
@@ -116,11 +116,11 @@ Read that again. That `53.04%` consumed figure includes **everything else** I wo
 - **`YoutubeClient` resumable upload (`3.35 GiB`)**: **3 hours 7 minutes wall clock** (`20:45` to `23:52 CST` on cable sharing upstream with Google Drive), consuming just **`0.4%` CPU** (`1m 23s` total CPU time).
 - **`jekyll build` + pre-push validation gates** (531 Markdown files, 391 transcripts, 223 posts): ~`10.5` seconds per build.
 
-## 5. Iterations, Out-of-Pocket Cost, and Knowing When to Ship
+## Iterations, Out-of-Pocket Cost, and Knowing When to Ship
 
-From the first Night 2 playlist search on December 1 to the live five-part series on December 5, this took **5 concrete media iterations** (`v1` initial -> `v1` duplicate-free re-render -> `v2-ab-preview` `r1` visual fixes -> `v2-ab-preview-r2` audio DSP cleanup -> `v2` full single-gen master + `unlisted` publish) and **7 editorial passes** (standalone draft -> 3-part series -> pre-conception log arc -> inline YouTube embeds -> pre-AI Voice Codex rewrite -> honest `ai-augmented-human-led` metadata fix -> Parts 4 and 5).
+From the first Night 2 playlist search on December 1 to the live series on December 5, this took **5 concrete media iterations** and **7 editorial passes**. On the media side, we moved from `v1` initial, to the duplicate-free `v1` re-render, to `v2-ab-preview` `r1` visual fixes and `r2` audio DSP, and finally to the `v2` single-gen master and unlisted publish. On the writing side, it grew from a standalone draft into a 3-part series, then added pre-conception logs, inline YouTube embeds, a Voice Codex rewrite, `ai-augmented-human-led` metadata, and the rest of the 7-part arc.
 
-Could we keep going? Of course. `v3` spatial room geometry is already specced out in `V3-SPATIAL-SYMMETRY-PLAN.md`, and there is always another transition or camera grade you could tighten. That is the oldest rule in shipping anything: **you have to know when to call it good, publish it, and let people enjoy the show.**
+Could we keep going? Of course. `v3` spatial room geometry is already specced out in `V3-SPATIAL-SYMMETRY-PLAN.md`, and there's always another transition or camera grade you could tighten. That's the oldest rule in shipping anything: **you have to know when to call it good, publish it, and let people enjoy the show.**
 
 ### The Total Out-of-Pocket Receipt
 
@@ -137,19 +137,19 @@ flowchart LR
     IN["Inputs: 136 Human Prompts + 1 Fanless MacBook Air + ~$0.01 Power + <50% Weekly Consumer Quota"] --> PIPE["799 Local Tool Calls (397 Shell Commands, 91% Prompt-Cache Hit Rate)"]
     PIPE --> OUT1["v1 (5.50 GiB) + v2 (3.35 GiB) + 2 Restored .m4a Tracks"]
     PIPE --> OUT2["Unlisted YouTube Master (JVIZdnBr6IY) in PLaoHNywA8owE"]
-    PIPE --> OUT3["Reusable Skill + Agent + Voice Codex + 5-Part Series"]
+    PIPE --> OUT3["Reusable Skill + Agent + Voice Codex + 7-Part Series"]
 ```
 
-## 6. Why Publishing the Receipt Matters
+## Why Publishing the Receipt Matters
 
 If you only show the finished video, people assume it took either a film studio or a magic black-box video generator. Showing the actual receipt cuts through both myths.
 
 It took **136 human-directed prompts**, **799 local tool calls**, **a 91% prompt-cache hit rate**, **one penny of electricity**, and **less than half a week of a consumer AI subscription** on a fanless laptop with 8 GB of free disk space.
 
-That is the real takeaway of this whole five-part series. On the bright side, an individual fan can now build a respectful, fully credited, time-locked archive of a great night of live music during their train commute and codify it so the next show takes a fraction of the effort. On the sobering side, the cost floor for multi-camera synchronization, audio analysis, and crowd-level indexing just dropped to essentially zero.
+That's the real takeaway of this whole seven-part series. On the bright side, an individual fan can build a respectful, fully credited, time-locked archive of a great night of live music during a train commute. Codifying it means the next show takes a fraction of the effort. On the sobering side, the cost floor for multi-camera synchronization, audio analysis, and crowd-level indexing just dropped to essentially zero.
 
 Know the numbers. Understand the tools. Keep your eyes up.
 
 ---
 
-*Complete Series: [Part 1: Pre-Conception & Sync](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) · [Part 2: Audio DSP & Visuals](/2026/12/05/concert-reconstruction-series-part-2-live-audio-dsp-and-reactive-visuals.html) · [Part 3: Attribution & Skills](/2026/12/05/concert-reconstruction-series-part-3-attribution-publishing-and-reusable-skills.html) · [Part 4: Shoestring Toolchain & Camera-Age Reality](/2026/12/05/concert-reconstruction-series-part-4-shoestring-toolchain-and-surveillance-reality.html) · **Part 5: The Real Receipt (Tokens, Quota & Cost)** · Watch `v2` (Unlisted): [youtu.be/JVIZdnBr6IY](https://youtu.be/JVIZdnBr6IY)*
+*Series Index: [Part 1: Pre-Conception & Sync](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) · [Part 2: Audio DSP & Visuals](/2026/12/05/concert-reconstruction-series-part-2-live-audio-dsp-and-reactive-visuals.html) · [Part 3: Attribution & Skills](/2026/12/05/concert-reconstruction-series-part-3-attribution-publishing-and-reusable-skills.html) · [Part 4: Shoestring Toolchain](/2026/12/05/concert-reconstruction-series-part-4-shoestring-toolchain-and-surveillance-reality.html) · **Part 5: The Real Receipt** · [Part 6: Generation vs. Creation](/2026/12/05/concert-reconstruction-series-part-6-dont-mistake-generation-for-creation.html) · [Part 7: The Arrow and the Moon](/2026/12/05/concert-reconstruction-series-part-7-the-arrow-and-the-moon.html) · Watch `v2` (Unlisted): [youtu.be/JVIZdnBr6IY](https://youtu.be/JVIZdnBr6IY)*
