@@ -18,7 +18,7 @@ Usage: ./bin/pipeline <domain> <action> [options]
 
 Namespaces:
   media     Media-pipeline operations plus local recording and episode preparation.
-            YouTube publishing runs in media-pipeline. Actions: intake, stream, swiftbar, stage, patreon, episode, youtube, teleprompter, textream, sync-prompts, query, status, inventory, assets, corrupt, metadata, service, doctor, panoramic, mp, podcast.
+            YouTube publishing runs in media-pipeline. Actions: intake, stream, swiftbar, stage, patreon, episode, youtube, teleprompter, textream, sync-prompts, query, status, inventory, assets, corrupt, metadata, service, doctor, panoramic, mp, podcast, voice-slice, voice-preview, voice-pronounce.
   validate  Repository hygiene, OBS assertions, rendered site checks.
             Actions: fast, obs, site, all.
   lake      Ecosystem datalake across GitHub orgs, git commits, artifacts, timeline.
@@ -238,6 +238,15 @@ run_media() {
       ;;
     cadence|drift)
       ruby bin/analyze_ramblin_cadence.rb "$@"
+      ;;
+    voice-slice|slice-voice)
+      python3 bin/slice_voice_corpus.py "$@"
+      ;;
+    voice-preview|speak)
+      bash bin/voice_preview.sh "$@"
+      ;;
+    voice-pronounce|pronounce)
+      ruby bin/generate_interviewee_pronunciation_guide.rb "$@"
       ;;
     panoramic)
       if [ -x "$MP_WORKDIR/bin/mp-panoramic" ]; then

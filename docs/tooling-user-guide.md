@@ -288,3 +288,28 @@ ruby bin/query_witc_corpus.rb --search "database migration" --kind transcript
 # Emit structured JSON for subagent ingestion
 ruby bin/query_witc_corpus.rb --search "chaos engineering" --json
 ```
+
+---
+
+## 13. Voice Corpus Slicing, Pronunciation Reference & Local Preview (`bin/slice_voice_corpus.py`, `bin/generate_interviewee_pronunciation_guide.rb`, `bin/voice_preview.sh`)
+
+### Why Use Them
+Provides end-to-end local voice corpus preparation and zero-shot preview on Apple Silicon without touching cloud TTS APIs:
+- **`bin/slice_voice_corpus.py`** (`./bin/pipeline media voice-slice`): Splits Zoom H2n `48 kHz` WAV recordings at silence boundaries, transcribes in loop-safe windows (`whisper-cli -mc 0`), drops `"retake"` / `"scratch that"` flubs, maps takes against `docs/voice-corpus-tier2-prompts.md`, writes `audit.json`, and exports `24 kHz` mono `16-bit` WAV clips + `manifest.json` (including `[MOOD]` tags).
+- **`bin/generate_interviewee_pronunciation_guide.rb`** (`./bin/pipeline media voice-pronounce`): Extracts opening self-introduction turns and `0:00` YouTube/archive jump links for all UGtastic interviewees into a searchable HTML pronunciation reference sheet on Google Drive.
+- **`bin/voice_preview.sh`** (`./bin/pipeline media voice-preview`): Speaks arbitrary text locally via `mlx-audio` (`mlx-community/chatterbox-turbo-fp16`) conditioned on a default H2n reference clip, any `dataset-v2` `--tone` mood clip, or a custom `--ref` WAV.
+
+### How to Use Them
+```bash
+# Audit and slice one or more H2n block WAVs into dataset-v2/
+./bin/pipeline media voice-slice \
+  --input ~/ai/media-pipeline/just3ws-mike/the-sound-above/assets/voice-corpus/raw/H2N_SD-2026-12-06/STEREO/FOLDER01/tier2-block-*.wav \
+  --out-dir ~/ai/media-pipeline/just3ws-mike/the-sound-above/assets/voice-corpus/dataset-v2
+
+# Regenerate the 167-guest UGtastic pronunciation reference sheet in Google Drive
+./bin/pipeline media voice-pronounce
+
+# Speak arbitrary text in Mike's voice (default reference or mood-conditioned)
+./bin/pipeline media voice-preview "Hey everybody, Mike Hall here, testing the local model."
+./bin/pipeline media voice-preview --tone warm "It's genuinely good to sit down and talk through how you built this."
+```
