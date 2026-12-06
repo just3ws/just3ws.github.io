@@ -290,15 +290,18 @@ run_validate() {
     site|rendered)
       bundle exec rake validate:rendered_site
       ;;
+    links)
+      ./bin/audit_all_sites_links.sh "$@"
+      ;;
     all)
       bundle exec rake validate
       ;;
     help|-h|--help)
-      echo "Usage: ./bin/pipeline validate <fast|obs|site|all>"
+      echo "Usage: ./bin/pipeline validate <fast|obs|site|links|all>"
       ;;
     *)
       echo "Unknown validate action: $action" >&2
-      echo "Available: fast, obs, site, all" >&2
+      echo "Available: fast, obs, site, links, all" >&2
       exit 1
       ;;
   esac

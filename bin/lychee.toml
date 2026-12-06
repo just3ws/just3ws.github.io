@@ -1,0 +1,21 @@
+# Shared zero-token link-audit configuration for lychee across all local websites.
+no_progress = true
+cache = true
+max_cache_age = "1d"
+timeout = 15
+max_retries = 2
+
+exclude = [
+  "https?://(www\\.)?linkedin\\.com/",
+  "https?://github\\.com/.*/issues/new",
+  "https?://(localhost|127\\.0\\.0\\.1)",
+  "git@github\\.com:",
+  "^http://www\\.ugtastic\\.com(:80)?/",
+]
+
+exclude_path = [
+  "/\\.git/",
+  "/node_modules/",
+  "/vendor/",
+  "/tmp/",
+]
