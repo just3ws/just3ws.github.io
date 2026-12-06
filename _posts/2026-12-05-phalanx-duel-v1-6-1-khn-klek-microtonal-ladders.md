@@ -22,7 +22,7 @@ description: "Phalanx Duel v1.6.1 ships 4-tier Glicko-2 ladders (including Monte
 
 *Watch on YouTube: [youtu.be/3_zq9QjqHKU](https://youtu.be/3_zq9QjqHKU) · [Phalanx Duel Playlist](https://www.youtube.com/playlist?list=PLHenvAZhJjHo)*
 
-Over the past week I've been shipping a major milestone for Phalanx Duel (`v1.6.0` → `v1.6.1`) right alongside writing the [Concert Reconstruction Series](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) after standing dead center at The Salt Shed for **Angine de Poitrine** on November 30. Those two tracks just collided in the best way.
+Over the past week I've been shipping a major milestone for Phalanx Duel (`v1.6.0` → `v1.6.1`) right alongside writing the [Concert Reconstruction Series](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html) after seeing **Angine de Poitrine** at The Salt Shed on November 30. Those two tracks just collided in the best way.
 
 ## What's New in v1.6.0 & v1.6.1
 

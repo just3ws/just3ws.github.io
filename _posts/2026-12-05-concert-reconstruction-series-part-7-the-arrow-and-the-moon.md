@@ -28,7 +28,7 @@ description: "Part 7 of a 7-part series: a plain-language summary and spoken Ram
 
 Here is what happened over the last five days.
 
-On November 30, I went to The Salt Shed in Chicago to see **Angine de Poitrine** with **zouz** opening. I stood dead center on the floor from before the lights went down to the walk out, and I kept my phone in my pocket for both sets. Plenty of other people had their phones up in the air blocking the view, and standing there I saw all those screens as a kaleidoscope of the show. That is what inspired making this kaleidoscope of a video. Might as well make lemonade when handed lemons.
+On November 30, I went to The Salt Shed in Chicago to see **Angine de Poitrine** with **zouz** opening, and kept my phone in my pocket for both sets. Plenty of other people had their phones up in the air blocking the view, and standing there I saw all those screens as a kaleidoscope of the show. That is what inspired making this kaleidoscope of a video. Might as well make lemonade when handed lemons.
 
 The next evening, purely for fun, I put together a YouTube playlist of Night 2 fan clips. The morning after that, I walked and recorded a *Ramblin' & Amblin'* episode about the show. Then an idea clicked: what if I lined up every fan recording to the exact same millisecond on one unbroken master audio track and built a single synchronized multi-cam show?
 

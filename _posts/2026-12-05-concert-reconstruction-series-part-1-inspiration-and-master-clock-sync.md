@@ -20,9 +20,9 @@ description: "Part 1 of a 7-part series: the full story from pre-conception at T
   <iframe src="https://www.youtube.com/embed/JVIZdnBr6IY" title="Angine de Poitrine with zouz at The Salt Shed (2026-11-30) [v2 Synchronized Multi-Perspective Reconstruction]" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
 </div>
 
-## Standing Dead Center, Phone in My Pocket
+## At the Show
 
-On November 30, 2026, I stood dead center on the floor at The Salt Shed in Chicago for Night 2 of **Angine de Poitrine** with **zouz** opening. I stayed planted in that exact spot from before the house lights went down all the way through the encore and the walk out into the hall. The lights were centered, the PA sound was centered, and I stayed centered right in the middle of the room taking it all in.
+On November 30, 2026, I went to The Salt Shed in Chicago for Night 2 of **Angine de Poitrine** with **zouz** opening, and spent the night on the floor taking it all in.
 
 I kept my phone in my pocket for both sets. I snapped two quick pre-show stills (`19:23` and `19:34 CST`) and shot one 12-second clip of the crowd heading out after Angine de Poitrine left the stage (`22:14 CST`). During the music itself, I didn't want to watch the show through a screen, especially when dozens of phones were already held up between the crowd and the stage.
 
@@ -34,7 +34,7 @@ This didn't start as a big engineering plan. It grew piece by piece over four da
 
 The evening after the show (December 1, around 6:15 PM), I spun up a public YouTube playlist (`Angine de Poitrine with zouz - 2026-11-30`, [PLaoHNywA8owE](https://www.youtube.com/playlist?list=PLaoHNywA8owE)) and went hunting specifically for **November 30th Night 2** recordings. I wasn't interested in Night 1 (November 29th) or other tour stops, just the room I was actually in. Because folks usually take a day or two to upload concert clips, I also set a reminder to sweep YouTube again a couple of days later.
 
-The next morning (December 2), I recorded a [Ramblin' & Amblin' episode](https://youtu.be/C33erPK8u-c) about seeing the show, why I kept my phone put away, and how I was gathering everyone else's angles into one playlist. I bundled my pre-show stills and the departing crowd clip. I also grabbed a screenshot from a fan's top-down panoramic sweep of the audience where I spotted myself standing dead center (`Where's Mike? Crowd Frame`).
+The next morning (December 2), I recorded a [Ramblin' & Amblin' episode](https://youtu.be/C33erPK8u-c) about seeing the show, why I kept my phone put away, and how I was gathering everyone else's angles into one playlist. I bundled my pre-show stills and the departing crowd clip. I also grabbed a screenshot from a fan's top-down panoramic sweep of the audience where I actually spotted myself out in the crowd (`Where's Mike? Crowd Frame`).
 
 Then that night, kicking around ideas for what else my local media tools could handle, the real spark hit. Once all those Night 2 clips finished landing on YouTube, what if I lined every single one of them up to the exact set timeline and stacked them into one continuous show?
 

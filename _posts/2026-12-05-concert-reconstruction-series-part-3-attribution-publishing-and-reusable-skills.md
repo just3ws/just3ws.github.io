@@ -68,7 +68,7 @@ One-off scripts rot fast. I have another show from years ago that I want to merg
 
 | Date | What Happened | What Came Out |
 |---|---|---|
-| **Nov 30** | Stood dead center at The Salt Shed for Night 2; kept phone pocketed during both sets | Pre-show stills (`19:23`, `19:34 CST`), departing crowd clip (`22:14 CST`) |
+| **Nov 30** | Went to Night 2 at The Salt Shed; kept phone pocketed during both sets | Pre-show stills (`19:23`, `19:34 CST`), departing crowd clip (`22:14 CST`) |
 | **Dec 1** | Built public Night 2 playlist (`PLaoHNywA8owE`), strictly excluding Night 1 | Curated playlist + follow-up sweep reminder |
 | **Dec 2** | Recorded *Ramblin' & Amblin'* walk (`C33erPK8u-c`), spotted myself in the panoramic crowd sweep, pitched the multi-cam sync idea | Episode bundle + `Where's Mike?` frame + multi-cam concept |
 | **Dec 3-4** | Fresh sweep (27 items), pulled duplicate `xFf58_Ac7TQ`, two-stage onset + GCC-PHAT sync | `v1` baseline (`1:16:20`, `5.50 GiB`) + commute `.m4a` |
@@ -77,7 +77,7 @@ One-off scripts rot fast. I have another show from years ago that I want to merg
 
 ## Letting `v2` Rest (With `v3` Ready Whenever I Want It)
 
-I'm really happy with where `v2` landed, so I'm going to let it rest here and enjoy the show. Whenever I feel like tinkering again, `V3-SPATIAL-SYMMETRY-PLAN.md` is already waiting. It anchors all 11 camera operators around my dead-center floor spot (`house_x = 0.0`, backed up by that top-down panoramic sweep of the crowd) so the `2x2` grid mirrors the room around the center axis. We'll test that in an A/B/C preview with and without a tiny monochrome stage minimap.
+I'm really happy with where `v2` landed, so I'm going to let it rest here and enjoy the show. Whenever I feel like tinkering again, `V3-SPATIAL-SYMMETRY-PLAN.md` is already waiting. It anchors all 11 camera operators around my spot on the floor (`house_x = 0.0`, backed up by that top-down panoramic sweep of the crowd) so the `2x2` grid mirrors the room around the center axis. We'll test that in an A/B/C preview with and without a tiny monochrome stage minimap.
 
 ---
 

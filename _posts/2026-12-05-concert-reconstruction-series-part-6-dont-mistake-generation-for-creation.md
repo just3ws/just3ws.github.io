@@ -65,7 +65,7 @@ They are powerful, yes, **and every ounce of their power depends on real tools b
 - **The musicians and crew**, Angine de Poitrine (Khn and Klek), zouz, and the sound and lighting folks at The Salt Shed, who actually created the art in the room.
 - **Choose Joy with CJ and the 11 fans** who stood there, hit record, and shared their angles so the rest of us could relive the night together.
 
-An LLM didn't play a single note, solder a single cable, write `libavfilter`, or stand dead center on the floor at The Salt Shed.
+An LLM didn't play a single note, solder a single cable, write `libavfilter`, or stand in the crowd at The Salt Shed.
 
 Angine de Poitrine and zouz were amazing that night **because they actually mastered their craft**. They didn't sit down and prompt, *"Write me a song that's heavy while also light and fun."* They put in the real hours to master the guitar, the drums, the pedals, and everything Khn is hopping around and juggling live on stage, including a double-neck bass and microtonal guitar. And look over at Klek on drums: I can see that his setup is just as sophisticated and bespoke, contributing just as much to that unmistakable sound, even though I don't have the drumming background to name everything that makes it work. Recognizing that gap is part of the same lesson: understanding the limits of your own ability to comprehend. Their sound, their lockstep timing, and their entire look are products of human effort and human ingenuity.
 
