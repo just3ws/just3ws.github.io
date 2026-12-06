@@ -48,6 +48,32 @@ Drop raw WAV/MOV recordings into:
 
 ---
 
+## 1b. Physical, Vocal & Mental Preparation (Before You Hit Record)
+
+Recording a voice corpus is closer to athletic endurance than acting on a stage. A 60-minute marathon fatigues your voice and shifts your timbre halfway through; short, warmed-up blocks keep your tone consistent from line 1 to line 337.
+
+### 1. Hydration & Throat Care (The 24-Hour Rule)
+- **Hydrate the day before and morning of**: Water you sip at the mic wets your mouth, not your vocal folds (systemic hydration takes hours). Drink water steadily the day before and morning of a session.
+- **Avoid right before recording**: Dairy (thickens mucus), heavy caffeine/alcohol (drying), and hard throat-clearing (slams vocal folds together). If you feel a tickle, swallow hard, sip room-temperature water, or do a gentle airy "huff" like fogging a mirror.
+
+### 2. 5-Minute Vocal Warmup (SOVT & Breath)
+- **Release tension (60s)**: Roll your shoulders back, loosen your jaw, and stand or sit upright with feet flat so your diaphragm isn't compressed.
+- **Diaphragmatic breathing (60s)**: Hand on your belly, inhale quietly through your nose for 4 counts (belly expands, shoulders stay still), hold 4, exhale steadily for 6 to 8 counts.
+- **SOVT straw phonation (2-3 minutes)**: Hum or glide gently from low to high pitch through a narrow drinking straw (or with the tip 1-2 inches into a cup of water, blowing steady bubbles). Semi-occluded vocal tract (SOVT) exercises are the gold standard in voice therapy because back-pressure massages your vocal folds and clears morning rasp with zero strain.
+- **Lip trills / gentle hums (60s)**: Blow relaxed "brrrr" motorboat trills or soft "hmmmm" glides before reading line 1.
+
+### 3. Mindset & Where to Inflect ("Neutral-Expressive")
+- **The TTS sweet spot**: Theatrical audiobook drama makes a model sound erratic; flat monotone makes it sound dead. Aim for **neutral-expressive**: talking to a neighbor over coffee, smiling slightly, with steady forward energy.
+- **Where to inflect**:
+  - **Periods**: Let your pitch settle gently downward at the end of a statement so the model learns clean sentence closure.
+  - **Commas & lists**: Give a light, natural lift before a comma so mid-sentence clauses stay connected instead of sounding chopped.
+  - **Questions**: Lift naturally at the end of yes/no questions (*"...right?"*, *"Did you...?"*) and lean slightly into wh-words (*"What"*, *"Why"*, *"How"*).
+  - **Contrast & emphasis**: Stress the one or two words that carry the point (*"not this, **that**"*), and keep your breath anchored low so you don't run out of air on the last three words of a sentence.
+- **Mood lines (`Block 0`, `G23-G36`)**: Front-load these right after your warmup while your voice is fresh. Read each line **once** in its single `[MOOD]` pill; don't push volume with your throat, let the Zoom H2n capture the nuance.
+- **Stamina & pacing**: Record **one block per file** (`tier2-block-00.wav` .. `tier2-block-10.wav`, ~2 to 5 minutes each), take 3 to 5 minutes of quiet voice rest between every couple of blocks, and if your voice starts feeling tight or gravelly, stop and finish the remaining blocks tomorrow.
+
+---
+
 ## 2. Tier 1 Starter Session (~2 minutes total, ready today)
 
 Record these four numbered clips in one sitting at your natural, deliberate
