@@ -35,20 +35,24 @@ Over the past week I've been shipping a major milestone for Phalanx Duel (`v1.6.
 
 ## What the 8 Z3 Unbounded Proofs Verify
 
-Unit tests and property tests check finite samples of cards and turns. The [Z3 SMT-LIB2 proof suite](https://github.com/phalanxduel/phalanxduel/blob/main/docs/formal/phalanx_duel_proofs.smt2) goes a step further: for each combat rule, it asserts the *negation* of the rule over all unbounded mathematical integers and asks Z3 to find a counterexample. Every check returns `unsat`, which is a mathematical proof (`Q.E.D.`) that no edge case can break the invariant, regardless of card values.
+Before diving into the rules, here is what those terms mean in plain English:
 
-The 8 proofs cover:
+- **Z3 & SMT-LIB2:** [Z3](https://github.com/Z3Prover/z3) is an automated theorem prover from Microsoft Research. `SMT-LIB2` is the standard text language used to write down rules as logical equations for Z3 to solve.
+- **Unbounded Mathematical Proof:** Normal unit tests only check the specific numbers you type into a test. An *unbounded* proof checks every possible whole number at once, from zero to infinity.
+- **`unsat` / `Q.E.D.`:** For each rule, [our proof file](https://github.com/phalanxduel/phalanxduel/blob/main/docs/formal/phalanx_duel_proofs.smt2) asks Z3: *"Can you find even one combination of card values that breaks this rule?"* Z3 answers `unsat` (unsatisfiable), meaning **no counterexample can exist**. That is a mathematical proof (`Q.E.D.`), not just a passing test run.
 
-1. **Shield-Zeroes-Weapon Theorem:** When a defender's Diamond or Heart shield meets or exceeds incoming overflow, weapon doubling cannot leak residual damage through.
-2. **v3.0 Burst-Dominance Theorem:** Applying shields before weapon doubling (`W o S_d`) is strictly bounded by legacy weapon-before-shield ordering (`S_d o W`), eliminating unexpected one-shot spikes.
-3. **Exact Non-Commutativity Closed-Form Identity:** Quantifies the exact difference between applying a shield before vs. after a weapon multiplier.
-4. **Strict Non-Commutativity Biconditional (`iff`):** Proves the exact conditions under which shield-vs-weapon order changes the outcome.
-5. **Damage Conservation & Surviving-Card Stop:** Total damage applied across a column never exceeds the attacker's effective power, and damage stops if the defending card survives.
-6. **Ace Invulnerability Conservation:** Ace protection preserves card integrity without creating or destroying damage elsewhere in the cascade.
-7. **Liveness Bounded Termination (`<= 200` Turns):** A legal match is guaranteed to terminate within 200 turns with no infinite stalemate loops.
-8. **Fog-of-War Projection Non-Interference:** Player-visible state projections never leak hidden opponent information across turns.
+Together, the 8 proofs give players and tournament organizers eight hard guarantees:
 
-You can read the formulas and interactive diagrams in the [Formal Specification (`#z3-proofs`)](https://phalanxduel.com/learn/formal-specification/#z3-proofs), inspect how they connect to runtime property tests on the [Gameplay Assurance page](https://phalanxduel.com/learn/gameplay-assurance/), or re-run the proofs locally from the repository with `pnpm verify:proofs`.
+1. **A strong enough shield completely stops doubled damage.** If a Diamond or Heart shield meets or exceeds the leftover attack damage, a Club or Spade multiplier can never sneak a single point past it (*Shield-Zeroes-Weapon Theorem*).
+2. **Shields always absorb before weapons double.** Applying a shield first and doubling second (`W o S_d`) is mathematically guaranteed never to spike higher than the old weapon-first ordering (`S_d o W`), which prevents surprise one-shot blowouts (*v3.0 Burst-Dominance Theorem*).
+3. **Order of operations is exact, never fuzzy.** You can compute the exact point difference between shielding first and doubling first with one closed formula (*Exact Non-Commutativity Closed-Form Identity*).
+4. **We know the exact tipping point where order matters.** The proof pins down the exact condition where swapping shield and weapon order changes the final score, leaving zero ambiguity in edge cases (*Strict Non-Commutativity Biconditional*).
+5. **Damage never appears out of thin air or leaks past a survivor.** Total damage dealt across a column never exceeds the attacker's effective power, and if a defending card survives the hit, carryover stops right there (*Damage Conservation & Surviving-Card Stop*).
+6. **Ace protection never breaks the math.** When an Ace blocks damage, it protects the card cleanly without creating phantom damage or erasing damage elsewhere in the lane (*Ace Invulnerability Conservation*).
+7. **Every legal match is guaranteed to finish.** No combination of cards or plays can trap two players in an infinite stalemate loop; every legal game ends within 200 turns (*Liveness Bounded Termination*).
+8. **Fog of war never leaks hidden cards.** What a player sees on screen only depends on public state and their own hand, never on hidden cards in the opponent's hand or deck (*Fog-of-War Projection Non-Interference*).
+
+You can read the equations and diagrams in the [Formal Specification (`#z3-proofs`)](https://phalanxduel.com/learn/formal-specification/#z3-proofs), see how those proofs connect to millions of runtime checks on the [Gameplay Assurance page](https://phalanxduel.com/learn/gameplay-assurance/), or re-run all 8 proofs yourself in [`docs/formal/phalanx_duel_proofs.smt2`](https://github.com/phalanxduel/phalanxduel/blob/main/docs/formal/phalanx_duel_proofs.smt2) with `pnpm verify:proofs`.
 
 ## Inspired by the Salt Shed Show: Khn, Klek, and Microtonal Audio
 
