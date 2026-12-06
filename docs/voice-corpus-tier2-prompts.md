@@ -1,13 +1,13 @@
-# Tier 2 Voice Training Corpus: 240 Authentic Mike Hall Prompts (v3)
+# Tier 2 Voice Training Corpus: 300 Authentic Mike Hall Prompts (v4)
 
-Built directly from your own **341 transcripts** (*Ramblin' & Amblin'* monologues + *UGtastic* interviewer turns), `_posts/` (2008-2026), archive interviewees, and working technical stack, calibrated to your real speech profile ([mike-hall-voice-profile.md](mike-hall-voice-profile.md)): natural contractions, 9-to-21-word cadence, all four prosodic registers, and comprehensive coverage of difficult names, jargon, tools, acronyms, and aliases.
+Built directly from your own **341 transcripts** (*Ramblin' & Amblin'* monologues + *UGtastic* interviewer turns), `_posts/` (2008-2026), archive interviewees, and working technical stack, calibrated to your real speech profile ([mike-hall-voice-profile.md](mike-hall-voice-profile.md)): natural contractions, 9-to-21-word cadence, all four prosodic registers, and comprehensive coverage of difficult names, jargon, tools, acronyms, and general English articulation.
 
-Record in **8 short blocks of 30 lines** (~4-5 minutes per block) so your voice stays fresh. Leave **1.5 to 2 seconds of clean silence** between lines. If you stumble, pause 2 seconds and re-read the whole line cleanly without stopping the recorder.
+Record in **10 short blocks** (~4-5 minutes per block) so your voice stays fresh. Leave **1.5 to 2 seconds of clean silence** between lines. If you stumble, pause 2 seconds and re-read the whole line cleanly without stopping the recorder.
 
 - **Format:** 48 kHz / 24-bit WAV (Zoom H2n), no heavy noise gate.
 - **Vocal energy:** Picture talking to a friend across a coffee table, smiling slightly, with warm forward momentum. Do not read solemnly or flatly.
 - **Upload folder:** `My Drive/ai/media-pipeline/just3ws-mike/the-sound-above/assets/voice-corpus/raw/`
-- **Naming suggestion:** `tier2-block-01.wav` through `tier2-block-08.wav`.
+- **Naming suggestion:** `tier2-block-01.wav` through `tier2-block-10.wav`.
 
 ---
 
@@ -314,10 +314,81 @@ Added `2026-12-05` to align the Tier 2 local voice corpus with [mike-voice-codex
 - **241:** My mom taught me to volunteer to help other people, and my dad taught me how to help people through my work.
 - **242:** When the plug is pulled, all you have left is what you generated, and you better know how to maintain it.
 - **243:** It's like being handed a car when you don't know anything about vehicle maintenance; it won't be long before you're broken down.
-- **244:** Standing dead center at The Salt Shed, I started seeing all those raised phones as a kaleidoscope of the show.
+- **244:** At The Salt Shed that night, I started seeing all those raised phones as a kaleidoscope of the show.
 - **245:** Might as well make lemonade when handed lemons and build a kaleidoscope of a video out of it.
 - **246:** I can drive fifty-five miles an hour in a car, but that doesn't mean I can walk that fast.
 - **247:** I can fly in a plane, and that doesn't mean I'm going to hop up into the clouds.
 - **248:** These are enabling tools, and like the arrow pointing at the moon, they are not the moon.
 - **249:** Humans are real, AI is a tool created by humans, and true creation still requires mastery.
 - **250:** Don't mistake generation for creation, and I hope everyone had fun.
+
+---
+
+## Block 10: General Prose, Articulation & Prosody Coverage (Lines 251-300)
+
+Added `2026-12-06` to fill general-English phoneme, prosody, number, question, and everyday-speech gaps so local voice models generalize beyond technical topics.
+
+### Questions & Rising Inflection (Lines 251-260)
+
+- **251:** Did you happen to catch which exit they closed off on ninety?
+- **252:** Wait, how long has that squeak been coming from the front wheel?
+- **253:** Are you grabbing coffee before we head down, or are we already running late?
+- **254:** You've been out to that place over by the lake before, right?
+- **255:** Why would anyone put a pull tab on a soup can that snaps right off?
+- **256:** Should we take the train into the Loop, or just drive and deal with parking?
+- **257:** What did she say when you told her the whole basement flooded overnight?
+- **258:** Is it actually supposed to snow tonight, or is the radar just bluffing again?
+- **259:** Who left the garage door wide open in the middle of January?
+- **260:** Could you hand me that three-eighths wrench sitting on the corner of the bench?
+
+### Numbers, Dates, Times, Prices & Measurements (Lines 261-270)
+
+- **261:** The train pulls out at 6:42 AM sharp, and the express gets downtown by 7:38.
+- **262:** Two Italian beefs dipped with hot giardiniera and two cans of pop came to twenty-four dollars and seventy-five cents.
+- **263:** Between November 29th and December 5th, 2026, the temperature swung from forty-eight degrees down to eleven.
+- **264:** Measure three and five-eighths inches from the edge, then drill a quarter-inch pilot hole.
+- **265:** Route 14 runs northwest through Crystal Lake for roughly eighteen and a half miles before hitting the county line.
+- **266:** That little space heater draws fifteen hundred watts on high, or about twelve and a half amps at one-twenty volts.
+- **267:** We ended up with ninety-one point four percent of the files verified on the first pass, leaving thirty-seven to recheck.
+- **268:** My dad's old cabover had four hundred eighty-two thousand miles on the odometer before the transmission needed rebuilt.
+- **269:** Check gate B-17 at 4:15 PM, because they already moved the flight twice since noon.
+- **270:** A gallon of milk was three eighty-nine last Tuesday, and yesterday it jumped to four twenty-nine.
+
+### Consonant Clusters, Fricatives & Crisp Articulation (Lines 271-280)
+
+- **271:** Through thick winter fog, those three brothers thought they heard the fifth freight train whistle twice.
+- **272:** She casually measured the azure treasure chest while fresh snowflakes drifted past the sash window.
+- **273:** Six crisp strips of thin-crust tavern-style pizza sat on the scratched stainless-steel tray.
+- **274:** Both sixths and twelfths sound tricky when you rush past the final consonants in a noisy room.
+- **275:** Bright copper kettles, purple plastic buckets, and battered leather gloves cluttered the back porch steps.
+- **276:** He gripped the slippery wrench tightly, twisted the rusted bolt free, and wiped grease off his knuckles.
+- **277:** Judge whether that quiet wooden bridge can weather another harsh Midwestern spring thaw.
+- **278:** Freshly brewed black coffee smells sharper than yesterday's lukewarm dregs in a chipped ceramic mug.
+- **279:** Quickly packing five dozen heavy boxes into a cramped trunk takes patience and strong shoulders.
+- **280:** Their strengths really showed during the twelfth month of that stretched-out winter project.
+
+### Everyday Non-Tech Prose & Storytelling (Lines 281-290)
+
+- **281:** The lawn mower still needs washed, the snowblower wants fresh gas, and the leaves are piling up on the parkway.
+- **282:** Every Saturday morning, my neighbor walks his old beagle down by the creek with a thermos in his coat pocket.
+- **283:** You can always tell when a storm is rolling in off Lake Michigan because the wind drops dead cold in five minutes.
+- **284:** Never put ketchup on a Chicago hot dog unless you feel like starting an argument with half the counter.
+- **285:** The hardware store guy didn't even look up from the register; he just pointed straight to aisle seven, bottom shelf.
+- **286:** After a long week, nothing beats a quiet evening on the back deck listening to crickets and distant trains.
+- **287:** I laced up my old gym shoes, grabbed a canvas bag off the hook, and walked six blocks to the corner bakery for paczkis.
+- **288:** Sometimes the cheapest fix in the whole house is a two-dollar rubber washer and ten minutes with a pair of pliers.
+- **289:** When the power flickers twice during a thunderstorm, you already know you're going to be resetting the microwave clock.
+- **290:** Ope, sorry about that, let me slide my backpack out of the aisle so you can get past.
+
+### Pacing, Short Reactions & Varied Cadence (Lines 291-300)
+
+- **291:** Hold on. Wait a second. Look at that again.
+- **292:** No way. You're kidding me. That actually worked on the first try?
+- **293:** Yeah, no, I hear what you're saying, and honestly, I'm not buying it for a second.
+- **294:** Alright, take a breath, slow down, and walk me through it one piece at a time.
+- **295:** That's it! Right there! Don't touch anything else, leave it exactly where it sits.
+- **296:** Well, that went sideways fast, didn't it? Might as well laugh and start over.
+- **297:** Listen closely for a second, because if you miss that tiny click at the start, the rest won't make sense.
+- **298:** Look, I'm tired, it's freezing outside, and all I want is a hot bowl of soup and a quiet chair.
+- **299:** Seriously? After three hours of scraping ice off the windshield, now the sun decides to come out?
+- **300:** Good enough for today. Save the file, shut the lid, and let's go get some dinner.
