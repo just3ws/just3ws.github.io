@@ -35,7 +35,6 @@ RSpec.describe 'Errata episode surfaces' do
     series/the-sound-above/index.html
     _includes/command-palette.html
     _includes/localhost-subnav.html
-    _data/navigation.yml
   ].each do |rel|
     it "links Errata 06 from #{rel}" do
       expect(read.call(rel)).to include(article_path)

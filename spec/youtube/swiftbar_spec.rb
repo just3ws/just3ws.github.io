@@ -55,7 +55,7 @@ RSpec.describe 'SwiftBar Integration & Localhost Navigation' do
     it 'includes the Season One working outline in _data/navigation.yml' do
       content = File.read(navigation_yml)
       nav = YAML.safe_load(content)
-      sound_above_item = nav.dig('primary', 'items').find { |item| item['label'] == 'The Sound Above' }
+      sound_above_item = nav.dig('primary', 'items').find { |item| item['label'] == 'Series' }
       expect(sound_above_item).not_to be_nil
       children_hrefs = sound_above_item['children'].map { |c| c['href'] }
       expect(children_hrefs).to include('/youtube/dashboard/')
