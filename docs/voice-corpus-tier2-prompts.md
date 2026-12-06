@@ -2,7 +2,7 @@
 
 Built directly from your own **341 transcripts** (*Ramblin' & Amblin'* monologues + *UGtastic* interviewer turns), `_posts/` (2008-2026), archive interviewees, and working technical stack, calibrated to your real speech profile ([mike-hall-voice-profile.md](mike-hall-voice-profile.md)): natural contractions, 9-to-21-word cadence, all four prosodic registers, and comprehensive coverage of difficult names, jargon, tools, acronyms, and general English articulation.
 
-Record in **10 short blocks** (~4-5 minutes per block) so your voice stays fresh. Leave **1.5 to 2 seconds of clean silence** between lines. If you stumble, pause 2 seconds and re-read the whole line cleanly without stopping the recorder.
+Record in **10 short blocks** (~4-5 minutes per block) or straight through end to end. Leave **1.5 to 2 seconds of clean silence** between lines. If you stumble or don't like a take, pause half a second, say **"scratch that, retake"**, pause **2 full seconds**, and re-read the whole line cleanly without stopping the recorder.
 
 - **Format:** 48 kHz / 24-bit WAV (Zoom H2n), no heavy noise gate.
 - **Vocal energy:** Picture talking to a friend across a coffee table, smiling slightly, with warm forward momentum. Do not read solemnly or flatly.
