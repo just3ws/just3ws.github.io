@@ -47,7 +47,7 @@ distributed OpenTelemetry observability.
   via Reciprocal Rank Fusion (RRF), local LLaMA 3.1 RAG synthesis via RubyLLM,
   OpenTelemetry distributed tracing, Ahoy analytics, and PgHero query tuning across 270+
   processed video masters.
-- Forensic Audio DSP Restoration & Sovereign Verification (dehum): Engineered a
+- Forensic Audio DSP Restoration & Independent Verification (dehum): Engineered a
   deterministic 5-stage FFmpeg audio restoration and clock-drift synchronization
   pipeline (atempo, adeclick, highpass, afftdn, and 8-harmonic 60 Hz notch cascade)
   eliminating electromagnetic interference and corona discharge crackle recorded under
