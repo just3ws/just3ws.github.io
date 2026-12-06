@@ -2,12 +2,13 @@
 
 Built directly from your own **341 transcripts** (*Ramblin' & Amblin'* monologues + *UGtastic* interviewer turns), `_posts/` (2008-2026), archive interviewees, and working technical stack, calibrated to your real speech profile ([mike-hall-voice-profile.md](mike-hall-voice-profile.md)): natural contractions, 9-to-21-word cadence, all four prosodic registers, and comprehensive coverage of difficult names, jargon, tools, acronyms, and general English articulation.
 
-Record in **11 short blocks** (~4-5 minutes per block) or straight through end to end. Leave **1.5 to 2 seconds of clean silence** between lines. If you stumble or don't like a take, pause half a second, say **"scratch that, retake"**, pause **2 full seconds**, and re-read the whole line cleanly without stopping the recorder.
+Record **one block per file** (`tier2-block-00.wav` through `tier2-block-10.wav`, ~2-5 minutes each) so your voice stays fresh and each file processes in seconds. Leave **1.5 to 2 seconds of clean silence** between lines. If you stumble or don't like a take, pause half a second, say **"retake"** (or **"scratch that, retake"**), pause **2 full seconds**, and re-read the line cleanly without stopping the recorder.
 
+- **Do NOT read out loud:** block titles, section headers, line IDs (`G01`, `001`), or `[MOOD]` tags. Only read the prompt text.
 - **Format:** 48 kHz / 24-bit WAV (Zoom H2n), no heavy noise gate.
-- **Vocal energy:** Picture talking to a friend across a coffee table, smiling slightly, with warm forward momentum. Do not read solemnly or flatly. For Block 0 sentiment lines, lean into the bracketed `[tone]` cue without reading the bracketed tag out loud.
+- **Vocal energy:** Picture talking to a friend across a coffee table, smiling slightly, with warm forward momentum. Do not read solemnly or flatly. For `G23-G36`, read each line **once** in the single `[MOOD]` shown.
 - **Upload folder:** `My Drive/ai/media-pipeline/just3ws-mike/the-sound-above/assets/voice-corpus/raw/`
-- **Naming suggestion:** `tier2-block-00.wav` through `tier2-block-10.wav` (or one continuous `.wav` end to end).
+- **Naming suggestion:** `tier2-block-00.wav` through `tier2-block-10.wav`.
 
 ---
 
@@ -48,22 +49,22 @@ Added `2026-12-06` at the front of the deck so the model locks onto your name, g
 
 ### Sentiment & Tone Mapping Pairs (Lines G23-G36)
 
-Read each line in the bracketed mood (do not speak the `[...]` tag out loud) so the training manifest can map distinct emotional prosody.
+Read each line **once** in the single `[MOOD]` shown (do not speak the `[MOOD]` tag out loud).
 
-- **G23:** `[warm / welcoming]` It's genuinely good to sit down and talk through how you built this.
-- **G24:** `[upbeat / excited]` No way, that actually worked on the very first pass!
-- **G25:** `[dry / deadpan]` Well, that broke in about four seconds flat.
-- **G26:** `[curious / inquisitive]` Wait, what made you decide to rip out the whole queue and start over?
-- **G27:** `[calm / reflective]` When you look back ten years later, the tech changes, but the people are what stick with you.
-- **G28:** `[skeptical / questioning]` Are we sure that's actually fixed, or did the error just move downstream?
-- **G29:** `[frustrated / blunt]` Look, nobody wants to wake up at three in the morning because someone skipped a basic check.
-- **G30:** `[proud / appreciative]` Every single person who stood in that room and shared their work made this possible.
-- **G31:** `[tired / low-key]` Long day, cold train ride home, and I'm just glad the build is finally green.
-- **G32:** `[urgent / warning]` Hold on, stop right there before you run that command against production.
-- **G33:** `[playful / wry]` Sure, you can put ketchup on a hot dog, just don't expect anyone around here to stay quiet about it.
-- **G34:** `[encouraging / mentoring]` Don't sweat getting it perfect on day one; just ship something small and learn from it.
-- **G35:** `[serious / grounded]` When the plug gets pulled, all you have left is what you actually understand how to fix.
-- **G36:** `[relieved / satisfied]` Alright, everything's backed up, the tests are passing, and we can finally shut the laptop.
+- **G23:** `[WARM]` It's genuinely good to sit down and talk through how you built this.
+- **G24:** `[EXCITED]` No way, that actually worked on the very first pass!
+- **G25:** `[DEADPAN]` Well, that broke in about four seconds flat.
+- **G26:** `[CURIOUS]` Wait, what made you decide to rip out the whole queue and start over?
+- **G27:** `[CALM]` When you look back ten years later, the tech changes, but the people are what stick with you.
+- **G28:** `[SKEPTICAL]` Are we sure that's actually fixed, or did the error just move downstream?
+- **G29:** `[BLUNT]` Look, nobody wants to wake up at three in the morning because someone skipped a basic check.
+- **G30:** `[PROUD]` Every single person who stood in that room and shared their work made this possible.
+- **G31:** `[TIRED]` Long day, cold train ride home, and I'm just glad the build is finally green.
+- **G32:** `[URGENT]` Hold on, stop right there before you run that command against production.
+- **G33:** `[PLAYFUL]` Sure, you can put ketchup on a hot dog, just don't expect anyone around here to stay quiet about it.
+- **G34:** `[ENCOURAGING]` Don't sweat getting it perfect on day one; just ship something small and learn from it.
+- **G35:** `[SERIOUS]` When the plug gets pulled, all you have left is what you actually understand how to fix.
+- **G36:** `[RELIEVED]` Alright, everything's backed up, the tests are passing, and we can finally shut the laptop.
 
 ---
 
@@ -285,7 +286,7 @@ Real interviewees, collaborators, music references, companies, and Chicago/McHen
 - **177:** Commuting through Ogilvie Station from Crystal Lake and walking past Veteran Acres are part of the story.
 - **178:** Early Cloud Developers Group sessions bounced between McHenry County libraries, Panera Bread, and Duke's Alehouse.
 - **179:** At OneMain Financial, SME working groups proved how calm principal engineering scales across teams.
-- **180:** PechaKucha 2013, Chicago Code Camp, RailsConf, RubyConf, and GOTO Chicago all shaped that decade.
+- **180:** PechaKucha 2013, Chicago Code Camp, WindyCityRails, WebVisions, ChicagoWebConf, RailsConf, RubyConf, and GOTO Chicago all shaped that decade.
 
 ---
 
@@ -328,7 +329,7 @@ Specialized software tools, libraries, dotfiles aliases, and local Apple Silicon
 
 ## Block 8: Acronyms, Abbreviations, Shorthands & Technical Jargon (Lines 211-240)
 
-Dense real-world acronyms, abbreviations, units, and practitioner shorthands so the synthesizer learns exact letter-by-letter vs spoken-word boundaries.
+Dense real-world acronyms, abbreviations, units, and practitioner shorthands. Say each one the way you naturally say it: spell out spaced letters like T D D, D S P, and S C M C, and say word-style ones like REST, JSON, YAML, TOML, SQL, and WAV as words.
 
 - **211:** S C M C is strictly Software Craftsmanship McHenry County, never meetup, movement, or midwest.
 - **212:** Distinguish T D D, B D D, D D D, A O P, and C Q R S without slurring the letters together.
@@ -400,13 +401,13 @@ Added `2026-12-06` to fill general-English phoneme, prosody, number, question, a
 ### Numbers, Dates, Times, Prices & Measurements (Lines 261-270)
 
 - **261:** The train pulls out at 6:42 AM sharp, and the express gets downtown by 7:38.
-- **262:** Two Italian beefs dipped with hot giardiniera and two cans of pop came to twenty-four dollars and seventy-five cents.
+- **262:** Two Italian beefs dipped with hot giardiniera and two cans of soda came to twenty-four dollars and seventy-five cents.
 - **263:** Between November 29th and December 5th, 2026, the temperature swung from forty-eight degrees down to eleven.
 - **264:** Measure three and five-eighths inches from the edge, then drill a quarter-inch pilot hole.
 - **265:** Route 14 runs northwest through Crystal Lake for roughly eighteen and a half miles before hitting the county line.
 - **266:** That little space heater draws fifteen hundred watts on high, or about twelve and a half amps at one-twenty volts.
 - **267:** We ended up with ninety-one point four percent of the files verified on the first pass, leaving thirty-seven to recheck.
-- **268:** My dad's old cabover had four hundred eighty-two thousand miles on the odometer before the transmission needed rebuilt.
+- **268:** My dad's old cabover had four hundred eighty-two thousand miles on the odometer before the transmission needed to be rebuilt.
 - **269:** Check gate B-17 at 4:15 PM, because they already moved the flight twice since noon.
 - **270:** A gallon of milk was three eighty-nine last Tuesday, and yesterday it jumped to four twenty-nine.
 
@@ -425,7 +426,7 @@ Added `2026-12-06` to fill general-English phoneme, prosody, number, question, a
 
 ### Everyday Non-Tech Prose & Storytelling (Lines 281-290)
 
-- **281:** The lawn mower still needs washed, the snowblower wants fresh gas, and the leaves are piling up on the parkway.
+- **281:** The lawn mower still needs to be washed, the snowblower needs fresh gas, and the leaves are piling up on the parkway.
 - **282:** Every Saturday morning, my neighbor walks his old beagle down by the creek with a thermos in his coat pocket.
 - **283:** You can always tell when a storm is rolling in off Lake Michigan because the wind drops dead cold in five minutes.
 - **284:** Never put ketchup on a Chicago hot dog unless you feel like starting an argument with half the counter.

@@ -1,7 +1,12 @@
 # Mike Hall Voice & Writing Codex
 
 **Scope**: Canonical reference for all first-person essays, blog posts, case studies, video descriptions, and spoken scripts published under Mike Hall's byline (`just3ws.com`, YouTube `@just3ws-mike`, *The Sound Above*, *Ramblin' & Amblin'*).
-**Evidence Base (Pre-AI Ground Truth Only)**: Calibrated strictly from **pre-AI hand-written essays (`_posts/2012-*` through `_posts/2015-*`, using `## Original text` only and excluding any later `## Retrospective` blocks)** plus **unscripted spoken recordings** (Table XI PechaKucha `2014-05-11-tybci24m.md`, UGtastic interviews, and unscripted *Ramblin' & Amblin'* walk transcripts). Never calibrate voice from AI-assisted 2025-2026 technical posts or generated summaries.
+**Evidence Base (Pre-AI Ground Truth Only)**: Calibrated strictly from **pre-AI hand-written essays (`_posts/2012-*` through `_posts/2015-*`, using `## Original text` only and excluding any later `## Retrospective` blocks)** plus **unscripted spoken recordings** (`109` human *Ramblin' & Amblin'* walk transcripts in `_data/transcripts/ramblin-amblin-*.yml` totaling `145,423` spoken words and `6,101` contractions, Table XI PechaKucha `2014-05-11-tybci24m.md`, and UGtastic interviews). Never calibrate voice from AI-assisted 2025-2026 technical posts or `ramblin-aimblin-*` AI episodes.
+
+### Spoken Pronunciation & Lexical Ground Truth (*Ramblin' & Amblin'*)
+- **Primary pronunciation & cadence source**: `_data/transcripts/ramblin-amblin-*.yml` (`109` unscripted walks) and the corresponding Zoom/phone audio are the canonical reference for how Mike actually pronounces words, pauses, and opens thoughts (*"Good morning, happy Monday..."*, *"All right, this one's going to be a little bit more about..."*).
+- **Personal lexical preferences**: Mike says **"soda"** (not *"pop"*), uses standard **"needs to be washed / rebuilt"** (not *"needs washed"*), and reserves **"sovereign"** strictly for its literal political/self-ownership meaning rather than generic technical labels.
+- **Interviewee name pronunciation**: Pull each UGtastic guest's opening self-introduction from `_data/transcripts/` / video (`bin/generate_interviewee_pronunciation_guide.rb`) rather than guessing.
 
 ### Pre-AI Corpus Signatures (Verified Verbatim Patterns)
 - **Scene-setting & direct address**: *"Let's paint the scene."*, *"First a small plug for my user-group community."*, *"What can this mean for how we typically structure..."*

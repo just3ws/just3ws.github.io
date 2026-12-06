@@ -10,7 +10,7 @@ description: Authors and structures authentic spoken teleprompter rundowns, narr
 
 Use this skill when drafting, editing, or workshopping broadcast scripts, spoken teleprompter copy, YouTube titles, and video descriptions across the three core video archetypes for Mike Hall (Staff Software Engineer, UGtastic Creator, and SCMC Co-Founder).
 
-**Canonical Voice Reference**: Always ground spoken scripts in `docs/mike-voice-codex.md` (pre-AI essays + unscripted *Ramblin' & Amblin'* / PechaKucha speech, `en_US` idioms, natural contractions, and zero AI watchlist drift).
+**Canonical Voice Reference**: Always ground spoken scripts in `docs/mike-voice-codex.md` (pre-AI essays + `109` unscripted *Ramblin' & Amblin'* walk transcripts `_data/transcripts/ramblin-amblin-*.yml`, `en_US` idioms, natural contractions, `"soda"` not `"pop"`, and zero AI watchlist drift; never calibrate from `ramblin-aimblin-*` AI episodes).
 
 ---
 
