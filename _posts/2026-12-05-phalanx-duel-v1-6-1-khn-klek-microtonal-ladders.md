@@ -11,7 +11,7 @@ robots: index,follow
 sitemap: true
 categories: [phalanx-duel, engineering, release]
 tags: [phalanx-duel, typescript, formal-verification, z3, mcts, web-audio, microtonal, angine-de-poitrine]
-description: "Phalanx Duel v1.6.1 ships 4-tier Glicko-2 ladders (including Monte Carlo Tree Search), 8/8 Z3 unbounded combat proofs, a 33-episode video curriculum, a Web Audio microtonal effects option, and two free claimable card backs—Khn and Klek—inspired by seeing Angine de Poitrine live at The Salt Shed."
+description: "Phalanx Duel v1.6.1 ships 4-tier Glicko-2 ladders (including Monte Carlo Tree Search), 8/8 Z3 unbounded combat proofs, a 33-episode video curriculum, a Web Audio microtonal effects option, and two free claimable card backs, Khn and Klek, inspired by seeing Angine de Poitrine live at The Salt Shed."
 ---
 
 **Phalanx Duel v1.6.1 is live at [play.phalanxduel.com](https://play.phalanxduel.com) and [phalanxduel.com](https://phalanxduel.com).**
@@ -27,11 +27,28 @@ Over the past week I've been shipping a major milestone for Phalanx Duel (`v1.6.
 ## What's New in v1.6.0 & v1.6.1
 
 - **Four-Tier Competitive Ladders (`pvp`, `sp-random`, `sp-heuristic`, `sp-mcts`):** Every registered account now builds persistent Glicko-2 rating history not only against human opponents, but across three distinct bot tiers topped by a new **Monte Carlo Tree Search (`sp-mcts`)** opponent.
-- **8/8 Z3 Unbounded Mathematical Proofs (Q.E.D.):** Every core combat resolution invariant—damage cascade, carryover, suit boundaries, and zero-RNG determinism—is now formally verified with Z3 SMT-LIB2 proofs.
-- **33-Episode Video Mastery Curriculum:** All 33 playable walkthrough episodes are recorded and live at [phalanxduel.com/mastery/](https://phalanxduel.com/mastery/), backed by verifiable Playwright trajectories.
+- **8/8 Z3 Unbounded Mathematical Proofs (Q.E.D.):** Every core combat resolution invariant (damage cascade, carryover, suit boundaries, bounded termination, and fog-of-war non-interference) is formally verified over all integers with [Z3 SMT-LIB2 proofs](https://github.com/phalanxduel/phalanxduel/blob/main/docs/formal/phalanx_duel_proofs.smt2). See the [Formal Specification](https://phalanxduel.com/learn/formal-specification/#z3-proofs) for the full breakdown.
+- **33-Episode Video Mastery Curriculum:** All 33 playable walkthrough episodes are recorded and live at [phalanxduel.com/mastery/mastery/](https://phalanxduel.com/mastery/mastery/), backed by verifiable Playwright trajectories.
 - **Locked Dark-Mode Battlefield Layout:** Zero layout shift across desktop, laptop, and 4K displays, with inline attack forecasts and snappy 1-click pass/skip controls.
 - **Go `duel-cli` & Generated SDKs:** Play the exact same authoritative matches from your terminal with reconnect, ACK replay, and session rejoin, or build your own agent with the generated Go/TypeScript SDKs and MCP server.
 - **Lean Production Footprint:** Consolidated onto a single game machine (`phalanxduel-production`) plus an on-demand admin machine (`phalanxduel-admin`) that scales to zero when idle.
+
+## What the 8 Z3 Unbounded Proofs Verify
+
+Unit tests and property tests check finite samples of cards and turns. The [Z3 SMT-LIB2 proof suite](https://github.com/phalanxduel/phalanxduel/blob/main/docs/formal/phalanx_duel_proofs.smt2) goes a step further: for each combat rule, it asserts the *negation* of the rule over all unbounded mathematical integers and asks Z3 to find a counterexample. Every check returns `unsat`, which is a mathematical proof (`Q.E.D.`) that no edge case can break the invariant, regardless of card values.
+
+The 8 proofs cover:
+
+1. **Shield-Zeroes-Weapon Theorem:** When a defender's Diamond or Heart shield meets or exceeds incoming overflow, weapon doubling cannot leak residual damage through.
+2. **v3.0 Burst-Dominance Theorem:** Applying shields before weapon doubling (`W o S_d`) is strictly bounded by legacy weapon-before-shield ordering (`S_d o W`), eliminating unexpected one-shot spikes.
+3. **Exact Non-Commutativity Closed-Form Identity:** Quantifies the exact difference between applying a shield before vs. after a weapon multiplier.
+4. **Strict Non-Commutativity Biconditional (`iff`):** Proves the exact conditions under which shield-vs-weapon order changes the outcome.
+5. **Damage Conservation & Surviving-Card Stop:** Total damage applied across a column never exceeds the attacker's effective power, and damage stops if the defending card survives.
+6. **Ace Invulnerability Conservation:** Ace protection preserves card integrity without creating or destroying damage elsewhere in the cascade.
+7. **Liveness Bounded Termination (`<= 200` Turns):** A legal match is guaranteed to terminate within 200 turns with no infinite stalemate loops.
+8. **Fog-of-War Projection Non-Interference:** Player-visible state projections never leak hidden opponent information across turns.
+
+You can read the formulas and interactive diagrams in the [Formal Specification (`#z3-proofs`)](https://phalanxduel.com/learn/formal-specification/#z3-proofs), inspect how they connect to runtime property tests on the [Gameplay Assurance page](https://phalanxduel.com/learn/gameplay-assurance/), or re-run the proofs locally from the repository with `pnpm verify:proofs`.
 
 ## Inspired by the Salt Shed Show: Khn, Klek, and Microtonal Audio
 
