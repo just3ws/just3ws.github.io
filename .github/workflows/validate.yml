@@ -15,6 +15,25 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Enforce sole-authorship attribution policy
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          PATTERN='(^[[:space:]]*(Co-Authored-By:|Claude-Session:|Generated (with|by)[[:space:]]|written by AI)|🤖)'
+          if printf '%s\n%s\n' "$PR_TITLE" "$PR_BODY" | grep -Eiq "$PATTERN"; then
+            echo "::error::PR title or body contains prohibited AI attribution."
+            exit 1
+          fi
+          if git log --format=%B "$BASE_SHA..$HEAD_SHA" | grep -Eiq "$PATTERN"; then
+            echo "::error::Commit history in PR contains prohibited AI attribution."
+            exit 1
+          fi
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:

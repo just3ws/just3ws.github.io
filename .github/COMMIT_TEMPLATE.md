@@ -12,5 +12,6 @@
 # ----------------------------------------------------------------------
 # Detailed explanation of why this change was made (if necessary):
 
+# Sole authorship: Mike Hall <mike@just3ws.com> (no Co-Authored-By or AI attribution trailers).
 # References:
 # Closes #

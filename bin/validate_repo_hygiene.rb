@@ -148,6 +148,23 @@ else
   warnings.concat(docs_mixed_style_issues)
 end
 
+attribution_pattern = /^\s*(?:Co-Authored-By:|Claude-Session:|Generated\s+(?:with|by)\s+(?:Claude|Gemini|Antigravity|Copilot|ChatGPT|OpenAI|Anthropic|AI)|written by AI\b)/i
+attribution_skip = %r{\A(?:\.agents/skills/|\.githooks/|\.github/|AGENTS\.md\z|GEMINI\.md\z|docs/agents/|docs/voice-corpus-tier2-prompts\.md\z|bin/validate_repo_hygiene\.rb\z)}
+tracked_files = IO.popen(["git", "ls-files", "-z"], chdir: ROOT, &:read).split("\0")
+tracked_files.each do |relative|
+  next if relative.match?(attribution_skip)
+  next unless relative.end_with?(".md", ".rb", ".py", ".sh", ".yml", ".yaml", ".html", ".txt")
+
+  abs = File.join(ROOT, relative)
+  next unless File.file?(abs)
+
+  File.foreach(abs, encoding: "UTF-8", invalid: :replace, undef: :replace).with_index(1) do |line, lineno|
+    if line.match?(attribution_pattern)
+      errors << "prohibited AI attribution in #{relative}:#{lineno}"
+    end
+  end
+end
+
 if warnings.any?
   puts "Repo hygiene warnings:"
   warnings.each { |warning| puts "  - #{warning}" }

@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+set -eu
+
+MSG_FILE="${1:-}"
+if [ -z "$MSG_FILE" ] || [ ! -f "$MSG_FILE" ]; then
+  echo "[commit-msg] Missing commit message file." >&2
+  exit 1
+fi
+
+# Reject AI co-author trailers, session links, and automated generation badges/notes.
+if grep -Eiq '^[[:space:]]*(Co-Authored-By:|Claude-Session:|Generated (with|by)[[:space:]]|written by AI)' "$MSG_FILE" || grep -Fq '🤖' "$MSG_FILE"; then
+  echo "[commit-msg] Rejected: AI attribution trailers, badges, or generation notes are not permitted." >&2
+  echo "[commit-msg] Sole authorship belongs exclusively to Mike Hall <mike@just3ws.com>." >&2
+  exit 1
+fi

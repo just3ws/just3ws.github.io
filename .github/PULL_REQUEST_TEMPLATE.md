@@ -25,3 +25,4 @@ Before submitting, verify that all automated checks pass:
 - [ ] **Local Player Visual Verification:** Tested the changes locally on `http://127.0.0.1:4000/interviews/<slug>/` in both **Light Nord** and **Dark Kanagawa Wave** modes.
 - [ ] **Synchronized Transcript Test:** Verified that timestamp clicks (`⏱ MM:SS`) jump to the exact audio turn cleanly without player errors.
 - [ ] **WebVTT / Captions Sync:** Updated caption sidecars/manifests if timestamps or text turns were modified.
+- [ ] **Sole Authorship:** Verified PR title/body, commits, and docs contain zero AI co-author trailers, badges, or generation notes.
