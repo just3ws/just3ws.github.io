@@ -98,7 +98,7 @@ cadence. Pause 2 full seconds between clips.
 
 ---
 
-## 2b. Optional Sovereign Likeness & Consent Master (~2 minutes, on camera)
+## 2b. Optional Personal Likeness & Consent Master (~2 minutes, on camera)
 
 If you are recording video at the same time (1080p/4K at 30fps, steady framing,
 clean even key light), capture these three short clips right after Clip 4 so
@@ -115,7 +115,7 @@ tilt up and down. Hold a neutral expression, a warm smile, and a thoughtful
 expression for a few seconds each. (Used for Flux LoRA stills and future 3D
 head avatars.)
 
-### Clip 7: `07-sovereign-consent.mov` (15 seconds, spoken on camera)
+### Clip 7: `07-likeness-consent.mov` (15 seconds, spoken on camera)
 
 > I am Mike Hall.
 >

@@ -1,4 +1,4 @@
-# Tier 2 Voice Training Corpus: 336 Authentic Mike Hall Prompts (v5)
+# Tier 2 Voice Training Corpus: 337 Authentic Mike Hall Prompts (v6)
 
 Built directly from your own **341 transcripts** (*Ramblin' & Amblin'* monologues + *UGtastic* interviewer turns), `_posts/` (2008-2026), archive interviewees, and working technical stack, calibrated to your real speech profile ([mike-hall-voice-profile.md](mike-hall-voice-profile.md)): natural contractions, 9-to-21-word cadence, all four prosodic registers, and comprehensive coverage of difficult names, jargon, tools, acronyms, and general English articulation.
 
@@ -448,3 +448,4 @@ Added `2026-12-06` to fill general-English phoneme, prosody, number, question, a
 - **298:** Look, I'm tired, it's freezing outside, and all I want is a hot bowl of soup and a quiet chair.
 - **299:** Seriously? After three hours of scraping ice off the windshield, now the sun decides to come out?
 - **300:** Good enough for today. Save the file, shut the lid, and let's go get some dinner.
+- **301:** A word like sovereign has a specific meaning, so save it for when it actually fits.

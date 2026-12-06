@@ -67,7 +67,7 @@ Optimize for **credibility, clarity, and structural signal**, rejecting emotiona
 ### Omission & Boundary Policies
 
 - **Employment records**: Include only source-verified, time-bounded positions from canonical data. Never imply current affiliation from historical work. Keep non-canonical client, tenant, and employer associations out of public surfaces; provide private verification details only through formal processes when required.
-- **Independent Projects**: Only two core, long-term independent projects are featured on primary resume surfaces: `phalanx-duel` (deterministic state engines, ledger verification) and `technical-conversation-archive` (sovereign oral history preservation, on-device Whisper DSP). Transient experiments, ad-hoc tooling, and local developer runtimes are not broken out as standalone resume positions.
+- **Independent Projects**: Only two core, long-term independent projects are featured on primary resume surfaces: `phalanx-duel` (deterministic state engines, ledger verification) and `technical-conversation-archive` (local oral history preservation, on-device Whisper DSP). Transient experiments, ad-hoc tooling, and local developer runtimes are not broken out as standalone resume positions.
 
 These decisions are durable resume context. Do not reopen or hedge the title
 choice unless Mike explicitly asks to reconsider it.
