@@ -1,11 +1,9 @@
 hero:
-  eyebrow: "Mike Hall | Writing, Systems & Oral History"
-  headline: "Building systems, writing down what actually works, and keeping the history intact."
+  eyebrow: "Mike Hall"
+  headline: "Code, writing, and interviews with people who build things."
   lede: >-
-    I am a Staff Software Engineer, writer, and community archivist out of
-    Chicagoland. This site is my workshop: essays on software craft and AI
-    limits, independent tools and games, 200+ practitioner interviews, and
-    the career record that ties it together.
+    I write about software, build small tools and games, and talk with
+    engineers about how they work.
   actions:
     - label: "Read the Writing"
       href: "/writing/"
@@ -19,10 +17,8 @@ hero:
 
 featured_series:
   label: "Featured Series"
-  title: "Long-form investigations and ongoing shows."
-  text: >-
-    Multi-part essays, live audio and video builds, and oral-history rewatches.
-    Each series shows the receipts, the tools, and the tradeoffs along the way.
+  title: "Recent series"
+  text: ""
   items:
     - tag: "7-Part Essay + Video"
       title: "The Arrow and the Moon: Concert Reconstruction Series"
@@ -34,32 +30,31 @@ featured_series:
       primary_href: "/2026/12/05/concert-reconstruction-series-part-7-the-arrow-and-the-moon.html"
       secondary_label: "Start at Part 1"
       secondary_href: "/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html"
-    - tag: "Oral History Series"
+    - tag: "Oral History"
       title: "The Sound Above"
       summary: >-
-        Revisiting a decade of unscripted conversations with working software
-        engineers, community organizers, and craft pioneers, pairing the original
-        video with modern engineering context.
+        Revisiting ten years of unscripted interviews with working software
+        engineers and user-group organizers, pairing the original video with
+        what changed since.
       primary_label: "Watch & Read the Series"
       primary_href: "/series/the-sound-above/"
       secondary_label: "Browse All Interviews"
       secondary_href: "/interviews/"
-    - tag: "Empirical Field Study"
+    - tag: "AI & Audio"
       title: "AI Competence & Independent Verification"
       summary: >-
-        Testing frontier models against real physical boundaries: electrical hum
-        under 345,000-volt power lines, false fluency, the digital theremin
-        metaphor, and why verification beats vibes.
+        Testing AI coding tools on real-world problems: cleaning up power-line
+        hum under 345kV wires, spotting confident wrong answers, and checking
+        the work yourself.
       primary_label: "Explore the Study"
       primary_href: "/series/ai-competence/"
       secondary_label: "Dehum Workbench"
       secondary_href: "/dehum/dashboard.html"
-    - tag: "Process Cinema"
+    - tag: "Workbench"
       title: "Studio Workbench & Ramblin' & AImblin'"
       summary: >-
-        Working in the open on local-first media pipelines, distributed Whisper
-        clusters, archive archaeology, and plain-spoken reflections from the
-        walk and the desk.
+        Working in the open on local video pipelines, Raspberry Pi Whisper
+        clusters, archive cleanup, and plain-spoken walks.
       primary_label: "Studio Workbench"
       primary_href: "/series/studio-workbench/"
       secondary_label: "Ramblin' & AImblin'"
@@ -74,7 +69,7 @@ selected_essays:
       href: "/2026/12/05/concert-reconstruction-series-part-7-the-arrow-and-the-moon.html"
       meta: "Dec 2026 · Essay & Video Script"
     - title: "Integrating Panoramic View Into Any System"
-      note: "Combining reasoning, specs, AI prompts, and Z3 proofs to make opaque production systems legible."
+      note: "Combining specs, AI prompts, and Z3 checks to see what a production system actually does."
       href: "/2026/11/27/integrating-panoramic-view-with-ai-prompts-specs-context-and-proofs.html"
       meta: "Nov 2026 · Systems Architecture"
     - title: "Geekfest@OMF: Building a Zero-Friction Engineering Community"
@@ -91,14 +86,12 @@ selected_essays:
       meta: "Aug 2026 · Case Study"
 
 projects:
-  label: "Active Projects & Stewardship"
-  title: "Things I build, run, and preserve."
+  label: "Projects"
+  title: "Things I build and keep running."
   text: >-
-    Software engineering is only part of the picture. These are the ongoing
-    systems, games, methods, and archives I actively maintain outside any single
-    job title.
+    Ongoing tools, games, and archives I maintain outside of day-to-day work.
   items:
-    - category: "Tactical Systems Engine"
+    - category: "Card Game"
       title: "Phalanx: Duel"
       summary: >-
         A live tactical card game built around deterministic state transitions,
@@ -108,11 +101,11 @@ projects:
       href: "https://phalanxduel.com"
       secondary_label: "GitHub Repo"
       secondary_href: "https://github.com/phalanxduel/phalanxduel"
-    - category: "YouTube Channel"
+    - category: "YouTube"
       title: "Mike Hall on YouTube (@just3ws-mike)"
       summary: >-
-        Ramblin' & AImblin' field notes, The Sound Above oral-history rewatches,
-        Studio Workbench process cinema, and live engineering walkthroughs.
+        Ramblin' & AImblin' walks, The Sound Above interview rewatches,
+        Studio Workbench desk sessions, and live coding walkthroughs.
       link_label: "Watch on YouTube"
       href: "https://www.youtube.com/@just3ws-mike"
       secondary_label: "Studio Workbench"
@@ -126,24 +119,22 @@ projects:
       href: "/case-studies/"
       secondary_label: "Panoramic View"
       secondary_href: "/panoramic-view/"
-    - category: "Community Oral History"
+    - category: "Interviews"
       title: "UGtastic & SCMC Archives"
       summary: >-
-        Searchable transcripts, videos, and speaker records preserving Chicago
-        Software Craftsmanship history and 200+ practitioner conversations.
+        Searchable transcripts, videos, and speaker records from Chicago
+        user groups and over 200 developer interviews.
       link_label: "Enter the Archive"
       href: "/interviews/"
       secondary_label: "SCMC History"
       secondary_href: "/scmc/"
 
 resume_callout:
-  eyebrow: "Career & Experience"
-  title: "Looking for the formal résumé?"
+  eyebrow: "Resume"
+  title: "Looking for the résumé?"
   text: >-
-    My résumé is part of this body of work, not the whole of it. If you are
-    evaluating me for a Staff Software Engineer role, platform modernization
-    effort, or technical leadership engagement, the canonical ATS résumé,
-    tailored tracks, and production case studies are one click away.
+    If you're hiring or checking my work history, here is the full résumé,
+    role-specific tracks, and production case studies.
   primary_label: "Read Full Résumé (ATS)"
   primary_href: "/resume/"
   secondary_label: "Role-Specific Tracks"

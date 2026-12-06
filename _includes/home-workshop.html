@@ -21,7 +21,9 @@
     <div class="leadership-section-heading">
       <p class="leadership-section-index">01 / {{ home.featured_series.label }}</p>
       <h2 id="featured-series-title">{{ home.featured_series.title }}</h2>
-      <p>{{ home.featured_series.text }}</p>
+      {% if home.featured_series.text and home.featured_series.text != "" %}
+        <p>{{ home.featured_series.text }}</p>
+      {% endif %}
     </div>
 
     <div class="workshop-series-grid">
