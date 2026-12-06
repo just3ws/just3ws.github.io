@@ -55,6 +55,14 @@ Defining a BPMN workflow in YAML (`config/panoramic_flows/ztranscribe.v1.yml`) d
 
 Each observation records `time_since_previous_ms` and carries the nested `gate_history` in `workflow_context`, so both the Transcribe tab and `/panoramic` show real gate timings instead of guesswork.
 
+![Nested media-publication.v3 and ztranscribe.v1 Panoramic View diagram compiled from live PostgreSQL observations](/assets/diagrams/media-publication-v3-nested.svg)
+
+*Compiled directly from `config/panoramic_flows/media-publication.v3.yml` and `18,120` recorded `PanoramicObservation` rows in PostgreSQL (`403` `media-publication.v3` runs), with `ztranscribe.v1` expanded inline inside `local_transcription` and `canonical_transcription`.*
+
+![Standalone ztranscribe.v1 Panoramic View subsystem diagram](/assets/diagrams/ztranscribe-v1-live.svg)
+
+*The isolated `ztranscribe.v1` subsystem flow (`bin/mp verify-proof` verifies 6/6 Z3 formal obligations and decision-totality across all gateways), extractable directly from `/panoramic/ztranscribe/diagram.svg` or `/panoramic/:run_id/diagram.svg`.*
+
 ## Canonical Video Redirects: Legacy, Archived, and Rough Cut
 
 When you upgrade a product like Phalanx Duel, re-record Episode 1 of *The Sound Above*, or reprocess a windy walk video, deleting the old YouTube video breaks every link anyone shared. Hiding it as `private` does the same thing. On the other hand, leaving old rough cuts in the main public feed gives new visitors the wrong first impression.
