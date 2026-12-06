@@ -47,9 +47,8 @@ As a tribute from that night (completely unaffiliated with the band), **v1.6.1**
 
 ## How to Play, Sign Up, and Claim Khn & Klek
 
-1. **Jump right into a match:** Visit **[play.phalanxduel.com](https://play.phalanxduel.com)** (no account required to test a bot match).
-2. **Register to build your ladder history:** Click **Sign In / Register** to create a free account so your matches record to the global Glicko-2 ladders (`pvp` and `sp-mcts`).
-3. **Claim & equip Khn or Klek:** Open **Settings** (top bar after signing in), scroll to **`CARD_SIGNAL_LOADOUT`**, click **`CLAIM`** on **Khn** and **Klek**, and hit **`EQUIP`** on whichever back you want your opponent to see.
+1. **Jump right into a match:** Visit **[play.phalanxduel.com](https://play.phalanxduel.com)** (or challenge the MCTS AI directly at **[play.phalanxduel.com/?action=bot-mcts-med](https://play.phalanxduel.com/?action=bot-mcts-med)**).
+2. **Register & claim Khn + Klek in one click:** Open **[play.phalanxduel.com/?claim=khn,klek](https://play.phalanxduel.com/?claim=khn,klek)** to create a free account, build persistent Glicko-2 ladder history (`pvp` and `sp-mcts`), and automatically claim both card backs.
 4. **Enable Microtonal Effects:** In **Settings**, toggle **`MICROTONAL_EFFECTS`** to **`ENABLED`**.
 
 ## Support Phalanx Duel
