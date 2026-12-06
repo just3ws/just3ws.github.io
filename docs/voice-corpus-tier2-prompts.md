@@ -1,13 +1,69 @@
-# Tier 2 Voice Training Corpus: 300 Authentic Mike Hall Prompts (v4)
+# Tier 2 Voice Training Corpus: 336 Authentic Mike Hall Prompts (v5)
 
 Built directly from your own **341 transcripts** (*Ramblin' & Amblin'* monologues + *UGtastic* interviewer turns), `_posts/` (2008-2026), archive interviewees, and working technical stack, calibrated to your real speech profile ([mike-hall-voice-profile.md](mike-hall-voice-profile.md)): natural contractions, 9-to-21-word cadence, all four prosodic registers, and comprehensive coverage of difficult names, jargon, tools, acronyms, and general English articulation.
 
-Record in **10 short blocks** (~4-5 minutes per block) or straight through end to end. Leave **1.5 to 2 seconds of clean silence** between lines. If you stumble or don't like a take, pause half a second, say **"scratch that, retake"**, pause **2 full seconds**, and re-read the whole line cleanly without stopping the recorder.
+Record in **11 short blocks** (~4-5 minutes per block) or straight through end to end. Leave **1.5 to 2 seconds of clean silence** between lines. If you stumble or don't like a take, pause half a second, say **"scratch that, retake"**, pause **2 full seconds**, and re-read the whole line cleanly without stopping the recorder.
 
 - **Format:** 48 kHz / 24-bit WAV (Zoom H2n), no heavy noise gate.
-- **Vocal energy:** Picture talking to a friend across a coffee table, smiling slightly, with warm forward momentum. Do not read solemnly or flatly.
+- **Vocal energy:** Picture talking to a friend across a coffee table, smiling slightly, with warm forward momentum. Do not read solemnly or flatly. For Block 0 sentiment lines, lean into the bracketed `[tone]` cue without reading the bracketed tag out loud.
 - **Upload folder:** `My Drive/ai/media-pipeline/just3ws-mike/the-sound-above/assets/voice-corpus/raw/`
-- **Naming suggestion:** `tier2-block-01.wav` through `tier2-block-10.wav`.
+- **Naming suggestion:** `tier2-block-00.wav` through `tier2-block-10.wav` (or one continuous `.wav` end to end).
+
+---
+
+## Block 0: Identity, Greetings, Repeated Phrases & Sentiment Tones (Lines G01-G36)
+
+Added `2026-12-06` at the front of the deck so the model locks onto your name, greetings, signature phrases, and explicit sentiment/tone shifts right away. (Existing `001-300` line numbers stay unchanged so `dataset-v1` mappings remain valid.)
+
+### Name, Show Intros & Handles (Lines G01-G08)
+
+- **G01:** Hi, I'm Mike Hall.
+- **G02:** Hey everybody, Mike Hall here, coming to you from Chicagoland.
+- **G03:** This is Mike Hall, and you're listening to The Sound Above.
+- **G04:** Welcome back to Ramblin' and Amblin' with Mike Hall.
+- **G05:** You can find everything over at just3ws dot com, that's j-u-s-t-3-w-s.
+- **G06:** I'm Mike Hall, and years ago I started a developer interview project called UGtastic.
+- **G07:** Back in 2009, we kicked off Software Craftsmanship McHenry County out in the northwest burbs.
+- **G08:** Mike Hall, just3ws, working out of Crystal Lake, Illinois.
+
+### Everyday Greetings & Sign-Offs (Lines G09-G14)
+
+- **G09:** Hey, good morning. Hope your week's off to a solid start.
+- **G10:** Hey folks, thanks for stopping by and hanging out for a few minutes.
+- **G11:** Good to see you again. Pull up a chair and let's get into it.
+- **G12:** Alright, that's all I've got for today. Appreciate you spending a little time with me.
+- **G13:** Thanks for watching, click through to the folks who made it, and go build something real.
+- **G14:** Take care of yourselves, stay curious, and I'll catch you on the next one.
+
+### Most Commonly Repeated Phrases (Lines G15-G22)
+
+- **G15:** Let's paint the scene.
+- **G16:** It really boils down to keeping things simple enough that you can actually maintain them.
+- **G17:** Yeah, no, I hear you, and that's fair.
+- **G18:** Wait a second, let's actually check before we guess.
+- **G19:** Might as well make lemonade when you're handed lemons.
+- **G20:** Here's the catch.
+- **G21:** Right, so let's take it one piece at a time.
+- **G22:** This is supposed to be fun, and we always learn something.
+
+### Sentiment & Tone Mapping Pairs (Lines G23-G36)
+
+Read each line in the bracketed mood (do not speak the `[...]` tag out loud) so the training manifest can map distinct emotional prosody.
+
+- **G23:** `[warm / welcoming]` It's genuinely good to sit down and talk through how you built this.
+- **G24:** `[upbeat / excited]` No way, that actually worked on the very first pass!
+- **G25:** `[dry / deadpan]` Well, that broke in about four seconds flat.
+- **G26:** `[curious / inquisitive]` Wait, what made you decide to rip out the whole queue and start over?
+- **G27:** `[calm / reflective]` When you look back ten years later, the tech changes, but the people are what stick with you.
+- **G28:** `[skeptical / questioning]` Are we sure that's actually fixed, or did the error just move downstream?
+- **G29:** `[frustrated / blunt]` Look, nobody wants to wake up at three in the morning because someone skipped a basic check.
+- **G30:** `[proud / appreciative]` Every single person who stood in that room and shared their work made this possible.
+- **G31:** `[tired / low-key]` Long day, cold train ride home, and I'm just glad the build is finally green.
+- **G32:** `[urgent / warning]` Hold on, stop right there before you run that command against production.
+- **G33:** `[playful / wry]` Sure, you can put ketchup on a hot dog, just don't expect anyone around here to stay quiet about it.
+- **G34:** `[encouraging / mentoring]` Don't sweat getting it perfect on day one; just ship something small and learn from it.
+- **G35:** `[serious / grounded]` When the plug gets pulled, all you have left is what you actually understand how to fix.
+- **G36:** `[relieved / satisfied]` Alright, everything's backed up, the tests are passing, and we can finally shut the laptop.
 
 ---
 
