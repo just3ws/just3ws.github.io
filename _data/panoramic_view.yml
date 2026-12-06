@@ -1,13 +1,16 @@
 meta:
-  eyebrow: "An empirical architecture mapping methodology"
+  eyebrow: "System mapping method"
   title: "Panoramic View"
   lede: >-
-    System Cartography is the empirical discipline of discovering, mapping, and reconciling how a complex platform actually operates. Panoramic View reconciles a system as interested parties understand it with the domain model that encodes its business concepts and the runtime evidence of how it actually behaves. Follow any actor's journey from left to right; at every step, trace the interaction through the system and back with the same fidelity.
+    Panoramic View is a practical way to map how a complex system actually
+    works. It lines up three things side by side: what people think the system
+    does, what the code says it does, and what production logs and traces show.
+    Follow any user's path from left to right and check where those three
+    views disagree.
   scope: >-
-    The unit of inquiry is the intersection of business process and system
-    operation. As time and mandate permit, the map can extend beyond an
-    interface path to upstream supply chain, external partners, operational
-    controls, retention, and archival cold storage.
+    The focus is where a business process meets running software. When needed,
+    the map can also cover upstream feeds, external partners, operational
+    controls, and cold storage.
   origin: >-
     Mike Hall conceived Panoramic View circa 2021-2022, drawing on years of
     production diagnosis, legacy-system ownership, observability, incremental
