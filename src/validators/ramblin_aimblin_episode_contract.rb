@@ -63,7 +63,7 @@ class RamblinAimblinEpisodeContract
 
     def valid_anchor_description?(episode)
       disclosure = episode['ai_disclosure'].to_s
-      return false unless disclosure.match?(/AI[- ](?:generated|created)/i)
+      return false unless disclosure.match?(/AI[- ](?:generated|created|assembled)/i)
 
       description = episode['anchor_description'].to_s
       description.include?(episode['article_url']) && description.include?(PLAYLIST_URL) &&

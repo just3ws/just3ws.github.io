@@ -28,6 +28,23 @@
   </section>
   {% endif %}
 
+  {% if page.claims.size > 0 %}
+  <section aria-labelledby="episode-claims">
+    <h2 id="episode-claims">Perspective &amp; Claims Ledger</h2>
+    <ul>
+      {% for claim in page.claims %}
+      <li>
+        <strong>{{ claim.kind | default: "perspective" | replace: "_", " " | capitalize | escape }}:</strong>
+        {{ claim.text | escape }}
+        {% if claim.what_would_verify %}
+        <br><em>What would verify this: {{ claim.what_would_verify | escape }}</em>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
   <section aria-labelledby="episode-sources">
     <h2 id="episode-sources">Sources</h2>
     <ul>
