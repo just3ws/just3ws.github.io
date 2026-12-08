@@ -17,7 +17,11 @@ require 'open3'
 require 'uri'
 require 'json'
 
-HISTER_CONFIG = '/opt/homebrew/var/hister/config.yml'
+NOGON_CONFIG = ENV.fetch('ZDOTS_SEARCH_CONFIG') do
+  xdg = File.join(ENV.fetch('XDG_CONFIG_HOME', File.expand_path('~/.config')), 'nogon', 'config.yml')
+  File.exist?(xdg) ? xdg : '/opt/homebrew/var/hister/config.yml'
+end
+NOGON_ENDPOINT = ENV.fetch('ZDOTS_SEARCH_ENDPOINT', 'http://127.0.0.1:4433')
 
 CORPUS = {
   "Software Craftsmanship Movement" => [
@@ -174,7 +178,7 @@ sections.each do |section, urls|
   puts "-------------------------------------------------------"
 
   urls.each_with_index do |url, idx|
-    cmd = ["nogon", "index", "--config", HISTER_CONFIG, "--ignore-rules", "--force"]
+    cmd = ["nogon", "index", "--config", NOGON_CONFIG, "--server-url", NOGON_ENDPOINT, "--ignore-rules", "--force"]
     cmd += ["--header", "Authorization=Basic Y29kZXBsZXg6bWljcm9zb2Z0"] if url.include?("codeplexarchive.org")
     cmd << url
     stdout, stderr, status = Open3.capture3(*cmd)
