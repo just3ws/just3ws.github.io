@@ -3,6 +3,7 @@ layout: minimal
 ---
 <article class="page interview-page">
   {% include breadcrumbs.html %}
+  {% include ugtastic-subnav.html %}
   
   {% assign interview = site.data.all_archive_items | where: "id", page.interview_id | first %}
 

@@ -5,12 +5,12 @@ speaker_map:
     role: Host, The Sound Above
 turns:
 - speaker: M1
-  text: 'M1: Hi, it''s Mike with UGtastic . I''m here at GOTO Conference 2015 and
-    I''m standing here with Gil Tene who just gave a talk on faster Java objects and
-    is going to be doing a workshop on application responsiveness as well as a case
-    study. So you''re pretty busy here at the conference, but I got a little bit of
-    time to speak with you and I really appreciate that. So let''s start with the
-    talk you just gave about faster Java objects.'
+  text: Hi, it's Mike with UGtastic . I'm here at GOTO Conference 2015 and I'm standing
+    here with Gil Tene who just gave a talk on faster Java objects and is going to
+    be doing a workshop on application responsiveness as well as a case study. So
+    you're pretty busy here at the conference, but I got a little bit of time to speak
+    with you and I really appreciate that. So let's start with the talk you just gave
+    about faster Java objects.
 - speaker: M1
   text: 'What was that about? S1: It''s about faster Java. The talk really focuses
     on a project that we''ve been working on, an open source project from Wikimedia
@@ -27,11 +27,11 @@ turns:
     more of the JVM is running and it's warmed up and these just allocations? It's
     actually not a warm-up or a compilation related thing. It's actually memory layout.
 - speaker: M1
-  text: 'M1: Okay. S1: So there''s... There are certain constructs that are natural
-    to use in C and end up being laid out in memory in a way that is either optimal
-    to access in a streaming fashion or quick to get to a random location in them.
-    Where in Java, doing the exact same semantic thing requires dereferencing through
-    multiple hops and accessing more randomly than in an order predictable manner.'
+  text: 'Okay. S1: So there''s... There are certain constructs that are natural to
+    use in C and end up being laid out in memory in a way that is either optimal to
+    access in a streaming fashion or quick to get to a random location in them. Where
+    in Java, doing the exact same semantic thing requires dereferencing through multiple
+    hops and accessing more randomly than in an order predictable manner.'
 - speaker: M1
   text: 'Which means that actual access on real hardware ends up being slower for
     the same semantic structure. We''re looking to close... We''re looking to close
@@ -70,13 +70,12 @@ turns:
     get today for Mac or Windows that is OpenJDK. You can get the Oracle JVM. It's
     a good JVM.
 - speaker: M1
-  text: 'M1: Right. S1: If you want the open source one, we''re it. M1: Oh, really?
-    Yeah.'
+  text: 'Right. S1: If you want the open source one, we''re it. M1: Oh, really? Yeah.'
 - speaker: M1
-  text: 'S1: Yeah, because, I mean, as somebody who''s more of a casual J VM user,
-    I use it mostly to power a JRuby app or some Clojure code. But you''re saying
-    that I could look and evaluate, like, maybe I could develop against Zen. I''m
-    sorry, this is Zing. Zing.'
+  text: Yeah, because, I mean, as somebody who's more of a casual J VM user, I use
+    it mostly to power a JRuby app or some Clojure code. But you're saying that I
+    could look and evaluate, like, maybe I could develop against Zen. I'm sorry, this
+    is Zing. Zing.
 - speaker: M1
   text: 'Develop against Zing and also go to production with Zing. M1: I mean, is
     that at that level? S1: You could do that, but because it is so interchangeable,
@@ -85,7 +84,7 @@ turns:
   text: 'There''s nothing you do to write for Zing. M1: Okay. S1: It just runs Java
     code. M1: Yeah.'
 - speaker: M1
-  text: 'S1: I mostly just didn''t mean that it wasn''t production ready. M1: Is there
+  text: 'I mostly just didn''t mean that it wasn''t production ready. M1: Is there
     extra hooks, profiler hooks or things that I''d be able to use? S1: So, Zing does
     have a lot of nice features. None of them are language changes.'
 - speaker: M1
@@ -165,10 +164,10 @@ turns:
     done a great job. Oracle and Sun before did a great job at this. It's one of the
     things that make Java so successful.
 - speaker: M1
-  text: 'M1: Yeah. S1: Fascinating. M1: Yeah. And how about Dalvik?'
+  text: 'Yeah. S1: Fascinating. M1: Yeah. And how about Dalvik?'
 - speaker: M1
-  text: 'S1: As I understand, Dalvik is kind of its own flavor of Java. And you''re
-    putting me in a controversial environment. Oh, okay. Sorry.'
+  text: As I understand, Dalvik is kind of its own flavor of Java. And you're putting
+    me in a controversial environment. Oh, okay. Sorry.
 - speaker: M1
   text: Not intentionally. So Dalvik doesn't call itself Java. It better not. But
     unfortunately, you write to it in exactly the Java stuff, but not exactly the
@@ -194,9 +193,9 @@ turns:
   text: 'I think it''s unfortunate that it''s a fork and that it doesn ''t do the
     entire spec. M1: You know? Yeah. S1: That''s not for me to do anything about.'
 - speaker: M1
-  text: 'M1: Yeah. S1: Well, it sounds like they are focusing on a specific vertical
-    of a certain type of device, not general purpose. And now it''s said to be able
-    to tune it for those devices. M1: Yeah.'
+  text: 'Yeah. S1: Well, it sounds like they are focusing on a specific vertical of
+    a certain type of device, not general purpose. And now it''s said to be able to
+    tune it for those devices. M1: Yeah.'
 - speaker: M1
   text: Well, thank you very much for taking the time to speak to me. It's fascinating.
     So OpenJDK is just code, so. Yeah.

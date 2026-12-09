@@ -5,10 +5,9 @@ speaker_map:
     role: Host, The Sound Above
 turns:
 - speaker: M1
-  text: 'M1: Hi, it''s Mike again with UGtastic. I''m sitting down with James Edward
-    Gray, who is known for Shades of Grey, the Ruby Rogues, and also if you''ve used
-    his faster CSV library in 1. 8, and now it''s part of the standard lib in Ruby
-    1. 9.'
+  text: Hi, it's Mike again with UGtastic. I'm sitting down with James Edward Gray,
+    who is known for Shades of Grey, the Ruby Rogues, and also if you've used his
+    faster CSV library in 1. 8, and now it's part of the standard lib in Ruby 1. 9.
 - speaker: M1
   text: Well, just Ruby 1. 9. But thanks for taking a moment to sit down, James. I
     appreciate it.
@@ -20,9 +19,9 @@ turns:
     I''d teach myself a new language and kind of got stuck and never left. M1: What
     were you doing before Ruby?'
 - speaker: M1
-  text: 'S1: I''m Java certified. I did that for several years. I spent a lot of time
-    in the Perl community working there. The project I came off of just before getting
-    into the Ruby community was a big Perl site using CGI and all kinds of crazy stuff.'
+  text: I'm Java certified. I did that for several years. I spent a lot of time in
+    the Perl community working there. The project I came off of just before getting
+    into the Ruby community was a big Perl site using CGI and all kinds of crazy stuff.
 - speaker: M1
   text: 'So you''ve kind of really embraced the Ruby community, and it seems to have
     been a lot of fun for you. M1: What was it about? S1: Ruby early on. Because 2004
@@ -37,9 +36,9 @@ turns:
     way. M1: Okay. S1: And then you created the faster CSV library. M1: What drove
     that?'
 - speaker: M1
-  text: 'S1: It was an accident, actually. They were talking on the Ruby core mailing
-    list about how the CSV library was so slow, and people were trying to analyze
-    why it was slow. Really interesting. Really interesting.'
+  text: It was an accident, actually. They were talking on the Ruby core mailing list
+    about how the CSV library was so slow, and people were trying to analyze why it
+    was slow. Really interesting. Really interesting.
 - speaker: M1
   text: 'But it wasn''t any particular fault of the library so much, just that it
     did a lot of work in a really tight loop, calling a bunch of methods and stuff,
@@ -47,9 +46,9 @@ turns:
     And just a few weeks before that, I had read Mastering Regular Expression or something
     like that. M1: Right.'
 - speaker: M1
-  text: 'S1: And it had, in the book, one of the major examples was a regex. And it
-    was a regex, which is a way to make a really fast parsed CSV. M1: Okay. S1: And
-    so I said, well, you can do it with one regular expression.'
+  text: 'And it had, in the book, one of the major examples was a regex. And it was
+    a regex, which is a way to make a really fast parsed CSV. M1: Okay. S1: And so
+    I said, well, you can do it with one regular expression.'
 - speaker: M1
   text: And everybody's like, no, you can't. And so I went and pulled it out of the
     book and put it in the mailing list discussion. And a bunch of people threw really
@@ -69,7 +68,7 @@ turns:
     Yeah, yeah. Sign a right on my, like, no, actually, there was discussion once
     faster CSV had been around for a while.'
 - speaker: M1
-  text: 'M1: And there was discussion multiple times about, you know, should we replace
+  text: 'And there was discussion multiple times about, you know, should we replace
     the library and the standard core? S1: And I think most people were positive to
     the idea in that, you know, we wanted a faster library and stuff. And, you know,
     we didn''t want to break backwards compatibility. And I had a compatibility mode
@@ -83,9 +82,9 @@ turns:
     of got tired of it. Not being in there and wrote a pretty impassioned plea to,
     you know, this is ridiculous. We have a much better choice.
 - speaker: M1
-  text: 'M1: Can we just put it in? S1: And they were decided at that point, it was
-    discussed one more time. And it was decided, all right, compatibility be damned.
-    We''ll just switch over.'
+  text: 'Can we just put it in? S1: And they were decided at that point, it was discussed
+    one more time. And it was decided, all right, compatibility be damned. We''ll
+    just switch over.'
 - speaker: M1
   text: Yeah, well, I remember upgrading from standard CSV to faster CSV, and then
     migrating to one nine and had no problems. I mean, but then again, maybe our case
@@ -121,7 +120,7 @@ turns:
     people about what it did. And, and that drove me crazy. So I wrote those articles
     that you mentioned on my blog. M1: Yeah.'
 - speaker: M1
-  text: 'S1: And so you''re jumping over to some of the more social aspects, not just
+  text: 'And so you''re jumping over to some of the more social aspects, not just
     the code, but the Ruby rogues, you''re on there, you''re your regular contributor
     to the Ruby rogues podcast. M1: How did you get involved with that? S1: I''d had
     an idea from some other podcasts I listened to that had panel discussions. And
@@ -138,9 +137,9 @@ turns:
     but then it got popular pretty quick, really. And so we got lots of feedback,
     you know, your audio sucks and, you know, things like that. M1: Yeah.'
 - speaker: M1
-  text: 'S1: I hope eventually to get that kind of feedback. Because I''ll be like,
-    yeah, they all suck. Yeah, when you get a bunch of listeners, they''re, they''re,
-    they definitely bug you about it quick. So we started, we started fixing that.'
+  text: I hope eventually to get that kind of feedback. Because I'll be like, yeah,
+    they all suck. Yeah, when you get a bunch of listeners, they're, they're, they
+    definitely bug you about it quick. So we started, we started fixing that.
 - speaker: M1
   text: And, and, you know, we had some people leave and some people come in and then
     we just kind of got lucky and in getting a team that really gelled eventually,
@@ -163,8 +162,8 @@ turns:
     oh, I don''t use one. M1: And I don''t know who it said, but they''re like, well,
     why James?'
 - speaker: M1
-  text: 'S1: And, you know, and then you guys all laughed and, um, uh, you know, and
-    I said to Avdi that that''s, you know, that''s a very, uh, positive banter because
+  text: 'And, you know, and then you guys all laughed and, um, uh, you know, and I
+    said to Avdi that that''s, you know, that''s a very, uh, positive banter because
     you can''t just have that one unless you guys were all friends and, and, and knew
     each other well. Um, but it is, uh, germane to, um, the technical community and
     being out and speaking and going to user groups and conferences and, and things
@@ -217,7 +216,7 @@ turns:
     Uh, and then just recently I, uh, this last year I attended Aloha Ruby Conf. So
     I flew down to Hawaii and, uh, did that. And it was a great time.
 - speaker: M1
-  text: 'M1: Yeah. S1: I mean, uh, so it is something that you communicate to organizers.
+  text: 'Yeah. S1: I mean, uh, so it is something that you communicate to organizers.
     Hey, if you''re going to have me come speak, just heads up. Well, nowadays I don''t
     really have to do that anymore.'
 - speaker: M1
@@ -232,8 +231,8 @@ turns:
     a place, you typically need a, a very modern hotel or convention center. And those
     kinds of places are always accessible.
 - speaker: M1
-  text: 'M1: Yeah. S1: They''ve already got that handled. M1: Right. S1: That''s,
-    yeah, because it is.'
+  text: 'Yeah. S1: They''ve already got that handled. M1: Right. S1: That''s, yeah,
+    because it is.'
 - speaker: M1
   text: 'It''s interesting that, um, I, as I''m doing these interviews, I''m learning
     more about, um, people''s experiences in a community that aren''t necessarily,
@@ -262,10 +261,10 @@ turns:
     That''s how it happened. M1: Yeah, it was always on the shelves at any of the
     consultancies I was at. Is there an update coming for 1.9?'
 - speaker: M1
-  text: 'S1: No, they recently took that book out of print, so I think it''s all done.
+  text: 'No, they recently took that book out of print, so I think it''s all done.
     I did the Ruby Quiz for three years and then set it aside. It was a huge time
     commitment: about eight hours a week to run it and write up summaries. Eventually
     I had to set it aside to do other things.'
 - speaker: M1
-  text: 'M1: Okay, well thank you very much for taking the time to sit down and chat
-    with me. S1: Absolutely, thanks.'
+  text: 'Okay, well thank you very much for taking the time to sit down and chat with
+    me. S1: Absolutely, thanks.'

@@ -133,8 +133,8 @@ turns:
     browser and everything that you visited. So I think that's what it's trying to
     parallel.
 - speaker: M1
-  text: Okay, along with that, is it trying to be, like, a polyfill for HTML5? Yeah,
-    I, I don't know too much about the API, but—
+  text: 'Okay, along with that, is it trying to be, like, a polyfill for HTML5? Yeah,
+    I, I don''t know too much about the API, but, '
 - speaker: S1
   text: Um, I mean, I think it's trying to get the same idea of, you know, this is
     the list of things. I'm not necessarily sure, I don't think this requires the
@@ -164,7 +164,7 @@ turns:
 - speaker: S1
   text: Um, it is, you may be able to overwrite it. I'm not sure if it's going to
     be the hash specifically, or if it's going to detect something or other. You know,
-    what I found — we'll probably talk about this more at the end of it, too — is
+    what I found ,  we'll probably talk about this more at the end of it, too ,  is
     I found that with a lot of these JavaScript frameworks that are emerging, they're
     kind of just saying, "That's to IE7 and below. We're just going to support the
     new stuff." Because it's too hard. Excuse me, it's too hard. And it's easier to
@@ -254,7 +254,7 @@ turns:
     and you have a view out there for whatever you added, it's automatically gonna
     find it and bind it?
 - speaker: S1
-  text: Essentially, yeah, if you render — let me, I can get to it in a second. But
+  text: Essentially, yeah, if you render ,  let me, I can get to it in a second. But
     so, a view is gonna also render. If you're gonna render HTML and add it to the
     element that the view is controlling, it's gonna bind events to it. One of the
     ways that you can use a view is that you can hand it an existing element in your
@@ -431,7 +431,7 @@ turns:
   text: So, we've namespaced it. So, in this next scenario, let's talk about testing
     it. So, with a Rails project, there's a Jasmine gem you can install. And there's
     a Jasmine library of JavaScript that lets you do testing. I don't know how many
-    of you — there's a Ruby testing library called RSpec. And it's got this interesting,
+    of you ,  there's a Ruby testing library called RSpec. And it's got this interesting,
     it's got a good syntax. You basically can describe it in kind of plain English
     of what it's going to do and these assertions on what it's going to do. And Jasmine
     does a good job of that on the JavaScript side. So, let's say that you've added
@@ -704,7 +704,7 @@ turns:
 - speaker: M1
   text: So when I'm evaluating a gem and deciding if I want to use it, I'll go and
     I'll look at the tests. And actually see if they wrote any tests at all. Right?
-    And, cause a lot of times — is there something similar you can do when you're
+    And, cause a lot of times ,  is there something similar you can do when you're
     looking at libraries? Like?
 - speaker: S1
   text: Well, don't look for tests cause you probably won't find them.
@@ -718,7 +718,7 @@ turns:
     field. And then you've got validations that are gonna happen. I mean, it seems
     like that should be something more that a model in Backbone should know about.
     Rather than have some general plugin that doesn't really relate to any, you're
-    gonna have to have a valid — that's one example.
+    gonna have to have a valid ,  that's one example.
 - speaker: M1
   text: So, if it's doing something that really that one ought to be doing, you would
     say don't track, you know, avoid the plugin.
@@ -768,16 +768,16 @@ turns:
     that it's time to abstract something out. And I like to have, maybe it's just
     my hesitation with my knowledge of, my deep knowledge of JavaScript, but it's
     nice to have that fine-grained control over it so I know that it's doing what
-    I want it to do. So, at this point, I don't think I would — I would write JavaScript
+    I want it to do. So, at this point, I don't think I would ,  I would write JavaScript
     without Backbone, but that's because I've kind of seen what you can do with Backbone.js.
-    You've got this — that's the really nice thing about it, just to kind of segue
+    You've got this ,  that's the really nice thing about it, just to kind of segue
     into my next slide here, it's just a framework, right? The nice thing about Backbone
     is that it doesn't really get in your way. It doesn't demand you use certain libraries
     or certain templating plug-ins. It shows you how to separate out these responsibilities,
     and if you want something that communicates with the server a certain way that
     Backbone doesn't do, it kind of provides a template for how that code would look.
     Same thing with rendering to the DOM or controlling events. It's this really nice
-    way to — it provides a structure, something that you could use. And I've used
+    way to ,  it provides a structure, something that you could use. And I've used
     Backbone just to control events on an element before. No rendering at all. I just
     like having it define its events, and I feel pretty comfortable with it. I really
     love talking about it.
@@ -824,9 +824,9 @@ turns:
     have to traverse the entire DOM to find out how to load the fixture, you know,
     before I run each test to make it happen.
 - speaker: M1
-  text: So you're manipulating the DOM, it's just—
+  text: 'So you''re manipulating the DOM, it''s just, '
 - speaker: S1
-  text: Yeah, it's just in very small, isolated places. And you just — I mean, you
+  text: Yeah, it's just in very small, isolated places. And you just ,  I mean, you
     can't get away from it. But you can certainly make it as small as possible.
 - speaker: M1
   text: Yeah, because that was kind of the question I had was if you're trying to
@@ -878,8 +878,8 @@ turns:
     This is what the render function is doing. It's getting the HTML from calling
     this template as a function with the attributes. And then it's going to append
     it to the L through the HTML, the jQuery HTML function. And then it's going to
-    return this. So that's essentially what that test is doing. Let me show you —
-    any questions on the viewed one. Jump back up again, too.
+    return this. So that's essentially what that test is doing. Let me show you ,  any
+    questions on the viewed one. Jump back up again, too.
 - speaker: M1
   text: What did you say the testing point was called?
 - speaker: S1
@@ -921,7 +921,7 @@ turns:
     it in development or QA mode, but then in production it can also minify it. So
     it really just takes out all your extra spaces. So, actually, that kind of reminds
     me, one thing that we do have is a gem that will run JSLint on our JavaScript,
-    on our application files. And so you can configure that — JSLint is basically
+    on our application files. And so you can configure that ,  JSLint is basically
     the syntax checker that Douglas Crockford, the JavaScript: The Good Parts guy,
     wrote, that will tell you if your JavaScript has just the good parts or the bad
     parts. That includes semicolon placement, JavaScript will insert semicolons for

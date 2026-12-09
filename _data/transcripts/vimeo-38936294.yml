@@ -217,22 +217,22 @@ turns:
     files. There are no property files. It's absolutely clean, basically. You write
     your entity in one line of code. So, DHH, David Henson is the guy who developed
     Ruby on Rails. I believe he's a great API designer. And the idea of writing an
-    ActiveRecord is, the ActiveRecord itself is pretty complex. But using it is
-    very easy. So, active GDBC follows the same principles. Also, active GDBC does
-    not solve every problem under the sign. It only provides 80%. And then it stops.
-    And basically, it says, beyond that, we're not going to solve every problem out
-    there, because we don't know what they are. Well, it also depends on a simple
-    schema. And usually, complicated DB schemas are either wrong design or some legacy
-    they use. So, if necessity is a mother, then the laziness is a father. So, you
-    could say that, although, I could tell you, writing something like that is no
-    picnic. It is very complicated. So, these are the design principles. I mean, it's
-    not complicated complicated. The entire source code of active GDBC is not that
-    big. It's about 15,000 lines of code. It is lightweight and fast. The JAR file
-    is 120K in size, has no dependencies, works twice faster than Hibernate, and it
-    doesn't require setup. All right. Principle number one, should infer metadata
-    from database. You probably saw Hibernate entities where it says, this thing is
-    mapped to that table. This instance variable is mapped to that column. This instance
-    variable has many of those things. One to many relationships, many to many relationships,
+    ActiveRecord is, the ActiveRecord itself is pretty complex. But using it is very
+    easy. So, active GDBC follows the same principles. Also, active GDBC does not
+    solve every problem under the sign. It only provides 80%. And then it stops. And
+    basically, it says, beyond that, we're not going to solve every problem out there,
+    because we don't know what they are. Well, it also depends on a simple schema.
+    And usually, complicated DB schemas are either wrong design or some legacy they
+    use. So, if necessity is a mother, then the laziness is a father. So, you could
+    say that, although, I could tell you, writing something like that is no picnic.
+    It is very complicated. So, these are the design principles. I mean, it's not
+    complicated complicated. The entire source code of active GDBC is not that big.
+    It's about 15,000 lines of code. It is lightweight and fast. The JAR file is 120K
+    in size, has no dependencies, works twice faster than Hibernate, and it doesn't
+    require setup. All right. Principle number one, should infer metadata from database.
+    You probably saw Hibernate entities where it says, this thing is mapped to that
+    table. This instance variable is mapped to that column. This instance variable
+    has many of those things. One to many relationships, many to many relationships,
     and so on. Right? Active GDBC is absolutely free of that. You already have that
     data documented in the database. So, when you start up your project, Active GDC
     goes into the database, reads the schema metadata, and configures itself accordingly.
@@ -275,7 +275,7 @@ turns:
   text: Yeah, but that would mean that the person can have multiple addresses. That's
     not always true.
 - speaker: S1
-  text: Well, why don't, maybe when we get to code—
+  text: 'Well, why don''t, maybe when we get to code, '
 - speaker: S10
   text: You're talking about one-to-one relationship?
 - speaker: S1
@@ -335,22 +335,22 @@ turns:
     you're actually interested in. Because a person can have many addresses. A person
     can have many books. A person may have many other things such articles, whatever.
     So, the interesting thing is that active IDC supports three types of associations.
-    One to many, many to many, and polymorphic. Quite similar to ActiveRecord in
-    rails. And the APIs to get all these things are identical. So, even if I have,
-    let's say, a doctor-patient, with doctor-patients table in between, where a doctor
-    treats many patients, and a patient visits many doctors. It would still be saying,
-    doctor, get all patients, or vice versa patients, you get all doctors, and you
-    get your stuff. Basically, this is, in my opinion, a lot more, oh. Because I don't
-    really care how that thing is done. Well, I care to a certain extent. But, once
-    I'm working on the level of my models, I'm thinking about my objects, and not
-    about records. Here's an example of syntactic fluid interfaces. Person where H
-    is greater than 21, limit for you offset 20, order by H. So, the where method
-    returns a special object called lazy list, which has all this stuff. And each
-    one of these methods returns that same lazy list. So, that means, as many times
-    as you call and you configure, you further filter your query, it simply configures
-    that lazy list. And that lazy list, which is also implementation of a list interface,
-    Java util list, doesn't actually go through the database. You're just configuring.
-    That's until you start iterating through that list. When you start iterating through
+    One to many, many to many, and polymorphic. Quite similar to ActiveRecord in rails.
+    And the APIs to get all these things are identical. So, even if I have, let's
+    say, a doctor-patient, with doctor-patients table in between, where a doctor treats
+    many patients, and a patient visits many doctors. It would still be saying, doctor,
+    get all patients, or vice versa patients, you get all doctors, and you get your
+    stuff. Basically, this is, in my opinion, a lot more, oh. Because I don't really
+    care how that thing is done. Well, I care to a certain extent. But, once I'm working
+    on the level of my models, I'm thinking about my objects, and not about records.
+    Here's an example of syntactic fluid interfaces. Person where H is greater than
+    21, limit for you offset 20, order by H. So, the where method returns a special
+    object called lazy list, which has all this stuff. And each one of these methods
+    returns that same lazy list. So, that means, as many times as you call and you
+    configure, you further filter your query, it simply configures that lazy list.
+    And that lazy list, which is also implementation of a list interface, Java util
+    list, doesn't actually go through the database. You're just configuring. That's
+    until you start iterating through that list. When you start iterating through
     the list, then it goes through the database. So, in a sense, it's lazy in that
     sense.
 - speaker: S10
@@ -402,22 +402,22 @@ turns:
     and pass a name of a column, which actually is a clob. You're going to get a fully
     read clob into your string. Just be careful. You know, if your clob is large,
     you're going to run out of there. Validations. Validations are declarative. Basically,
-    this is in the style of ActiveRecord, which is really cool. I think that the
-    slide is, there is a missing point. So the idea here is that I'm saying that this
-    thing needs to validate presence of first name and last name. Meaning, this model
-    will be throwing an exception if you try to save it into a database, but when
-    either one of this is missing, and you're going to get error messages. All right.
-    A little bit more validation. This is a more advanced set of validation rules.
-    Basically we're saying that the total shouldn't be just present. I want this to
-    be a number. And I also allowed it to be null. But if it's a number, I want it
-    to be greater than zero and less than a hundred. Maybe it's a percentage or something.
-    And I want it to be an integer. Oh, by the way, here I'm also operating a default
-    message. Now, the value that I put into message, basically every validation method
-    accepts, also has this message method attached to it, that you can use to pass
-    in either a verbatim message or a key from a resource number. So the whole thing
-    is actually internationalized. And the validation framework is just so advanced
-    here. It's dynamic. You can carry it on messages, within, on values, within messages
-    and so forth. It's actually pretty good. All right. So anybody here familiar with
+    this is in the style of ActiveRecord, which is really cool. I think that the slide
+    is, there is a missing point. So the idea here is that I'm saying that this thing
+    needs to validate presence of first name and last name. Meaning, this model will
+    be throwing an exception if you try to save it into a database, but when either
+    one of this is missing, and you're going to get error messages. All right. A little
+    bit more validation. This is a more advanced set of validation rules. Basically
+    we're saying that the total shouldn't be just present. I want this to be a number.
+    And I also allowed it to be null. But if it's a number, I want it to be greater
+    than zero and less than a hundred. Maybe it's a percentage or something. And I
+    want it to be an integer. Oh, by the way, here I'm also operating a default message.
+    Now, the value that I put into message, basically every validation method accepts,
+    also has this message method attached to it, that you can use to pass in either
+    a verbatim message or a key from a resource number. So the whole thing is actually
+    internationalized. And the validation framework is just so advanced here. It's
+    dynamic. You can carry it on messages, within, on values, within messages and
+    so forth. It's actually pretty good. All right. So anybody here familiar with
     saving, with Ruby on Rails?
 - speaker: S10
   text: Yeah.
@@ -487,7 +487,7 @@ turns:
     configure caching in closed cluster. It's not something that's trivial, but it's
     also not part of the ActiveJDBC. It's really part of the integrated framework.
 - speaker: S10
-  text: And that's not something that I have to run a daemon for service? That's—
+  text: 'And that''s not something that I have to run a daemon for service? That''s, '
 - speaker: S1
   text: No, no, no, no. This is called near cache. That means if I have multiple nodes
     in my cluster, then each node will have its own private cache. However, whenever
@@ -539,7 +539,7 @@ turns:
 - speaker: S10
   text: How long did this take you to the end?
 - speaker: S1
-  text: It's an ongoing—well, basically, there was one really, really hard problem
+  text: It's an ongoing, well, basically, there was one really, really hard problem
     to solve, which is a person doesn't wear. Since static methods are not in Java,
     it has a post-compile process for instrumentation. So it took me a while to figure
     it out. So a lot of people kind of dislike it, but once you move it in your day-to-day
@@ -617,8 +617,8 @@ turns:
 - speaker: S6
   text: Yeah, that did.
 - speaker: S1
-  text: It also doesn't have support for stored procedures. You just, this was kind
-    of like—
+  text: 'It also doesn''t have support for stored procedures. You just, this was kind
+    of like, '
 - speaker: S6
   text: Actually, that was the one that I was trying to inform on my list.
 - speaker: S1
@@ -701,9 +701,9 @@ turns:
 - speaker: S1
   text: Yes. In other words if I set this. Closer to another. Right. Exactly.
 - speaker: S10
-  text: Okay. The other thing is, so when you're doing a getter or anything, you're
-    actually providing the column name or the attribute name, right? That's generally
-    how you—
+  text: 'Okay. The other thing is, so when you''re doing a getter or anything, you''re
+    actually providing the column name or the attribute name, right? That''s generally
+    how you, '
 - speaker: S1
   text: Yeah.
 - speaker: S10
@@ -740,13 +740,13 @@ turns:
 - speaker: S1
   text: Exactly.
 - speaker: S10
-  text: You have some interesting logging information that you show. Are you going
+  text: 'You have some interesting logging information that you show. Are you going
     to show us some code? The one thing I wanted to ask is, is there like a way just
-    to log the—no, I meant like, are you going to like show the output? Is there a
-    way to log just queries? Like, I always like to see ActiveRecord. What is the
-    sequence that's being—
+    to log the, no, I meant like, are you going to like show the output? Is there
+    a way to log just queries? Like, I always like to see ActiveRecord. What is the
+    sequence that''s being, '
 - speaker: S1
-  text: Yeah, yeah. What we have to do is provide a regular expression here in which—
+  text: 'Yeah, yeah. What we have to do is provide a regular expression here in which, '
 - speaker: S10
   text: But that will just log select methods?
 - speaker: S1
@@ -1189,8 +1189,8 @@ turns:
     over your space. So, it's a pretty large system. I've been working about a year
     and a half in the project, and Mike is referring to that.
 - speaker: M1
-  text: But, I mean, you're using your own tool to build that, and it's not just you,
-    you have a team of guys working on that, so it's—
+  text: 'But, I mean, you''re using your own tool to build that, and it''s not just
+    you, you have a team of guys working on that, so it''s, '
 - speaker: S1
   text: There's a team of developers working on this fairly large project, and we've
     been working for a year and a half, but this is not the first production system

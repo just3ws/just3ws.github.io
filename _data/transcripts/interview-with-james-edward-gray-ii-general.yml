@@ -5,10 +5,9 @@ speaker_map:
     role: Host, The Sound Above
 turns:
 - speaker: M1
-  text: 'M1: Hi, it''s Mike again with UGtastic. I''m sitting down with James Edward
-    Gray, who is known for Shades of Gray, the Ruby Rogues, and also if you''ve used
-    his faster CSV library in 1. 8, and now it''s part of the standard lib in Ruby
-    1. 9.'
+  text: Hi, it's Mike again with UGtastic. I'm sitting down with James Edward Gray,
+    who is known for Shades of Gray, the Ruby Rogues, and also if you've used his
+    faster CSV library in 1. 8, and now it's part of the standard lib in Ruby 1. 9.
 - speaker: M1
   text: Well, just Ruby 1. 9. But thanks for taking a moment to sit down, James. I
     appreciate it.
@@ -20,9 +19,9 @@ turns:
     and decided I''d teach myself a new language and kind of got stuck and never left.
     M1: What were you doing before Ruby?'
 - speaker: M1
-  text: 'S1: I''m Java certified. I did that for several years. I spent a lot of time
-    in the Perl community working there. The project I came off of just before getting
-    into the Ruby community was a big Perl site using CGI and all kinds of crazy stuff.'
+  text: I'm Java certified. I did that for several years. I spent a lot of time in
+    the Perl community working there. The project I came off of just before getting
+    into the Ruby community was a big Perl site using CGI and all kinds of crazy stuff.
 - speaker: M1
   text: 'So you''ve kind of really embraced the Ruby community and seems to have been
     a lot of fun for you. M1: What was it about Ruby early on? S1: Because 2004 was
@@ -35,8 +34,8 @@ turns:
     answers from people like Dave Thomas and stuff like that. So I was just on the
     tail end of that era and got kind of sucked in that way.
 - speaker: M1
-  text: 'M1: Okay. S1: And then you created the faster CSV library. M1: What drove
-    that? S1: It was an accident, actually.'
+  text: 'Okay. S1: And then you created the faster CSV library. M1: What drove that?
+    S1: It was an accident, actually.'
 - speaker: M1
   text: They were talking on the Ruby core mailing list about how the CSV library
     was so slow, and people were trying to analyze why it was slow. And really, it
@@ -46,8 +45,8 @@ turns:
     few weeks before that, I had read Mastering Regular Expression or something like
     that.
 - speaker: M1
-  text: 'M1: Right. S1: And it had in the book one of the major examples was a regex
-    that parsed CSV. M1: Okay. S1: And so I said, well, you can do it with one regular
+  text: 'Right. S1: And it had in the book one of the major examples was a regex that
+    parsed CSV. M1: Okay. S1: And so I said, well, you can do it with one regular
     expression.'
 - speaker: M1
   text: And everybody's like, no, you can't. And so I went and pulled it out of the
@@ -61,19 +60,19 @@ turns:
     rewrote the parser, not to use a regular expression. But that was the start of
     it.
 - speaker: M1
-  text: 'M1: Yeah. S1: And then, I mean, what was the process that went from being
-    an external Ruby gem to being part of the standard lib? M1: What did you have?
-    Did you have to pay a fee?'
+  text: 'Yeah. S1: And then, I mean, what was the process that went from being an
+    external Ruby gem to being part of the standard lib? M1: What did you have? Did
+    you have to pay a fee?'
 - speaker: M1
   text: 'Did you have to sign a license agreement with Matt? S1: Yeah, yeah. Sign
     away online. No, actually, there was discussion once faster CSV had been around
     for a while.'
 - speaker: M1
-  text: 'M1: There was discussion multiple times about, you know, should we replace
-    the library and the standard core? S1: And I think most people were positive to
-    the idea in that, you know, we wanted a faster library and stuff. It was faster
-    CSV had a slightly different interface than CSV. And, you know, we didn''t want
-    to break backwards compatibility.'
+  text: 'There was discussion multiple times about, you know, should we replace the
+    library and the standard core? S1: And I think most people were positive to the
+    idea in that, you know, we wanted a faster library and stuff. It was faster CSV
+    had a slightly different interface than CSV. And, you know, we didn''t want to
+    break backwards compatibility.'
 - speaker: M1
   text: And I had a compatibility mode where it would behave like CSV, but it wasn't
     perfect. There were some cases where it couldn't do the right thing. So that was
@@ -86,21 +85,21 @@ turns:
     were decided, at that point, it was discussed one more time, and it was decided,
     all right, compatibility be damned, we''ll just switch over. M1: Yeah.'
 - speaker: M1
-  text: 'S1: Well, I remember upgrading from standard CSV to faster CSV and then migrating
-    to 1. 9 and had no problems. I mean, but then again, maybe our case wasn''t that
-    exotic. 1.'
+  text: Well, I remember upgrading from standard CSV to faster CSV and then migrating
+    to 1. 9 and had no problems. I mean, but then again, maybe our case wasn't that
+    exotic. 1.
 - speaker: M1
   text: '9 was actually kind of a hurdle because when I brought it in, 1. M1: 9 had
     the M17N engine, right? S1: So it had to be reworked extensively because of encodings,
     which encoding, you know, your data is in matters how you find things like a quote
     and a comma, right? M1: Right.'
 - speaker: M1
-  text: 'S1: And so actually, CSV, the standard 1. 9 library, was probably the first
-    practical application of M17N, and I basically had to figure out how all of that
-    worked so that I could rewrite the core of CSV to be aware of encodings. M1: Oh,
-    so that''s how your encoding article came to be? S1: That''s exactly right.'
+  text: 'And so actually, CSV, the standard 1. 9 library, was probably the first practical
+    application of M17N, and I basically had to figure out how all of that worked
+    so that I could rewrite the core of CSV to be aware of encodings. M1: Oh, so that''s
+    how your encoding article came to be? S1: That''s exactly right.'
 - speaker: M1
-  text: 'M1: Yeah. S1: I had to figure all that out to port the library. Yeah, because
+  text: 'Yeah. S1: I had to figure all that out to port the library. Yeah, because
     actually that article was very helpful for me on more than one occasion, just
     trying to figure out why data was being lost between Rails, talking to Postgres,
     and back in an earlier version of the gem. We actually drove some bug fixes in
@@ -113,32 +112,32 @@ turns:
     putting in foreign languages and a variety of languages. So that makes sense.
     Yeah, you were kind of up, burn-in testing the encoding engine.
 - speaker: M1
-  text: 'M1: Right. S1: So the hardest thing when I was doing that is there was zero
-    documentation. You know, the encoding was just a chunk of code that had been dumped
-    into Ruby, and I had to basically sit there and reverse engineer it and talk to
-    certain people about what it did, and that drove me crazy. So I wrote those articles
-    that you mentioned on my blog.'
+  text: 'Right. S1: So the hardest thing when I was doing that is there was zero documentation.
+    You know, the encoding was just a chunk of code that had been dumped into Ruby,
+    and I had to basically sit there and reverse engineer it and talk to certain people
+    about what it did, and that drove me crazy. So I wrote those articles that you
+    mentioned on my blog.'
 - speaker: M1
   text: 'And so you''re jumping over to some of the more social aspects, not just
     the code, but the Ruby Rogues. You''re on there. You''re a regular contributor
     to the Ruby Rogues podcast. M1: How did you get involved with that?'
 - speaker: M1
-  text: 'S1: I''d had an idea from some other podcasts I listened to that had panel
-    discussions, and I thought, man, it''d be really cool to do that in Ruby someday.
-    And I guess Chuck had had pretty much the same idea, and I can''t remember who
-    mentioned it first, but one of us mentioned it on Twitter. Wouldn''t it be cool
-    to have a panel of, you know, Ruby discussions and the other, whichever one didn''t
-    mention it, the other one was like, I didn''t think the same thing. And so we
-    kind of started trading some emails over it and put together the original panel
-    and just started doing it.'
+  text: I'd had an idea from some other podcasts I listened to that had panel discussions,
+    and I thought, man, it'd be really cool to do that in Ruby someday. And I guess
+    Chuck had had pretty much the same idea, and I can't remember who mentioned it
+    first, but one of us mentioned it on Twitter. Wouldn't it be cool to have a panel
+    of, you know, Ruby discussions and the other, whichever one didn't mention it,
+    the other one was like, I didn't think the same thing. And so we kind of started
+    trading some emails over it and put together the original panel and just started
+    doing it.
 - speaker: M1
   text: 'And it was just something we did, you know, for fun in our spare time. But
     then it got popular pretty quick, really. And so we got lots of feedback, you
     know, your audio sucks and, you know, things like that. M1: Yeah.'
 - speaker: M1
-  text: 'S1: I hope eventually they get that kind of feedback. Right, yeah. Because
-    I''ll be like, yeah, they all suck. Yeah, when you get a bunch of listeners, they
-    definitely bug you about it quick.'
+  text: I hope eventually they get that kind of feedback. Right, yeah. Because I'll
+    be like, yeah, they all suck. Yeah, when you get a bunch of listeners, they definitely
+    bug you about it quick.
 - speaker: M1
   text: So we started fixing that. And, you know, we had some people leave and some
     people come in, and then we just kind of got lucky in getting a team that really
@@ -151,12 +150,12 @@ turns:
     you can kind of tune it out, and it''s like a conversation in the background.
     M1: Right.'
 - speaker: M1
-  text: 'S1: But it''s fun. And that kind of is going to provide my segue into the
-    next topic is I joked with Avdi when I interviewed him about what kind of was
-    the impetus for me to reach out to him was listening to the episode. And it was
-    just this kind of banter you guys were having in the beginning of the show about
-    stand-up chairs, stand-up desks. And I was like, I didn''t know at the time that
-    you, you know, you were in a wheelchair.'
+  text: But it's fun. And that kind of is going to provide my segue into the next
+    topic is I joked with Avdi when I interviewed him about what kind of was the impetus
+    for me to reach out to him was listening to the episode. And it was just this
+    kind of banter you guys were having in the beginning of the show about stand-up
+    chairs, stand-up desks. And I was like, I didn't know at the time that you, you
+    know, you were in a wheelchair.
 - speaker: M1
   text: 'And somebody said something about a stand-up desk, and you said something
     like, oh, I don''t use one, and I don''t know who it said. M1: But they''re like,
@@ -213,10 +212,10 @@ turns:
   text: 'And then just recently, this last year, I attended Aloha Ruby Conf. So I
     flew down to Hawaii and did that. And it was a great time. M1: Yeah.'
 - speaker: M1
-  text: 'S1: So it is something that you communicate to organizers. Hey, if you''re
-    going to have me come speak, just heads up. Well, nowadays, I don''t really have
-    to do that anymore. You know, it seems to have just – it''s something we think
-    about now.'
+  text: So it is something that you communicate to organizers. Hey, if you're going
+    to have me come speak, just heads up. Well, nowadays, I don't really have to do
+    that anymore. You know, it seems to have just – it's something we think about
+    now.
 - speaker: M1
   text: And I've seen other people in wheelchairs at conferences now. So, you know,
     we're a big, sprawling, worldly community that needs to be aware of everybody's
@@ -228,11 +227,11 @@ turns:
     very modern hotel or convention center. And those kinds of places are always accessible.
     Yeah, they''ve already got that handled. M1: Right.'
 - speaker: M1
-  text: 'S1: That''s – yeah, because it is interesting that as I''m doing these interviews,
-    I''m learning more about people''s experiences in the community that aren''t necessarily
+  text: That's – yeah, because it is interesting that as I'm doing these interviews,
+    I'm learning more about people's experiences in the community that aren't necessarily
     young white males. You know, but even the young white males like yourself, you
-    know, there''s all different varieties of ability and accessibility. So it''s
-    kind of been interesting for me. I actually didn''t come from the .'
+    know, there's all different varieties of ability and accessibility. So it's kind
+    of been interesting for me. I actually didn't come from the .
 - speaker: M1
   text: NET. I mean, I came from a . NET community for 10 years and then started into
     Ruby. But in the last few years, it seems like it has grown.
@@ -257,7 +256,7 @@ turns:
     where a lot of the, it seems like a lot of the earlier people who adopted it are
     now starting to look at other technologies.
 - speaker: M1
-  text: 'M1: Is there anything for James? Are you looking at Clojure or anything like
+  text: 'Is there anything for James? Are you looking at Clojure or anything like
     that? S1: I play with lots of other things, you know, Erlang I''ve played with
     quite a bit. I haven''t got around to Clojure or Scala yet, but they''re on my
     list, you know, to get to eventually.'
@@ -281,23 +280,22 @@ turns:
     you know, I''m going to switch to this other language kind of stuff. M1: So are
     you going to come up with a Bash quiz book or?'
 - speaker: M1
-  text: 'S1: No, I don''t think my Bash is that good. You need to talk to somebody
-    like Wayne Seguin for that. M1: Yeah. S1: He''s really great at that kind of stuff.'
+  text: 'No, I don''t think my Bash is that good. You need to talk to somebody like
+    Wayne Seguin for that. M1: Yeah. S1: He''s really great at that kind of stuff.'
 - speaker: M1
-  text: 'M1: Yeah. S1: So just to kind of bring us to the tail end, you''ve written
-    a few books. And the one that was kind of the most interesting for me was the
-    Ruby quiz. I''ve only paged through it.'
+  text: 'Yeah. S1: So just to kind of bring us to the tail end, you''ve written a
+    few books. And the one that was kind of the most interesting for me was the Ruby
+    quiz. I''ve only paged through it.'
 - speaker: M1
   text: 'I''ve not actually read it formally. I''ve sat down and looked through it.
     But it was interesting that it was more of like, here''s some kind of neat things
     that maybe you wouldn''t expect. M1: And what was the impetus for creating that
     book?'
 - speaker: M1
-  text: 'S1: So when I came to the Ruby community, I came from the Pearl community.
-    And about the only thing I missed from Pearl was Pearl had Pearl''s Quiz of the
-    Week back then run by Mark Jason Dominus. And it was a little different from the
-    Ruby quiz. It had like a beginner''s level and then expert level each week and
-    stuff.'
+  text: So when I came to the Ruby community, I came from the Pearl community. And
+    about the only thing I missed from Pearl was Pearl had Pearl's Quiz of the Week
+    back then run by Mark Jason Dominus. And it was a little different from the Ruby
+    quiz. It had like a beginner's level and then expert level each week and stuff.
 - speaker: M1
   text: But I really missed doing that quiz and seeing all the solutions and stuff
     like that. So I created the Ruby quiz to fill that void because I missed it. And
@@ -308,17 +306,17 @@ turns:
     And he came to me and said, would you like to take some of the best of the Ruby
     quizzes and turn them into a book? M1: Okay.'
 - speaker: M1
-  text: 'S1: So that was how it happened. And he admitted at the time, he''s all,
-    you know, it probably won''t be a great seller, you know, because it''s kind of
-    a niche thing and stuff. But he said that, you know, it''s a neat topic and will
-    be something fun to have in the lineup. Yeah, it was always on the shelves at
-    any of the consultancies I was at.'
+  text: So that was how it happened. And he admitted at the time, he's all, you know,
+    it probably won't be a great seller, you know, because it's kind of a niche thing
+    and stuff. But he said that, you know, it's a neat topic and will be something
+    fun to have in the lineup. Yeah, it was always on the shelves at any of the consultancies
+    I was at.
 - speaker: M1
   text: 'But it''s 1. 8. Is there an update coming for 1. M1: 9?'
 - speaker: M1
-  text: 'S1: No, they recently took that book out of print. So I think it''s all done.
-    I did the Ruby quiz for three years and then kind of set it aside. It was a huge
-    time commitment because, you know, you had to have problems ready to go.'
+  text: No, they recently took that book out of print. So I think it's all done. I
+    did the Ruby quiz for three years and then kind of set it aside. It was a huge
+    time commitment because, you know, you had to have problems ready to go.
 - speaker: M1
   text: And I wrote the problem each week. And then also I had to, as Promise came
     in, I had to dig through the code enough that I could figure it out and talk about

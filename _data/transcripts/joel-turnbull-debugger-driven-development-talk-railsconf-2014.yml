@@ -5,10 +5,10 @@ speaker_map:
     role: Host, The Sound Above
 turns:
 - speaker: M1
-  text: 'M1: Hi, it''s Mike with UGtastic. I''m here at RailsConf 2014 and I''m standing
-    here with Joel Turnbull who did a talk on debugger driven development. If I say
-    that correctly, debugger driven development. Thank you for taking the time to
-    speak with me.'
+  text: Hi, it's Mike with UGtastic. I'm here at RailsConf 2014 and I'm standing here
+    with Joel Turnbull who did a talk on debugger driven development. If I say that
+    correctly, debugger driven development. Thank you for taking the time to speak
+    with me.
 - speaker: M1
   text: 'So your talk, what was your talk, I mean, what is debugger driven development
     and what were you trying to teach? S1: Okay, yeah, well it was called debugger
@@ -22,15 +22,15 @@ turns:
     a Pry command called define it that I had created that would do some like help
     you with this workflow that I learned based on doing small talk development.'
 - speaker: M1
-  text: 'M1: Okay, oh so you''re actually a small talker? S1: Yeah, yeah. There''s
-    not a lot of you guys in the world. Yeah, yeah, I mean, so I spent a little over
-    a year in the 2000s somewhere actually developing a web application in small talk
+  text: 'Okay, oh so you''re actually a small talker? S1: Yeah, yeah. There''s not
+    a lot of you guys in the world. Yeah, yeah, I mean, so I spent a little over a
+    year in the 2000s somewhere actually developing a web application in small talk
     with a team of guys for a company.'
 - speaker: M1
-  text: 'M1: Was that Faro? S1: Yeah, Faro. M1: Okay. S1: Yep, so yeah, I showed a
-    little bit of Faro and showed how effective small talk is in kind of driving your
-    development process and getting all of the goofy stuff out of the way by like
-    doing some automatic code generation for you and stuff like that.'
+  text: 'Was that Faro? S1: Yeah, Faro. M1: Okay. S1: Yep, so yeah, I showed a little
+    bit of Faro and showed how effective small talk is in kind of driving your development
+    process and getting all of the goofy stuff out of the way by like doing some automatic
+    code generation for you and stuff like that.'
 - speaker: M1
   text: 'Like if you''re testing a class that doesn''t exist yet, you know, it''ll
     just ask you if you want to create it and do it. You know, you don''t have to
@@ -39,7 +39,7 @@ turns:
     right? You can keep focused on the thing. M1: So a case where I would use Define-It,
     like can you describe that scenario?'
 - speaker: M1
-  text: 'S1: So in my little demo that I had, I was exercising a class called Bowling
+  text: 'So in my little demo that I had, I was exercising a class called Bowling
     Game. M1: Okay. S1: And my whole, all my demos kind of focused on this like bowling
     game app kind of thing. So, but it''s a class that doesn''t exist yet.'
 - speaker: M1
@@ -69,8 +69,8 @@ turns:
     already knew, because you have that information... With the exception... With
     the exception itself.
 - speaker: M1
-  text: 'M1: Okay. S1: Yeah, and so Pry allows you to, you have, you have access to
-    all of the context of those things and it''s very much driven by, like, exceptions,
+  text: 'Okay. S1: Yeah, and so Pry allows you to, you have, you have access to all
+    of the context of those things and it''s very much driven by, like, exceptions,
     especially in the case of try, Pry Rescue and stuff. And so all that stuff is
     available to you. When you, when you define a Pry command like that, you have
     all those things available, all the power of Pry to, to just automatically, you
@@ -94,11 +94,11 @@ turns:
   text: 'Yeah, yeah, I guess so. Yeah, sure. But yours is more interactive where it''s
     like, you don''t know what it should return. M1: Yeah.'
 - speaker: M1
-  text: 'S1: So you open, it opens up like the editor where you can implement. M1:
-    Yeah. S1: So return false, return true, return one, two, three. Yeah, so in that
-    case, it''s just return zero, like TDD, like it expects the score to be zero,
-    and you see that expectation there, like you see the line that failed, it says,
-    you know, we expected bowling game new dot score to equal zero.'
+  text: 'So you open, it opens up like the editor where you can implement. M1: Yeah.
+    S1: So return false, return true, return one, two, three. Yeah, so in that case,
+    it''s just return zero, like TDD, like it expects the score to be zero, and you
+    see that expectation there, like you see the line that failed, it says, you know,
+    we expected bowling game new dot score to equal zero.'
 - speaker: M1
   text: And so you can see what the test is expecting, and you can, and then when
     you pop into the editor, you can implement what it is. So you're not really guessing,
@@ -117,15 +117,15 @@ turns:
     mean, IRB was amazing, but, uh, there seems to be more of like an ecosystem being
     built around pride.'
 - speaker: M1
-  text: 'M1: Yeah. S1: Um, where you have pride now, pride debugger, pride, not pride
+  text: 'Yeah. S1: Um, where you have pride now, pride debugger, pride, not pride
     fix, pride and, uh, and another thing, you know, that we''re here at RailsConf,
     uh, I''ve Do you use this in the context of, of a Rails project? Because you can
     over, you know, you can override the, uh, the IRB console and, and, and, and Rails
     and attach to pride. M1: Yeah.'
 - speaker: M1
-  text: 'S1: Absolutely. M1: For this work inside of testing and developing a, uh,
-    a Rails application? S1: Yeah, sure. I mean, um, there''s some things to be worked
-    out as far as the fix gem is concerned, uh, specifically.'
+  text: 'Absolutely. M1: For this work inside of testing and developing a, uh, a Rails
+    application? S1: Yeah, sure. I mean, um, there''s some things to be worked out
+    as far as the fix gem is concerned, uh, specifically.'
 - speaker: M1
   text: 'I mean, um, you know, there''s a question of, okay, so when I call define
     it and when a class doesn''t exist, where do you put the class, right? M1: I mean,
