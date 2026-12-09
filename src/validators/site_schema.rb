@@ -19,6 +19,8 @@ module Validators
       optional(:published_date).maybe(:string)
       optional(:description).maybe(:string)
       optional(:embed_url).maybe(:string)
+      optional(:playlist).maybe(:string)
+      optional(:playlist_id).maybe(:string)
     end
   end
 
