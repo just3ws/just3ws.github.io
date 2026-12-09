@@ -16,7 +16,7 @@ require_relative "../src/generators/core/yaml_io"
 
 ROOT = Pathname(__dir__).join("..").expand_path
 ASSETS_PATH = ROOT.join("_data", "video_assets.yml")
-CONTEXT_PATH = ROOT.join("docs", "wayback", "ugtastic-interview-context.yml")
+CONTEXT_PATH = ROOT.join("backlog", "docs", "wayback", "ugtastic-interview-context.yml")
 
 def normalize_text(value)
   value.to_s.downcase.gsub(/[^a-z0-9]+/, " ").strip.gsub(/\s+/, " ")
