@@ -34,6 +34,8 @@ module Validators
       optional(:conference).maybe(:string)
       optional(:conference_year).maybe(:integer)
       optional(:community).maybe(:string)
+      optional(:location).maybe(:string)
+      optional(:recorded_date_confidence).maybe(:string)
     end
   end
 
@@ -48,6 +50,12 @@ module Validators
       optional(:description).maybe(:string)
       optional(:topic).maybe(:string)
       optional(:tags).array(:string)
+      optional(:location).maybe(:string)
+      optional(:event).maybe(:string)
+      optional(:conference_slug).maybe(:string)
+      optional(:recorded_at).maybe(:date)
+      optional(:recorded_date_confidence).maybe(:string)
+      optional(:published_date_confidence).maybe(:string)
     end
 
     rule(:platforms).each do |index|

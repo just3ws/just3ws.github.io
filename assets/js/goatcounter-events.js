@@ -91,4 +91,36 @@
   }
 
   document.addEventListener('click', handleLinkClick, { capture: true });
+
+  function mountVisitorCounter(attempts) {
+    var target = document.getElementById('goatcounter-visitor-counter');
+    if (!target) {
+      return;
+    }
+
+    var retries = typeof attempts === 'number' ? attempts : 20;
+    if (window.goatcounter && typeof window.goatcounter.visit_count === 'function') {
+      window.goatcounter.visit_count({
+        append: '#goatcounter-visitor-counter',
+        no_branding: true,
+      });
+      return;
+    }
+
+    if (retries <= 0) {
+      return;
+    }
+
+    window.setTimeout(function () {
+      mountVisitorCounter(retries - 1);
+    }, 250);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      mountVisitorCounter();
+    });
+  } else {
+    mountVisitorCounter();
+  }
 })();
