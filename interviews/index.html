@@ -1,8 +1,8 @@
 ---
 layout: minimal
-title: The Sound Above Interview Archive
-description: Original UGtastic interviews in The Sound Above working plan, with Season One targets and later archive candidates clearly separated.
-breadcrumb: The Sound Above Interviews
+title: UGtastic Interviews
+description: Searchable archive and transcripts of 190+ technical interviews, SCMC sessions, and practitioner conversations from the 2011-2015 software craftsmanship era.
+breadcrumb: UGtastic Interviews
 ---
 
 <article class="page">
@@ -13,28 +13,32 @@ breadcrumb: The Sound Above Interviews
     <p class="home-intro" style="margin-bottom: 0;">Conversations with practitioners, speakers, and user-group organizers from the 2011-2015 software craftsmanship and developer community era.</p>
   </header>
 
-  {% assign interviews = site.data.sound_above_interviews %}
-  {% assign season_one_count = 0 %}
-  {% assign candidate_count = 0 %}
+  {% assign interviews = site.data.all_archive_items | where_exp: "i", "i.video_asset_id" | sort: "recorded_date" | reverse %}
+  {% assign ugtastic_count = 0 %}
+  {% assign scmc_count = 0 %}
+  {% assign archive_count = 0 %}
   {% for interview in interviews %}
-    {% if interview.series_episode_number <= 17 %}
-      {% assign season_one_count = season_one_count | plus: 1 %}
+    {% if interview.collection == "UGtastic" %}
+      {% assign ugtastic_count = ugtastic_count | plus: 1 %}
+    {% elsif interview.collection == "SCMC" %}
+      {% assign scmc_count = scmc_count | plus: 1 %}
     {% else %}
-      {% assign candidate_count = candidate_count | plus: 1 %}
+      {% assign archive_count = archive_count | plus: 1 %}
     {% endif %}
   {% endfor %}
 
   <nav class="archive-filters no-print" aria-label="Archive Collections & Discovery" style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1.25rem;">
-    <span class="filter-label">Show interviews:</span>
+    <span class="filter-label">Collection:</span>
     <div class="filter-group" role="group" aria-label="Filter media cards">
-      <button class="filter-btn is-active" data-filter="season-one">Season One ({{ season_one_count }})</button>
-      <button class="filter-btn" data-filter="candidate">Later candidates ({{ candidate_count }})</button>
-      <button class="filter-btn" data-filter="all">All {{ interviews.size }}</button>
+      <button class="filter-btn is-active" data-filter="UGtastic">UGtastic ({{ ugtastic_count }})</button>
+      <button class="filter-btn" data-filter="SCMC">SCMC ({{ scmc_count }})</button>
+      <button class="filter-btn" data-filter="Archive">Archive ({{ archive_count }})</button>
+      <button class="filter-btn" data-filter="all">All ({{ interviews.size }})</button>
     </div>
   </nav>
 
   {% include schema-factory.html
-    collection_name="The Sound Above Interviews"
+    collection_name="UGtastic Interviews"
     collection_description=page.description
     items=interviews
     item_id_key="id"
@@ -53,9 +57,9 @@ breadcrumb: The Sound Above Interviews
   </div>
 
   <section class="transcription-status-bar" style="margin-top: 2rem;">
-    <span class="status-metric">{{ interviews.size }} interviews: {{ season_one_count }} Season One targets and {{ candidate_count }} later candidates</span>
+    <span class="status-metric">{{ site.data.archive_transcribed_count }} of {{ interviews.size }} archive items transcribed</span>
     <p class="status-note">
-      The later candidates have no release schedule. Each card links to the original interview and transcript.
+      Includes {{ ugtastic_count }} UGtastic interviews, {{ scmc_count }} SCMC sessions, and {{ archive_count }} standalone archive recordings. Each card links to the original video and transcript.
     </p>
   </section>
 
@@ -67,16 +71,16 @@ breadcrumb: The Sound Above Interviews
       const cards = document.querySelectorAll('.editorial-card');
       const urlParams = new URLSearchParams(window.location.search);
       const query = (urlParams.get('q') || urlParams.get('search') || '').toLowerCase();
-      let activeFilter = query ? 'all' : 'season-one';
+      let activeFilter = query ? 'all' : 'UGtastic';
 
       buttons.forEach(btn => btn.classList.toggle('is-active', btn.getAttribute('data-filter') === activeFilter));
 
       const applyFilters = () => {
         cards.forEach(card => {
-          const cardGroup = card.getAttribute('data-series-group');
-          const matchesGroup = activeFilter === 'all' || cardGroup === activeFilter;
+          const cardCollection = card.getAttribute('data-collection');
+          const matchesCollection = activeFilter === 'all' || cardCollection === activeFilter;
           const matchesQuery = !query || card.textContent.toLowerCase().includes(query);
-          card.classList.toggle('is-hidden', !matchesGroup || !matchesQuery);
+          card.classList.toggle('is-hidden', !matchesCollection || !matchesQuery);
         });
       };
 
