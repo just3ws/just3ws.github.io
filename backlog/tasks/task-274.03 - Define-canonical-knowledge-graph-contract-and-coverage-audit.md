@@ -1,18 +1,18 @@
 ---
 id: TASK-274.03
 title: Define canonical knowledge graph contract and coverage audit
-status: In Progress
+status: To Do
 assignee:
   - agent-just3ws
-created_date: '2026-09-02 16:49'
-updated_date: '2026-09-02 17:15'
+created_date: '2026-09-02T16:49:00Z'
+updated_date: '2026-12-13T14:44:17Z'
 labels:
   - knowledge-graph
   - architecture
   - validation
 dependencies: []
 references:
-  - 'https://skills.sh/graphify-labs/graphify/graphify'
+  - https://skills.sh/graphify-labs/graphify/graphify
   - >-
     https://www.army.mil/article/35602/Combat_medics_complete_transformation_to_modern_battlefield_healthcare_specialists/
   - >-
