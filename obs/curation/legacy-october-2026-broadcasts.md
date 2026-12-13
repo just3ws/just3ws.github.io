@@ -109,3 +109,45 @@ Chicago Context: 8th Light was founded in the Chicago suburbs, pioneering paid r
 Canonical Archive & Transcript: https://just3ws.com/interviews/micah-martin-8th-light-scna-2013/
 Series Mirror: https://just3ws.com/series/the-sound-above/episode-03.html
 ```
+
+## `-ZnHI8BnyK4`: The Sound Above - Episode 04: The Apprenticeship Move (Dave Hoover)
+
+- **Scheduled Start:** `2026-10-16T19:00:00Z`
+- **Privacy:** `private`
+- **Bound Stream ID:** `AyLLkogK2UnjpGmyCTwjiw1791324736228478`
+- **Latency:** `low`
+
+### Description
+
+```text
+The Sound Above: UGtastic Oral History Rewatch Series (Episode 04)
+
+Rewatching: Dave Hoover (SCNA 2011, 2011)
+Inquiry: "Who inspired Dave Hoover and Adewale Oshineye to write Apprenticeship Patterns? What can senior engineers learn from psychological mentorship models?"
+
+Chicago Context: Dave Hoover helped lead Obtiva in Chicago, creating one of the earliest structured consultancy apprenticeship programs.
+
+Canonical Archive & Transcript: https://just3ws.com/interviews/dave-hoover-geekfest-apprenticeship/
+Series Mirror: https://just3ws.com/series/the-sound-above/episode-04.html
+```
+
+## `3UScVYlNnQg`: The Sound Above - Episode 05: The 17-Year Continuous Room (Ryan Gerry & Jim Suchy)
+
+- **Scheduled Start:** `2026-10-17T19:00:00Z`
+- **Privacy:** `private`
+- **Bound Stream ID:** `AyLLkogK2UnjpGmyCTwjiw1791324736228478`
+- **Latency:** `low`
+
+### Description
+
+```text
+The Sound Above: UGtastic Oral History Rewatch Series (Episode 05)
+
+Rewatching: Ryan Gerry & Jim Suchy (GOTO Chicago 2014, 2014)
+Inquiry: "What sustained a monthly practitioner meetup in McHenry County for seventeen straight years without corporate sponsorship or speaker fees?"
+
+Chicago Context: Mike Hall, Jim Suchy, and Ryan Gerry founded SCMC in spring 2009 following Manifesto Signatory #106, hosted at Follett and Panera Bread.
+
+Canonical Archive & Transcript: https://just3ws.com/interviews/ryan-gerry-scmc-goto-2014/
+Series Mirror: https://just3ws.com/series/the-sound-above/episode-05.html
+```
