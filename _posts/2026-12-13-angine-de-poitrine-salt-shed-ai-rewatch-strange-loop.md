@@ -22,6 +22,20 @@ description: "Closing the loop on the 76-minute Angine de Poitrine + zouz Salt S
 
 *Public Master (`v2`): [youtu.be/JVIZdnBr6IY](https://youtu.be/JVIZdnBr6IY) · [Salt Shed Night 2 Playlist](https://www.youtube.com/playlist?list=PLaoHNywA8owE) · [Studio Workbench Playlist](https://www.youtube.com/playlist?list=PLHsdpV47tSqk)*
 
+### Watch the Strange Loop Pair (Studio Workbench)
+
+<div class="video-embed">
+  <iframe src="https://www.youtube.com/embed/vn8WEVTcNwo" title="Reacting Live to My AI Self: Angine de Poitrine Salt Shed Rewatch | Studio Workbench" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+</div>
+
+*Live Reaction & Workstation Walkthrough (82 min): [youtu.be/vn8WEVTcNwo](https://youtu.be/vn8WEVTcNwo)*
+
+<div class="video-embed">
+  <iframe src="https://www.youtube.com/embed/QqFBbuF3IEY" title="Strange Loop AI Rewatch: Angine de Poitrine @ The Salt Shed | Studio Workbench" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+</div>
+
+*Synthetic AI Rewatch Prompt (6 min, `mike:chatterbox`): [youtu.be/QqFBbuF3IEY](https://youtu.be/QqFBbuF3IEY)*
+
 If you followed the [seven-part Concert Reconstruction Series](/2026/12/05/concert-reconstruction-series-part-1-inspiration-and-master-clock-sync.html), you already know the backstory. On November 30, 2026, I went to The Salt Shed in Chicago for Night 2 of **Angine de Poitrine** with **zouz**, kept my phone in my pocket, and later orchestrated local open-source tools (`ffmpeg`, `scipy`, `yt-dlp`, Pillow, and `media-pipeline`) to lock 19 fan clips from 11 uploaders onto Choose Joy with CJ's unbroken 48 kHz recording (`9z3roD9s6rc`).
 
 The question I kept coming back to in [Part 7: The Arrow and the Moon](/2026/12/05/concert-reconstruction-series-part-7-the-arrow-and-the-moon.html) was the **Mirage of Competence**: when an agentic harness executes 799 local tool calls on your behalf, how do you separate real engineering judgment from a slick illusion?
