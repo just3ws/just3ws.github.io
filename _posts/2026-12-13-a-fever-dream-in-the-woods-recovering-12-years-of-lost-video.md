@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "\"A Fever Dream in the Woods\": Recovering 12 Years of Lost Video"
+title: "A \"Fever Dream in the Woods\": Recovering 12 Years of Lost Video"
 date: 2026-12-13 00:45:00 -0600
 permalink: /2026/12/13/a-fever-dream-in-the-woods-recovering-12-years-of-lost-video.html
 canonical_url: https://www.just3ws.com/2026/12/13/a-fever-dream-in-the-woods-recovering-12-years-of-lost-video.html
@@ -17,7 +17,7 @@ description: "A 98-minute Studio Workbench walkthrough tracing how building owna
 **tl;dr**: I sat down for a 98-minute open workstation walkthrough to show how a bunch of separate local experiments (`ztranscribe`, `media-pipeline`, `pgvector` search, Digital Ephemerality, and Panoramic View with OpenTelemetry) actually connect into one system built to recover 12 years of archived UGtastic interviews without renting out my data or my workflow.
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/eGXG7Qu4G1E" title="&quot;A Fever Dream in the Woods&quot;: Recovering 12 Years of Lost Video | Studio Workbench" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+  <iframe src="https://www.youtube.com/embed/eGXG7Qu4G1E" title="A &quot;Fever Dream in the Woods&quot;: Recovering 12 Years of Lost Video | Studio Workbench" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
 </div>
 
 *Watch on YouTube: [youtube.com/live/eGXG7Qu4G1E](https://youtube.com/live/eGXG7Qu4G1E) · [Studio Workbench Playlist](https://www.youtube.com/playlist?list=PLHsdpV47tSqk)*
