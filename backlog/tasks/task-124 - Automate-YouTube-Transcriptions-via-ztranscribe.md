@@ -1,10 +1,10 @@
 ---
 id: TASK-124
 title: Automate YouTube Transcriptions via ztranscribe
-status: In Progress
+status: To Do
 assignee: []
-created_date: '2026-05-14 17:26'
-updated_date: '2026-05-14 23:33'
+created_date: '2026-05-14T17:26:00Z'
+updated_date: '2026-12-13T14:43:59Z'
 labels: []
 dependencies: []
 priority: high
