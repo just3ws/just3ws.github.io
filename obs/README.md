@@ -186,6 +186,7 @@ file:///Users/mike/github.com/just3ws/just3ws.github.io/obs/overlays/lower-third
 
 ## 7. Companion Documentation & Playbooks
 
+- **[Studio Workbench Show-Day Runbook](SHOW-DAY-RUNBOOK.md)**: Frozen 5-stream baseline for live screensharing (`./obs/scripts/go-live-prep.sh`, 1:1 `mp live create --replace-bound`, local recording + streaming, no show-day refactors).
 - **[Recording Playbook](../docs/recording-playbook.md)**: Canonical OBS preparation, test capture, recording, streaming, recovery, and close workflow.
 - **[Broadcast Operations Overview](../docs/runbooks/broadcast-operations-playbook.md)**: Archetype overview and links to the canonical recording procedure.
 - **[Curation Sequence Guide](curation/rewatch-curation-sequence.md)**: Archive map with a 17-interview Season One working plan; later picks remain open.
