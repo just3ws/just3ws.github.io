@@ -79,33 +79,40 @@ else
   echo "ℹ [dry-run] Would ensure directories exist in ${OBS_SUPPORT_DIR}"
 fi
 
-# 3. Install Scene Collection
-SCENE_SRC="${OBS_PROJECT_DIR}/scenes/ugtastic-sound-above.json"
-SCENE_DEST="${OBS_SUPPORT_DIR}/basic/scenes/The Sound Above - UGtastic Rewatch.json"
+# 3. Install Scene Collections
+install_scene_collection() {
+  local scene_src="$1"
+  local scene_name="$2"
+  local scene_dest="${OBS_SUPPORT_DIR}/basic/scenes/${scene_name}.json"
 
-if [[ -f "${SCENE_SRC}" ]]; then
-  if [[ "${DRY_RUN}" == "true" ]]; then
-    echo "ℹ [dry-run] Would install Scene Collection to: ${SCENE_DEST}"
-  else
-    if [[ -f "${SCENE_DEST}" ]]; then
-      echo "ℹ Backing up existing scene collection..."
-      cp "${SCENE_DEST}" "${SCENE_DEST}.bak_${BACKUP_TIMESTAMP}"
+  if [[ -f "${scene_src}" ]]; then
+    if [[ "${DRY_RUN}" == "true" ]]; then
+      echo "ℹ [dry-run] Would install Scene Collection to: ${scene_dest}"
+    else
+      if [[ -f "${scene_dest}" ]]; then
+        echo "ℹ Backing up existing scene collection '${scene_name}'..."
+        cp "${scene_dest}" "${scene_dest}.bak_${BACKUP_TIMESTAMP}"
+      fi
+
+      # Dynamically ensure local file paths point to current workspace root
+      local current_workspace
+      current_workspace="$(cd "${OBS_PROJECT_DIR}/.." && pwd)"
+      sed "s|/Users/[^/][^/]*/github.com/just3ws/just3ws.github.io|${current_workspace}|g; s|/Users/mike/|${HOME}/|g" \
+        "${scene_src}" > "${scene_dest}"
+
+      echo "✓ Installed Scene Collection: '${scene_name}'"
     fi
-
-    # Dynamically ensure local file paths point to current workspace root
-    CURRENT_WORKSPACE="$(cd "${OBS_PROJECT_DIR}/.." && pwd)"
-    sed "s|/Users/[^/][^/]*/github.com/just3ws/just3ws.github.io|${CURRENT_WORKSPACE}|g; s|/Users/mike/|${HOME}/|g" \
-      "${SCENE_SRC}" > "${SCENE_DEST}"
-    
-    echo "✓ Installed Scene Collection: 'The Sound Above - UGtastic Rewatch'"
+  else
+    echo "❌ Error: Scene source not found at ${scene_src}"
+    exit 1
   fi
-else
-  echo "❌ Error: Scene source not found at ${SCENE_SRC}"
-  exit 1
-fi
+}
 
-# 4. Install Profiles (Production & Staging)
-for PROFILE_NAME in "The Sound Above" "The Sound Above - Staging"; do
+install_scene_collection "${OBS_PROJECT_DIR}/scenes/ugtastic-sound-above.json" "The Sound Above - UGtastic Rewatch"
+install_scene_collection "${OBS_PROJECT_DIR}/scenes/live-screenshare.json" "Live Screenshare"
+
+# 4. Install Profiles (Production, Staging & Studio Workbench)
+for PROFILE_NAME in "The Sound Above" "The Sound Above - Staging" "Studio Workbench"; do
   PROFILE_SRC_DIR="${OBS_PROJECT_DIR}/profiles/${PROFILE_NAME}"
   PROFILE_DEST_DIR="${OBS_SUPPORT_DIR}/basic/profiles/${PROFILE_NAME}"
 
@@ -174,7 +181,7 @@ else
   echo " 1. Launch OBS Studio after the installer completes, then select:"
   echo "    - Profile Menu -> Select 'The Sound Above - Staging' (for testing/sandbox)"
   echo "    - Profile Menu -> Select 'The Sound Above' (for production broadcast)"
-  echo "    - Scene Collection Menu -> Select 'The Sound Above - UGtastic Rewatch'"
+  echo "    - Scene Collection Menu -> Select 'The Sound Above - UGtastic Rewatch' or 'Live Screenshare'"
   echo " 2. In Scene 03/04, click 'Video Window (Chromium)' to confirm your browser window."
   echo " 3. In Scene 05, confirm 'Workbench Terminal' captures your iTerm2 window."
   echo " 4. In iTerm2, open a new window or tab with Profile -> 'The Sound Above'."

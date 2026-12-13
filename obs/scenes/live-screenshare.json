@@ -1,0 +1,407 @@
+{
+  "name": "Live Screenshare",
+  "version": 1,
+  "current_scene": "03. Full Screen Share (External)",
+  "current_program_scene": "03. Full Screen Share (External)",
+  "current_transition": "Fade",
+  "transition_duration": 300,
+  "scene_order": [
+    {
+      "name": "01. Starting Soon"
+    },
+    {
+      "name": "02. Full Camera"
+    },
+    {
+      "name": "03. Full Screen Share (External)"
+    },
+    {
+      "name": "04. Screen Share + Camera PiP"
+    },
+    {
+      "name": "05. Intermission / BRB"
+    },
+    {
+      "name": "06. Outro"
+    }
+  ],
+  "quick_transitions": [
+    {
+      "name": "Cut",
+      "duration": 300,
+      "hotkeys": [],
+      "id": 1,
+      "fade_to_black": false
+    },
+    {
+      "name": "Fade",
+      "duration": 300,
+      "hotkeys": [],
+      "id": 2,
+      "fade_to_black": false
+    }
+  ],
+  "AuxAudioDevice1": {
+    "name": "Mic/Aux",
+    "id": "coreaudio_input_capture",
+    "versioned_id": "coreaudio_input_capture",
+    "uuid": "5365e5f6-a221-4901-adf3-859126475621",
+    "settings": {
+      "device_id": "default"
+    },
+    "mixers": 3,
+    "sync": 0,
+    "volume": 1.0,
+    "balance": 0.5,
+    "enabled": true,
+    "muted": false,
+    "filters": [
+      {
+        "id": "noise_suppress_filter_v2",
+        "versioned_id": "noise_suppress_filter_v2",
+        "name": "Noise Suppression (RNNoise)",
+        "enabled": true,
+        "settings": {
+          "method": "rnnoise"
+        }
+      },
+      {
+        "id": "compressor_filter",
+        "versioned_id": "compressor_filter",
+        "name": "Vocal Compressor",
+        "enabled": true,
+        "settings": {
+          "ratio": 4.0,
+          "threshold": -18.0,
+          "attack_time": 6,
+          "release_time": 60,
+          "output_gain": 3.0
+        }
+      },
+      {
+        "id": "limiter_filter",
+        "versioned_id": "limiter_filter",
+        "name": "Safety Limiter",
+        "enabled": true,
+        "settings": {
+          "threshold": -1.5,
+          "release_time": 60
+        }
+      }
+    ]
+  },
+  "DesktopAudioDevice1": {
+    "name": "Desktop Audio",
+    "id": "coreaudio_output_capture",
+    "versioned_id": "coreaudio_output_capture",
+    "uuid": "5365e5f6-a221-4901-adf3-859126475622",
+    "settings": {
+      "device_id": "default"
+    },
+    "mixers": 0,
+    "sync": 0,
+    "volume": 0.8,
+    "balance": 0.5,
+    "enabled": false,
+    "muted": false
+  },
+  "sources": [
+    {
+      "name": "Dark Slate Background",
+      "uuid": "c1a2c3d4-0001-4000-8000-000000000001",
+      "id": "color_source_v3",
+      "versioned_id": "color_source_v3",
+      "settings": {
+        "color": 4279045389,
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "External Monitor (Full Screen)",
+      "uuid": "c1a2c3d4-0002-4000-8000-000000000002",
+      "id": "screen_capture",
+      "versioned_id": "screen_capture",
+      "settings": {
+        "type": 0,
+        "display": 2,
+        "show_cursor": true,
+        "hide_obs": true
+      }
+    },
+    {
+      "name": "Host Camera",
+      "uuid": "c1a2c3d4-0003-4000-8000-000000000003",
+      "id": "av_capture_input",
+      "versioned_id": "av_capture_input",
+      "settings": {
+        "device": "0x1124000046d082d",
+        "use_preset": true,
+        "preset": "AVCaptureSessionPreset1920x1080",
+        "device_name": "HD Pro Webcam C920"
+      }
+    },
+    {
+      "name": "Browser Audio (Chrome)",
+      "uuid": "c1a2c3d4-0007-4000-8000-000000000007",
+      "id": "sck_audio_capture",
+      "versioned_id": "sck_audio_capture",
+      "mixers": 5,
+      "volume": 1.0,
+      "settings": {
+        "type": 1,
+        "application": "com.google.Chrome"
+      }
+    },
+    {
+      "name": "Overlay: Lower Third",
+      "uuid": "c1a2c3d4-0008-4000-8000-000000000008",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "is_local_file": true,
+        "local_file": "/Users/mike/github.com/just3ws/just3ws.github.io/obs/overlays/lower-third.html",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "shutdown": true,
+        "restart_when_active": true
+      }
+    },
+    {
+      "name": "Overlay: Starting Screen",
+      "uuid": "c1a2c3d4-0004-4000-8000-000000000004",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "is_local_file": true,
+        "local_file": "/Users/mike/github.com/just3ws/just3ws.github.io/obs/overlays/stream-starting.html",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "shutdown": true,
+        "restart_when_active": true
+      }
+    },
+    {
+      "name": "Overlay: BRB Screen",
+      "uuid": "c1a2c3d4-0005-4000-8000-000000000005",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "is_local_file": true,
+        "local_file": "/Users/mike/github.com/just3ws/just3ws.github.io/obs/overlays/stream-brb.html",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "shutdown": true,
+        "restart_when_active": true
+      }
+    },
+    {
+      "name": "Overlay: Outro Screen",
+      "uuid": "c1a2c3d4-0006-4000-8000-000000000006",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "is_local_file": true,
+        "local_file": "/Users/mike/github.com/just3ws/just3ws.github.io/obs/overlays/stream-outro.html",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "shutdown": true,
+        "restart_when_active": true
+      }
+    },
+    {
+      "name": "01. Starting Soon",
+      "uuid": "c1a2c3d4-0101-4000-8000-000000000101",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 2,
+        "items": [
+          {
+            "name": "Dark Slate Background",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": { "x": 0.0, "y": 0.0 },
+            "scale": { "x": 1.0, "y": 1.0 }
+          },
+          {
+            "name": "Overlay: Starting Screen",
+            "id": 2,
+            "visible": true,
+            "locked": false,
+            "pos": { "x": 0.0, "y": 0.0 },
+            "scale": { "x": 1.0, "y": 1.0 }
+          }
+        ]
+      }
+    },
+    {
+      "name": "02. Full Camera",
+      "uuid": "c1a2c3d4-0102-4000-8000-000000000102",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 2,
+        "items": [
+          {
+            "name": "Dark Slate Background",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": { "x": 0.0, "y": 0.0 },
+            "scale": { "x": 1.0, "y": 1.0 }
+          },
+          {
+            "name": "Host Camera",
+            "id": 2,
+            "visible": true,
+            "locked": false,
+            "pos": { "x": 0.0, "y": 0.0 },
+            "scale": { "x": 1.0, "y": 1.0 },
+            "bounds": { "x": 1920.0, "y": 1080.0 },
+            "bounds_type": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "03. Full Screen Share (External)",
+      "uuid": "c1a2c3d4-0103-4000-8000-000000000103",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 3,
+        "items": [
+          {
+            "name": "Dark Slate Background",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": { "x": 0.0, "y": 0.0 },
+            "scale": { "x": 1.0, "y": 1.0 }
+          },
+          {
+            "name": "External Monitor (Full Screen)",
+            "id": 2,
+            "visible": true,
+            "locked": false,
+            "pos": { "x": 0.0, "y": 0.0 },
+            "scale": { "x": 1.0, "y": 1.0 },
+            "bounds": { "x": 1920.0, "y": 1080.0 },
+            "bounds_type": 2
+          },
+          {
+            "name": "Browser Audio (Chrome)",
+            "id": 3,
+            "visible": true,
+            "locked": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "04. Screen Share + Camera PiP",
+      "uuid": "c1a2c3d4-0104-4000-8000-000000000104",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 4,
+        "items": [
+          {
+            "name": "Dark Slate Background",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": { "x": 0.0, "y": 0.0 },
+            "scale": { "x": 1.0, "y": 1.0 }
+          },
+          {
+            "name": "External Monitor (Full Screen)",
+            "id": 2,
+            "visible": true,
+            "locked": false,
+            "pos": { "x": 0.0, "y": 0.0 },
+            "scale": { "x": 1.0, "y": 1.0 },
+            "bounds": { "x": 1920.0, "y": 1080.0 },
+            "bounds_type": 2
+          },
+          {
+            "name": "Browser Audio (Chrome)",
+            "id": 3,
+            "visible": true,
+            "locked": false
+          },
+          {
+            "name": "Host Camera",
+            "id": 4,
+            "visible": true,
+            "locked": false,
+            "pos": { "x": 1380.0, "y": 750.0 },
+            "scale": { "x": 1.0, "y": 1.0 },
+            "bounds": { "x": 480.0, "y": 270.0 },
+            "bounds_type": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "05. Intermission / BRB",
+      "uuid": "c1a2c3d4-0105-4000-8000-000000000105",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 2,
+        "items": [
+          {
+            "name": "Dark Slate Background",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": { "x": 0.0, "y": 0.0 },
+            "scale": { "x": 1.0, "y": 1.0 }
+          },
+          {
+            "name": "Overlay: BRB Screen",
+            "id": 2,
+            "visible": true,
+            "locked": false,
+            "pos": { "x": 0.0, "y": 0.0 },
+            "scale": { "x": 1.0, "y": 1.0 }
+          }
+        ]
+      }
+    },
+    {
+      "name": "06. Outro",
+      "uuid": "c1a2c3d4-0106-4000-8000-000000000106",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 2,
+        "items": [
+          {
+            "name": "Dark Slate Background",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": { "x": 0.0, "y": 0.0 },
+            "scale": { "x": 1.0, "y": 1.0 }
+          },
+          {
+            "name": "Overlay: Outro Screen",
+            "id": 2,
+            "visible": true,
+            "locked": false,
+            "pos": { "x": 0.0, "y": 0.0 },
+            "scale": { "x": 1.0, "y": 1.0 }
+          }
+        ]
+      }
+    }
+  ]
+}
