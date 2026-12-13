@@ -1,11 +1,11 @@
 ---
 id: TASK-276
 title: Build a museum-grade recursive WITC timeline exhibit
-status: In Progress
+status: To Do
 assignee:
   - '@Codex'
-created_date: '2026-09-02 20:57'
-updated_date: '2026-09-03 00:07'
+created_date: '2026-09-02T20:57:00Z'
+updated_date: '2026-12-13T14:44:21Z'
 labels:
   - timeline
   - visualization
@@ -13,7 +13,7 @@ labels:
   - site-refresh
 dependencies: []
 references:
-  - 'https://just3ws.localhost/timeline/'
+  - https://just3ws.localhost/timeline/
 documentation:
   - CONTEXT.md
   - docs/witc-temporal-timeline.md
