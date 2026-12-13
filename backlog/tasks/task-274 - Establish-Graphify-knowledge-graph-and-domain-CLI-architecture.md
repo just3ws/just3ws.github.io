@@ -1,11 +1,11 @@
 ---
 id: TASK-274
 title: Establish Graphify knowledge graph and domain CLI architecture
-status: In Progress
+status: To Do
 assignee:
   - agent-just3ws
-created_date: '2026-09-02 16:45'
-updated_date: '2026-09-02 16:46'
+created_date: '2026-09-02T16:45:00Z'
+updated_date: '2026-12-13T14:44:13Z'
 labels:
   - architecture
   - knowledge-graph
