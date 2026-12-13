@@ -1,3 +1,8 @@
+---
+id: doc-transcription-stats-2026
+title: Transcription Archive Statistics (May 2026)
+---
+
 # Transcription Archive Statistics (May 2026)
 
 This document captures a snapshot of the archive's transcription metrics during the implementation of the asynchronous `zdots-ctx` + `whisper.cpp` pipeline.
