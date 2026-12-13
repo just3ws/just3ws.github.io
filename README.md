@@ -119,8 +119,16 @@ The repository is a public archive. Contributions should use public-safe,
 source-supported material and should not add secrets, environment files,
 private corpus exports, or machine-specific paths.
 
-## Contact
+## Platform Ecosystem & Coordination
 
-- [Website](https://www.just3ws.com/)
-- [LinkedIn](https://www.linkedin.com/in/just3ws/)
-- [GitHub](https://github.com/just3ws)
+`just3ws.github.io` is the public portfolio, oral-history archive, and publishing target for Mike Hall's local-first engineering system, coordinated via `backlog/` (`MrLesk/Backlog.md`):
+
+- **[just3ws/ztranscribe](https://github.com/just3ws/ztranscribe):** Independent Apple Silicon speech-to-text and speaker diarization engine (`AGPL-3.0`).
+- **[just3ws/media-pipeline](https://github.com/just3ws/media-pipeline):** Local-first Rails 8 media intake, review cockpit, and YouTube publisher (`AGPL-3.0`) that syncs finished transcripts and `_data/video_assets.yml` here.
+- **[phalanxduel/phalanxduel](https://github.com/phalanxduel/phalanxduel):** Tactical card game (`play.phalanxduel.com`) whose tutorial and walkthrough series synchronize with `media-pipeline` and this archive.
+
+## Contact & Support
+
+- [Website](https://www.just3ws.com/) · [Support & Sponsorship](https://www.just3ws.com/support/)
+- [YouTube (@just3ws-mike)](https://www.youtube.com/@just3ws-mike) · [Patreon](https://www.patreon.com/c/just3ws) · [GitHub Sponsors](https://github.com/sponsors/just3ws)
+- [LinkedIn](https://www.linkedin.com/in/just3ws/) · [GitHub](https://github.com/just3ws)
