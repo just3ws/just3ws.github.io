@@ -1,10 +1,10 @@
 ---
 id: TASK-262
 title: Add Claude Code persona subagent roster for this repo
-status: In Progress
+status: To Do
 assignee: []
-created_date: '2026-08-25 16:47'
-updated_date: '2026-08-25 17:35'
+created_date: '2026-08-25T16:47:00Z'
+updated_date: '2026-12-13T14:44:03Z'
 labels: []
 dependencies: []
 type: chore
