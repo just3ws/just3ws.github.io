@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-13T14:07:04Z'
+updated_date: '2026-12-13T14:44:25Z'
 labels:
   - coordination
   - backlog
@@ -31,3 +32,9 @@ Use MrLesk/Backlog.md as the primary coordination mechanism across media-pipelin
 <!-- DOD:BEGIN -->
 - [ ] #1 AC criteria is completed and the change has been verified
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Cross-repo backlog index: media-pipeline MP-010 (UI bulk review + ghost prune panel), MP-011 (aborted upload draft cleanup), MP-012 (ambient/no-speech bypass), MP-013 (zdots-brain:672 + #628 canonical transcription), MP-014 (startup publishing recovery + Gemfile.lock checksum gate); just3ws.github.io TASK-412 (Studio Workbench + Ep 02 + clip-montage Shorts).
+<!-- SECTION:NOTES:END -->
