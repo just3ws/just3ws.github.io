@@ -1,10 +1,10 @@
 ---
 id: TASK-265
 title: Promote and publish approved archive content opportunities
-status: In Progress
+status: To Do
 assignee: []
-created_date: '2026-08-30 09:15'
-updated_date: '2026-09-06 16:58'
+created_date: '2026-08-30T09:15:00Z'
+updated_date: '2026-12-13T14:44:10Z'
 labels:
   - content
   - editorial
