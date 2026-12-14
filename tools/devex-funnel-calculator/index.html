@@ -23,13 +23,13 @@ stylesheets:
       Use the form top-down. Start with team economics, then lifecycle timing, then overlays. The calculator estimates delay cost, not individual performance.
     </div>
     <ol>
-      <li>Set `Team and Cost Basis` to model your current org baseline.</li>
-      <li>Set `Lens Weights` to reflect how your leadership values labor, revenue, opportunity, and goodwill.</li>
-      <li>Set `Global Lens Day Rates` for non-labor financial impact; leave zero if unknown.</li>
-      <li>Populate `Lifecycle Stages` with target vs actual days. Delay is `max(actual - target, 0)`.</li>
-      <li>Adjust `Interview Team Effort` so hiring-stage labor reflects real interviewer time.</li>
-      <li>Fill `DORA Translation Inputs` for executive language. Keep DORA as contextual signal unless you intentionally include it in totals.</li>
-      <li>Run `Calculate`, then inspect the top friction stage, Core 4 distribution, and one-day sensitivity savings.</li>
+      <li>Set <strong>Team and Cost Basis</strong> to model your current org baseline.</li>
+      <li>Set <strong>Lens Weights</strong> to reflect how your leadership values labor, revenue, opportunity, and goodwill.</li>
+      <li>Set <strong>Global Lens Day Rates</strong> for non-labor financial impact; leave zero if unknown.</li>
+      <li>Populate <strong>Lifecycle Stages</strong> with target vs actual days. Delay is <code>max(actual - target, 0)</code>.</li>
+      <li>Adjust <strong>Interview Team Effort</strong> so hiring-stage labor reflects real interviewer time.</li>
+      <li>Fill <strong>DORA Translation Inputs</strong> for executive language. Keep DORA as contextual signal unless you intentionally include it in totals.</li>
+      <li>Run <strong>Calculate</strong>, then inspect the top friction stage, Core 4 distribution, and one-day sensitivity savings.</li>
     </ol>
     <p class="devex-note">Interpretation: stages show where delay occurs, DX Core 4 indicates likely systemic friction categories, and DORA helps communicate delivery implications in familiar terms.</p>
   </section>
@@ -51,7 +51,7 @@ stylesheets:
     <h2>Inputs</h2>
     <form id="devex-calculator-form" class="devex-form">
       <fieldset>
-        <legend>Team and Cost Basis <span class="devex-help-tip" data-tip="Defines loaded daily labor cost and delay compounding behavior across all stages.">?</span></legend>
+        <legend>Team and Cost Basis <span class="devex-help-tip" tabindex="0" role="note" aria-label="Help tip" data-tip="Defines loaded daily labor cost and delay compounding behavior across all stages.">?</span></legend>
         <div class="devex-grid devex-grid-4">
           <label>Team size
             <input id="team_size" type="number" min="1" step="1" value="10" required>
@@ -68,14 +68,14 @@ stylesheets:
           <label>Workdays per year
             <input id="workdays_per_year" type="number" min="1" step="1" value="260" required>
           </label>
-          <label>Compounding k <span class="devex-help-tip" data-tip="Compounding factor applied as delays accumulate. 0.01 means each cumulative delay day adds about 1% multiplier pressure.">?</span>
+          <label>Compounding k <span class="devex-help-tip" tabindex="0" role="note" aria-label="Help tip" data-tip="Compounding factor applied as delays accumulate. 0.01 means each cumulative delay day adds about 1% multiplier pressure.">?</span>
             <input id="compounding_k" type="number" min="0" step="0.001" value="0.01" required>
           </label>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend>Lens Weights (Percent) <span class="devex-help-tip" data-tip="Relative importance of each cost lens. Values are normalized, so they do not need to total exactly 100.">?</span></legend>
+        <legend>Lens Weights (Percent) <span class="devex-help-tip" tabindex="0" role="note" aria-label="Help tip" data-tip="Relative importance of each cost lens. Values are normalized, so they do not need to total exactly 100.">?</span></legend>
         <div class="devex-grid devex-grid-4">
           <label>Labor
             <input id="weight_labor" type="number" min="0" step="1" value="25" required>
@@ -93,7 +93,7 @@ stylesheets:
       </fieldset>
 
       <fieldset>
-        <legend>Global Lens Day Rates ($/day) <span class="devex-help-tip" data-tip="Default non-labor business impact per delay day. Stage-level overrides can replace these defaults.">?</span></legend>
+        <legend>Global Lens Day Rates ($/day) <span class="devex-help-tip" tabindex="0" role="note" aria-label="Help tip" data-tip="Default non-labor business impact per delay day. Stage-level overrides can replace these defaults.">?</span></legend>
         <div class="devex-grid devex-grid-4">
           <label>Revenue
             <input id="global_revenue_rate" type="number" min="0" step="10" value="0" required>
@@ -111,8 +111,8 @@ stylesheets:
       </fieldset>
 
       <fieldset>
-        <legend>Lifecycle Stages (Planning -> Post-employment) <span class="devex-help-tip" data-tip="Primary value-stream timing model. Delay per stage is max(actual - target, 0).">?</span></legend>
-        <p class="devex-note">Stage overrides are optional. Leave blank to use global defaults and blended labor rate. <span class="devex-help-tip" data-tip="Use overrides when a stage has materially different costs (for example interview labor, provisioning bottlenecks, or high-stakes release windows).">?</span></p>
+        <legend>Lifecycle Stages (Planning -> Post-employment) <span class="devex-help-tip" tabindex="0" role="note" aria-label="Help tip" data-tip="Primary value-stream timing model. Delay per stage is max(actual - target, 0).">?</span></legend>
+        <p class="devex-note">Stage overrides are optional. Leave blank to use global defaults and blended labor rate. <span class="devex-help-tip" tabindex="0" role="note" aria-label="Help tip" data-tip="Use overrides when a stage has materially different costs (for example interview labor, provisioning bottlenecks, or high-stakes release windows).">?</span></p>
         <div class="devex-table-wrap">
           <table class="devex-input-table">
             <thead>
@@ -136,7 +136,7 @@ stylesheets:
       </fieldset>
 
       <fieldset>
-        <legend>Interview Team Effort (Stage: Job Req -> Hiring Process) <span class="devex-help-tip" data-tip="Adds explicit interviewer labor burden to the hiring stage so team evaluation time is reflected in cost.">?</span></legend>
+        <legend>Interview Team Effort (Stage: Job Req -> Hiring Process) <span class="devex-help-tip" tabindex="0" role="note" aria-label="Help tip" data-tip="Adds explicit interviewer labor burden to the hiring stage so team evaluation time is reflected in cost.">?</span></legend>
         <div class="devex-grid devex-grid-5">
           <label>Candidates
             <input id="candidates" type="number" min="0" step="1" value="6" required>
@@ -157,7 +157,7 @@ stylesheets:
       </fieldset>
 
       <fieldset>
-        <legend>DORA Translation Inputs <span class="devex-help-tip" data-tip="Executive translation layer for delivery and reliability language. Optional to include in composite totals.">?</span></legend>
+        <legend>DORA Translation Inputs <span class="devex-help-tip" tabindex="0" role="note" aria-label="Help tip" data-tip="Executive translation layer for delivery and reliability language. Optional to include in composite totals.">?</span></legend>
         <p class="devex-note">This maps DORA language into delay-cost terms for executive reporting. DORA remains informational unless explicitly included in totals.</p>
         <div class="devex-grid devex-grid-4">
           <label class="devex-inline-checkbox">Include DORA overlay in composite totals
@@ -200,7 +200,7 @@ stylesheets:
 
   <section>
     <h2>Results</h2>
-    <p class="devex-note">`Composite Cost (Lifecycle)` is always lifecycle-only. `Composite Cost (With Toggle Mode)` includes DORA only when the checkbox is enabled.</p>
+    <p class="devex-note"><strong>Composite Cost (Lifecycle)</strong> is always lifecycle-only. <strong>Composite Cost (With Toggle Mode)</strong> includes DORA only when the checkbox is enabled.</p>
     <div class="devex-summary-grid">
       <div class="devex-summary-card"><strong>Blended Team Daily Cost</strong><span id="summary-blended">$0</span></div>
       <div class="devex-summary-card"><strong>Lifecycle Delay Days</strong><span id="summary-delay">0</span></div>
@@ -305,4 +305,25 @@ stylesheets:
   </section>
 </article>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "DevEx Funnel Cost Calculator",
+  "url": "https://www.just3ws.com/tools/devex-funnel-calculator/",
+  "description": "Stateless interactive calculator for quantifying full developer lifecycle friction and compounding cost across labor, revenue, opportunity, and goodwill lenses with DX Core 4 and DORA overlays.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Mike Hall",
+    "url": "https://www.just3ws.com/"
+  }
+}
+</script>
 <script src="/assets/js/devex-funnel-calculator.js"></script>

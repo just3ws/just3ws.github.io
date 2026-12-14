@@ -4,17 +4,17 @@
   var LENSES = ["labor", "revenue", "opportunity", "goodwill"];
 
   var STAGE_SCHEMA = [
-    { id: "zero_to_need", name: "Zero -> Identified Need for Developer Role", target_days: 5, actual_days: 5, fixed: true },
-    { id: "need_to_req", name: "Identified Need -> Job Req", target_days: 3, actual_days: 3, fixed: true },
-    { id: "job_req_to_hiring", name: "Job Req -> Hiring Process", target_days: 20, actual_days: 20, fixed: true },
-    { id: "hiring_to_onboarding", name: "Hiring Process -> Onboarding", target_days: 5, actual_days: 5, fixed: true },
-    { id: "onboarding_to_functional", name: "Onboarding -> Functional", target_days: 3, actual_days: 3, fixed: true },
-    { id: "functional_to_operational", name: "Functional -> Operational", target_days: 20, actual_days: 20, fixed: true },
-    { id: "operational_to_independent", name: "Operational -> Independent", target_days: 45, actual_days: 45, fixed: true },
+    { id: "zero_to_need", name: "Zero -> Identified Need for Developer Role", target_days: 5, actual_days: 7, fixed: true },
+    { id: "need_to_req", name: "Identified Need -> Job Req", target_days: 3, actual_days: 5, fixed: true },
+    { id: "job_req_to_hiring", name: "Job Req -> Hiring Process", target_days: 20, actual_days: 32, fixed: true },
+    { id: "hiring_to_onboarding", name: "Hiring Process -> Onboarding", target_days: 5, actual_days: 8, fixed: true },
+    { id: "onboarding_to_functional", name: "Onboarding -> Functional", target_days: 3, actual_days: 6, fixed: true },
+    { id: "functional_to_operational", name: "Functional -> Operational", target_days: 20, actual_days: 28, fixed: true },
+    { id: "operational_to_independent", name: "Operational -> Independent", target_days: 45, actual_days: 55, fixed: true },
     { id: "independent_to_leverage", name: "Independent -> Leverage", target_days: 90, actual_days: 90, fixed: true },
-    { id: "employment_microloop_friction", name: "Employment Microloop Friction", target_days: 10, actual_days: 10, fixed: true },
+    { id: "employment_microloop_friction", name: "Employment Microloop Friction", target_days: 10, actual_days: 16, fixed: true },
     { id: "retention_to_exit", name: "Retention Risk -> Exit", target_days: 0, actual_days: 0, fixed: true },
-    { id: "exit_to_backfill", name: "Exit -> Backfill Complete", target_days: 30, actual_days: 30, fixed: true }
+    { id: "exit_to_backfill", name: "Exit -> Backfill Complete", target_days: 30, actual_days: 45, fixed: true }
   ];
 
   var STAGE_NAMES = STAGE_SCHEMA.reduce(function(map, stage) {
