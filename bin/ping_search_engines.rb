@@ -18,13 +18,18 @@ KEY_LOCATION = "https://#{HOST}/#{KEY}.txt"
 
 URLS = [
   "https://#{HOST}/",
+  "https://#{HOST}/writing/",
+  "https://#{HOST}/case-studies/",
+  "https://#{HOST}/tools/",
+  "https://#{HOST}/tools/devex-funnel-calculator/",
+  "https://#{HOST}/interviews/",
+  "https://#{HOST}/series/the-sound-above/",
   "https://#{HOST}/resume/",
   "https://#{HOST}/resumes/mike-hall-staff-systems-architect/",
   "https://#{HOST}/resumes/mike-hall-staff-platform-lead/",
   "https://#{HOST}/resumes/mike-hall-senior-ruby-rails-contractor/",
   "https://#{HOST}/resumes/mike-hall-founding-staff-engineer/",
   "https://#{HOST}/resumes/mike-hall-observability-resilience-specialist/",
-  "https://#{HOST}/case-studies/",
   "https://#{HOST}/2026/08/29/system-cartography-how-to-map-a-ten-year-old-monolith/",
   "https://#{HOST}/career_datalake.json",
   "https://#{HOST}/llms.txt"
