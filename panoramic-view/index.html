@@ -176,8 +176,9 @@ permalink: /panoramic-view/
 
     <div class="pv-cinema-tabs" role="tablist" aria-label="Select 4D Panoramic View video">
       <button type="button" class="pv-cinema-btn active" data-cinema="tron" role="tab" aria-selected="true">01 · Tron Grid 4D Flythrough (24s)</button>
-      <button type="button" class="pv-cinema-btn" data-cinema="walkthrough" role="tab" aria-selected="false">02 · UI &lt;-&gt; 4D Walkthrough (Real Media)</button>
-      <a class="pv-cinema-link" href="https://phalanxduel.com/panoramic-orbit/" target="_blank" rel="noopener">03 · Phalanx Duel 4D Orbit &rarr;</a>
+      <button type="button" class="pv-cinema-btn" data-cinema="walkthrough" role="tab" aria-selected="false">02 · Media Pipeline UI &lt;-&gt; 4D</button>
+      <button type="button" class="pv-cinema-btn" data-cinema="ztranscribe" role="tab" aria-selected="false">03 · ztranscribe UI &lt;-&gt; 4D</button>
+      <a class="pv-cinema-link" href="https://phalanxduel.com/panoramic-orbit/" target="_blank" rel="noopener">04 · Phalanx Duel 4D Orbit &rarr;</a>
     </div>
 
     <figure class="pv-video-frame" id="pvCinemaTron">
@@ -186,7 +187,7 @@ permalink: /panoramic-view/
         Your browser does not support HTML5 video. <a href="/assets/video/panoramic-4d-tron-flythrough.mp4">Download the 1080p Tron Grid flythrough (MP4)</a>.
       </video>
       <figcaption>
-        <strong>Tron Grid 4D Flythrough (1080p, zero synthetic data):</strong> Act 01 enters the 41-node, 4-stratum (<code>L1-L4</code>), 3-plane (<code>Z0/Z-/Z+</code>) grid; Act 02 rides Path A (Golden, Cyan) vs. Path B (Live Run, Magenta) through decision gates; Act 03 raises the 3D p95 Latency Heatmap; Act 04 crosses the W3C <code>TRACEPARENT</code> bridge into <code>ztranscribe.v1</code>; Act 05 pulls back to the verified Panoramic Orbit.
+        <strong>Tron Grid 4D Flythrough (1080p, zero synthetic data):</strong> Act 01 enters the 41-node, 4-stratum (<code>L1-L4</code>), 3-plane (<code>Z0/Z-/Z+</code>) grid; Act 02 rides Path A (Golden, Cyan) vs. Path B (Live Run, Magenta) through decision gates; Act 03 raises the 3D p95 Latency Heatmap; Act 04 crosses the W3C <code>TRACEPARENT</code> bridge into <code>ztranscribe.v1</code>; Act 05 pulls back to the verified Panoramic Orbit. <em>Narration is my own voice, synthesized locally from my authorized reference recording, over an original generated ambient bed. Videos start muted; unmute to hear it.</em>
       </figcaption>
     </figure>
 
@@ -196,7 +197,17 @@ permalink: /panoramic-view/
         Your browser does not support HTML5 video. <a href="/assets/video/media-pipeline-ui-4d-walkthrough.mp4">Download the UI &lt;-&gt; 4D Panoramic Walkthrough (MP4)</a>.
       </video>
       <figcaption>
-        <strong>Bidirectional UI &lt;-&gt; 4D Panoramic Walkthrough (1080p):</strong> Alternates the live Media Pipeline Cockpit (<code>559</code> published assets), real assets <code>#423</code> (field video), <code>#577</code> (2015 editorial gate offramp), <code>#616</code> (25.3s SHA-256 duplicate shield), and the <code>/_docs</code> Z3/NIST verification portal back and forth into the 4D Orbit.
+        <strong>Bidirectional UI &lt;-&gt; 4D Panoramic Walkthrough (1080p):</strong> Alternates the live Media Pipeline Cockpit (<code>559</code> published assets), real assets <code>#423</code> (field video), <code>#577</code> (2015 editorial gate offramp), <code>#616</code> (25.3s SHA-256 duplicate shield), and the <code>/_docs</code> Z3/NIST verification portal back and forth into the 4D Orbit. <em>Narration is my own voice, synthesized locally from my authorized reference recording. Unmute to hear it.</em>
+      </figcaption>
+    </figure>
+
+    <figure class="pv-video-frame" id="pvCinemaZtranscribe" style="display: none;">
+      <video controls muted loop playsinline preload="metadata" poster="/assets/images/ztranscribe-ui-4d-poster.png">
+        <source src="/assets/video/ztranscribe-ui-4d-walkthrough.mp4" type="video/mp4">
+        Your browser does not support HTML5 video. <a href="/assets/video/ztranscribe-ui-4d-walkthrough.mp4">Download the ztranscribe UI &lt;-&gt; 4D Walkthrough (MP4)</a>.
+      </video>
+      <figcaption>
+        <strong>ztranscribe Subsystem UI &lt;-&gt; 4D Walkthrough (1080p):</strong> Crosses the W3C <code>TRACEPARENT</code> bridge into <code>/ztranscribe</code>, inspects Asset <code>#423</code> completing all 7 canonical stages (<code>raw</code> &rarr; <code>cleaned</code> &rarr; <code>distilled</code> &rarr; <code>timeline</code> &rarr; <code>diarized</code> &rarr; <code>embedded</code> &rarr; <code>published</code>), and maps the OMG BPMN 2.0 <code>ztranscribe.v1</code> subprocess back into 4D space. <em>Narration is my own voice, synthesized locally from my authorized reference recording. Unmute to hear it.</em>
       </figcaption>
     </figure>
 
@@ -893,6 +904,7 @@ document.addEventListener("DOMContentLoaded", function() {
   const cinemaBtns = document.querySelectorAll('.pv-cinema-btn');
   const tronFig = document.getElementById('pvCinemaTron');
   const walkFig = document.getElementById('pvCinemaWalkthrough');
+  const ztFig = document.getElementById('pvCinemaZtranscribe');
   function selectCinema(kind) {
     cinemaBtns.forEach(b => {
       const on = b.getAttribute('data-cinema') === kind;
@@ -901,6 +913,7 @@ document.addEventListener("DOMContentLoaded", function() {
     });
     if (tronFig) tronFig.style.display = kind === 'tron' ? 'block' : 'none';
     if (walkFig) walkFig.style.display = kind === 'walkthrough' ? 'block' : 'none';
+    if (ztFig) ztFig.style.display = kind === 'ztranscribe' ? 'block' : 'none';
   }
   cinemaBtns.forEach(b => b.addEventListener('click', () => selectCinema(b.getAttribute('data-cinema'))));
 });
