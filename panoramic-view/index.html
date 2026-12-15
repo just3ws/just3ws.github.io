@@ -19,15 +19,20 @@ permalink: /panoramic-view/
     <h1>{{ pv.meta.title }}</h1>
     <p class="pv-lede">{{ pv.meta.lede }}</p>
     <p class="pv-scope">{{ pv.meta.scope }}</p>
+    <div class="pv-synthesis-strip" aria-label="Panoramic View 4D synthesis capabilities">
+      <div class="pv-synth-pill"><span class="pv-synth-k">4D Axes</span><strong>X · Y · Z · T</strong></div>
+      <div class="pv-synth-pill"><span class="pv-synth-k">Epistemic Tells</span><strong>ok · no_data · degraded · error</strong></div>
+      <div class="pv-synth-pill"><span class="pv-synth-k">Formal Gates</span><strong>Z3 7/7 PROVED · &Delta; = &empty;</strong></div>
+      <div class="pv-synth-pill"><span class="pv-synth-k">Control Plane</span><strong>NIST 10/10 · <code>zdots grid</code></strong></div>
+    </div>
     <div class="pv-actions" aria-label="Panoramic View actions">
-      <a class="pv-button" href="#start-here">Start with your system</a>
-      <a class="pv-text-link" href="#the-model">See the model</a>
-      <a class="pv-text-link" href="#four-d-orbit">4D Orbit &amp; Video</a>
+      <a class="pv-button" href="#four-d-orbit">Watch 4D Flythrough &amp; Walkthroughs</a>
+      <a class="pv-text-link" href="#start-here">Start with your system</a>
+      <a class="pv-text-link" href="#the-model">The 3-account model</a>
       <a class="pv-text-link" href="#proof-terrains">Four proof terrains</a>
-      <a class="pv-text-link" href="#formal-foundations">Z3 formal proofs</a>
-      <a class="pv-text-link" href="/2026/11/27/integrating-panoramic-view-with-ai-prompts-specs-context-and-proofs.html">AI + Specs Guide</a>
+      <a class="pv-text-link" href="#formal-foundations">Z3 &amp; NIST proofs</a>
+      <a class="pv-text-link" href="#story-of-zdots">zdots platform</a>
       <a class="pv-text-link" href="/exports/panoramic-view-field-manual.pdf">Field Manual (PDF)</a>
-      <a class="pv-text-link" href="/">Resume</a>
     </div>
   </header>
 
@@ -163,19 +168,35 @@ permalink: /panoramic-view/
 
   <!-- BAND 2.5: 4D SYNTHESIS REALIZATION & LIVE TRON GRID FLYTHROUGH -->
   <section class="pv-section pv-callout-dark" id="four-d-orbit" aria-labelledby="four-d-orbit-title">
-    <p class="pv-kicker pv-kicker-cyan">4D Synthesis Realization · Live Telemetry Flythrough</p>
+    <p class="pv-kicker pv-kicker-cyan">4D Synthesis Realization · Live Telemetry &amp; Walkthroughs</p>
     <h2 id="four-d-orbit-title">From flat diagrams to riding the grid in 4D.</h2>
     <p class="pv-lead-copy pv-lead-dark">
       A 2D diagram flattens architectural depth, hides missing instrumentation, and goes stale the week it is drawn. The <strong>3D Panoramic Orbit &amp; Journey Sequencer</strong> renders the live <code>media-publication.v3</code> and <code>ztranscribe.v1</code> topology directly from PostgreSQL <code>PanoramicRun</code> records, OpenTelemetry spans, and live subsystem probes, letting operators swoop along real execution paths, compare golden vs. live runs, and inspect gate pass-throughs and p95 latency pillars in real time.
     </p>
 
-    <figure class="pv-video-frame">
+    <div class="pv-cinema-tabs" role="tablist" aria-label="Select 4D Panoramic View video">
+      <button type="button" class="pv-cinema-btn active" data-cinema="tron" role="tab" aria-selected="true">01 · Tron Grid 4D Flythrough (24s)</button>
+      <button type="button" class="pv-cinema-btn" data-cinema="walkthrough" role="tab" aria-selected="false">02 · UI &lt;-&gt; 4D Walkthrough (Real Media)</button>
+      <a class="pv-cinema-link" href="https://phalanxduel.com/panoramic-orbit/" target="_blank" rel="noopener">03 · Phalanx Duel 4D Orbit &rarr;</a>
+    </div>
+
+    <figure class="pv-video-frame" id="pvCinemaTron">
       <video controls autoplay muted loop playsinline preload="metadata" poster="/assets/images/panoramic-4d-tron-poster.png">
         <source src="/assets/video/panoramic-4d-tron-flythrough.mp4" type="video/mp4">
         Your browser does not support HTML5 video. <a href="/assets/video/panoramic-4d-tron-flythrough.mp4">Download the 1080p Tron Grid flythrough (MP4)</a>.
       </video>
       <figcaption>
-        Live 1080p capture from <code>/panoramic/orbit?mode=tron</code> (zero synthetic data): Act 01 enters the 41-node, 4-stratum (<code>L1-L4</code>), 3-plane (<code>Z0/Z-/Z+</code>) grid; Act 02 rides Path A (Golden, Cyan) vs. Path B (Live Run, Magenta) through decision gates; Act 03 raises the 3D p95 Latency Heatmap; Act 04 crosses the W3C <code>TRACEPARENT</code> bridge into <code>ztranscribe.v1</code>; Act 05 pulls back to the verified Panoramic Orbit.
+        <strong>Tron Grid 4D Flythrough (1080p, zero synthetic data):</strong> Act 01 enters the 41-node, 4-stratum (<code>L1-L4</code>), 3-plane (<code>Z0/Z-/Z+</code>) grid; Act 02 rides Path A (Golden, Cyan) vs. Path B (Live Run, Magenta) through decision gates; Act 03 raises the 3D p95 Latency Heatmap; Act 04 crosses the W3C <code>TRACEPARENT</code> bridge into <code>ztranscribe.v1</code>; Act 05 pulls back to the verified Panoramic Orbit.
+      </figcaption>
+    </figure>
+
+    <figure class="pv-video-frame" id="pvCinemaWalkthrough" style="display: none;">
+      <video controls muted loop playsinline preload="metadata" poster="/assets/images/media-pipeline-ui-4d-poster.png">
+        <source src="/assets/video/media-pipeline-ui-4d-walkthrough.mp4" type="video/mp4">
+        Your browser does not support HTML5 video. <a href="/assets/video/media-pipeline-ui-4d-walkthrough.mp4">Download the UI &lt;-&gt; 4D Panoramic Walkthrough (MP4)</a>.
+      </video>
+      <figcaption>
+        <strong>Bidirectional UI &lt;-&gt; 4D Panoramic Walkthrough (1080p):</strong> Alternates the live Media Pipeline Cockpit (<code>559</code> published assets), real assets <code>#423</code> (field video), <code>#577</code> (2015 editorial gate offramp), <code>#616</code> (25.3s SHA-256 duplicate shield), and the <code>/_docs</code> Z3/NIST verification portal back and forth into the 4D Orbit.
       </figcaption>
     </figure>
 
@@ -207,19 +228,10 @@ permalink: /panoramic-view/
 
     <div class="pv-walkthrough-block" id="media-walkthroughs">
       <p class="pv-kicker pv-kicker-cyan" style="margin-top: 2rem;">Provenance-Backed Walkthroughs · Real Media Through the System</p>
-      <h3 style="color: #f8fafc; margin: 0.25rem 0 0.5rem; font-size: 1.25rem;">How five different media types actually traversed <code>media-publication.v3</code> &amp; <code>ztranscribe.v1</code></h3>
+      <h3 style="color: #f8fafc; margin: 0.25rem 0 0.5rem; font-size: 1.25rem;">How six real media shapes traversed <code>media-publication.v3</code> &amp; <code>ztranscribe.v1</code></h3>
       <p class="pv-lead-copy pv-lead-dark" style="margin-bottom: 1rem;">
         Every card below is extracted directly from live PostgreSQL <code>PanoramicRun</code> and <code>PanoramicObservation</code> records. Different media shapes trigger different gates, latencies, and offramps across the same 4D topology.
       </p>
-      <figure class="pv-video-frame">
-        <video controls muted loop playsinline preload="metadata" poster="/assets/images/media-pipeline-ui-4d-poster.png">
-          <source src="/assets/video/media-pipeline-ui-4d-walkthrough.mp4" type="video/mp4">
-          Your browser does not support HTML5 video. <a href="/assets/video/media-pipeline-ui-4d-walkthrough.mp4">Download the UI &lt;-&gt; 4D Panoramic Walkthrough (MP4)</a>.
-        </video>
-        <figcaption>
-          Bidirectional UI &lt;-&gt; 4D Panoramic Walkthrough: maps the live Media Pipeline Cockpit, real assets <code>#423</code> (field video), <code>#577</code> (2015 editorial gate offramp), <code>#616</code> (25.3s SHA-256 duplicate shield), and the <code>/_docs</code> Z3/NIST verification portal back and forth into the 4D Orbit.
-        </figcaption>
-      </figure>
       <div class="pv-terrain-grid">
         <article class="pv-dark-card">
           <p class="pv-card-label pv-kicker-cyan">Flow 01 · Field Video (4m 59s) · Completed</p>
@@ -328,7 +340,7 @@ permalink: /panoramic-view/
     <p class="pv-kicker">Formal Foundations &amp; Epistemic Boundary</p>
     <h2 id="formal-foundations-title">What Is Mathematically Provable vs. Empirically Falsifiable</h2>
     <p class="pv-lead-copy">
-      Human mental models live in open organizations and remain <strong>empirically falsifiable</strong>. Formalized seams (dependency DAGs, finite state machines, and trace conformance contracts) are <strong>mathematically provable</strong> and machine-checked via Z3 (<code>4/4</code> theorems proved <code>unsat</code>) plus RSpec.
+      Human mental models live in open organizations and remain <strong>empirically falsifiable</strong>. Formalized seams (dependency DAGs, finite state machines, trace conformance contracts, and NIST SP 800-53 / CSF 2.0 controls) are <strong>mathematically provable</strong> and machine-checked via Z3 (<code>4/4</code> core theorems + <code>7/7</code> pipeline proofs <code>unsat</code>, <code>&Delta; = &empty;</code>), RSpec, and automated <code>rake docs:verify</code> drift guards.
     </p>
     <div class="pv-three-col">
       <article class="pv-subcard">
@@ -342,9 +354,9 @@ permalink: /panoramic-view/
         <p>Inductive Z3 proof that every payment transition strictly decreases the termination variant (&le; 4 steps, zero deadlocks) and never disburses twice (<code>p &le; 1</code>).</p>
       </article>
       <article class="pv-subcard">
-        <p class="pv-card-label">Proof 03 · Process Mining</p>
-        <h3>Trace-to-Model Conformance</h3>
-        <p>Universal Z3 equivalence proof that empty symmetric difference (&Delta; = &empty;) guarantees exact graph equality between runtime traces and formalized specs.</p>
+        <p class="pv-card-label">Proof 03 · Process Mining &amp; NIST</p>
+        <h3>Trace Conformance &amp; Control Plane</h3>
+        <p>Universal Z3 equivalence proof (<code>&Delta; = &empty;</code>) paired with configuration-driven NIST SP 800-53 / CSF 2.0 controls (<code>10/10 PASS</code>) and dead-code Tombstone gates.</p>
       </article>
     </div>
     <div class="pv-link-bar">
@@ -761,6 +773,63 @@ permalink: /panoramic-view/
   color: var(--color-primary, #0f766e);
   font-weight: 800;
 }
+.pv-synthesis-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+}
+.pv-synth-pill {
+  background: var(--color-bg-card, #ffffff);
+  border: 1px solid var(--color-border, #e3dfd7);
+  border-left: 3px solid var(--color-primary, #0f766e);
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.84rem;
+}
+.pv-synth-k {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary, #0f766e);
+}
+.pv-cinema-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+}
+.pv-cinema-btn,
+.pv-cinema-link {
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(15, 23, 42, 0.9);
+  color: #cbd5e1;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.15s ease;
+}
+.pv-cinema-btn:hover,
+.pv-cinema-link:hover {
+  border-color: #22d3ee;
+  color: #ffffff;
+}
+.pv-cinema-btn.active {
+  background: rgba(34, 211, 238, 0.22);
+  border-color: #22d3ee;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.28);
+}
 </style>
 
 <script>
@@ -790,5 +859,19 @@ document.addEventListener("DOMContentLoaded", function() {
 
   waveBtns.forEach(b => b.addEventListener('click', () => selectWave(b.getAttribute('data-wave'))));
   wavePaths.forEach(p => p.addEventListener('click', () => selectWave(p.getAttribute('data-wave'))));
+
+  const cinemaBtns = document.querySelectorAll('.pv-cinema-btn');
+  const tronFig = document.getElementById('pvCinemaTron');
+  const walkFig = document.getElementById('pvCinemaWalkthrough');
+  function selectCinema(kind) {
+    cinemaBtns.forEach(b => {
+      const on = b.getAttribute('data-cinema') === kind;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (tronFig) tronFig.style.display = kind === 'tron' ? 'block' : 'none';
+    if (walkFig) walkFig.style.display = kind === 'walkthrough' ? 'block' : 'none';
+  }
+  cinemaBtns.forEach(b => b.addEventListener('click', () => selectCinema(b.getAttribute('data-cinema'))));
 });
 </script>
