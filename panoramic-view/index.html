@@ -1,7 +1,7 @@
 ---
 layout: minimal
-title: Panoramic View | System Mapping
-description: Panoramic View maps what people think a system does against the codebase and what actually happens in production.
+title: Panoramic View | Follow intent through the system
+description: Map a business intention from its ingress through nested software decisions to a verified outcome, including errors, ownership, and cost.
 breadcrumb: Panoramic View
 breadcrumb_parent_name: Home
 breadcrumb_parent_url: /home/
@@ -10,943 +10,120 @@ permalink: /panoramic-view/
 
 {% assign pv = site.data.panoramic_view %}
 
-<article class="page pv-page">
+<article class="page pv-page pv-brief">
   {% include breadcrumbs.html %}
 
-  <!-- BAND 1: HERO & CORE PREMISE -->
-  <header class="pv-hero">
-    <p class="pv-eyebrow">{{ pv.meta.eyebrow }}</p>
-    <h1>{{ pv.meta.title }}</h1>
-    <p class="pv-lede">{{ pv.meta.lede }}</p>
-    <p class="pv-scope">{{ pv.meta.scope }}</p>
-    <div class="pv-synthesis-strip" aria-label="Panoramic View 4D synthesis capabilities">
-      <div class="pv-synth-pill"><span class="pv-synth-k">4D Axes</span><strong>X · Y · Z · T</strong></div>
-      <div class="pv-synth-pill"><span class="pv-synth-k">Epistemic Tells</span><strong>ok · no_data · degraded · error</strong></div>
-      <div class="pv-synth-pill"><span class="pv-synth-k">Formal Gates</span><strong>Z3 7/7 PROVED · &Delta; = &empty;</strong></div>
-      <div class="pv-synth-pill"><span class="pv-synth-k">Control Plane</span><strong>NIST 10/10 · <code>zdots grid</code></strong></div>
-    </div>
-    <div class="pv-actions" aria-label="Panoramic View actions">
-      <a class="pv-button" href="#four-d-orbit">Watch 4D Flythrough &amp; Walkthroughs</a>
-      <a class="pv-text-link" href="#start-here">Start with your system</a>
-      <a class="pv-text-link" href="#the-model">The 3-account model</a>
-      <a class="pv-text-link" href="#presentation-series">Presentation series</a>
-      <a class="pv-text-link" href="#proof-terrains">Four proof terrains</a>
-      <a class="pv-text-link" href="#formal-foundations">Z3 &amp; NIST proofs</a>
-      <a class="pv-text-link" href="#story-of-zdots">zdots platform</a>
-      <a class="pv-text-link" href="/exports/panoramic-view-field-manual.pdf">Field Manual (PDF)</a>
-    </div>
+  <header class="pv-brief-hero" id="start-here">
+    <p class="pv-kicker">A way to understand complicated systems</p>
+    <h1>Did the system do what the business intended?</h1>
+    <p class="pv-brief-lede">Follow one real intention from the moment it enters a system to the moment its outcome is confirmed. At each boundary, compare what people meant, what the code decided, and what the running system can prove.</p>
+    <nav class="pv-brief-actions" aria-label="Explore Panoramic View">
+      <a class="pv-button" href="#map">See the map</a>
+      <a href="#method">How to use it</a>
+      <a href="#evidence">Evidence and proofs</a>
+      <a href="#resources">Guides and demos</a>
+    </nav>
   </header>
 
-  <!-- READER ORIENTATION: START WITH YOUR SYSTEM -->
-  <section class="pv-section pv-callout-subtle" id="start-here" aria-labelledby="start-here-title">
-    <p class="pv-kicker">Start With Your System</p>
-    <h2 id="start-here-title">Panoramic View is not the solution. It is the discipline for seeing clearly.</h2>
-    <p class="pv-lead-copy">
-      If you are reading this, you likely have a system you need to understand: an inherited monolith, a workflow that drops requests quietly, or a platform where teams talk past each other. Panoramic View will not fix that system for you. It is a mechanism to map, track, and test your understanding so you can make calm, accurate decisions.
-    </p>
-    <div class="pv-three-col">
-      <article class="pv-card">
-        <p class="pv-card-label">01 · A Discipline Over Time</p>
-        <h3>Clarity compounds with every pass</h3>
-        <p>Panoramic View is as much a discipline as a technique. Each pass records what you observed, what changed, and what remains unknown, helping you see the system more clearly over time.</p>
-      </article>
-      <article class="pv-card">
-        <p class="pv-card-label">02 · Shared Comprehension</p>
-        <h3>Developer to designer to business owner</h3>
-        <p>Instrumentation and observability are not only for alerts. They turn invisible runtime behavior into a shared map that developers, designers, and business process owners can read together.</p>
-      </article>
-      <article class="pv-card">
-        <p class="pv-card-label">03 · Manual Scale to AI-Assisted</p>
-        <h3>Simple to start, disciplined to sustain</h3>
-        <p>I built this practice through manual instrumentation across complex legacy systems, then integrated AI assistants to speed up mapping and proof checks. It is not as complicated as you might think, and it is not easy either.</p>
-      </article>
+  <section class="pv-brief-section" id="map" aria-labelledby="map-title">
+    <span id="the-model" aria-hidden="true"></span>
+    <div class="pv-brief-heading">
+      <p class="pv-kicker">The unit of understanding</p>
+      <h2 id="map-title">One intention. A nested path. A checkable result.</h2>
+      <p>Start at the broad business boundary, then recurse into the decisions and dependencies that make the outcome happen. Keep the same identity attached as the work crosses teams, services, queues, and infrastructure.</p>
     </div>
-  </section>
-
-  <!-- BAND 2: THE MODEL + INTERACTIVE WAVE INSPECTOR + 3-ACCOUNT RECONCILIATION -->
-  <section class="pv-model" id="the-model" aria-labelledby="model-title">
-    <div class="pv-section-heading">
-      <p class="pv-kicker">The Model</p>
-      <h2 id="model-title">A journey across. A system wave down and back.</h2>
-      <p>The interface is the horizon. Every choice sends a vertical request-response wave through application, services, integration, and state. Select a wave below to inspect a real production trace.</p>
-    </div>
-
-    <figure class="pv-map">
-      <svg viewBox="0 0 900 470" role="img" aria-labelledby="pv-map-title pv-map-desc">
-        <title id="pv-map-title">Panoramic View journey and system-wave model</title>
-        <desc id="pv-map-desc">An actor moves from stage left to stage right. At each interaction, a request descends from the interface through application, services, and data, then a response rises to become the actor's next presented state.</desc>
-        <defs>
-          <marker id="pv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" class="pv-svg-arrow"></path>
-          </marker>
-        </defs>
-
-        <g class="pv-svg-layers" aria-hidden="true">
-          <rect x="145" y="95" width="700" height="54" rx="8"></rect>
-          <rect x="145" y="158" width="700" height="54" rx="8"></rect>
-          <rect x="145" y="221" width="700" height="54" rx="8"></rect>
-          <rect x="145" y="284" width="700" height="54" rx="8"></rect>
-          <rect x="145" y="347" width="700" height="54" rx="8"></rect>
-        </g>
-
-        <g class="pv-svg-labels" aria-hidden="true">
-          <text x="30" y="128">Interface</text>
-          <text x="30" y="191">Application</text>
-          <text x="30" y="254">Services</text>
-          <text x="30" y="317">Integration</text>
-          <text x="30" y="380">Data / state</text>
-        </g>
-
-        <path class="pv-svg-journey" d="M 150 58 H 838" marker-end="url(#pv-arrow)"></path>
-        <g class="pv-svg-journey-labels" aria-hidden="true">
-          <text x="148" y="35">Enter stage left</text>
-          <text x="380" y="35">Act · pause · branch</text>
-          <text x="724" y="35">Exit stage right</text>
-        </g>
-
-        <g class="pv-svg-waves" fill="none" marker-end="url(#pv-arrow)" aria-hidden="true">
-          <path class="pv-wave-path active" data-wave="choose" d="M 245 105 C 245 210, 245 355, 315 378 C 385 355, 385 210, 385 105"></path>
-          <path class="pv-wave-path" data-wave="commit" d="M 465 105 C 465 210, 465 355, 535 378 C 605 355, 605 210, 605 105"></path>
-          <path class="pv-wave-path" data-wave="receive" d="M 665 105 C 665 210, 665 355, 720 378 C 775 355, 775 210, 775 105"></path>
-        </g>
-
-        <g class="pv-svg-events" aria-hidden="true">
-          <circle cx="245" cy="105" r="7"></circle>
-          <circle cx="385" cy="105" r="7"></circle>
-          <circle cx="465" cy="105" r="7"></circle>
-          <circle cx="605" cy="105" r="7"></circle>
-          <circle cx="665" cy="105" r="7"></circle>
-          <circle cx="775" cy="105" r="7"></circle>
-        </g>
-
-        <g class="pv-svg-wave-labels" aria-hidden="true">
-          <text x="232" y="435">choose</text>
-          <text x="457" y="435">commit</text>
-          <text x="671" y="435">receive</text>
-        </g>
-      </svg>
-      <div class="pv-wave-inspector" aria-label="Interactive wave inspector">
-        <div class="pv-wave-tabs" role="tablist" aria-label="Inspect a system wave">
-          <button type="button" class="pv-wave-btn active" data-wave="choose" role="tab" aria-selected="true">Wave 1: Choose (7-Funnel Ingress)</button>
-          <button type="button" class="pv-wave-btn" data-wave="commit" role="tab" aria-selected="false">Wave 2: Commit (4% Cookie Overflow -> DynamoDB)</button>
-          <button type="button" class="pv-wave-btn" data-wave="receive" role="tab" aria-selected="false">Wave 3: Receive (Instant Debit Disbursement)</button>
-        </div>
-        <div class="pv-wave-detail" id="pvWaveDetail" role="tabpanel">
-          <strong>Choose (Ingress &amp; Prequalification):</strong> Browser or Affiliate API submits applicant intent &rarr; Rails Acquisition state machine evaluates offer options &rarr; MuleSoft gateway queries credit bureaus &rarr; Mainframe returns underwriting tier &rarr; Browser renders tailored terms across 7 lending funnels.
-        </div>
-      </div>
+    <figure class="pv-brief-diagram">
+      <img src="{{ pv.system_machine.diagram_url }}" alt="A business process begins at an ingress, contains nested decision and dependency spans, and ends at an egress or an explicit error. Before and after states frame the process." loading="eager">
+      <figcaption>Outer process boundary → nested work → egress, error, or unresolved state. <a href="{{ pv.system_machine.diagram_url }}">Open the full-size map</a> · <a href="{{ pv.system_machine.diagram_source_url }}">View its editable source</a>.</figcaption>
     </figure>
-
-    <!-- The 4 Dimensions (directly anchored to The Model) -->
-    <div class="pv-dimensions" aria-label="Panoramic View cartography dimensions">
-      {% for dim in pv.dimensions %}
-        <article class="pv-dimension">
-          <p class="pv-card-label">{{ dim.label }}</p>
-          <h3>{{ dim.name }}</h3>
-          <p>{{ dim.summary }}</p>
-        </article>
-      {% endfor %}
+    <div class="pv-brief-columns">
+      <article><span>01</span><h3>Business intention</h3><p>What outcome is the actor seeking? What policy, promise, or business goal defines success?</p></article>
+      <article><span>02</span><h3>Implemented decisions</h3><p>Which codepoints, models, state transitions, and integrations enact that intention?</p></article>
+      <article><span>03</span><h3>Observed result</h3><p>What changed in runtime, downstream systems, and the actor’s next state? What evidence is missing?</p></article>
     </div>
-
-    <!-- 3-Account Reconciliation Diagram -->
-    <div class="pv-reconcile-block">
-      <h3>{{ pv.reconciliation.title }}</h3>
-      <div class="pv-reconcile-grid">
-        {% for model in pv.reconciliation.models %}
-          <article class="pv-card">
-            <h4>{{ model.name }}</h4>
-            <p>{{ model.text }}</p>
-          </article>
-        {% endfor %}
-      </div>
-      <p class="pv-delta-note">{{ pv.reconciliation.delta }}</p>
-      <figure class="pv-diagram-frame">
-        <img src="/assets/diagrams/panoramic-view-reconciliation.svg" alt="Panoramic View reconciliation loop combining interested-party mental models, implemented domain models, and observed runtime behavior into a delta inventory and verified seam selection" loading="lazy">
-        <figcaption>Build-time vector map of the 3-account reconciliation loop (<a href="/assets/diagrams/panoramic-view-reconciliation.svg" target="_blank" rel="noopener">open full-size SVG</a>).</figcaption>
-      </figure>
-    </div>
+    <p class="pv-brief-callout"><strong>The useful gap is the delta.</strong> When intention, implementation, and observed behavior disagree, the map gives people a shared place to investigate why.</p>
   </section>
 
-  <!-- BAND 2.5: 4D SYNTHESIS REALIZATION & LIVE TRON GRID FLYTHROUGH -->
-  <section class="pv-section pv-callout-dark" id="four-d-orbit" aria-labelledby="four-d-orbit-title">
-    <p class="pv-kicker pv-kicker-cyan">4D Synthesis Realization · Live Telemetry &amp; Walkthroughs</p>
-    <h2 id="four-d-orbit-title">From flat diagrams to riding the grid in 4D.</h2>
-    <p class="pv-lead-copy pv-lead-dark">
-      A 2D diagram flattens architectural depth, hides missing instrumentation, and goes stale the week it is drawn. The <strong>3D Panoramic Orbit &amp; Journey Sequencer</strong> renders the live <code>media-publication.v3</code> and <code>ztranscribe.v1</code> topology directly from PostgreSQL <code>PanoramicRun</code> records, OpenTelemetry spans, and live subsystem probes, letting operators swoop along real execution paths, compare golden vs. live runs, and inspect gate pass-throughs and p95 latency pillars in real time.
-    </p>
-
-    <div class="pv-cinema-tabs" role="tablist" aria-label="Select 4D Panoramic View video">
-      <button type="button" class="pv-cinema-btn active" data-cinema="tron" role="tab" aria-selected="true">01 · Tron Grid 4D Flythrough (24s)</button>
-      <button type="button" class="pv-cinema-btn" data-cinema="walkthrough" role="tab" aria-selected="false">02 · Media Pipeline UI &lt;-&gt; 4D</button>
-      <button type="button" class="pv-cinema-btn" data-cinema="ztranscribe" role="tab" aria-selected="false">03 · ztranscribe UI &lt;-&gt; 4D</button>
-      <a class="pv-cinema-link" href="https://phalanxduel.com/panoramic-orbit/" target="_blank" rel="noopener">04 · Phalanx Duel 4D Orbit &rarr;</a>
+  <section class="pv-brief-section pv-brief-method" id="method" aria-labelledby="method-title">
+    <div class="pv-brief-heading">
+      <p class="pv-kicker">A practical method</p>
+      <h2 id="method-title">Map the flow like plumbing. Verify the pressure.</h2>
+      <p>Does each pipe carry the expected flow? Where does it branch, narrow, leak, back up, or change ownership? The metaphor makes the work concrete: follow the path, measure the friction, and check the specification against operation.</p>
     </div>
-
-    <figure class="pv-video-frame" id="pvCinemaTron">
-      <video controls autoplay muted loop playsinline preload="metadata" poster="/assets/images/panoramic-4d-tron-poster.png">
-        <source src="/assets/video/panoramic-4d-tron-flythrough.mp4" type="video/mp4">
-        Your browser does not support HTML5 video. <a href="/assets/video/panoramic-4d-tron-flythrough.mp4">Download the 1080p Tron Grid flythrough (MP4)</a>.
-      </video>
-      <figcaption>
-        <strong>Tron Grid 4D Flythrough (1080p, zero synthetic data):</strong> Act 01 enters the 41-node, 4-stratum (<code>L1-L4</code>), 3-plane (<code>Z0/Z-/Z+</code>) grid; Act 02 rides Path A (Golden, Cyan) vs. Path B (Live Run, Magenta) through decision gates; Act 03 raises the 3D p95 Latency Heatmap; Act 04 crosses the W3C <code>TRACEPARENT</code> bridge into <code>ztranscribe.v1</code>; Act 05 pulls back to the verified Panoramic Orbit. <em>Narration is my own voice, synthesized locally from my authorized reference recording, over an original generated ambient bed. Videos start muted; unmute to hear it.</em>
-      </figcaption>
-    </figure>
-
-    <figure class="pv-video-frame" id="pvCinemaWalkthrough" style="display: none;">
-      <video controls muted loop playsinline preload="metadata" poster="/assets/images/media-pipeline-ui-4d-poster.png">
-        <source src="/assets/video/media-pipeline-ui-4d-walkthrough.mp4" type="video/mp4">
-        Your browser does not support HTML5 video. <a href="/assets/video/media-pipeline-ui-4d-walkthrough.mp4">Download the UI &lt;-&gt; 4D Panoramic Walkthrough (MP4)</a>.
-      </video>
-      <figcaption>
-        <strong>Bidirectional UI &lt;-&gt; 4D Panoramic Walkthrough (1080p):</strong> Alternates the live Media Pipeline Cockpit (<code>559</code> published assets), real assets <code>#423</code> (field video), <code>#577</code> (2015 editorial gate offramp), <code>#616</code> (25.3s SHA-256 duplicate shield), and the <code>/_docs</code> Z3/NIST verification portal back and forth into the 4D Orbit. <em>Narration is my own voice, synthesized locally from my authorized reference recording. Unmute to hear it.</em>
-      </figcaption>
-    </figure>
-
-    <figure class="pv-video-frame" id="pvCinemaZtranscribe" style="display: none;">
-      <video controls muted loop playsinline preload="metadata" poster="/assets/images/ztranscribe-ui-4d-poster.png">
-        <source src="/assets/video/ztranscribe-ui-4d-walkthrough.mp4" type="video/mp4">
-        Your browser does not support HTML5 video. <a href="/assets/video/ztranscribe-ui-4d-walkthrough.mp4">Download the ztranscribe UI &lt;-&gt; 4D Walkthrough (MP4)</a>.
-      </video>
-      <figcaption>
-        <strong>ztranscribe Subsystem UI &lt;-&gt; 4D Walkthrough (1080p):</strong> Crosses the W3C <code>TRACEPARENT</code> bridge into <code>/ztranscribe</code>, inspects Asset <code>#423</code> completing all 7 canonical stages (<code>raw</code> &rarr; <code>cleaned</code> &rarr; <code>distilled</code> &rarr; <code>timeline</code> &rarr; <code>diarized</code> &rarr; <code>embedded</code> &rarr; <code>published</code>), and maps the OMG BPMN 2.0 <code>ztranscribe.v1</code> subprocess back into 4D space. <em>Narration is my own voice, synthesized locally from my authorized reference recording. Unmute to hear it.</em>
-      </figcaption>
-    </figure>
-
-    <div class="pv-terrain-grid">
-      <article class="pv-dark-card">
-        <p class="pv-card-label pv-kicker-cyan">Insight 01 · Spatial Legibility</p>
-        <h3>Four axes keep depth and sequence intact</h3>
-        <p><strong>X</strong> traces longitudinal progression (<code>INTAKE</code> to <code>CLOSEOUT</code>); <strong>Y</strong> stacks architectural strata (<code>L1</code> Nginx Ingress, <code>L2</code> Rails/Solid Queue, <code>L3</code> Metal GPU/Whisper/LLM, <code>L4</code> PostgreSQL/YouTube/Drive); <strong>Z</strong> separates primary flow (<code>Z0</code>), error/hold offramps (<code>Z-</code>), and subprocesses (<code>Z+</code>); <strong>T</strong> filters live windows (<code>24h</code>, <code>7d</code>, <code>30d</code>, <code>all</code>).</p>
-      </article>
-
-      <article class="pv-dark-card">
-        <p class="pv-card-label pv-kicker-cyan">Insight 02 · Epistemic Honesty</p>
-        <h3>Missing data never masquerades as green</h3>
-        <p>Every node renders its true epistemic state: solid emerald for observed healthy checkpoints, <strong>hollow dashed rings (<code>NO DATA</code>)</strong> where zero samples exist in the window, amber for degraded probes (such as a downed Context Engine port), and crimson with explicit counts for real runtime failures. Blind spots become visible by construction.</p>
-      </article>
-
-      <article class="pv-dark-card">
-        <p class="pv-card-label pv-kicker-cyan">Insight 03 · Path Divergence &amp; Gates</p>
-        <h3>Compare golden intent against live reality</h3>
-        <p>Selecting any operational run against the canonical golden path computes exact divergence nodes and surfaces real gate pass-through rates (<code>av_grade_gate 81.8%</code>, <code>editorial_review_gate 77.8%</code>, <code>title_review 92.4%</code>, <code>quota_gate 99.7%</code>) alongside instrumentation asymmetries like duplicate-only logging.</p>
-      </article>
-
-      <article class="pv-dark-card">
-        <p class="pv-card-label pv-kicker-cyan">Insight 04 · Closed-Loop Proofs</p>
-        <h3>Observability backed by Z3 and NIST gates</h3>
-        <p>The live 3D view sits beside machine-checked Z3 SMT-LIB 2 formal proofs (<code>7/7 PROVED</code>, trace conformance <code>&Delta; = &empty;</code>) and a configuration-driven NIST SP 800-53 / CSF 2.0 control plane (<code>10/10 PASS</code>), turning system maps from wall art into an executable verification loop launched straight from <code>zdots grid</code>.</p>
-      </article>
-    </div>
-
-    <div class="pv-walkthrough-block" id="media-walkthroughs">
-      <p class="pv-kicker pv-kicker-cyan" style="margin-top: 2rem;">Provenance-Backed Walkthroughs · Real Media Through the System</p>
-      <h3 style="color: #f8fafc; margin: 0.25rem 0 0.5rem; font-size: 1.25rem;">How six real media shapes traversed <code>media-publication.v3</code> &amp; <code>ztranscribe.v1</code></h3>
-      <p class="pv-lead-copy pv-lead-dark" style="margin-bottom: 1rem;">
-        Every card below is extracted directly from live PostgreSQL <code>PanoramicRun</code> and <code>PanoramicObservation</code> records. Different media shapes trigger different gates, latencies, and offramps across the same 4D topology.
-      </p>
-      <div class="pv-terrain-grid">
-        <article class="pv-dark-card">
-          <p class="pv-card-label pv-kicker-cyan">Flow 01 · Field Video (4m 59s) · Completed</p>
-          <h3>Asset #423 · Ramblin' &amp; Amblin'</h3>
-          <p><strong>Black cat on trail with prey</strong> (<a href="https://youtu.be/9W3-VwL-XpA" target="_blank" rel="noopener" style="color:#7dd3fc;">youtu.be/9W3-VwL-XpA</a>). Traversed all 13 checkpoints across 320 observations: <code>intake.detected</code> &rarr; <code>hydration</code> &rarr; <code>audio.extract</code> &rarr; <code>ztranscribe</code> &rarr; <code>title_review_gate (released)</code> &rarr; <code>quota_gate (released)</code> &rarr; <code>publication.execute</code> &rarr; <code>canonical_enqueue</code> &rarr; <code>post_publish.patreon</code> &rarr; <code>complete</code>.</p>
-        </article>
-
-        <article class="pv-dark-card">
-          <p class="pv-card-label pv-kicker-cyan">Flow 02 · Automated Short (1m 21s) · 25.5s Traversal</p>
-          <h3>Asset #607 · Ramblin' &amp; AImblin'</h3>
-          <p><strong>The $0 Money-Back Guarantee</strong> (<a href="https://youtu.be/1rmrhJREUh4" target="_blank" rel="noopener" style="color:#7dd3fc;">youtu.be/1rmrhJREUh4</a>). High-velocity 25.5s end-to-end traversal (<code>25,487ms</code>): bypassed separate audio extraction, cleared <code>ztranscribe</code>, <code>title_review_gate</code>, and <code>quota_gate</code> straight to public YouTube delivery and <code>post_publish.complete</code>.</p>
-        </article>
-
-        <article class="pv-dark-card">
-          <p class="pv-card-label pv-kicker-cyan">Flow 03 · Archive Footage (1m 08s) · Editorial Offramp</p>
-          <h3>Asset #577 · UGtastic Marginalia (2015)</h3>
-          <p><strong>GOTO Chicago 2015 Mic &amp; Lighting Test</strong> (<a href="https://youtu.be/6Ig2BkSsH-s" target="_blank" rel="noopener" style="color:#7dd3fc;">youtu.be/6Ig2BkSsH-s</a>). Triggered an explicit <code>offramp</code> at <code>enrichment.title_review_gate</code> (<code>reason: title_review_required</code>), held safely for human curation, then resumed through <code>quota_gate</code> to public archive and Patreon closeout.</p>
-        </article>
-
-        <article class="pv-dark-card">
-          <p class="pv-card-label pv-kicker-cyan">Flow 04 · Tutorial QA Cancel (1m 33s) · Zero Quota Spent</p>
-          <h3>Asset #548 · Phalanx Duel</h3>
-          <p><strong>Four Suits, Two Damage Boundaries</strong> (<code>phalanx-four-suits-20261126.mp4</code>). Completed <code>hydration</code>, <code>enrichment</code>, and <code>ztranscribe</code>, then exited cleanly at <code>lifecycle.operator_cancel</code> (<code>reason: lesson_footage_mismatch_and_viewport_review</code>) before touching YouTube API quota.</p>
-        </article>
-
-        <article class="pv-dark-card">
-          <p class="pv-card-label pv-kicker-cyan">Flow 05 · Duplicate Shield · 25.3s Early Exit</p>
-          <h3>Asset #616 · SHA-256 Identity Gate</h3>
-          <p><strong>Duplicate Mobile Upload</strong> (<code>VID_20261210_064827.mp4</code>). Materialized and hashed in 25.3s, then stopped cold at <code>intake.content_identity</code> (<code>decision: offramp</code>, <code>reason: duplicate_content</code>), preventing wasted Metal GPU transcription and duplicate uploads.</p>
-        </article>
-
-        <article class="pv-dark-card">
-          <p class="pv-card-label pv-kicker-cyan">Flow 06 · Long-Form Studio (1h 20m) · Non-Blocking</p>
-          <h3>Asset #403 · Studio Workbench</h3>
-          <p><strong>Ship of Theseus paradox</strong> (<a href="https://youtu.be/R_WagKejbtw" target="_blank" rel="noopener" style="color:#7dd3fc;">youtu.be/R_WagKejbtw</a>, <code>4,797s</code> <code>.mov</code>). Demonstrates decoupled enrich/publish lanes: long audio extraction and Whisper transcription ran asynchronously on L3 Metal GPU without starving short-form publishing.</p>
-        </article>
-      </div>
-    </div>
+    <ol class="pv-brief-steps">
+      <li><strong>Name the outcome.</strong> Identify the actor, their starting state, and what “done” means.</li>
+      <li><strong>Mark the boundaries.</strong> Give ingress, egress, and error points stable identities linked to the business process.</li>
+      <li><strong>Recurse through the system.</strong> Trace the request and response through code, data, integrations, queues, and people.</li>
+      <li><strong>Attach evidence.</strong> Correlate source locations, events, traces, state changes, owners, confidence, and time.</li>
+      <li><strong>Compare and improve.</strong> Surface missing signals and mismatches; choose the smallest safe change and measure again.</li>
+    </ol>
+    <p>Characterization tests capture what the system already does. AOP and instrumentation hooks can expose behavior at boundaries. Strangler Fig changes can then move one verified seam at a time. Conway’s Law helps explain why technical dependencies and team communication paths often echo one another.</p>
   </section>
 
-  <!-- BAND 3: ONE METHOD, FOUR PROOF TERRAINS (UNIFIED EVIDENCE HUB) -->
-  <section class="pv-section" id="proof-terrains" aria-labelledby="proof-terrains-title">
-    <div class="pv-section-heading">
-      <p class="pv-kicker">Unified Evidence Hub</p>
-      <h2 id="proof-terrains-title">One method, four proof terrains.</h2>
-      <p>Panoramic View is not a single-employer anecdote. The same longitudinal and latitudinal discipline transfers across enterprise monoliths, autonomous media pipelines, deterministic game engines, and forensic audio restoration.</p>
+  <section class="pv-brief-section" id="evidence" aria-labelledby="evidence-title">
+    <span id="story-of-zdots" aria-hidden="true"></span>
+    <div class="pv-brief-heading">
+      <p class="pv-kicker">Make claims checkable</p>
+      <h2 id="evidence-title">A signal should say what the business thinks it means.</h2>
+      <p>Give each key ingress, egress, and error a stable identity. Map it to its code location, workflow, owner, and supporting infrastructure. Record the same identity in telemetry so timing, failures, drift, and cost can be discussed against a defined outcome.</p>
     </div>
-    <div class="pv-terrain-grid">
-      <article class="pv-card pv-card-teal">
-        <div>
-          <p class="pv-card-label">Terrain 01 · Regulated Enterprise</p>
-          <h3>OneMain Financial Acquisition Monolith</h3>
-          <p>Mapped 7 lending funnels end-to-end from browser through Rails and MuleSoft to IBM z/OS mainframe; resolved a 4% silent e-sign cookie overflow via zero-downtime DynamoDB migration, built a 5-phase PII purge across 30+ tables, and scaled the OTel Working Group to 122 members.</p>
-        </div>
-        <div class="pv-link-bar">
-          <a href="/2026/08/29/system-cartography-how-to-map-a-ten-year-old-monolith.html">Monolith Map</a> ·
-          <a href="/2026/08/29/database-archaeology-safely-purging-sensitive-records.html">PII Purge</a> ·
-          <a href="/2026/08/30/hunting-the-4-percent-defect-rails-cookie-overflow.html">4% Defect</a> ·
-          <a href="/2026/11/27/geekfest-at-omf-part-4-from-brown-bag-to-community-of-practice-and-handoff.html">OTel WG</a>
-        </div>
-      </article>
-
-      <article class="pv-card pv-card-amber">
-        <div>
-          <p class="pv-card-label">Terrain 02 · Autonomous Media Ops</p>
-          <h3>media-pipeline 4D Orbit, BPMN 2.0 &amp; Z3</h3>
-          <p>Tracks every video across 41 spatial nodes and 11 correlated checkpoints via OMG BPMN 2.0 subprocesses (<code>media-publication.v3</code> &rarr; <code>ztranscribe.v1</code>), surfacing live gate pass-throughs, epistemic <code>NO DATA</code> vs. error tells, Z3 formal proofs (<code>7/7 PROVED</code>), and NIST controls (<code>10/10 PASS</code>).</p>
-        </div>
-        <div class="pv-link-bar">
-          <a href="#four-d-orbit">4D Orbit Flythrough</a> ·
-          <a href="https://www.youtube.com/playlist?list=PLF03GTfXH-gg" target="_blank" rel="noopener">Panoramic View Playlist</a> ·
-          <a href="/ai/2026/11/02/panoramic-view-media-publishing-control-run/">Control Run Draft</a> ·
-          <a href="https://www.youtube.com/playlist?list=PLGFa67DrGfg4" target="_blank" rel="noopener">Tracer Playlist</a>
-        </div>
-      </article>
-
-      <article class="pv-card pv-card-teal">
-        <div>
-          <p class="pv-card-label">Terrain 03 · Deterministic Game Engine</p>
-          <h3>Phalanx Duel Living Architecture</h3>
-          <p>Applies Panoramic View to keep 12 architecture diagrams, a Groma C4 explorer, and an automated freshness checker synchronized against production TypeScript rules, Go CLI clients, and hash-chained replays.</p>
-        </div>
-        <div class="pv-link-bar">
-          <a href="https://phalanxduel.com/panoramic-orbit/" target="_blank" rel="noopener">4D Orbit &amp; Cascade</a> ·
-          <a href="/2026/11/26/phalanx-duel-series-part-3-living-architecture-and-diagrams.html">Living Architecture</a> ·
-          <a href="/phalanx-duel/">Combat Cascade &amp; Deck</a>
-        </div>
-      </article>
-
-      <article class="pv-card pv-card-amber">
-        <div>
-          <p class="pv-card-label">Terrain 04 · Forensic Signal &amp; Archive</p>
-          <h3>Dehum DSP &amp; UGtastic Oral History</h3>
-          <p>Treats 345kV EMI audio restoration as a 5-stage deterministic FFmpeg pipeline and preserves 185+ community interviews with full provenance across SQLite FTS5, DuckDB, and offline Markmap explorers.</p>
-        </div>
-        <div class="pv-link-bar">
-          <a href="/dehum/">Dehum Lab</a> ·
-          <a href="/taxonomy/">Archive Map</a> ·
-          <a href="/chicago-craftsmanship/">Monograph</a>
-        </div>
-      </article>
+    <div class="pv-proof-row">
+      <article><h3>Before the change</h3><p>Baseline completion, latency, failure, retries, manual effort, and infrastructure spend.</p></article>
+      <article><h3>At the decision</h3><p>Capture actor, state, business purpose, codepoint, trace/span identity, and boundary role.</p></article>
+      <article><h3>After the change</h3><p>Compare the outcome and its cost. Keep missing evidence and model assumptions visible.</p></article>
     </div>
+    <p class="pv-brief-callout">SMT solvers can check explicit invariants over a model. Proof assistants such as Lean can establish stronger results about formal definitions. Neither proves that the model matches production by itself: that correspondence needs traceable instrumentation, tests, and evidence from the deployed system.</p>
+    <p class="pv-brief-links"><a href="https://github.com/just3ws/media-pipeline/blob/main/docs/panoramic-view.md">Runtime architecture and instrumentation</a><a href="https://github.com/just3ws/media-pipeline/blob/main/docs/panoramic-view-formal-proof.md">Formal proof notes</a><a href="/2026/11/27/integrating-panoramic-view-with-ai-prompts-specs-context-and-proofs.html">AI, specifications, context, and proofs</a></p>
   </section>
 
-  <!-- BAND 4: FORMAL FOUNDATIONS & AI INTEGRATION -->
-  <section class="pv-section pv-callout-teal" id="formal-foundations" aria-labelledby="formal-foundations-title">
-    <p class="pv-kicker">Formal Foundations &amp; Epistemic Boundary</p>
-    <h2 id="formal-foundations-title">What Is Mathematically Provable vs. Empirically Falsifiable</h2>
-    <p class="pv-lead-copy">
-      Human mental models live in open organizations and remain <strong>empirically falsifiable</strong>. Formalized seams (dependency DAGs, finite state machines, trace conformance contracts, and NIST SP 800-53 / CSF 2.0 controls) are <strong>mathematically provable</strong> and machine-checked via Z3 (<code>4/4</code> core theorems + <code>7/7</code> pipeline proofs <code>unsat</code>, <code>&Delta; = &empty;</code>), RSpec, and automated <code>rake docs:verify</code> drift guards.
-    </p>
-    <div class="pv-three-col">
-      <article class="pv-subcard">
-        <p class="pv-card-label">Proof 01 · Graph Theory (DAG)</p>
-        <h3>Cycle-Freedom &amp; Topological Order</h3>
-        <p>Proves inverted FK deletion plans are acyclic via Z3 strict ranking (<code>rank[u] &lt; rank[v]</code>) and Tarjan SCC, or emits an exact cycle witness.</p>
-      </article>
-      <article class="pv-subcard">
-        <p class="pv-card-label">Proof 02 · Automata (FSM)</p>
-        <h3>Termination &amp; Zero-Duplicate Payout</h3>
-        <p>Inductive Z3 proof that every payment transition strictly decreases the termination variant (&le; 4 steps, zero deadlocks) and never disburses twice (<code>p &le; 1</code>).</p>
-      </article>
-      <article class="pv-subcard">
-        <p class="pv-card-label">Proof 03 · Process Mining &amp; NIST</p>
-        <h3>Trace Conformance &amp; Control Plane</h3>
-        <p>Universal Z3 equivalence proof (<code>&Delta; = &empty;</code>) paired with configuration-driven NIST SP 800-53 / CSF 2.0 controls (<code>10/10 PASS</code>) and dead-code Tombstone gates.</p>
-      </article>
+  <section class="pv-brief-section pv-brief-resources" id="resources" aria-labelledby="resources-title">
+    <div class="pv-brief-heading">
+      <p class="pv-kicker">Go deeper when useful</p>
+      <h2 id="resources-title">The map is the start of the conversation.</h2>
+      <p>These materials unpack the concepts, show the working system, and give a path for recording a demonstration.</p>
     </div>
-    <div class="pv-link-bar">
-      <a href="/2026/11/27/integrating-panoramic-view-with-ai-prompts-specs-context-and-proofs.html">Read the AI Prompts, Specs &amp; Proofs Integration Guide &rarr;</a> ·
-      <a href="/assets/data/panoramic_z3_proof_certificate.json" target="_blank" rel="noopener">Z3 Proof Certificate (4/4 unsat)</a> ·
-      <a href="https://github.com/just3ws/just3ws.github.io/blob/master/src/panoramic_view/proofs.smt2" target="_blank" rel="noopener">SMT-LIB 2 Source</a> ·
-      <a href="/assets/data/panoramic_conformance_proof.json" target="_blank" rel="noopener">Runtime Conformance Ledger</a>
+    <div class="pv-resource-grid">
+      <a class="pv-resource" id="system-machine" href="{{ pv.system_machine.guide_url }}"><span>Guide</span><strong>System as a complicated machine</strong><small>Nested graphs, legacy mapping practice, Rails hooks, formal methods, and cost.</small></a>
+      <article class="pv-resource" id="presentation-series"><span>Presentation series</span><strong>Foundations to modernization</strong><small><a href="{{ pv.system_machine.series_local_url }}">Open the local series</a> · <a href="{{ pv.system_machine.series_public_url }}">public version</a>.</small></article>
+      <a class="pv-resource" id="live-episode" href="{{ pv.system_machine.recording_setup_url }}"><span>Demo runbook</span><strong>Show the system running</strong><small>Read-only route, evidence, and screen-sharing setup for the episode.</small></a>
+      <a class="pv-resource" id="four-d-orbit" href="https://phalanxduel.com/panoramic-orbit/" target="_blank" rel="noopener"><span>Live visualization</span><strong>Panoramic Orbit</strong><small>Explore the system path and its runtime shape.</small></a>
+      <a class="pv-resource" id="proof-terrains" href="/exports/panoramic-view-field-manual.pdf"><span>Field manual</span><strong>Concepts, examples, and practice</strong><small>Download the complete PDF; <a href="/exports/panoramic-view-field-manual.epub">EPUB edition</a>.</small></a>
+      <a class="pv-resource" id="formal-foundations" href="/assets/diagrams/panoramic-system-as-machine.mmd"><span>Diagram source</span><strong>Inspect and adapt the model</strong><small>Mermaid source for the nested process boundary.</small></a>
     </div>
+    <p class="pv-brief-footer">Panoramic View is a synthesis of established systems practices shaped by lived operating experience. The point is not to adopt a branded method; it is to make the path from intention to actual behavior easier to see, question, and improve together.</p>
   </section>
-
-  <!-- BAND 5: THE STORY OF ZDOTS & PANORAMIC VIEW LABS (PVL) -->
-  <section class="pv-section pv-callout-subtle" id="story-of-zdots" aria-labelledby="zdots-story-title">
-    <p class="pv-kicker">The Root Platform</p>
-    <h2 id="zdots-story-title">The Story of <code>zdots</code> &amp; Panoramic View Labs (PVL)</h2>
-    <p class="pv-lead-copy">
-      <strong>Panoramic View</strong> is the investigation technique. <strong>Panoramic View Labs (PVL</strong>, pronounced "Pavel") is the organizational umbrella, and <strong><code>zdots</code></strong> is the root local-system platform where every PVL capability runs.
-    </p>
-    <p class="pv-lead-copy">
-      In May 2017, I stopped treating dotfiles as fragile symlinks and began engineering <code>zdots</code> (<code>~/.config/zsh</code>) as an observable personal control plane, paired with <code>vdots</code> (Neovim as a workbench), <code>adots</code> (bare-repo versioning for <code>$HOME</code>), and <code>my</code> kept strictly decoupled as a private vault behind a publication gate. Today, <code>zdots grid</code> connects that shell control plane directly to the live 4D Panoramic Orbit ("riding the grid"), surfacing real epistemic health, gate pass-throughs, and one-command Tron flythroughs across the local ecosystem. When AI-augmented development arrived, the machine was already ready because the seams were already legible.
-    </p>
-    <figure class="pv-diagram-frame">
-      <img src="/assets/diagrams/pvl-zdots-ecosystem.svg" alt="Panoramic View Labs and zdots root control plane diagram showing Panoramic View method, Pavel specialist agent, zdots with adots and vdots, decoupled my vault, and four downstream projects" loading="lazy">
-      <figcaption>How Panoramic View (method), Panoramic View Labs (initiative), and <code>zdots</code> (root platform) connect across projects (<a href="/assets/diagrams/pvl-zdots-ecosystem.svg" target="_blank" rel="noopener">open full-size SVG</a>).</figcaption>
-    </figure>
-    <div class="pv-link-bar">
-      <a href="/ai/2026/09/02/zdots-the-shell-became-a-control-plane/">When Dotfiles Became a Control Plane</a> ·
-      <a href="/ai/2026/09/02/adots-versioning-the-place-i-return-to/">adots</a> ·
-      <a href="/ai/2026/09/02/vdots-the-editor-as-a-workbench/">vdots</a> ·
-      <a href="/ai/2026/10/02/without-zdots-there-was-nothing/">Without zdots, There Was Nothing</a>
-    </div>
-  </section>
-
-  <!-- BAND 6: REFERENCE APPENDIX (PROGRESSIVE DISCLOSURE DRAWERS) -->
-  <section class="pv-section pv-callout-subtle" id="presentation-series" aria-labelledby="presentation-series-title">
-    <div class="pv-section-heading">
-      <p class="pv-kicker">Presentation Series</p>
-      <h2 id="presentation-series-title">Learn the method, then use it to change a system.</h2>
-      <p>Three decks move from the basic questions, through the practices behind the method, to incremental modernization.</p>
-    </div>
-    <div class="pv-three-col">
-      <article class="pv-card">
-        <p class="pv-card-label">01 · Foundations</p>
-        <h3>Before, During, After, What if?</h3>
-        <p>Start with state, change, and the evidence that tells you what happened.</p>
-        <a href="/assets/downloads/panoramic-view/panoramic-view-foundations.pptx">Download PowerPoint</a>
-      </article>
-      <article class="pv-card">
-        <p class="pv-card-label">02 · Deeper Concepts</p>
-        <h3>From craft practices to a shared map</h3>
-        <p>Connect characterization, seams, journey mapping, instrumentation, and causal tracing.</p>
-        <a href="/assets/downloads/panoramic-view/panoramic-view-deeper-concepts.pptx">Download PowerPoint</a>
-      </article>
-      <article class="pv-card">
-        <p class="pv-card-label">03 · Advanced Modernization</p>
-        <h3>Map the change before you move it</h3>
-        <p>Use current and target maps to guide extraction, flags, experiments, and state ownership.</p>
-        <a href="/assets/downloads/panoramic-view/panoramic-view-advanced-modernization.pptx">Download PowerPoint</a>
-      </article>
-    </div>
-    <p class="pv-delta-note">These AI-assisted teaching decks are working materials based on the Panoramic View documentation and Mike Hall's direction. Review the linked source material before treating a summary as canonical.</p>
-    <p><a href="/ai/panoramic-view/presentation-series/">About this series, provenance, and further reading</a></p>
-  </section>
-
-  <section class="pv-section" id="reference-appendix" aria-labelledby="reference-appendix-title">
-    <div class="pv-section-heading">
-      <p class="pv-kicker">Reference Appendix</p>
-      <h2 id="reference-appendix-title">Operating Loops, Field Vocabulary, and Rosetta Stone</h2>
-      <p>Expand any reference drawer below, or download the complete <a href="/exports/panoramic-view-field-manual.pdf">Panoramic View Field Manual (PDF)</a> / <a href="/exports/panoramic-view-field-manual.epub">EPUB</a>.</p>
-    </div>
-
-    <details class="pv-drawer">
-      <summary class="pv-drawer-summary">
-        <span><strong>01. Operating Loop (Stabilize &rarr; Understand &rarr; Improve) &amp; 5-Step Discovery Loop</strong></span>
-        <span class="pv-drawer-cue">Expand</span>
-      </summary>
-      <div class="pv-drawer-body">
-        <div class="pv-three-col" style="margin-bottom: 1.25rem;">
-          {% for phase in pv.operating_sequence %}
-          <article class="pv-subcard">
-            <p class="pv-card-label">Phase 0{{ forloop.index }}</p>
-            <h3>{{ phase.name }}</h3>
-            <p>{{ phase.summary }}</p>
-          </article>
-          {% endfor %}
-        </div>
-        <ol class="pv-step-list">
-          {% for step in pv.discovery_loop %}
-          <li><strong>Step 0{{ forloop.index }} ({{ step.title }}):</strong> {{ step.text }}</li>
-          {% endfor %}
-        </ol>
-      </div>
-    </details>
-
-    <details class="pv-drawer" id="vocabulary">
-      <summary class="pv-drawer-summary">
-        <span><strong>02. Field Vocabulary ({{ pv.vocabulary.mappings | size }} Plain-Language Mappings)</strong></span>
-        <span class="pv-drawer-cue">Expand</span>
-      </summary>
-      <div class="pv-drawer-body">
-        <p class="pv-vocabulary-note">{{ pv.vocabulary.lede }} {{ pv.vocabulary.note }}</p>
-        <div class="pv-vocabulary-grid">
-          {% for mapping in pv.vocabulary.mappings %}
-            <article class="pv-vocabulary-card">
-              <p class="pv-vocabulary-plain">{{ mapping.plain }}</p>
-              <p class="pv-vocabulary-label">Related terms:</p>
-              <h3>{{ mapping.related }}</h3>
-              <p>{{ mapping.meaning }}</p>
-            </article>
-          {% endfor %}
-        </div>
-      </div>
-    </details>
-
-    {% if pv.lattice_work %}
-    <details class="pv-drawer">
-      <summary class="pv-drawer-summary">
-        <span><strong>03. The Universal Health Rosetta Stone (Clinical EHR &middot; OKRs &middot; SRE &middot; Panoramic View)</strong></span>
-        <span class="pv-drawer-cue">Expand</span>
-      </summary>
-      <div class="pv-drawer-body">
-        <p class="pv-lead-copy">{{ pv.lattice_work.lede }}</p>
-        <div class="pv-table-wrap">
-          <table class="pv-rosetta-table">
-            <thead>
-              <tr>
-                <th>Dimension</th>
-                <th>Clinical Care (EHR)</th>
-                <th>Corporate OKRs</th>
-                <th>SRE Reliability</th>
-                <th>Panoramic View</th>
-              </tr>
-            </thead>
-            <tbody>
-              {% for row in pv.lattice_work.rosetta_stone %}
-              <tr>
-                <td><strong>{{ row.dimension }}</strong></td>
-                <td>{{ row.clinical }}</td>
-                <td>{{ row.okr }}</td>
-                <td>{{ row.sre }}</td>
-                <td><strong>{{ row.cartography }}</strong></td>
-              </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </details>
-    {% endif %}
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="pv-footer">
-    <p class="pv-kicker">Engineering leadership without guesswork</p>
-    <h2>Make the system legible. Make the team capable.</h2>
-    <p>I apply Panoramic View as a Staff Software Engineer for complex systems, legacy modernization, and AI-grounded architecture.</p>
-    <div class="pv-actions">
-      <a class="pv-button" href="/exports/panoramic-view-field-manual.pdf">Download Field Manual (PDF)</a>
-      <a class="pv-text-link" href="/exports/panoramic-view-field-manual.epub">Download EPUB</a>
-      <a class="pv-text-link" href="/2026/11/27/integrating-panoramic-view-with-ai-prompts-specs-context-and-proofs.html">AI + Specs Integration Guide</a>
-      <a class="pv-text-link" href="/contact/">Start a conversation</a>
-      <a class="pv-text-link" href="/">Read the resume</a>
-    </div>
-  </footer>
 </article>
 
 <style>
-.pv-section {
-  margin: 2.75rem 0;
-}
-.pv-lead-copy {
-  font-size: 0.98rem;
-  line-height: 1.65;
-  max-width: 74ch;
-  color: var(--color-text-main, #1e232a);
-}
-.pv-wave-path {
-  cursor: pointer;
-  opacity: 0.45;
-  transition: opacity 0.2s ease, stroke-width 0.2s ease;
-}
-.pv-wave-path.active,
-.pv-wave-path:hover {
-  opacity: 1;
-  stroke-width: 4;
-}
-.pv-wave-inspector {
-  margin-top: 1.25rem;
-  padding: 1rem 1.25rem;
-  background: var(--color-bg-subtle, #f4f0e8);
-  border: 1px solid var(--color-border, #e3dfd7);
-  border-radius: 10px;
-}
-.pv-wave-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0.85rem;
-}
-.pv-wave-btn {
-  min-height: 44px;
-  padding: 0.45rem 0.85rem;
-  border-radius: 6px;
-  border: 1px solid var(--color-border, #e3dfd7);
-  background: var(--color-bg-card, #ffffff);
-  color: var(--color-text-main, #1e232a);
-  font-size: 0.84rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.pv-wave-btn.active {
-  border-color: var(--color-primary, #0f766e);
-  background: var(--color-primary, #0f766e);
-  color: #ffffff;
-}
-.pv-wave-detail {
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: var(--color-text-main, #1e232a);
-}
-.pv-reconcile-block {
-  margin-top: 2rem;
-}
-.pv-reconcile-grid,
-.pv-three-col {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 1rem;
-  margin: 1rem 0;
-}
-.pv-terrain-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.25rem;
-  margin-top: 1.25rem;
-}
-.pv-card {
-  background: var(--color-bg-card, #ffffff);
-  border: 1px solid var(--color-border, #e3dfd7);
-  border-radius: 10px;
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.75rem;
-  color: var(--color-text-main, #1e232a);
-}
-.pv-card h3,
-.pv-card h4 {
-  margin: 0.2rem 0 0.45rem;
-  color: var(--color-heading, #0f172a);
-}
-.pv-card p {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.55;
-}
-.pv-card-teal {
-  border-top: 3px solid var(--color-primary, #0f766e);
-}
-.pv-card-amber {
-  border-top: 3px solid var(--color-accent, #b45309);
-}
-.pv-subcard {
-  background: var(--color-bg-subtle, #f4f0e8);
-  border: 1px solid var(--color-border, #e3dfd7);
-  border-radius: 8px;
-  padding: 1rem;
-}
-.pv-subcard h3 {
-  margin: 0.2rem 0 0.35rem;
-  font-size: 0.98rem;
-  color: var(--color-heading, #0f172a);
-}
-.pv-subcard p {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.55;
-  color: var(--color-text-main, #1e232a);
-}
-.pv-callout-teal {
-  background: var(--color-bg-card, #ffffff);
-  border: 1px solid var(--color-border, #e3dfd7);
-  border-top: 3px solid var(--color-primary, #0f766e);
-  border-radius: 12px;
-  padding: 1.75rem 2rem;
-}
-.pv-callout-subtle {
-  background: var(--color-bg-subtle, #f4f0e8);
-  border: 1px solid var(--color-border, #e3dfd7);
-  border-left: 4px solid var(--color-primary, #0f766e);
-  border-radius: 0 12px 12px 0;
-  padding: 1.75rem 2rem;
-}
-.pv-callout-dark {
-  background: radial-gradient(circle at 50% 0%, #0f1d36 0%, #070d1a 68%, #03060d 100%);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  border-radius: 14px;
-  padding: 2rem;
-  color: #e2e8f0;
-  box-shadow: 0 18px 42px rgba(3, 6, 13, 0.32);
-}
-.pv-callout-dark h2 {
-  color: #f8fafc;
-}
-.pv-kicker-cyan {
-  color: #22d3ee !important;
-}
-.pv-lead-dark {
-  color: #cbd5e1;
-}
-.pv-lead-dark code,
-.pv-dark-card code,
-.pv-video-frame figcaption code {
-  background: rgba(15, 23, 42, 0.85);
-  color: #7dd3fc;
-  padding: 0.1rem 0.35rem;
-  border-radius: 4px;
-  font-size: 0.85em;
-}
-.pv-video-frame {
-  margin: 1.5rem 0;
-  padding: 0.75rem;
-  background: rgba(5, 11, 24, 0.9);
-  border: 1px solid rgba(34, 211, 238, 0.4);
-  border-radius: 12px;
-}
-.pv-video-frame video {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 8px;
-  background: #03060d;
-}
-.pv-video-frame figcaption {
-  font-size: 0.84rem;
-  line-height: 1.55;
-  color: #94a3b8;
-  margin-top: 0.75rem;
-}
-.pv-dark-card {
-  background: rgba(10, 18, 34, 0.86);
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  border-top: 3px solid #22d3ee;
-  border-radius: 10px;
-  padding: 1.15rem;
-  color: #cbd5e1;
-}
-.pv-page .pv-callout-dark p,
-.pv-page .pv-callout-dark li,
-.pv-page .pv-callout-dark figcaption,
-.pv-page .pv-dark-card p,
-.pv-page .pv-dark-card li {
-  color: #e2e8f0;
-}
-.pv-page .pv-callout-dark strong,
-.pv-page .pv-dark-card strong {
-  color: #f8fafc;
-}
-.pv-page .pv-callout-dark .pv-video-frame figcaption {
-  color: #cbd5e1;
-}
-.pv-page .pv-callout-dark a:not(.pv-cinema-link) {
-  color: #7dd3fc;
-}
-.pv-page .pv-callout-dark .pv-kicker-cyan,
-.pv-page .pv-dark-card .pv-card-label {
-  color: #67e8f9;
-}
-.pv-page .pv-dark-card p {
-  font-size: 0.92rem;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-.pv-page .pv-dark-card code {
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-.pv-dark-card h3 {
-  margin: 0.25rem 0 0.45rem;
-  font-size: 1.02rem;
-  color: #f8fafc;
-}
-.pv-dark-card p {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.55;
-}
-.pv-diagram-frame {
-  margin: 1.25rem 0 0;
-  padding: 1rem;
-  background: var(--color-bg-card, #ffffff);
-  border: 1px solid var(--color-border, #e3dfd7);
-  border-radius: 10px;
-}
-.pv-diagram-frame img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.pv-diagram-frame figcaption {
-  font-size: 0.85rem;
-  color: var(--color-text-muted, #525866);
-  margin-top: 0.6rem;
-  text-align: center;
-}
-.pv-link-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  font-size: 0.86rem;
-  font-weight: 700;
-  margin-top: 0.75rem;
-}
-.pv-drawer {
-  background: var(--color-bg-card, #ffffff);
-  border: 1px solid var(--color-border, #e3dfd7);
-  border-radius: 10px;
-  margin-bottom: 0.85rem;
-}
-.pv-drawer-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 48px;
-  padding: 0.75rem 1.25rem;
-  cursor: pointer;
-  list-style: none;
-  color: var(--color-heading, #0f172a);
-}
-.pv-drawer-summary::-webkit-details-marker {
-  display: none;
-}
-.pv-drawer-cue {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--color-primary, #0f766e);
-  flex-shrink: 0;
-}
-.pv-drawer[open] .pv-drawer-cue {
-  opacity: 0.7;
-}
-.pv-drawer-body {
-  padding: 1rem 1.25rem 1.25rem;
-  border-top: 1px solid var(--color-border, #e3dfd7);
-}
-.pv-step-list {
-  margin: 0;
-  padding-left: 1.25rem;
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: var(--color-text-main, #1e232a);
-}
-.pv-step-list li + li {
-  margin-top: 0.4rem;
-}
-.pv-table-wrap {
-  overflow-x: auto;
-}
-.pv-rosetta-table {
-  width: 100%;
-  min-width: 720px;
-  border-collapse: collapse;
-  text-align: left;
-  font-size: 0.88rem;
-}
-.pv-rosetta-table th,
-.pv-rosetta-table td {
-  padding: 0.6rem 0.75rem;
-  border-bottom: 1px solid var(--color-border, #e3dfd7);
-  color: var(--color-text-main, #1e232a);
-}
-.pv-rosetta-table th {
-  color: var(--color-primary, #0f766e);
-  font-weight: 800;
-}
-.pv-synthesis-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-  gap: 0.65rem;
-  margin-top: 1.35rem;
-}
-.pv-synth-pill {
-  background: var(--color-bg-card, #ffffff);
-  border: 1px solid var(--color-border, #e3dfd7);
-  border-left: 3px solid var(--color-primary, #0f766e);
-  border-radius: 8px;
-  padding: 0.55rem 0.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  font-size: 0.84rem;
-}
-.pv-synth-k {
-  font-size: 0.68rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-primary, #0f766e);
-}
-.pv-cinema-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-top: 1.25rem;
-}
-.pv-cinema-btn,
-.pv-cinema-link {
-  min-height: 44px;
-  padding: 0.5rem 0.95rem;
-  border-radius: 8px;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  background: rgba(15, 23, 42, 0.9);
-  color: #cbd5e1;
-  font-size: 0.84rem;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  transition: all 0.15s ease;
-}
-.pv-cinema-btn:hover,
-.pv-cinema-link:hover {
-  border-color: #22d3ee;
-  color: #ffffff;
-}
-.pv-cinema-btn.active {
-  background: rgba(34, 211, 238, 0.22);
-  border-color: #22d3ee;
-  color: #ffffff;
-  box-shadow: 0 0 16px rgba(34, 211, 238, 0.28);
-}
+.pv-brief { max-width: 72rem; }
+.pv-brief-hero { margin: 1.5rem 0 0; padding: clamp(1.5rem, 4vw, 3.25rem); border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-surface); }
+.pv-brief-hero h1 { max-width: 18ch; margin: .35rem 0 1rem; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.06; letter-spacing: -.04em; }
+.pv-brief-lede { max-width: 68ch; margin: 0; font-size: clamp(1.08rem, 2vw, 1.35rem); line-height: 1.55; }
+.pv-brief-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.2rem; margin-top: 1.5rem; }
+.pv-brief-actions a:not(.pv-button), .pv-brief-links a { text-underline-offset: .2em; }
+.pv-brief-section { margin: clamp(3rem, 7vw, 5rem) 0; }
+.pv-brief-heading { max-width: 54rem; margin-bottom: 1.5rem; }
+.pv-brief-heading h2 { max-width: 22ch; margin: .25rem 0 .7rem; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.1; letter-spacing: -.035em; }
+.pv-brief-heading > p:last-child { max-width: 72ch; line-height: 1.65; color: var(--color-muted); }
+.pv-brief-diagram { margin: 1.25rem 0; padding: clamp(.75rem, 2vw, 1.5rem); border: 1px solid var(--color-border); border-radius: .75rem; background: var(--color-surface); }
+.pv-brief-diagram img { display: block; width: 100%; height: auto; }
+.pv-brief-diagram figcaption { margin-top: .75rem; font-size: .9rem; color: var(--color-muted); }
+.pv-brief-columns, .pv-proof-row, .pv-resource-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.pv-brief-columns article, .pv-proof-row article, .pv-resource { min-width: 0; padding: 1rem; border: 1px solid var(--color-border); border-radius: .65rem; background: var(--color-surface); }
+.pv-brief-columns article > span, .pv-resource > span { color: var(--color-primary); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.pv-brief-columns h3, .pv-proof-row h3 { margin: .45rem 0; font-size: 1.1rem; }
+.pv-brief-columns p, .pv-proof-row p { margin: 0; line-height: 1.55; color: var(--color-muted); }
+.pv-brief-callout { margin: 1.25rem 0 0; padding: 1rem 1.15rem; border-left: 4px solid var(--color-primary); background: var(--color-surface-2); line-height: 1.6; }
+.pv-brief-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; padding: 0; list-style: none; counter-reset: pv-step; }
+.pv-brief-steps li { padding-top: .75rem; border-top: 2px solid var(--color-primary); line-height: 1.5; counter-increment: pv-step; }
+.pv-brief-steps li::before { content: "0" counter(pv-step); display: block; margin-bottom: .5rem; color: var(--color-primary); font-size: .75rem; font-weight: 800; }
+.pv-brief-links { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin-top: 1.25rem; }
+.pv-resource-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pv-resource { display: flex; flex-direction: column; gap: .5rem; color: inherit; text-decoration: none; }
+.pv-resource:hover, .pv-resource:focus-visible { border-color: var(--color-primary); }
+.pv-resource strong { font-size: 1.05rem; line-height: 1.35; }
+.pv-resource small { font-size: .9rem; line-height: 1.5; color: var(--color-muted); }
+.pv-resource small a { text-decoration: underline; }
+.pv-brief-footer { max-width: 75ch; margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--color-border); line-height: 1.6; color: var(--color-muted); }
+@media (max-width: 760px) { .pv-brief-columns, .pv-proof-row, .pv-resource-grid { grid-template-columns: 1fr; } .pv-brief-steps { grid-template-columns: 1fr; gap: .8rem; } .pv-brief-steps li { padding-top: .55rem; } }
 </style>
-
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-  const waveData = {
-    choose: '<strong>Choose (Ingress &amp; Prequalification):</strong> Browser or Affiliate API submits applicant intent &rarr; Rails Acquisition state machine evaluates offer options &rarr; MuleSoft gateway queries credit bureaus &rarr; Mainframe returns underwriting tier &rarr; Browser renders tailored terms across 7 lending funnels.',
-    commit: '<strong>Commit (4% Cookie Overflow &rarr; DynamoDB):</strong> Borrower selects loan terms &rarr; Client CookieStore breaches 4,096-byte RFC 6265 limit &rarr; Custom rescue middleware captures truncated state &rarr; Zero-downtime cutover moves session payload to AWS DynamoDB (&lt;128B opaque browser token) &rarr; E-sign completes with zero silent drops.',
-    receive: '<strong>Receive (Instant Debit Disbursement):</strong> Signed promissory note carries cryptographic idempotency key &rarr; Two-phase state gate locks <code>FUNDS_RESERVED</code> &rarr; <code>PUSH_IN_FLIGHT</code> &rarr; Visa Direct / Mastercard Send settles to debit card in minutes &rarr; 15-minute continuous reconciler verifies ledger parity.'
-  };
-  const waveBtns = document.querySelectorAll('.pv-wave-btn');
-  const wavePaths = document.querySelectorAll('.pv-wave-path');
-  const waveDetail = document.getElementById('pvWaveDetail');
-
-  function selectWave(name) {
-    waveBtns.forEach(b => {
-      const on = b.getAttribute('data-wave') === name;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    wavePaths.forEach(p => {
-      p.classList.toggle('active', p.getAttribute('data-wave') === name);
-    });
-    if (waveDetail && waveData[name]) {
-      waveDetail.innerHTML = waveData[name];
-    }
-  }
-
-  waveBtns.forEach(b => b.addEventListener('click', () => selectWave(b.getAttribute('data-wave'))));
-  wavePaths.forEach(p => p.addEventListener('click', () => selectWave(p.getAttribute('data-wave'))));
-
-  const cinemaBtns = document.querySelectorAll('.pv-cinema-btn');
-  const tronFig = document.getElementById('pvCinemaTron');
-  const walkFig = document.getElementById('pvCinemaWalkthrough');
-  const ztFig = document.getElementById('pvCinemaZtranscribe');
-  function selectCinema(kind) {
-    cinemaBtns.forEach(b => {
-      const on = b.getAttribute('data-cinema') === kind;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    if (tronFig) tronFig.style.display = kind === 'tron' ? 'block' : 'none';
-    if (walkFig) walkFig.style.display = kind === 'walkthrough' ? 'block' : 'none';
-    if (ztFig) ztFig.style.display = kind === 'ztranscribe' ? 'block' : 'none';
-  }
-  cinemaBtns.forEach(b => b.addEventListener('click', () => selectCinema(b.getAttribute('data-cinema'))));
-});
-</script>
