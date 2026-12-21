@@ -288,3 +288,61 @@ lattice_work:
           url: "https://github.com/just3ws/just3ws.github.io/blob/master/docs/career-strategy-audhd-principal-engineering.md"
         - label: "System Cartographer Skill ↗"
           url: "https://github.com/just3ws/just3ws.github.io/blob/master/docs/agents/agent-raci-matrix.md"
+
+live_episode:
+  eyebrow: "Live episode field guide"
+  title: "One Event, Three Systems, One Chain of Evidence"
+  lede: >-
+    Follow one decision through media-pipeline and ztranscribe, then compare
+    that workflow evidence with Phalanx Duel's deterministic rules and replay.
+    These are prompts for a live conversation, not a script or a claim that all
+    three systems share one runtime.
+  systems:
+    - name: "Media Pipeline"
+      focus: "Follow intake through local transcription, confidence and editorial gates, and publication. Pause at a gate and compare its declared contract with the operator decision and recorded outcome."
+      connection: "This is where Panoramic View provides the coordinating process map and run evidence."
+      source_label: "Flow Pillar source"
+      source_url: "https://github.com/just3ws/media-pipeline/blob/main/app/services/panoramic_flow_pillar.rb#L55-L89"
+      flow_label: "Media publication contract"
+      flow_url: "https://github.com/just3ws/media-pipeline/blob/main/config/panoramic_flows/media-publication.v3.yml#L1-L6"
+    - name: "ztranscribe"
+      focus: "Follow the speech-to-text subprocess as its own workflow. Show where confidence and token boundaries support a review decision, and where the parent publication path resumes."
+      connection: "The transcription engine owns transcript work; the parent process records the handoff and downstream decision."
+      source_label: "Transcription flow contract"
+      source_url: "https://github.com/just3ws/media-pipeline/blob/main/config/panoramic_flows/ztranscribe.v1.yml#L1-L49"
+      flow_label: "ztranscribe source"
+      flow_url: "https://github.com/just3ws/ztranscribe"
+    - name: "Phalanx Duel"
+      focus: "Compare a deterministic rules engine with the media workflow. The same state and action should replay to the same result, while the media path crosses queues, speech processing, human decisions, quota, and an external publishing service."
+      connection: "Use this as a separate comparison system. It is not currently instrumented by this Panoramic View catalog."
+      source_label: "Canonical gameplay rules"
+      source_url: "https://github.com/phalanxduel/phalanxduel/blob/main/docs/gameplay/rules.md"
+      flow_label: "Phalanx Duel source"
+      flow_url: "https://github.com/phalanxduel/phalanxduel"
+  catalog_lens:
+    title: "What should the inventory remember?"
+    text: "Keep durable definitions, ownership, policy, lifecycle, and source links in the governance catalog. Keep individual executions, spans, observations, boundary events, and fast-changing measurements in Panoramic View and its operational stores."
+    source_label: "Governance inventory and gap analysis"
+    source_url: "https://github.com/just3ws/media-pipeline/blob/main/docs/panoramic-governance-catalog.md"
+  questions:
+    - "Which part of the system did the map make easier to see?"
+    - "What did the source contract say should happen, and what did the runtime evidence show?"
+    - "Which fact needs an accountable owner or steward?"
+    - "What belongs in a stable catalog, and what changes too quickly?"
+    - "What would make the next run easier to understand and replay?"
+
+system_machine:
+  eyebrow: "System-as-machine guide"
+  title: "Map the nested graph, then prove what it can support."
+  lede: >-
+    Start with the outer business boundary, recurse through decisions and
+    dependency spans, and follow identities across time. Compare evidence from
+    media-pipeline and Phalanx Duel while keeping each system's runtime distinct.
+    Then turn the mapped state machine into checkable invariants and cost formulas.
+  guide_url: "/panoramic-view/system-as-machine/"
+  diagram_source_url: "/assets/diagrams/panoramic-system-as-machine.mmd"
+  diagram_url: "/assets/diagrams/panoramic-system-as-machine.svg"
+  architecture_url: "https://github.com/just3ws/media-pipeline/blob/main/docs/panoramic-view.md"
+  series_local_url: "https://just3ws.localhost/ai/panoramic-view/presentation-series/"
+  series_public_url: "https://www.just3ws.com/ai/panoramic-view/presentation-series/"
+  recording_setup_url: "https://github.com/just3ws/media-pipeline/blob/main/docs/demos/panoramic-view-live-system-walkthrough.md"

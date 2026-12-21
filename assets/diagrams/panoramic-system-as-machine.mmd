@@ -1,0 +1,38 @@
+flowchart LR
+  before["BEFORE<br/>prior state · policy · objective"]
+  subgraph journey["OUTER BOUNDARY · journey / business outcome"]
+    ingress(("INGRESS<br/>actor action"))
+    decision{{"DECISION<br/>policy / rule"}}
+    subgraph child["NESTED CHILD SPANS · recursively bounded work"]
+      a["dependency A<br/>request → effect → receipt"]
+      b["dependency B<br/>request → effect → receipt"]
+      join{{"join / reconcile<br/>complete?"}}
+      a --> join
+      b --> join
+    end
+    egress(("EGRESS<br/>verified · held · failed"))
+    error(("ERROR POINT<br/>occurrence + cause"))
+    ingress --> decision --> child --> egress
+    decision -. error path .-> error
+    child -. error / timeout .-> error
+    error -. recover / terminate .-> egress
+  end
+  after["AFTER<br/>new state · pending work · next journey"]
+  before --> ingress
+  egress --> after
+  after -. feedback / next process .-> before
+
+  subgraph terrains["Three systems: shared concepts, separate evidence"]
+    mp["media-pipeline<br/>async publication · durable journey/run<br/>paired boundary events"]
+    pd["Phalanx Duel<br/>server authority · deterministic FSM<br/>capture + replay projection"]
+    site["just3ws.github.io<br/>method · diagrams · conformance proofs"]
+  end
+  journey -. map concepts, preserve provenance .-> terrains
+
+  subgraph key["Identity and epistemic key"]
+    defs["definition IDs<br/>process · decision · codepoint · boundary"]
+    occ["occurrence IDs<br/>journey · run · observation · causation"]
+    tech["technical context<br/>trace · span · source revision"]
+    certainty["OBSERVED · DERIVED · ABSENT · UNKNOWN<br/>never blend these claims"]
+  end
+  terrains -. bind .-> key

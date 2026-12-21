@@ -87,7 +87,9 @@
   
   {% include header.html %}
   {% include localhost-subnav.html %}
-  {% include command-palette.html %}
+  {% unless page.hide_command_palette %}
+    {% include command-palette.html %}
+  {% endunless %}
 
   <main id="main-content" class="main-container">
     {{ content }}
