@@ -68,7 +68,7 @@ The prototype proved the rules worked. But taking those rules into a networked m
 
 When engineering multiplayer systems, the most dangerous mistake is trusting the client to resolve state.
 
-In early 2023, I rebuilt Phalanx Duel from the ground up as a server-authoritative TypeScript monorepo. In this architecture, clients never dictate what happens. A client merely expresses **intent**: *"Player 1 wants to attack column 3 with card 8 of Spades."*
+In February 2026, I rebuilt Phalanx Duel from the ground up as a server-authoritative TypeScript monorepo. In this architecture, clients never dictate what happens. A client merely expresses **intent**: *"Player 1 wants to attack column 3 with card 8 of Spades."*
 
 ```mermaid
 sequenceDiagram

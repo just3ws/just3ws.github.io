@@ -9,14 +9,14 @@ robots: index,follow
 
 # Agent RACI Matrix
 
-This matrix governs task ownership, review obligations, and decision authority across all persona agents in `just3ws.github.io`. Every agent operates inside the single system identity `agent-just3ws`, communicating across repositories via the zdots message bus.
+This matrix governs task ownership, review obligations, and decision authority across all persona agents in `just3ws.github.io`. Every agent operates inside the single system identity `agent-just3ws` across harnesses (Claude Code, Codex CLI, Gemini CLI / Antigravity, and Oh-My-Pi), coordinating asynchronously through the `zdots` Knowledge Layer (`zdots-ctx` / `ctx-mcp`), `zdots-issue`, `backlog/`, and `~/.config/adots/handoffs/` (`zdots-bus` was retired in `zdots` commit `1eca3643`).
 
 ## RACI Definitions
 
 - **Responsible (R):** The agent who executes the task, investigates evidence, writes code, or produces the draft deliverable.
 - **Accountable (A):** The single agent possessing final approval, veto power, and quality ownership. Exactly one Accountable role exists per activity.
 - **Consulted (C):** Subject matter specialists, auditors, or council members whose input, evidence, or reviews must be gathered before completion.
-- **Informed (I):** Agents or peer platforms notified of status, handoffs, or published changes (primarily via the zdots bus or build artifacts).
+- **Informed (I):** Agents or peer platforms notified of status, handoffs, or published changes (via `~/.config/adots/handoffs/`, `backlog/`, `zdots-ctx`, or build artifacts).
 
 ---
 
@@ -60,9 +60,9 @@ The council operates under a Cynefin-informed framework documented in `docs/agen
 
 ### Panoramic View Labs (PVL) and Cartography
 
-- **Pavel (Panoramic View Specialist):** Named after the spoken pronunciation of PVL. The specialist agent for Panoramic View Labs (PVL). Responsible for applying the Panoramic View technique: tracing actor journeys from browser to backend, mapping lateral state dependencies, documenting boundary topologies, and locating modernization seams.
+- **Pavel (Panoramic View Specialist):** Named after the spoken pronunciation of PVL. The specialist agent for Panoramic View Labs (PVL). Responsible for applying the Panoramic View technique: tracing actor journeys from browser to backend, mapping lateral state dependencies, documenting boundary topologies, and locating modernization seams across harnesses via `.agents/skills/panoramic-view/` and `panoramicviewlabs/spec`.
 - **System Cartographer:** Responsible for writing and formatting structured 4-dimensional case studies (`interaction_surface`, `lateral_state_dependencies`, `full_stack_topology`, `supply_chain_exposure`).
-- **zdots Platform:** Root local-system runtime providing storage, CLI commands, bus transport, and vector indexes.
+- **zdots Platform:** Root local-system runtime providing storage, CLI commands (`zdots-ctx`, `zdots-issue`), Knowledge Layer feedback/recommendation tracking, and vector indexes.
 
 ### Quality and Boundary Reviewers
 

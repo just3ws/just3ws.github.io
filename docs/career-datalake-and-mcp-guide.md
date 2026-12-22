@@ -32,8 +32,8 @@ The CareerOS Datalake synthesizes Mike Hall's technical career archive into quer
     ▼              ▼                              ▼               ▼
 ┌────────┐ ┌────────────────┐            ┌────────────────┐ ┌─────────────┐
 │  HTTP  │ │   CLI Engine   │            │   MCP Server   │ │ Peer Mutex  │
-│  API   │ │(query_datalake)│            │(career_datalake│ │  (zdots bus │
-│        │ │                │            │  _mcp_server)  │ │ 'job-leads')│
+│  API   │ │(query_datalake)│            │(career_datalake│ │ (handoffs + │
+│        │ │                │            │  _mcp_server)  │ │ state.json) │
 └────────┘ └────────────────┘            └────────────────┘ └─────────────┘
 ```
 

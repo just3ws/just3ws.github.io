@@ -15,7 +15,7 @@ source_kind: ai-augmented-human-led
 
 Between 2009 and 2015, Chicagoland experienced a remarkable developer renaissance. While downtown Chicago hosted major tech meetups and burgeoning startups, a parallel community movement took root 50 miles northwest in suburban Illinois: **Software Craftsmanship McHenry County (SCMC)**, also known as **SCMcHenry**.
 
-Founded in late 2009 to solve geographic isolation for suburban engineers, remote workers, and daily commuters, SCMC grew into an 800+ member community. It served as a hands-on laboratory where developers practiced Test-Driven Development (TDD), refactoring, polyglot architecture, and clean code principles.
+Tracing its roots to the late-2009 McHenry Cloud Developer’s Group before launching as SCMC in mid-2010 to solve geographic isolation for suburban engineers, remote workers, and daily commuters, SCMC grew into an 800+ member community. It served as a hands-on laboratory where developers practiced Test-Driven Development (TDD), refactoring, polyglot architecture, and clean code principles.
 
 Here is the definitive historical retrospective of SCMC, its origins, educational mechanics, recorded archives, and enduring legacy.
 

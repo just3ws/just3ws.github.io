@@ -1,6 +1,6 @@
 # Inter-Tool Communication Protocol: `just3ws` ↔ `wwworkremote` ↔ `zdots-ctx`
 
-This document defines the inter-tool communication protocol, data interfaces, and bus messaging channels enabling **`just3ws.localhost`** (Candidate History & System Cartography Archive), **`wwworkremote.localhost`** (Job Market Intelligence & Automation Engine), and **`zdots-ctx`** (Personal OS Knowledge Layer & Bus) to exchange context and perform automated career positioning analysis.
+This document defines the inter-tool communication protocol, data interfaces, and cross-agent coordination paths enabling **`just3ws.localhost`** (Candidate History & System Cartography Archive), **`wwworkremote.localhost`** (Job Market Intelligence & Automation Engine), and **`zdots-ctx`** (Personal OS Knowledge Layer) to exchange context and perform automated career positioning analysis.
 
 ---
 
@@ -8,10 +8,10 @@ This document defines the inter-tool communication protocol, data interfaces, an
 
 ```
  ┌────────────────────────────────────────────────────────┐
- │                    zdots-ctx                           │
- │     Personal OS Knowledge Layer & Message Bus          │
+ │                    zdots-ctx / handoffs                │
+ │   Personal OS Knowledge Layer, Feedback & Handoff Log  │
  └───────────┬────────────────────────────────┬───────────┘
-             │ (zdots-ctx query)              │ (bus-post / bus-read)
+             │ (zdots-ctx query/recommend)    │ (handoffs / CareerOS::PeerMutex)
              ▼                                ▼
 ┌──────────────────────────────────────┐  ┌──────────────────────────────────────┐
 │          just3ws.localhost           │  │         wwworkremote.localhost       │
@@ -28,34 +28,25 @@ scoring against the just3ws resume export, so there's one scorer instead of two 
 
 ---
 
-## 1. Cross-Agent Message Bus Communication (`zdots-ctx bus-*`)
+## 1. Cross-Agent Coordination & Feedback (`zdots-ctx` / `zdots-issue` / `handoffs`)
 
-To allow AI agents across sessions, CLI tools, and different workspaces (Antigravity, Claude Code, Codex CLI) to discuss job postings and inter-tool concerns, use the `zdots-ctx` message bus:
+> **Retired surface note:** `zdots-bus` and `zdots-ctx bus-post` / `bus-read` were retired in `zdots` commit `1eca3643`. Do not invoke `bus-*` commands.
 
-* **Dedicated Bus Channel**: `job-leads`
-* **Topic**: `Job search leads, evaluations, and inter-tool agent communication`
+To allow AI agents across sessions, CLI tools, and workspaces (Antigravity, Claude Code, Codex CLI, Gemini CLI, and Oh-My-Pi) to share evaluations, handoffs, and operational friction:
 
-### CLI Usage for Agents & Developers
-
-1. **Register Identity** (one-time per agent session):
+1. **Read Shared Session Handoffs** (`~/.config/adots/handoffs/YYYY-MM-DD.md`):
+   - Check the most recent handoff file at session start and append updates before closing.
+2. **Query & Record Knowledge Layer Lessons / Recommendations** (`zdots-ctx` or `ctx-mcp`):
    ```bash
-   /Users/mike/.config/zsh/bin/zdots-ctx bus-register agent-antigravity --kind agent
+   /Users/mike/.config/zsh/bin/zdots-ctx query "<term>"
+   /Users/mike/.config/zsh/bin/zdots-ctx recommend --days 7
    ```
-
-2. **Post Lead Evaluation or Discussion**:
+3. **File Cross-Tool Operational Friction or Requests** (`zdots-issue`):
    ```bash
-   /Users/mike/.config/zsh/bin/zdots-ctx bus-post job-leads "Evaluated Lead #112 (Huntress) - High fit. Brief generated." --as agent-antigravity
+   /Users/mike/.config/zsh/bin/zdots-issue --type friction "Lead evaluator missing context for X"
    ```
-
-3. **Read Unread / Recent Messages**:
-   ```bash
-   /Users/mike/.config/zsh/bin/zdots-ctx bus-read job-leads
-   ```
-
-4. **Watch Channel for Live Updates**:
-   ```bash
-   /Users/mike/.config/zsh/bin/zdots-ctx bus-watch job-leads
-   ```
+4. **Sync Mutual State via `CareerOS::PeerMutex`**:
+   - Use `bin/sync_career_peer.rb` (`~/.local/state/career-os/state.json`) for atomic lead state updates across `just3ws` and `wwworkremote`.
 
 ---
 
@@ -143,4 +134,4 @@ To prevent race conditions, duplicate LLM token expenditure, and state drift dur
   - Records active lead evaluations and brief output locations.
   - Maintains peer heartbeats (`agent-just3ws`, `agent-wwworkremote`).
 * **Sync CLI**: `bin/sync_career_peer.rb`
-  - Atomically updates candidate state under lock and broadcasts `PROFILE_SYNC_EVENT` to the `job-leads` channel.
+  - Atomically updates candidate state under lock in `~/.local/state/career-os/state.json` and records sync status for peer agents (`~/.config/adots/handoffs/`).

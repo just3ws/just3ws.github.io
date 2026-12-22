@@ -38,7 +38,7 @@ observations already flowed. The secrets already had a fence around them.
 By the time a language model entered the machine, it entered a machine that
 was already legible.
 
-That is what zdots is. That is what it took seventeen years to build.
+That is what `zdots` is: a control plane started in May 2017 out of seventeen years of Unix and craftsmanship habits.
 
 ## Software Craftsmanship, 2009
 
