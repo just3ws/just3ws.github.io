@@ -230,6 +230,7 @@ This is how Panoramic View makes a complicated machine discussable: not by flatt
 
 ## Related artifacts
 
+- [Panoramic View Labs portal](https://panoramicviewlabs.github.io/) ([open specification and SDKs on GitHub](https://github.com/panoramicviewlabs))
 - [Media-pipeline Panoramic View architecture](https://github.com/just3ws/media-pipeline/blob/main/docs/panoramic-view.md)
 - [Foundations](https://github.com/just3ws/media-pipeline/blob/main/docs/panoramic-view-foundations.md)
 - [Deeper concepts](https://github.com/just3ws/media-pipeline/blob/main/docs/panoramic-view-deeper-concepts.md)
