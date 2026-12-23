@@ -1,0 +1,22 @@
+---
+speaker_map:
+  M1:
+    name: Mike Hall
+    role: Host, Studio Workbench
+turns:
+- speaker: M1
+  text: |-
+    What if your game board and player state could be derived
+    purely from telemetry pulsing across layers, starting from
+    zero cached state? Before the authoritative actor commits a turn, the bot
+    brain emits its MCTS scan that scores and aims column zero,
+    right in telemetry. When an out-of-turn packet arrives, the match actor gate
+    rejects it at layer 2 without mutating a single board hash. Each combat step folds directly onto the board, destroying
+    front cards and updating player life points purely from the
+    telemetry stream.
+- speaker: M1
+  text: |-
+    Switch to real engine capture to fold 682 genuine match
+    actor events across 25 live turns of bot dual play. Pair those telemetry layers with stated narrative contracts
+    in the live viewer, so agents reason about both signals and
+    system purpose.
