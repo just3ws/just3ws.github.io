@@ -76,7 +76,7 @@ Escaping Jevons Paradox requires scaling **verification and understanding** fast
 
 Metrics alone never repair a troubled team or codebase. Indicators (`SLI`, `DORA`, `DevEx`) become genuinely helpful only when paired with narrative intent, honest wait accounting, and a willingness to inspect how the machine actually moves.
 
-Continue into the human philosophical twin of these patterns in [Wu Wei, Cook Ding, Katas, Koans, and the Importance of Understanding](/2026/12/23/wu-wei-cook-ding-katas-koans-and-the-importance-of-understanding.html), or explore the full [Lineage & Reading Map](https://panoramicviewlabs.github.io/lineage/).
+Continue into the human philosophical twin in [Wu Wei, Cook Ding, Katas, Koans, and the Importance of Understanding](/2026/12/23/wu-wei-cook-ding-katas-koans-and-the-importance-of-understanding.html), see how team structure and queues constrain metrics in [Socio-Technical Topologies, System Laws, and Flow Constraints](/2026/12/23/sociotechnical-topologies-system-laws-and-flow-constraints.html), or explore the [OTel Concept Parity Matrix and 6-Cluster Reference](https://panoramicviewlabs.github.io/concepts/#concept-parity).
 
 ### Primary Sources
 

@@ -72,7 +72,7 @@ Inside [Panoramic View Labs](https://panoramicviewlabs.github.io/viewer/), a con
 
 Philosophy without operational discipline turns hazy; metrics without understanding turn into [Goodharted targets and Jevons waste](/2026/12/23/nfrs-slis-slos-dora-devex-goodhart-and-jevons-paradox.html). Together they describe one craft: keep your measurement instruments clean, respect system boundaries, practice small moves calmly, and slow down wherever reality resists your model.
 
-Explore live practice labs in [Season 2 on Panoramic View Labs](https://panoramicviewlabs.github.io/series/#season-2), walk the historical trail in [From Runtime Logs and 2009 AOP to OpenTelemetry and Panoramic View Labs](/2026/12/22/from-runtime-logs-and-aop-to-panoramic-view-labs.html), or trace the sources on [`/lineage/`](https://panoramicviewlabs.github.io/lineage/).
+Explore how team boundaries, Hyrum's Law, Ashby's Requisite Variety, and Little's Law anchor this craft in [Socio-Technical Topologies, System Laws, and Flow Constraints](/2026/12/23/sociotechnical-topologies-system-laws-and-flow-constraints.html), inspect the [OTel-to-Panoramic-View Parity Matrix](https://panoramicviewlabs.github.io/concepts/#concept-parity), or browse all sources on [the Lineage & Reading Map](https://panoramicviewlabs.github.io/lineage/).
 
 ### Primary Sources
 
