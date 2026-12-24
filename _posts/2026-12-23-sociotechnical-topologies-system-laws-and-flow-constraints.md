@@ -112,8 +112,24 @@ Putting architectural determinism and socio-technical sensemaking side by side k
 
 ---
 
+## 7. How These Concepts Circulate Through Real-World OpenTelemetry and Panoramic View
+
+None of these laws operates in a textbook vacuum. In [Rolling Out OpenTelemetry in the Real World: Lessons from Rails to Mainframe](https://www.just3ws.com/ai/2026/08/30/rolling-out-opentelemetry-in-the-real-world/), four operational pillars turn heterogeneous stacks from Rails and MuleSoft to RabbitMQ, Sidekiq, and mainframe engines into one continuous closed-loop circulation across code, telemetry, and people:
+
+| OpenTelemetry Pillar | Socio-Technical Laws Engaged | Circulation Through Panoramic View |
+|---|---|---|
+| **1. W3C `traceparent` / `tracestate`** | **Conway's Law**, **Bounded Contexts**, **Hyrum's Law** | Audits legacy gateways that silently strip headers, turning implicit network hops into explicit `boundary_pair_id` Context Maps |
+| **2. Collector-Edge PII Scrubbing** | **Team Topologies Platform** (`X-as-a-Service`), **Chesterton's Fence** | Centralizes `transform` redaction and `phi-patterns.yaml` guards at the perimeter so stream-aligned squads trace freely at lower cognitive load |
+| **3. High-Cardinality Domain Attributes** | **Requisite Variety**, **Little's Law** (`L = lambda * W`) | Pairs `acquisition.channel`, `funnel.step`, `state.from -> state.to`, `partner.vendor_id`, and `panoramic.boundary.role` to pinpoint queue bottlenecks |
+| **4. Catalyst Spike -> Working Group -> SRE** | **Gall's Law**, **Inverse Conway**, **Second-Order Cybernetics** | Proves value on one 4% defect, scales via weekly Geekfest facilitation across teams, and feeds Pavel narrative diffs into permanent SRE ownership |
+
+That fourth pillar closes the loop. Telemetry reveals hidden cross-team friction, the working group reshapes team ownership and shared gems around those real seams, hardened Platform and Enabling guardrails lower cognitive load, and Pavel's continuous narrative-versus-runtime check flags the next socio-technical drift before customers feel it.
+
+---
+
 ## Primary Sources & Reading Path
 
+- [Rolling Out OpenTelemetry in the Real World: Lessons from Rails to Mainframe](https://www.just3ws.com/ai/2026/08/30/rolling-out-opentelemetry-in-the-real-world/): The four operational pillars connecting W3C context propagation, edge governance, high-cardinality spans, and Geekfest community adoption.
 - [Panoramic View Concepts Reference (Cluster 6)](https://panoramicviewlabs.github.io/concepts/#cluster-sociotechnical): Discrete definitions for all 35 topics across six clusters.
 - [Panoramic View Lineage & Primary Sources](https://panoramicviewlabs.github.io/lineage/): Full source attribution table and reading map.
 - [Melvin E. Conway, "How Do Committees Invent?" (1968)](https://www.melconway.com/Home/Conways_Law.html): Original Conway's Law paper hosted by the author.

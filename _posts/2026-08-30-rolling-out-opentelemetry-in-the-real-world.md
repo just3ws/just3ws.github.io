@@ -157,3 +157,5 @@ Rolling out OpenTelemetry across enterprise infrastructure transforms the operat
 * **Empowers Feature Velocity:** Gives product teams the psychological safety to ship bold refactors, knowing that any regression will be visible immediately.
 
 When you bridge your distributed monoliths with standard trace context and disciplined edge governance, you turn an opaque legacy codebase into a legible, resilient engineering platform.
+
+Those four pillars also form the live circulation loop inside [Panoramic View Labs](https://panoramicviewlabs.github.io/concepts/#cluster-sociotechnical). See [Socio-Technical Topologies, System Laws, and Flow Constraints](https://www.just3ws.com/2026/12/23/sociotechnical-topologies-system-laws-and-flow-constraints.html) for how W3C propagation, edge redaction, high-cardinality domain attributes, and working-group handoffs operationalize Conway's Law, Team Topologies, Hyrum's Law, Ashby's Requisite Variety, and Little's Law in production.
