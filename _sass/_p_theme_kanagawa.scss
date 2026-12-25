@@ -17,37 +17,187 @@ h1, h2, h3, h4, h5, h6,
   text-wrap: balance;
 }
 
-/* Comfortable Centered Reading Column for Essays & Posts */
+/* Fluid editorial canvas for long-form posts */
+body.layout-post .main-container {
+  max-width: none;
+  padding-inline: clamp(1rem, 4vw, 5rem);
+}
+
 article.post {
-  max-width: 46rem;
-  margin-inline: auto;
+  display: block;
+  max-width: none;
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 
   .post-header {
-    margin-bottom: 2rem;
-    padding-bottom: 1.25rem;
+    width: min(var(--container-reading-rail, 54rem), 100%);
+    max-width: 100%;
+    margin-inline: auto;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--color-border);
 
     h1 {
-      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      max-width: 48ch;
+      font-size: clamp(1.65rem, 1.5vw, 2rem);
       line-height: 1.16;
-      letter-spacing: -0.02em;
-      margin: 0 0 0.75rem;
+      letter-spacing: -0.03em;
+      margin: 0 0 1rem;
     }
 
     .post-meta {
       font-family: var(--font-sans-ui);
-      font-size: 0.88rem;
+      font-size: 0.82rem;
+      line-height: 1.65;
       color: var(--color-text-muted);
-      margin: 0 0 0.75rem;
+      margin: 0 0 0.5rem;
     }
+
+    .post-provenance-marker {
+      margin: 0.5rem 0 0;
+      padding: 0.35rem 0.6rem;
+      border: 1px solid color-mix(in srgb, var(--article-provenance-border) 35%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--article-provenance-border) 9%, transparent);
+      font-size: 0.7rem;
+    }
+
+    .archive-note,
+    .continuation-note {
+      max-width: var(--container-reading-rail, 54rem);
+      margin: 1rem auto 0;
+      padding: 0.5rem 0 0.5rem 1rem;
+      border: 0;
+      border-left: 2px solid var(--color-border);
+      border-radius: 0;
+      background: transparent;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+  }
+
+  .ai-quarantine-banner {
+    width: min(var(--container-reading-rail, 54rem), 100%);
+    max-width: 100%;
+    margin: 1rem auto 0;
+  }
+
+  &.post-provenance-ai-assisted .post-provenance-marker {
+    display: none;
+  }
+
+  .concept-wiki-tools {
+    width: min(var(--container-reading-rail, 54rem), 100%);
+    max-width: 100%;
+    margin: 0 auto 1.75rem;
+    font-family: var(--font-sans-ui);
+    font-size: 0.82rem;
+  }
+
+  .concept-wiki-tools-row {
+    padding: 0.75rem 0.9rem;
+  }
+
+  .post-body p,
+  .post-body ul,
+  .post-body ol,
+  .post-body blockquote {
+    max-width: var(--container-reading-rail, 54rem);
+    margin-inline: auto;
+  }
+
+  .post-body {
+    width: min(var(--container-media-max-width, 92rem), 100%);
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  a {
+    overflow-wrap: anywhere;
+  }
+
+  .post-body h2,
+  .post-body h3,
+  .post-body h4 {
+    max-width: var(--container-reading-rail, 54rem);
+    margin-inline: auto;
+    scroll-margin-top: 6rem;
+  }
+
+  .post-body hr {
+    max-width: var(--container-reading-rail, 54rem);
+    margin-inline: auto;
+    border-color: var(--color-border-subtle);
+  }
+
+  @media (max-width: 640px) {
+    .post-header h1 {
+      font-size: clamp(1.5rem, 5.6vw, 1.8rem);
+    }
+  }
+}
+
+.post-toc {
+  width: min(var(--container-reading-rail, 54rem), 100%);
+  max-width: 100%;
+  margin: 0 auto 1.75rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  font-family: var(--font-sans-ui);
+  font-size: 0.84rem;
+}
+
+.post-toc > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  padding: 0.55rem 0;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+
+.post-toc > summary::-webkit-details-marker { display: none; }
+.post-toc > summary::after { content: "+"; color: var(--color-primary); font-size: 1.2rem; }
+.post-toc[open] > summary::after { content: "−"; }
+
+.post-toc-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0 0 1rem 1.15rem;
+  line-height: 1.5;
+}
+
+.post-toc-list a {
+  color: var(--color-primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+@media (prefers-color-scheme: dark) {
+  article.post-provenance-organic {
+    --article-provenance-border: #b6c77e;
+    --article-provenance-marker: #dce9b0;
+  }
+
+  article.post-provenance-ai-assisted {
+    --article-provenance-border: #8da1b1;
+    --article-provenance-marker: #d6e0e7;
   }
 }
 
 /* Post & Article Prose Typography */
 .post-body, .post-content, .brief-body, .article-body, .story-content, .markdown-body {
   font-family: var(--font-serif-editorial);
-  font-size: 1.125rem; /* 18px */
-  line-height: 1.76;
+  font-size: var(--font-size-reading, clamp(1.0625rem, 1rem + 0.25vw, 1.25rem));
+  line-height: 1.72;
   color: var(--color-text-main);
 
   p {
@@ -67,16 +217,18 @@ article.post {
   }
 
   h2 {
-    font-size: 1.65rem;
-    margin-top: 2.5rem;
-    margin-bottom: 1rem;
-    padding-bottom: 0.35rem;
-    border-bottom: 1px solid var(--color-border-subtle);
+    font-size: clamp(1.5rem, 2vw, 2.125rem);
+    line-height: 1.15;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0;
+    border-bottom: 0;
   }
 
   h3 {
-    font-size: 1.3rem;
-    margin-top: 2rem;
+    font-size: clamp(1.3rem, 1.7vw, 1.75rem);
+    line-height: 1.25;
+    margin-top: 2.5rem;
     margin-bottom: 0.75rem;
   }
 
@@ -90,11 +242,11 @@ article.post {
   }
 
   blockquote {
-    border-left: 4px solid var(--color-primary);
-    background: var(--color-bg-subtle);
-    padding: 1.25rem 1.5rem;
-    margin: 1.75rem 0;
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    border-left: 2px solid var(--color-primary);
+    background: transparent;
+    padding: 0.25rem 0 0.25rem 1.5rem;
+    margin: 2.5rem 0;
+    border-radius: 0;
     font-style: italic;
     color: var(--color-text-main);
 
@@ -105,6 +257,9 @@ article.post {
 
   table {
     width: 100%;
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     border-collapse: collapse;
     margin: 2rem 0;
     font-family: var(--font-sans-ui);

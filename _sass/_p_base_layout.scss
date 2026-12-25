@@ -991,10 +991,10 @@ code {
 
 p code,
 li code {
-  background: $surface-2;
+  background: var(--color-bg-subtle, #{$surface-2});
   padding: 0.125rem 0.375rem;
   border-radius: 0.25rem;
-  color: $text;
+  color: var(--color-text-main, #{$text});
 }
 
 pre code {

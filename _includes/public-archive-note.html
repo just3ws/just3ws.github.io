@@ -1,6 +1,13 @@
 <aside class="archive-note" data-public-archive-boundary>
   <p>
     <strong>Archival Restoration Notice:</strong>
-    This page is part of the curated UGtastic historical archive. Speaker attributions and dialogue structure are actively being restored and continuously refined as this oral history catalog is recovered and updated. See <a href="/archive-status/">Archive Status</a> and <a href="/intelligence/">Archive Intelligence</a> for coverage details and corpus patterns.
+    {% if include.collection == "UGtastic" %}
+      This page is part of the curated UGtastic historical archive. Speaker attributions and dialogue structure are actively being restored and refined as this oral history catalog is recovered and updated.
+    {% elsif include.collection == "SCMC" %}
+      This recording is part of the Software Craftsmanship McHenry County (SCMC) archive. Its transcript and speaker attribution are provided as an archival aid; the recording remains the primary source.
+    {% else %}
+      This recording is part of the public conversation archive. Its transcript and speaker attribution are provided as an archival aid; the recording remains the primary source.
+    {% endif %}
+    See <a href="/archive-status/">Archive Status</a> and <a href="/intelligence/">Archive Intelligence</a> for coverage details and corpus patterns.
   </p>
 </aside>

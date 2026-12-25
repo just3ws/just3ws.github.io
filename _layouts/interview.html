@@ -2,10 +2,15 @@
 layout: minimal
 ---
 <article class="page interview-page">
-  {% include breadcrumbs.html %}
-  {% include ugtastic-subnav.html %}
-  
   {% assign interview = site.data.all_archive_items | where: "id", page.interview_id | first %}
+  {% include breadcrumbs.html %}
+  {% if interview.collection == "UGtastic" %}
+    {% include ugtastic-subnav.html %}
+  {% elsif interview.collection == "SCMC" %}
+    {% include archive-context-nav.html collection="SCMC" collection_url="/scmc/" collection_label="SCMC archive" %}
+  {% else %}
+    {% include archive-context-nav.html collection="Public archive" collection_url="/interviews/" collection_label="All conversations" %}
+  {% endif %}
 
   {% if interview %}
     {% assign related_entry = site.data.interview_related_videos.items | where: "interview_id", interview.id | first %}
@@ -14,14 +19,14 @@ layout: minimal
     {% assign asset = site.data.video_assets.items | where: "id", interview.video_asset_id | first %}
     {% include schema-factory.html interview=interview asset=asset %}
     {% include video-asset-player.html asset=asset interview=interview embed_id="interview-embed" %}
-    {% include public-archive-note.html %}
+    {% include public-archive-note.html collection=interview.collection %}
 
-    <div class="interview-editorial-container" style="padding-bottom: 0; margin-bottom: -2rem;">
+    <div class="interview-editorial-container interview-followup">
       {% include social-share.html %}
     </div>
 
     {% if related_entry.links.size > 0 or conference_related.size > 0 %}
-      <div class="interview-editorial-container" style="padding-top: 0; margin-top: -3rem;">
+      <div class="interview-editorial-container interview-followup">
         <section class="related-context-editorial">
           <div class="section-header-editorial">
             <h2 class="section-title">Archival Context & Related Media</h2>
@@ -63,7 +68,7 @@ layout: minimal
 
     {% assign semantic_data = site.data.semantic_cross_links.cross_links[interview.id] %}
     {% if semantic_data and semantic_data.related.size > 0 %}
-      <div class="interview-editorial-container" style="padding-top: 0; margin-top: -1.5rem;">
+      <div class="interview-editorial-container interview-followup">
         <section class="related-context-editorial">
           <div class="section-header-editorial">
             <h2 class="section-title">🔗 Related Archival Conversations & Semantic Threads</h2>

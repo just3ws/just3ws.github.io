@@ -2,6 +2,72 @@
 const { test, expect } = require('@playwright/test');
 
 test.describe('Site Layout and Aesthetics', () => {
+  test('Editorial post landmarks share a readable alignment rail', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto('/2026/12/23/wu-wei-cook-ding-katas-koans-and-the-importance-of-understanding.html');
+
+    const title = page.locator('.post-header h1');
+    const firstParagraph = page.locator('.post-body > p').first();
+    await expect(title).toBeVisible();
+    await expect(firstParagraph).toBeVisible();
+
+    const titleBox = await title.boundingBox();
+    const paragraphBox = await firstParagraph.boundingBox();
+    expect(Math.abs(titleBox.x - paragraphBox.x)).toBeLessThanOrEqual(2);
+    expect(Number.parseFloat(await title.evaluate((element) => getComputedStyle(element).fontSize))).toBeLessThanOrEqual(32);
+    await page.screenshot({ path: 'tmp/screenshots/editorial-post-alignment.png', fullPage: true });
+
+    await page.setViewportSize({ width: 375, height: 812 });
+    const viewport = await page.evaluate(() => ({
+      width: window.innerWidth,
+      documentWidth: document.documentElement.scrollWidth,
+    }));
+    expect(viewport.documentWidth).toBeLessThanOrEqual(viewport.width + 1);
+    await expect(page.locator('.localhost-tools > summary')).toBeVisible();
+    await page.screenshot({ path: 'tmp/screenshots/mobile-editorial-post-alignment.png', fullPage: true });
+  });
+
+  test('SCMC archive items keep SCMC wayfinding and provenance', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto('/interviews/ci-showdown-mike-hall-ryan-gerry-scmc-2019/');
+
+    await expect(page.getByRole('navigation', { name: 'SCMC Archive Navigation' })).toBeVisible();
+    await expect(page.locator('.ugtastic-archive-nav')).toHaveCount(0);
+    await expect(page.locator('.editorial-category')).toHaveText('SCMC Archive');
+    await expect(page.locator('.archive-context-nav')).toContainText('SCMC archive');
+    await expect(page.locator('.archive-context-nav a[href="/scmc/"]')).toBeVisible();
+    const ugtasticMenuState = await page.locator('.nav-dropdown').evaluateAll((menus) => {
+      const menu = menus.find((candidate) => candidate.querySelector('.nav-dropdown-toggle')?.textContent.trim().startsWith('UGtastic'));
+      return {
+        active: menu?.classList.contains('is-active'),
+        activeChildren: menu?.querySelectorAll('.dropdown-item.is-active').length,
+      };
+    });
+    expect(ugtasticMenuState).toEqual({ active: false, activeChildren: 0 });
+    await expect(page.locator('#cc-speaker-display')).toHaveText('SCMC Archive');
+    await expect(page.locator('[data-public-archive-boundary]')).toContainText('Software Craftsmanship McHenry County (SCMC) archive');
+    await expect(page.locator('[data-public-archive-boundary]')).not.toContainText('UGtastic');
+    await expect(page.locator('#sync-cc-overlay')).not.toContainText('UGtastic Archive');
+
+    const structuredData = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const serialized = structuredData.join('\n');
+    expect(serialized).toContain('PresentationDigitalDocument');
+    expect(serialized).toContain('Software Craftsmanship McHenry County Meeting Archive');
+    expect(serialized).not.toContain('The Sound Above: UGtastic Oral History Rewatch Series');
+    await page.screenshot({ path: 'tmp/screenshots/scmc-archive-detail.png', fullPage: true });
+  });
+
+  test('UGtastic interview pages retain their collection context', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto('/interviews/ryan-gerry-goto-conference-2014/');
+
+    await expect(page.getByRole('navigation', { name: 'UGtastic Archive Navigation' })).toBeVisible();
+    await expect(page.locator('.editorial-category')).toHaveText('UGtastic Archive');
+    const structuredData = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(structuredData.join('\n')).toContain('The Sound Above: UGtastic Oral History Rewatch Series');
+    await page.screenshot({ path: 'tmp/screenshots/ugtastic-archive-detail.png', fullPage: true });
+  });
+
   test('Home page renders correctly', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto('/home/');

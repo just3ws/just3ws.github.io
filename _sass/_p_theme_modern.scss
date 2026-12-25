@@ -16,7 +16,8 @@ body {
   font-feature-settings: "kern" 1, "liga" 1;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  line-height: $line-height-base;
+  font-size: clamp(1rem, 0.97rem + 0.18vw, 1.125rem);
+  line-height: 1.65;
   letter-spacing: 0;
   color: var(--color-text-main, #{$ink-main});
 }
@@ -50,10 +51,10 @@ input:focus-visible {
 }
 
 .header-container, .main-container, .footer-container {
-  max-width: var(--container-max-width, 84rem);
+  max-width: 100%;
   width: 100%;
-  margin: 0 auto;
-  padding: 0 clamp(1rem, 2.5vw, 2rem);
+  margin: 0;
+  padding-inline: clamp(1rem, 4vw, 5rem);
   box-sizing: border-box;
 }
 
@@ -99,7 +100,7 @@ body.fluid-canvas {
   top: 0;
   z-index: 300;
   margin: 0 0 2rem;
-  background: rgba(250, 248, 245, 0.92);
+  background: color-mix(in srgb, var(--color-bg-base, #{$paper-canvas}) 92%, transparent);
   backdrop-filter: blur(12px) saturate(160%);
   -webkit-backdrop-filter: blur(12px) saturate(160%);
   border-bottom: 1px solid var(--color-border, #{$border-book});

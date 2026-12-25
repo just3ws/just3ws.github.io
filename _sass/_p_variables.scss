@@ -104,10 +104,13 @@ $line-height-base: 1.75;
   --font-mono-code: #{$font-family-mono};
 
   --header-height: 4.5rem;
-  --container-max-width: 84rem;          /* ~1344px fluid container */
-  --container-fluid-max-width: 90rem;    /* ~1440px wide canvas */
+  --container-max-width: 100%;           /* viewport-wide structural bands */
+  --container-fluid-max-width: 100%;     /* viewport-wide editorial canvas */
   --container-document-max-width: 54rem; /* ~864px ATS/Print paper sheet */
-  --container-reading-max-width: 52rem;  /* ~832px optimal reading measure */
+  --container-reading-rail: 54rem;       /* one shared alignment axis for editorial landmarks */
+  --container-reading-max-width: 74ch;   /* readable long-form measure */
+  --container-media-max-width: 92rem;    /* wide media and data surfaces */
+  --font-size-reading: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
   --transition-speed: 0.2s;
   --radius-lg: 0.75rem;
   --radius-md: 0.5rem;
@@ -126,3 +129,32 @@ $space-6: 2.66rem;  /* ~48px */
 $space-8: 3.55rem;  /* ~64px */
 
 $spacing-unit: $space-2;
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg-base: #171a1d;
+    --color-bg-canvas: #171a1d;
+    --color-bg-card: #202529;
+    --color-bg-subtle: #272d31;
+    --color-bg-code: #202529;
+
+    --color-text-main: #e8e6e1;
+    --color-text: #e8e6e1;
+    --color-text-muted: #b4b8b8;
+    --color-muted: #b4b8b8;
+    --color-meta: #a3aaad;
+    --color-heading: #f4f1eb;
+
+    --color-border: #3a4144;
+    --color-border-subtle: #30373a;
+    --color-surface: #272d31;
+    --color-surface-2: #171a1d;
+
+    --color-primary: #72c9bd;
+    --color-primary-hover: #9be0d6;
+    --color-accent: #edaa64;
+    --color-link: #72c9bd;
+    --color-link-hover: #9be0d6;
+  }
+}

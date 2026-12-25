@@ -3,6 +3,10 @@
   <div class="header-container">
     <nav class="site-nav" aria-label="Primary">
       {% assign current_url = page.url | default: "/" %}
+      {% assign page_archive = nil %}
+      {% if page.interview_id and site.data.all_archive_items %}
+        {% assign page_archive = site.data.all_archive_items | where: "id", page.interview_id | first %}
+      {% endif %}
       {% assign nav_data = site.data.navigation.primary %}
       {% assign nav_brand = nav_data.brand %}
       {% assign nav_items = nav_data.items %}
@@ -33,7 +37,9 @@
                 {% assign is_active = true %}
               {% endif %}
             {% else %}
-              {% if current_url == href %}
+              {% if label == "UGtastic" and page_archive.collection == "SCMC" %}
+                {% assign is_active = false %}
+              {% elsif current_url == href %}
                 {% assign is_active = true %}
               {% elsif item.children %}
                 {% for child in item.children %}
@@ -55,7 +61,9 @@
                   {% for child in item.children %}
                     {% unless child.localhost_only and jekyll.environment == "production" %}
                       {% assign child_active = false %}
-                      {% if current_url == child.href or current_url contains child.href and child.href != "/" %}
+                      {% if item.label == "UGtastic" and page_archive.collection == "SCMC" %}
+                        {% assign child_active = false %}
+                      {% elsif current_url == child.href or current_url contains child.href and child.href != "/" %}
                         {% assign child_active = true %}
                       {% endif %}
                       <a href="{{ child.href }}" class="dropdown-item{% if child_active %} is-active{% endif %}" role="menuitem">{{ child.label }}</a>

@@ -165,8 +165,15 @@
     {% endif %}
     {% assign video_upload_date = asset.published_at | default: asset.published_date | default: interview.recorded_date %}
     "@type": "CreativeWork",
+    {% if interview.collection == "UGtastic" %}
     "additionalType": "https://schema.org/Interview",
     "@id": "{{ site_url }}/id/interview/{{ interview.id }}",
+    {% elsif interview.collection == "SCMC" %}
+    "additionalType": "https://schema.org/PresentationDigitalDocument",
+    "@id": "{{ site_url }}/id/video/{{ asset.id }}",
+    {% else %}
+    "@id": "{{ site_url }}/id/video/{{ asset.id }}",
+    {% endif %}
     "name": {{ interview.title | jsonify }},
     "description": {{ page.description | jsonify }},
     "url": "{{ site_url }}{{ page.url }}",
@@ -197,11 +204,19 @@
       {% if preferred.video_url %}
       ,"contentUrl": {{ preferred.video_url | jsonify }}
       {% endif %}
+      {% if interview.collection == "UGtastic" %}
       ,"isPartOf": {
         "@type": "CreativeWorkSeries",
         "name": "The Sound Above: UGtastic Oral History Rewatch Series",
         "url": "https://www.youtube.com/playlist?list=PLVcmLmfz2uyA"
       }
+      {% elsif interview.collection == "SCMC" %}
+      ,"isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Software Craftsmanship McHenry County Meeting Archive",
+        "url": "{{ site_url }}/scmc/"
+      }
+      {% endif %}
     }
     {% endif %}
   {% elsif type == 'post' %}
@@ -256,6 +271,7 @@
     {% endif %}
     {% if preferred == nil %}{% assign preferred = asset.platforms | first %}{% endif %}
     {% assign video_upload_date = asset.published_at | default: asset.published_date %}
+    {% assign archive_item = site.data.all_archive_items | where: "video_asset_id", asset.id | first %}
     {% assign asset_thumb = asset.thumbnail | default: preferred.image_url | default: "/assets/og-preview.png" %}
     {% unless asset_thumb contains "://" %}{% assign asset_thumb = site_url | append: asset_thumb %}{% endunless %}
     "@type": "VideoObject",
@@ -277,11 +293,19 @@
     {% if asset.transcript_id %}
     ,"transcript": "{{ site_url }}/interviews/{{ asset.transcript_id }}/"
     {% endif %}
+    {% if archive_item.collection == "UGtastic" %}
     ,"isPartOf": {
       "@type": "CreativeWorkSeries",
       "name": "The Sound Above: UGtastic Oral History Rewatch Series",
       "url": "https://www.youtube.com/playlist?list=PLVcmLmfz2uyA"
     }
+    {% elsif archive_item.collection == "SCMC" %}
+    ,"isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "Software Craftsmanship McHenry County Meeting Archive",
+      "url": "{{ site_url }}/scmc/"
+    }
+    {% endif %}
   {% elsif page.url == "/engagements/" or page.permalink == "/engagements/" %}
     "@type": "ProfessionalService",
     "@id": "{{ site_url }}/engagements/#service",

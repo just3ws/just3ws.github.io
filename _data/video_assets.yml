@@ -20234,6 +20234,44 @@ items:
   chapters:
   - time: '00:00'
     title: Introduction & Context
+- id: ramblin-amblin-wallet-return-story-ramblin-amblin-dec-24-2026
+  source_filename: VID_20261224_090542.mp4
+  title: Wallet return story | Ramblin' & Amblin' | Dec 24, 2026
+  speaker: Mike Hall
+  role: Host, UGtastic
+  transcript_id: ramblin-amblin-wallet-return-story-ramblin-amblin-dec-24-2026
+  description: |-
+    Ramblin' & Amblin' Field Notes with Mike Hall (Staff Software Engineer)
+    Recorded on the move: engineering observations, systems architecture, and software craftsmanship reflections.
+
+    • Series Playlist: https://www.youtube.com/playlist?list=PLNtb969T2-l0
+    • The Sound Above Curriculum: https://www.just3ws.com/series/the-sound-above/
+    • Canonical Profile: https://www.just3ws.com
+
+
+    Spoken Overview:
+    "Okay, I'm going to do at least one more in the car because it actually worked out pretty well last time. But it's also 20 degrees, 21 degrees Fahrenheit where I'm at right now and there's snow coming down a little bit,..."
+
+
+    Recorded: December 24, 2026
+  platforms:
+  - platform: youtube
+    asset_id: 84XoNPm52_E
+    url: https://youtu.be/84XoNPm52_E
+    embed_url: https://www.youtube.com/embed/84XoNPm52_E
+    title_on_platform: Wallet return story | Ramblin' & Amblin' | Dec 24, 2026
+    published_date: '2026-12-24'
+  primary_platform: youtube
+  published_date: '2026-12-24'
+  tags:
+  - Software Craftsmanship
+  - Ramblin and Amblin
+  - Field Notes
+  - Engineering Philosophy
+  - Chicago Tech
+  chapters:
+  - time: '00:00'
+    title: Introduction & Context
 - id: ramblin-amblin-what-happens-when-identity-shifts-after-a-layoff-ramblin-amb
   source_filename: VID_20261009_114333527.mp4
   title: What happens when identity shifts after a layoff | Ramblin' & Amblin' | Oct
@@ -22336,6 +22374,96 @@ items:
   location: Chicago, IL
   recorded_date_confidence: medium
   published_date_confidence: high
+- id: studio-workbench-before-commit-vs-after-commit-proof-in-one-diff-shorts
+  source_filename: 2026-12-23-06-pvl-short-ruby2shell-commit-diff.mp4
+  title: 'Before Commit vs. After Commit: Proof in One Diff #Shorts'
+  speaker: Mike Hall
+  role: Host, UGtastic
+  transcript_id: studio-workbench-before-commit-vs-after-commit-proof-in-one-diff-shorts
+  description: |-
+    A green HTTP 200 status check hides two dangers: silent downstream pipeline drops and unpatched runtime, cache, or transitive lockfile vulnerabilities like Ruby2Shell (CVE-2026-132825 below CRuby 4.0.10, which Gemfile scanners cannot detect).
+
+    Follow official vendor CVE guidance end-to-end:
+    - Upgrade CRuby to patched releases (4.0.10+, 3.4.13+, 3.3.14+) and remove unpatched runtimes
+    - Repair broken local gemstash mirrors that mask upstream patches
+    - Purge stale .ruby-lsp caches and audit npm / pnpm lockfiles and Dependabot alerts
+    - Anchor telemetry to git commits to prove 681 - 0 background errors after commit 34befbf
+
+    Live portal & series: https://panoramicviewlabs.github.io/series/#short-ruby2shell-commit-diff
+    OpenTelemetry spec & labs: https://github.com/panoramicviewlabs/spec
+
+    Narration by Mike Hall (synthesized voice).
+  platforms:
+  - platform: youtube
+    asset_id: qgSSou6a3wQ
+    url: https://youtu.be/qgSSou6a3wQ
+    embed_url: https://www.youtube.com/embed/qgSSou6a3wQ
+    title_on_platform: 'Before Commit vs. After Commit: Proof in One Diff #Shorts'
+    published_date: '2026-12-23'
+  primary_platform: youtube
+  published_date: '2026-12-23'
+  tags:
+  - Shorts
+  - Panoramic View
+  - Ruby2Shell
+  - CVE
+  - OpenTelemetry
+  - Observability
+  - Security
+  - Ruby
+  - Mike Hall
+  - Software Craftsmanship
+  - Studio Workbench
+  - Live Debugging
+  - Process Cinema
+  - Systems Architecture
+  - Engineering Philosophy
+  chapters:
+  - time: '00:00'
+    title: Introduction & Context
+- id: studio-workbench-deriving-a-game-board-mcts-bot-decisions-purely-from-layer-t
+  source_filename: 2026-12-23-08-pvl-phalanx-duel-layer-telemetry.mp4
+  title: Deriving a Game Board & MCTS Bot Decisions Purely From Layer Telemetry (Phalanx
+    Duel)
+  speaker: Mike Hall
+  role: Host, UGtastic
+  transcript_id: studio-workbench-deriving-a-game-board-mcts-bot-decisions-purely-from-layer-t
+  description: |-
+    Can you reconstruct an entire multiplayer game board and see AI MCTS bot intent purely from telemetry pulsing across layers? Watch Phalanx Duel's 4 layers in motion (Client/Bot Brain, MatchActor validateAction gate, Engine State Machine, and Ledger) as 682 real telemetry events fold into two live 2x4 player formations with nested phases.
+
+    Live Interactive Visualizer: https://panoramicviewlabs.github.io/phalanx/
+    Companion Engineering Essay: https://www.just3ws.com/2026/12/23/deriving-a-game-board-and-bot-decisions-from-layer-telemetry.html
+    Narrative vs. Observed Tension Viewer: https://panoramicviewlabs.github.io/viewer/?preset=comparison
+
+    Narration by Mike Hall (synthesized voice).
+  platforms:
+  - platform: youtube
+    asset_id: PY3MDLjjV0A
+    url: https://youtu.be/PY3MDLjjV0A
+    embed_url: https://www.youtube.com/embed/PY3MDLjjV0A
+    title_on_platform: Deriving a Game Board & MCTS Bot Decisions Purely From Layer
+      Telemetry (Phalanx Duel)
+    published_date: '2026-12-23'
+  primary_platform: youtube
+  published_date: '2026-12-23'
+  tags:
+  - Panoramic View
+  - Phalanx Duel
+  - OpenTelemetry
+  - MCTS
+  - Observability
+  - State Machines
+  - Event Sourcing
+  - Mike Hall
+  - Software Craftsmanship
+  - Studio Workbench
+  - Process Cinema
+  - Systems Architecture
+  - Live Debugging
+  - Engineering Philosophy
+  chapters:
+  - time: '00:00'
+    title: Introduction & Context
 - id: studio-workbench-ep-1-from-scattered-logs-aop-seams-to-a-4d-map
   source_filename: 2026-12-23-02-pvl-ep-01-4d-plus-perspective.mp4
   title: 'Ep 1: From Scattered Logs & AOP Seams to a 4D+ Map'
@@ -22655,6 +22783,46 @@ items:
   - time: '00:00'
     title: Introduction & Context
   evergreen: true
+- id: studio-workbench-see-mcts-bots-think-boards-derive-purely-from-telemetry-shor
+  source_filename: 2026-12-23-09-pvl-short-phalanx-duel-board-derived.mp4
+  title: 'See MCTS Bots Think & Boards Derive Purely From Telemetry #Shorts'
+  speaker: Mike Hall
+  role: Host, UGtastic
+  transcript_id: studio-workbench-see-mcts-bots-think-boards-derive-purely-from-telemetry-shor
+  description: |-
+    Watch a Phalanx Duel game engine think across 4 architectural layers: MCTS bot decision signals illuminate target columns before MatchActor commits, and 682 real events fold strictly into a live 2x4 board and Lifepoints without reading hidden game state.
+
+    Try it live: https://panoramicviewlabs.github.io/phalanx/
+    Companion Essay: https://www.just3ws.com/2026/12/23/deriving-a-game-board-and-bot-decisions-from-layer-telemetry.html
+
+    Narration by Mike Hall (synthesized voice).
+  platforms:
+  - platform: youtube
+    asset_id: zmAAIAcNEX8
+    url: https://youtu.be/zmAAIAcNEX8
+    embed_url: https://www.youtube.com/embed/zmAAIAcNEX8
+    title_on_platform: 'See MCTS Bots Think & Boards Derive Purely From Telemetry
+      #Shorts'
+    published_date: '2026-12-23'
+  primary_platform: youtube
+  published_date: '2026-12-23'
+  tags:
+  - Shorts
+  - Panoramic View
+  - Phalanx Duel
+  - MCTS
+  - OpenTelemetry
+  - Observability
+  - Mike Hall
+  - Software Craftsmanship
+  - Studio Workbench
+  - Process Cinema
+  - Systems Architecture
+  - Live Debugging
+  - Engineering Philosophy
+  chapters:
+  - time: '00:00'
+    title: Introduction & Context
 - id: studio-workbench-stop-scattering-logs-observe-at-the-seam-4d-short-shorts
   source_filename: 2026-12-23-03-pvl-ep-01-4d-plus-perspective-short.mp4
   title: 'Stop Scattering Logs: Observe at the Seam (4D+ Short) #Shorts'
@@ -22687,6 +22855,48 @@ items:
   - Studio Workbench
   - Process Cinema
   - Systems Architecture
+  - Live Debugging
+  - Engineering Philosophy
+  chapters:
+  - time: '00:00'
+    title: Introduction & Context
+- id: studio-workbench-why-outer-sampling-hides-inner-worker-faults-4d-mapper-short
+  source_filename: 2026-12-23-07-pvl-short-4d-mapper-gear-sampling.mp4
+  title: 'Why Outer Sampling Hides Inner-Worker Faults (4D Mapper) #Shorts'
+  speaker: Mike Hall
+  role: Host, UGtastic
+  transcript_id: studio-workbench-why-outer-sampling-hides-inner-worker-faults-4d-mapper-short
+  description: |-
+    When an outer gateway head-samples at 1% and an inner worker runs 24x faster inside a canary feature flag, step-down aliasing drops effective visibility down to 0.10%.
+
+    Panoramic View binds lightweight markers to meshing seams, propagates feature-flag context across queues, and retains 100% of errors, unclosed seams, and stratified flag samples at the tail.
+
+    Interactive Gear Lab & 4D Query Generator: https://panoramicviewlabs.github.io/mapper/
+    4D+ Live Dashboard: https://panoramicviewlabs.github.io/4d-plus/
+    Spec & Toolchain: https://github.com/panoramicviewlabs/spec
+
+    Narration by Mike Hall (synthesized voice).
+  platforms:
+  - platform: youtube
+    asset_id: vKjnwm0H7AI
+    url: https://youtu.be/vKjnwm0H7AI
+    embed_url: https://www.youtube.com/embed/vKjnwm0H7AI
+    title_on_platform: 'Why Outer Sampling Hides Inner-Worker Faults (4D Mapper) #Shorts'
+    published_date: '2026-12-23'
+  primary_platform: youtube
+  published_date: '2026-12-23'
+  tags:
+  - Shorts
+  - Panoramic View
+  - OpenTelemetry
+  - Observability
+  - Feature Flags
+  - Tail Sampling
+  - Systems Architecture
+  - Software Craftsmanship
+  - Studio Workbench
+  - Mike Hall
+  - Process Cinema
   - Live Debugging
   - Engineering Philosophy
   chapters:
@@ -26274,175 +26484,3 @@ items:
   location: Swissotel Chicago, Chicago, IL
   recorded_date_confidence: medium
   published_date_confidence: high
-- id: studio-workbench-before-commit-vs-after-commit-proof-in-one-diff-shorts
-  source_filename: 2026-12-23-06-pvl-short-ruby2shell-commit-diff.mp4
-  title: 'Before Commit vs. After Commit: Proof in One Diff #Shorts'
-  speaker: Mike Hall
-  role: Host, UGtastic
-  transcript_id: studio-workbench-before-commit-vs-after-commit-proof-in-one-diff-shorts
-  description: |-
-    A green HTTP 200 status check hides two dangers: silent downstream pipeline drops and unpatched runtime, cache, or transitive lockfile vulnerabilities like Ruby2Shell (CVE-2026-132825 below CRuby 4.0.10, which Gemfile scanners cannot detect).
-
-    Follow official vendor CVE guidance end-to-end:
-    - Upgrade CRuby to patched releases (4.0.10+, 3.4.13+, 3.3.14+) and remove unpatched runtimes
-    - Repair broken local gemstash mirrors that mask upstream patches
-    - Purge stale .ruby-lsp caches and audit npm / pnpm lockfiles and Dependabot alerts
-    - Anchor telemetry to git commits to prove 681 - 0 background errors after commit 34befbf
-
-    Live portal & series: https://panoramicviewlabs.github.io/series/#short-ruby2shell-commit-diff
-    OpenTelemetry spec & labs: https://github.com/panoramicviewlabs/spec
-
-    Narration by Mike Hall (synthesized voice).
-  platforms:
-  - platform: youtube
-    asset_id: qgSSou6a3wQ
-    url: https://youtu.be/qgSSou6a3wQ
-    embed_url: https://www.youtube.com/embed/qgSSou6a3wQ
-    title_on_platform: 'Before Commit vs. After Commit: Proof in One Diff #Shorts'
-    published_date: '2026-12-23'
-  primary_platform: youtube
-  published_date: '2026-12-23'
-  tags:
-  - Shorts
-  - Panoramic View
-  - Ruby2Shell
-  - CVE
-  - OpenTelemetry
-  - Observability
-  - Security
-  - Ruby
-  - Mike Hall
-  - Software Craftsmanship
-  - Studio Workbench
-  - Live Debugging
-  - Process Cinema
-  - Systems Architecture
-  - Engineering Philosophy
-  chapters:
-  - time: '00:00'
-    title: Introduction & Context
-- id: studio-workbench-why-outer-sampling-hides-inner-worker-faults-4d-mapper-short
-  source_filename: 2026-12-23-07-pvl-short-4d-mapper-gear-sampling.mp4
-  title: 'Why Outer Sampling Hides Inner-Worker Faults (4D Mapper) #Shorts'
-  speaker: Mike Hall
-  role: Host, UGtastic
-  transcript_id: studio-workbench-why-outer-sampling-hides-inner-worker-faults-4d-mapper-short
-  description: |-
-    When an outer gateway head-samples at 1% and an inner worker runs 24x faster inside a canary feature flag, step-down aliasing drops effective visibility down to 0.10%.
-
-    Panoramic View binds lightweight markers to meshing seams, propagates feature-flag context across queues, and retains 100% of errors, unclosed seams, and stratified flag samples at the tail.
-
-    Interactive Gear Lab & 4D Query Generator: https://panoramicviewlabs.github.io/mapper/
-    4D+ Live Dashboard: https://panoramicviewlabs.github.io/4d-plus/
-    Spec & Toolchain: https://github.com/panoramicviewlabs/spec
-
-    Narration by Mike Hall (synthesized voice).
-  platforms:
-  - platform: youtube
-    asset_id: vKjnwm0H7AI
-    url: https://youtu.be/vKjnwm0H7AI
-    embed_url: https://www.youtube.com/embed/vKjnwm0H7AI
-    title_on_platform: 'Why Outer Sampling Hides Inner-Worker Faults (4D Mapper) #Shorts'
-    published_date: '2026-12-23'
-  primary_platform: youtube
-  published_date: '2026-12-23'
-  tags:
-  - Shorts
-  - Panoramic View
-  - OpenTelemetry
-  - Observability
-  - Feature Flags
-  - Tail Sampling
-  - Systems Architecture
-  - Software Craftsmanship
-  - Studio Workbench
-  - Mike Hall
-  - Process Cinema
-  - Live Debugging
-  - Engineering Philosophy
-  chapters:
-  - time: '00:00'
-    title: Introduction & Context
-- id: studio-workbench-deriving-a-game-board-mcts-bot-decisions-purely-from-layer-t
-  source_filename: 2026-12-23-08-pvl-phalanx-duel-layer-telemetry.mp4
-  title: Deriving a Game Board & MCTS Bot Decisions Purely From Layer Telemetry (Phalanx
-    Duel)
-  speaker: Mike Hall
-  role: Host, UGtastic
-  transcript_id: studio-workbench-deriving-a-game-board-mcts-bot-decisions-purely-from-layer-t
-  description: |-
-    Can you reconstruct an entire multiplayer game board and see AI MCTS bot intent purely from telemetry pulsing across layers? Watch Phalanx Duel's 4 layers in motion (Client/Bot Brain, MatchActor validateAction gate, Engine State Machine, and Ledger) as 682 real telemetry events fold into two live 2x4 player formations with nested phases.
-
-    Live Interactive Visualizer: https://panoramicviewlabs.github.io/phalanx/
-    Companion Engineering Essay: https://www.just3ws.com/2026/12/23/deriving-a-game-board-and-bot-decisions-from-layer-telemetry.html
-    Narrative vs. Observed Tension Viewer: https://panoramicviewlabs.github.io/viewer/?preset=comparison
-
-    Narration by Mike Hall (synthesized voice).
-  platforms:
-  - platform: youtube
-    asset_id: PY3MDLjjV0A
-    url: https://youtu.be/PY3MDLjjV0A
-    embed_url: https://www.youtube.com/embed/PY3MDLjjV0A
-    title_on_platform: Deriving a Game Board & MCTS Bot Decisions Purely From Layer
-      Telemetry (Phalanx Duel)
-    published_date: '2026-12-23'
-  primary_platform: youtube
-  published_date: '2026-12-23'
-  tags:
-  - Panoramic View
-  - Phalanx Duel
-  - OpenTelemetry
-  - MCTS
-  - Observability
-  - State Machines
-  - Event Sourcing
-  - Mike Hall
-  - Software Craftsmanship
-  - Studio Workbench
-  - Process Cinema
-  - Systems Architecture
-  - Live Debugging
-  - Engineering Philosophy
-  chapters:
-  - time: '00:00'
-    title: Introduction & Context
-- id: studio-workbench-see-mcts-bots-think-boards-derive-purely-from-telemetry-shor
-  source_filename: 2026-12-23-09-pvl-short-phalanx-duel-board-derived.mp4
-  title: 'See MCTS Bots Think & Boards Derive Purely From Telemetry #Shorts'
-  speaker: Mike Hall
-  role: Host, UGtastic
-  transcript_id: studio-workbench-see-mcts-bots-think-boards-derive-purely-from-telemetry-shor
-  description: |-
-    Watch a Phalanx Duel game engine think across 4 architectural layers: MCTS bot decision signals illuminate target columns before MatchActor commits, and 682 real events fold strictly into a live 2x4 board and Lifepoints without reading hidden game state.
-
-    Try it live: https://panoramicviewlabs.github.io/phalanx/
-    Companion Essay: https://www.just3ws.com/2026/12/23/deriving-a-game-board-and-bot-decisions-from-layer-telemetry.html
-
-    Narration by Mike Hall (synthesized voice).
-  platforms:
-  - platform: youtube
-    asset_id: zmAAIAcNEX8
-    url: https://youtu.be/zmAAIAcNEX8
-    embed_url: https://www.youtube.com/embed/zmAAIAcNEX8
-    title_on_platform: 'See MCTS Bots Think & Boards Derive Purely From Telemetry
-      #Shorts'
-    published_date: '2026-12-23'
-  primary_platform: youtube
-  published_date: '2026-12-23'
-  tags:
-  - Shorts
-  - Panoramic View
-  - Phalanx Duel
-  - MCTS
-  - OpenTelemetry
-  - Observability
-  - Mike Hall
-  - Software Craftsmanship
-  - Studio Workbench
-  - Process Cinema
-  - Systems Architecture
-  - Live Debugging
-  - Engineering Philosophy
-  chapters:
-  - time: '00:00'
-    title: Introduction & Context

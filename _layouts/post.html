@@ -104,3 +104,50 @@ layout: minimal
   </aside>
 </article>
 <div id="conceptPreview" class="concept-preview" role="status" aria-live="polite" hidden></div>
+<script>
+(function() {
+  const buildPostNavigation = function() {
+    const post = document.querySelector("article.post");
+    const body = post && post.querySelector(".post-body");
+    if (!body) return;
+
+    const headings = Array.from(body.querySelectorAll("h2"));
+    if (headings.length < 4) return;
+
+    headings.forEach(function(heading, index) {
+      if (heading.id) return;
+      const base = heading.textContent.trim().toLowerCase()
+        .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
+      let id = base;
+      let suffix = 2;
+      while (document.getElementById(id)) id = base + "-" + suffix++;
+      heading.id = id;
+    });
+
+    const toc = document.createElement("details");
+    toc.className = "post-toc";
+    const summary = document.createElement("summary");
+    summary.textContent = "On this page";
+    const list = document.createElement("ul");
+    list.className = "post-toc-list";
+
+    headings.forEach(function(heading) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = "#" + heading.id;
+      link.textContent = heading.textContent.trim();
+      item.appendChild(link);
+      list.appendChild(item);
+    });
+
+    toc.append(summary, list);
+    const tools = post.querySelector(".concept-wiki-tools");
+    if (tools) tools.insertAdjacentElement("afterend", toc);
+    else post.querySelector(".post-header").insertAdjacentElement("afterend", toc);
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildPostNavigation);
+  else buildPostNavigation();
+})();
+</script>

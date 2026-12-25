@@ -24,7 +24,9 @@
       {% endif %}
     </div>
 
-    <div class="localhost-nav-links">
+    <details class="localhost-tools" open>
+      <summary>Site tools and local navigation</summary>
+      <div class="localhost-nav-links">
       <!-- Localhost Hub Dropdown: Dashboards & Cockpits -->
       <div class="lh-dropdown">
         <button type="button" class="lh-dropdown-btn{% if page.url contains '/dashboard/' or page.url contains '/youtube/dashboard/' or page.url contains '/dehum/dashboard' %} is-active{% endif %}" aria-haspopup="true" aria-expanded="false">
@@ -316,7 +318,8 @@
           <a href="/engagements/" class="lh-menu-item" role="menuitem">💼 <strong>Advisory Engagements</strong></a>
         </div>
       </div>
-    </div>
+      </div>
+    </details>
   </div>
 </nav>
 
@@ -409,7 +412,7 @@
   gap: 0.35rem;
   padding: 0.2rem 0.55rem;
   border-radius: 9999px;
-  background: #ffffff;
+  background: var(--color-bg-card, #ffffff);
   border: 1px solid var(--color-border, #e3dfd7);
   font-size: 0.725rem;
   font-weight: 700;
@@ -491,6 +494,10 @@
   flex-wrap: wrap;
 }
 
+.localhost-tools > summary {
+  display: none;
+}
+
 .lh-dropdown {
   position: relative;
 }
@@ -499,7 +506,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  background: #ffffff;
+  background: var(--color-bg-card, #ffffff);
   border: 1px solid var(--color-border, #e3dfd7);
   color: var(--color-text-main, #1e232a);
   padding: 0.25rem 0.65rem;
@@ -512,7 +519,7 @@
 
 .lh-dropdown-btn:hover,
 .lh-dropdown-btn.is-active {
-  background: #ffffff;
+  background: var(--color-bg-card, #ffffff);
   border-color: var(--color-primary, #0f766e);
   color: var(--color-primary, #0f766e);
 }
@@ -535,7 +542,7 @@
   left: 0;
   right: auto;
   min-width: 17.5rem;
-  background: #ffffff;
+  background: var(--color-bg-card, #ffffff);
   border: 1px solid var(--color-border, #e3dfd7);
   border-radius: 8px;
   padding: 0.4rem 0;
@@ -604,11 +611,68 @@
     display: none;
   }
   .localhost-nav-container {
-    justify-content: center;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 0.45rem;
   }
   .localhost-scope-status {
     width: 100%;
-    justify-content: center;
+    justify-content: flex-start;
+  }
+  .localhost-tools {
+    width: 100%;
+  }
+  .localhost-tools > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--color-border, #e3dfd7);
+    border-radius: var(--radius-md, 0.5rem);
+    background: var(--color-bg-card, #fff);
+    color: var(--color-text-main, #1e232a);
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+  }
+  .localhost-tools > summary::-webkit-details-marker {
+    display: none;
+  }
+  .localhost-tools > summary::after {
+    content: "+";
+    color: var(--color-primary, #0f766e);
+    font-size: 1.15rem;
+  }
+  .localhost-tools[open] > summary::after {
+    content: "−";
+  }
+  .localhost-tools[open] .localhost-nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    margin-top: 0.45rem;
+  }
+  .lh-dropdown {
+    min-width: 0;
+  }
+  .lh-dropdown.is-open {
+    grid-column: 1 / -1;
+  }
+  .lh-dropdown-btn {
+    width: 100%;
+    min-height: 2.75rem;
+    justify-content: space-between;
+    text-align: left;
+  }
+  .lh-dropdown-menu {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0.35rem;
+    border-radius: var(--radius-sm, 0.25rem);
+    box-shadow: none;
   }
 }
 </style>
@@ -620,6 +684,16 @@
     const domainLabel = document.querySelector(".scope-domain-label");
     if (domainLabel && isLocalhost) {
       domainLabel.textContent = "[" + window.location.host + "]";
+    }
+
+    const localhostTools = document.querySelector(".localhost-tools");
+    const mobileNavigation = window.matchMedia("(max-width: 768px)");
+    if (localhostTools) {
+      const syncLocalhostTools = function() {
+        localhostTools.open = !mobileNavigation.matches;
+      };
+      syncLocalhostTools();
+      mobileNavigation.addEventListener("change", syncLocalhostTools);
     }
 
     const dropdowns = document.querySelectorAll(".lh-dropdown");

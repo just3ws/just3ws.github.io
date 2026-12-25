@@ -31,6 +31,12 @@
           {% if archive_item == nil and site.data.all_archive_items %}
             {% assign archive_item = site.data.all_archive_items | where: "video_asset_id", asset.id | first %}
           {% endif %}
+          {% assign collection_label = "Public Archive" %}
+          {% if archive_item.collection == "UGtastic" %}
+            {% assign collection_label = "UGtastic Archive" %}
+          {% elsif archive_item.collection == "SCMC" %}
+            {% assign collection_label = "SCMC Archive" %}
+          {% endif %}
           {% assign vimeo_platform = asset.platforms | where: "platform", "vimeo" | first %}
           {% assign display_date = archive_item.recorded_date | default: asset.published_date | default: vimeo_platform.published_date | default: preferred.published_date %}
           {% if archive_item.conference %}
@@ -41,13 +47,13 @@
             <time class="published-date">{{ display_date | date: "%B %d, %Y" }}</time>
           {% endif %}
           <span class="meta-divider">•</span>
-          <span class="editorial-category">UGtastic Archive</span>
+          <span class="editorial-category">{{ collection_label }}</span>
         </div>
       </div>
     </header>
 
     {% if preferred %}
-      {% include video-stage.html asset=asset embed_id=include.embed_id %}
+      {% include video-stage.html asset=asset embed_id=include.embed_id archive_label=collection_label %}
       {% if transcript_data.recording %}
         {% include interview-timeline.html asset=asset recording=transcript_data.recording embed_id=include.embed_id %}
       {% endif %}
@@ -430,7 +436,7 @@
 
           // Update Closed Caption Overlay
           var textEl = matched.querySelector(".imessage-text");
-          var speakerName = matched.getAttribute("data-speaker") || "UGtastic Archive";
+          var speakerName = matched.getAttribute("data-speaker") || {{ collection_label | jsonify }};
           if (textEl && ccTextDisplay) {
             ccTextDisplay.textContent = textEl.textContent;
           }

@@ -1,35 +1,43 @@
 @use "p_variables" as *;
 
-/* Editorial & Celebratory UI Overhaul */
+/* Shared editorial archive surface */
 .page.interview-page, .interview-editorial-container {
   max-width: 100% !important;
   width: 100% !important;
   margin: 0 auto;
-  padding: 2rem 2rem;
+  padding: 1.25rem 0;
   box-sizing: border-box;
   font-family: var(--font-body, "Inter", -apple-system, sans-serif);
 }
 
 /* Hero Header */
 .interview-hero {
-  margin-bottom: 3rem;
-  text-align: center;
+  width: min(var(--container-reading-rail, 54rem), 100%);
+  margin: 0 auto 2rem;
+  text-align: left;
+}
+
+.editorial-main-content {
+  width: min(var(--container-reading-rail, 54rem), 100%);
+  margin-inline: auto;
 }
 
 .editorial-title {
-  font-size: 2.5rem;
-  font-weight: 900;
-  line-height: 1.1;
-  margin-bottom: 1rem;
-  color: #111;
-  letter-spacing: -0.02em;
+  max-width: 48ch;
+  font-size: clamp(1.65rem, 1.5vw, 2.1rem);
+  font-weight: 750;
+  line-height: 1.18;
+  margin: 0 0 0.85rem;
+  color: var(--color-heading, var(--color-text-main, #1e232a));
+  letter-spacing: -0.025em;
 }
 
 .hero-meta {
-  font-size: 0.9rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #888;
+  letter-spacing: 0.055em;
+  color: var(--color-text-muted, #525866);
   font-weight: 600;
 }
 
@@ -41,10 +49,22 @@
 /* Video Stage */
 .video-stage {
   background: #000;
-  border-radius: 12px;
+  width: min(var(--container-media-max-width, 92rem), 100%);
+  margin-inline: auto;
+  border-radius: var(--radius-md, 0.5rem);
   overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-  margin-bottom: 4rem;
+  box-shadow: none;
+  margin-bottom: 2.5rem;
+}
+
+.interview-editorial-container.interview-followup {
+  padding-block: 0.5rem;
+}
+
+.interview-editorial-container.interview-followup > .social-share,
+.interview-editorial-container.interview-followup > .related-context-editorial {
+  width: min(var(--container-reading-rail, 54rem), 100%);
+  margin-inline: auto;
 }
 
 .video-stage-inner {

@@ -139,13 +139,22 @@ module Jekyll
 
         thumbnail = video_asset['thumbnail'] if video_asset
 
+        breadcrumb_parent = case interview['collection']
+                            when 'SCMC'
+                              ['SCMC', '/scmc/']
+                            when 'UGtastic'
+                              ['UGtastic Interviews', '/interviews/']
+                            else
+                              ['Video Archive', '/interviews/']
+                            end
+
         site.pages << InterviewPage.new(site, site.source, id, {
           'title' => title_meta,
           'description' => description_meta,
           'image' => thumbnail,
           'breadcrumb' => interview['title'],
-          'breadcrumb_parent_name' => 'Conversations',
-          'breadcrumb_parent_url' => '/interviews/',
+          'breadcrumb_parent_name' => breadcrumb_parent[0],
+          'breadcrumb_parent_url' => breadcrumb_parent[1],
           'interview_id' => id,
           'collection' => interview['collection'],
           'asset' => video_asset # Inject for schema-factory.html
