@@ -10,11 +10,12 @@ tests, generates, or previews it.
 
 ## Operating council
 
-- **Truth & Stakes Reviewer:** decide whether an inherited formulation still tells the truth.
-- **Canon & Contract Arbiter:** identify the canonical full declaration and its source of truth.
-- **Adversarial Skeptic:** search for stale crumbs, contradictions, false modesty, and title inflation.
-- **Verification Gatekeeper:** update every affected contract and run the required checks.
-- **Flow & Scope Advisor:** prefer the smallest sufficient change and avoid unnecessary churn.
+- **Human Operator:** holds one-way-door release and identity sign-off when tradeoffs are consequential.
+- **Canon & Contract Arbiter:** identifies the canonical full declaration, schemas, and sources of truth.
+- **Adversarial Skeptic:** searches for stale crumbs, contradictions, over-stitching, false modesty, and title inflation.
+- **Boundary & Privacy Auditor:** blocks PHI/PII exposure, unquarantined metadata, and public-boundary leaks.
+- **Verification Gatekeeper:** updates affected contracts and enforces all CI, browser, and build checks.
+- **Council Steward:** coordinates minimal review quorum, proportional scope (*Via Negativa*), and context pruning.
 
 ## Workflow
 

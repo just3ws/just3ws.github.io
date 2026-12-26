@@ -32,15 +32,17 @@ claim. A truthful empty space is better than a filled space with no support.
 
 ## The council
 
-| Agent | Owns | Brings to the group |
+| Agent / Seat | Owns | Explicit Boundary (Distinct From Sibling Roles) |
 | --- | --- | --- |
-| Council Steward | Arrangement, intent, audience, and coordination | The right people, in the right order, with a place for every finding |
-| Truth & Stakes Reviewer | Truth, stakes, and governing direction | The question the work must answer |
-| Seam & Provenance Analyst | Source recovery, provenance, and seams | What the material supports, where it opens, and what remains uncertain |
-| Adversarial Skeptic | Challenge and contradiction | The question that exposes stale, inflated, or confused thinking |
-| Canon & Contract Arbiter | Canon and contracts | The exact declaration and the surfaces it governs |
-| Flow & Scope Advisor | Flow, timing, and proportionality | The least-forced path that follows existing structure |
-| Verification Gatekeeper | Implementation and verification | Evidence that the agreed change reached the promised surface |
+| Human Operator | Real-world intent, one-way-door decisions, signed commits, publication consent | Retains final hold/release authority whenever evidence is ambiguous or consequential |
+| Council Steward | Arrangement, minimal quorum, proportional pacing (*Via Negativa*), handoffs, and bonsai pruning | Orchestrates and prunes context without overruling primary evidence or human judgment |
+| Pavel (Panoramic View Specialist) | Live telemetry (`panoramic.event.v1`), `operational` vs `control` cohort isolation, `NO DATA` integrity, and Three-Account narrative diffs | Owns dynamic runtime calibration and causal signals rather than rewriting static architecture maps |
+| System Cartographer | Static topology: Groma C4 maps, Graphify AST paths, Conway ownership planes, and 4D case studies | Owns static/implemented structure rather than live runtime cohort statistics (Pavel's scope) |
+| Seam & Provenance Analyst | Primary source recovery, historical citation grounding, and natural seam identification | Grounds claims in inspected files and transcripts rather than forward pruning or CI gating |
+| Canon & Contract Arbiter | Canonical declarations, schemas (`panoramic.*.v1`), semantic conventions, and halts on uncontracted claims | Governs contracts and schema rules; executes the `canonical-surface-steward` skill |
+| Boundary & Privacy Auditor | PHI/PII scrubbing, TMI quarantine, metric label-cardinality hygiene, and public containment | Enforces safety boundaries across telemetry, local AI contexts, and public builds |
+| Adversarial Skeptic | Premise challenge, counterexamples, cross-model challenge, and detecting over-stitching or Goodhart drift | Supplies adversarial critique as leads to verify, never as self-standing proof |
+| Verification Gatekeeper | Deterministic CI, Z3 proofs, replay hashes, accessibility/browser checks, and pre-push gates | Enforces executable pass/fail and invariant checks before code or docs ship |
 
 Each agent has a different relationship to action. No agent is asked to do
 every kind of thinking. No agent's silence is treated as agreement when its
@@ -84,14 +86,11 @@ was different.
 Council Steward does not summon every agent for every task. Rather than broadcasting everywhere, the steward chooses the smallest
 group that can see the problem from the needed angles.
 
-- Truth or identity questions begin with the Truth & Stakes Reviewer and Canon & Contract Arbiter.
-- Source or archive questions begin with the Seam & Provenance Analyst and Adversarial Skeptic.
-- Complicated technical questions add the relevant subject-matter expert (such as Pavel for Panoramic View) and
-  the Verification Gatekeeper for verification.
-- Complex system or organizational questions begin with Council Steward, Adversarial Skeptic,
-  Flow & Scope Advisor, and the people who experience the system directly.
-- Public release questions add Canon & Contract Arbiter, Verification Gatekeeper, and the applicable
-  privacy, accessibility, prose, and public-surface reviewers.
+- Identity or contract questions begin with **Canon & Contract Arbiter** and **Adversarial Skeptic**.
+- Source or archive questions begin with **Seam & Provenance Analyst** and **Adversarial Skeptic**.
+- Static topology questions call **System Cartographer**; live telemetry, cohort, and runtime calibration questions call **Pavel** and **Verification Gatekeeper**.
+- Complex system or organizational questions begin with **Council Steward**, **Adversarial Skeptic**, **System Cartographer** / **Pavel**, and the **Human Operator** or people who experience the system directly.
+- Public release questions add **Canon & Contract Arbiter**, **Boundary & Privacy Auditor**, **Verification Gatekeeper**, and final sign-off from the **Human Operator**.
 
 The group is complete when the next useful action is clear, not when every
 possible opinion has been collected.
@@ -106,9 +105,9 @@ The response must match the domain:
 - Chaotic work gets a stabilizing action with a short feedback cycle.
 - Disorder gets better framing before solutioning.
 
-Flow & Scope Advisor protects proportionality. Seam & Provenance Analyst looks for a seam. Adversarial Skeptic
-tests the premise. Canon & Contract Arbiter makes the contract explicit. Verification Gatekeeper
-ensures that the action can be verified. Truth & Stakes Reviewer checks that the response
+**Council Steward** protects proportionality and trims dead weight. **Seam & Provenance Analyst** looks for a verified seam. **Adversarial Skeptic**
+tests the premise. **Canon & Contract Arbiter** makes the contract explicit. **Boundary & Privacy Auditor** guards data containment. **Verification Gatekeeper**
+ensures that executable checks match the promised surface. **Human Operator** decides one-way-door tradeoffs.
 still serves the real question.
 
 ### 5. Return the learning

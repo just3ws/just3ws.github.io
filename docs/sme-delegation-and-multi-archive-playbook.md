@@ -27,21 +27,22 @@ The SME working group model succeeded because Mike paired deep technical systems
 - **Ability:** Enablement squads paired directly with delivery teams to implement changes safely.
 - **Reinforcement:** Automated CI assertions, observability baselines, and SRE handoffs ensured changes endured.
 
-### Persona Review Council 7-Pillar SME Delegation
+### Persona Review Council Pillar Delegation (Aligned with Pavel)
 
-The Persona Review Council (`docs/persona-review-council.md` and `docs/agents/agent-raci-matrix.md`) mirrors this exact structure across seven specialized operational pillars:
+The Persona Review Council (`docs/persona-review-council.md` and `docs/agents/agent-raci-matrix.md`) mirrors this structure across operational pillars with an explicit **Human Operator** one-way-door gate and crisp delineation between static topology (**System Cartographer**) and live telemetry calibration (**Pavel**):
 
 | Pillar | SME Persona | Focus Domain | Key Artifacts and Interfaces |
 | :--- | :--- | :--- | :--- |
-| **1. Strategic Direction** | **Council Steward** | Public narrative, editorial authority, and strategic alignment | `docs/persona-review-council.md`, `CODEX.md` |
-| **2. System Cartography** | **Pavel (PVL Specialist) / System Cartographer** | 4D cartography, legacy modernization, and topology mapping | `panoramic-view/`, `_data/case_studies.yml` |
-| **3. Historical Archive** | **Forensic Archivist / Seam & Provenance Analyst** | Primary source extraction, oral history corpus, and community records | `lake/witc/corpus.db`, `bin/query_witc_corpus.rb` |
-| **4. Method Provenance** | **Method Provenance Auditor** | Quantitative claim verification, metrics audit, and literature links | `bin/validate_resume_claims.rb`, `_data/books_bibliography.json` |
-| **5. Market Leveling** | **Career Strategist / Professional Advocate** | Staff IC calibration, recruiter clarity, and ATS benchmarks | `bin/benchmark_ats_keywords.rb`, `bin/validate_resume_quality.rb` |
-| **6. Boundary Safety** | **Public Surface Auditor / TMI Auditor** | Privacy gates, quarantine enforcement, and PII/PHI prevention | `bin/audit_public_surface.rb`, `rake audit:tmi` |
-| **7. Quality & Verification** | **Verification Gatekeeper / CI Fixer / Build Operator** | Deterministic pipeline builds, contract assertions, and link integrity | `bin/pipeline`, `bundle exec rake test` |
+| **1. Human Judgment & Stewardship** | **Human Operator / Council Steward** | One-way-door consent, minimal quorum orchestration, proportional scope, and context pruning | `docs/persona-review-council.md`, `~/.config/adots/handoffs/` |
+| **2. Runtime Signal & Calibration** | **Pavel (Panoramic View Specialist)** | Live OTLP/JSONL traces, `operational` vs `control` cohort isolation, `NO DATA` bounds, and narrative tension | `.agents/skills/panoramic-view/SKILL.md`, `panoramicviewlabs/spec` |
+| **3. Static System Cartography** | **System Cartographer** | Groma C4 maps, Graphify AST paths, 4D static topology, and legacy extraction seams | `panoramic-view/`, `_data/case_studies.yml` |
+| **4. Historical Archive** | **Forensic Archivist / Seam & Provenance Analyst** | Primary source extraction, oral history corpus, and community records | `lake/witc/corpus.db`, `bin/query_witc_corpus.rb` |
+| **5. Contracts, Attribution & Metrics** | **Canon & Contract Arbiter / Method Provenance Auditor** | Schema/semconv contracts, `Staff Software Engineer` identity consistency, quantitative audits, and citations | `bin/validate_resume_claims.rb`, `_data/books_bibliography.json` |
+| **6. Market Leveling & Audience** | **Career Strategist / Professional Advocate** | Staff IC calibration, recruiter clarity, and ATS benchmarks | `bin/benchmark_ats_keywords.rb`, `bin/validate_resume_quality.rb` |
+| **7. Boundary Safety** | **Boundary & Privacy Auditor / TMI Auditor** | PHI/PII privacy gates, metric cardinality hygiene, quarantine enforcement, and public containment | `bin/audit_public_surface.rb`, `rake audit:tmi` |
+| **8. Adversarial Skepticism & Gates** | **Adversarial Skeptic / Verification Gatekeeper** | Counterexample hunting, deterministic pipeline builds, Z3/contract assertions, and link integrity | `bin/pipeline`, `bundle exec rake test` |
 
-When a major revision, claim addition, or new case study is evaluated, each SME persona audits its respective surface before Council Steward delivers the final editorial release decision.
+When a major revision, claim addition, or new case study is evaluated, each relevant SME audits its surface before **Council Steward** routes final release consent to the **Human Operator**.
 
 ---
 
@@ -213,16 +214,19 @@ sequenceDiagram
   participant Historian as Historian / Method Auditor
   participant Archive as Multi-Archive Stack
   participant Gate as Validation Suite
-  actor Steward as Council Steward (Editorial Lead)
+  participant Boundary as Boundary & Privacy Auditor
+  actor Steward as Council Steward / Human Operator
 
   Author->>Historian: Submit draft with technical claims
   Historian->>Archive: Query Tiers 1-5 for metrics & provenance
   Archive-->>Historian: Primary source citations & attestation
   Historian->>Author: Calibrated draft with attribution Level (1-6)
+  Author->>Boundary: Audit PHI/PII, TMI & public boundary safety
+  Boundary-->>Author: Boundary safety verified
   Author->>Gate: Execute bin/validate_resume_claims.rb & bin/validate_resume_quality.rb
   Gate-->>Author: All gates passing (0 errors, 0 em dashes)
-  Author->>Steward: Request final council review
-  Steward-->>Author: Approved for publication
+  Author->>Steward: Request final council review & Human Operator sign-off
+  Steward-->>Author: Approved & signed for publication
 ```
 
 1. **Step 1: Metric Verification**
@@ -231,5 +235,5 @@ sequenceDiagram
    Confirm the verb matches the appropriate Level (1 through 6) in the Attribution Matrix.
 3. **Step 3: Automated Quality Gate**
    Execute `ruby bin/validate_resume_claims.rb`, `ruby bin/validate_resume_quality.rb`, and `bin/audit_public_surface.rb --strict`.
-4. **Step 4: Council Review**
-   Present calibrated draft to Council Steward and the Persona Review Council for final sign-off.
+4. **Step 4: Council Review & Human Operator Gate**
+   Present calibrated draft to **Council Steward** and the **Human Operator** for final release sign-off.

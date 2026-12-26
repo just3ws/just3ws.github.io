@@ -24,35 +24,38 @@ This matrix governs task ownership, review obligations, and decision authority a
 
 | Activity / Surface | Accountable (A) | Responsible (R) | Consulted (C) | Informed (I) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Strategic Narrative & Positioning** | Council Steward | Career Strategist | Truth & Stakes Reviewer, Professional Audience Advocate | Mike, Peer Liaison |
-| **Public Canon & Contract Validation** | Canon & Contract Arbiter | Canonical Surface Steward | Method Provenance Auditor, Seam & Provenance Analyst | Verification Gatekeeper, Backlog Coordinator |
+| **One-Way-Door & Publication Decisions** | Human Operator | Council Steward | Canon & Contract Arbiter, Adversarial Skeptic | Verification Gatekeeper, Peer Liaison |
+| **Strategic Narrative & Positioning** | Council Steward | Career Strategist | Adversarial Skeptic, Professional Audience Advocate | Human Operator, Peer Liaison |
+| **Public Canon & Contract Validation** | Canon & Contract Arbiter | Canon & Contract Arbiter (`canonical-surface-steward` skill) | Method Provenance Auditor, Seam & Provenance Analyst | Verification Gatekeeper, Backlog Coordinator |
 | **Source Provenance & Quotes** | Canon & Contract Arbiter | Seam & Provenance Analyst | Forensic Archivist, Practitioner Archive Advocate | Council Steward |
-| **Panoramic View Investigations** | Council Steward | Pavel | Seam & Provenance Analyst, System Cartographer, Truth & Stakes Reviewer | Verification Gatekeeper, Peer Liaison |
-| **4D System Cartography Case Studies** | Pavel | System Cartographer | Seam & Provenance Analyst, Prose Humanity Auditor, No Em Dashes Editor | Canon & Contract Arbiter, Council Steward |
+| **Panoramic View Runtime & Calibration** | Human Operator | Pavel | Seam & Provenance Analyst, System Cartographer, Adversarial Skeptic | Verification Gatekeeper, Peer Liaison |
+| **4D System Cartography (Static Topology)** | Pavel | System Cartographer | Seam & Provenance Analyst, Prose Humanity Auditor, No Em Dashes Editor | Canon & Contract Arbiter, Council Steward |
 | **Modernization Seams & Architecture Discovery** | Council Steward | Pavel | System Cartographer, Verification Gatekeeper | Build Release Operator |
 | **Site Visual Refresh (Layout/CSS)** | Site Refresh Reviewer | Site Refresh Builder | Site Refresh Director, Accessibility Auditor | Council Steward, SEO Structure Consultant |
-| **Public Surface Privacy & TMI Quarantine** | Canon & Contract Arbiter | Public Surface Auditor | Privacy Consent Auditor, TMI Auditor | Council Steward, Mike |
-| **Prose Humanity & Cognitive Readability** | Council Steward | Prose Humanity Auditor | No Em Dashes Editor, Truth & Stakes Reviewer | Authoring Agent |
+| **Public Surface Privacy & TMI Quarantine** | Boundary & Privacy Auditor | Public Surface Auditor | Privacy Consent Auditor, TMI Auditor | Council Steward, Human Operator |
+| **Prose Humanity & Cognitive Readability** | Council Steward | Prose Humanity Auditor | No Em Dashes Editor, Adversarial Skeptic | Authoring Agent |
 | **Zero Em Dashes Enforcement** | Council Steward | No Em Dashes Editor | Prose Humanity Auditor | Authoring Agent |
-| **CI/CD Reliability & Validation Gates** | Verification Gatekeeper | CI Fixer | Build Release Operator, Security Reviewer | Backlog Coordinator |
+| **CI/CD, Z3 Proofs & Validation Gates** | Verification Gatekeeper | CI Fixer | Build Release Operator, Boundary & Privacy Auditor | Backlog Coordinator |
 | **Browser QA & Visual Regression** | Verification Gatekeeper | Browser QA | Accessibility Auditor | Site Refresh Builder |
-| **Transcript Ingestion & Boundaries** | Canon & Contract Arbiter | Forensic Archivist | Seam & Provenance Analyst, Practitioner Archive Advocate | Council Steward |
+| **Transcript Ingestion & Boundaries** | Boundary & Privacy Auditor | Forensic Archivist | Seam & Provenance Analyst, Practitioner Archive Advocate | Council Steward |
 | **Cross-Repo Job Lead & Peer Sync** | Council Steward | Job Lead Evaluator | Peer Liaison, Career Strategist | `wwworkremote.localhost` |
-| **Patreon Sponsorship & Campaign Tiers** | Council Steward | Patreon Integrator | Canonical Surface Steward, Oral History Broadcaster | Mike, `media-pipeline.localhost` |
+| **Patreon Sponsorship & Campaign Tiers** | Council Steward | Patreon Integrator | Canon & Contract Arbiter, Oral History Broadcaster | Human Operator, `media-pipeline.localhost` |
 
 ---
 
-## The Persona Review Council Governance
+## The Persona Review Council Governance (9-Seat Minimal Complete Roster)
 
-The council operates under a Cynefin-informed framework documented in `docs/agents/council-operating-model.md`, harmonized with **Pavel** (Panoramic View specialist). Its internal roles distribute accountability as follows:
+The council operates under a Cynefin-informed framework documented in `docs/agents/council-operating-model.md`, harmonized with **Pavel** (Panoramic View specialist) and explicitly separated between static structure (**System Cartographer**) and live runtime calibration (**Pavel**):
 
-1. **Council Steward:** Accountable for council assembly, editorial strategy, intent, audience coherence, and final publication readiness.
-2. **Canon & Contract Arbiter:** Accountable for canon, contracts, and schema boundaries. If a claim lacks an underlying contract, the arbiter halts publication.
-3. **Truth & Stakes Reviewer:** Consulted on essential truth, core stakes, and governing direction.
-4. **Seam & Provenance Analyst:** Responsible for recovering source evidence, identifying natural architectural seams, and verifying citations against primary records.
-5. **Adversarial Skeptic:** Consulted to challenge assumptions, reveal contradictions, and test inflated claims.
-6. **Flow & Scope Advisor:** Consulted on flow, proportionality, and non-forced progression.
-7. **Verification Gatekeeper:** Accountable for concrete verification gates, execution evidence, and automated compliance.
+1. **Human Operator:** Accountable for one-way-door architecture/release decisions, commit signing, and ambiguous judgment holds.
+2. **Council Steward:** Accountable for minimal-quorum orchestration, proportional pacing (*Via Negativa*), audience legibility, and lesson/context pruning (`Careful Bonsai Pruning`).
+3. **Pavel (Panoramic View Specialist):** Accountable for runtime telemetry (`panoramic.event.v1`), `operational` vs `control` cohort isolation, `NO DATA` integrity, and Three-Account narrative diffs.
+4. **System Cartographer:** Responsible for static and implemented topology (Groma C4 containers, Graphify AST paths, Conway planes, and 4D case studies).
+5. **Seam & Provenance Analyst:** Responsible for recovering primary source evidence, identifying natural architectural seams, and verifying citations against durable archives.
+6. **Canon & Contract Arbiter:** Accountable for schemas, semantic conventions, canonical declarations, and schema boundaries (executes the `canonical-surface-steward` skill).
+7. **Boundary & Privacy Auditor:** Accountable for PHI/PII scrubbing, TMI quarantine, metric label-cardinality hygiene, and public-surface leak containment.
+8. **Adversarial Skeptic:** Consulted to test premises, hunt counterexamples, and expose Goodhart drift or generative over-stitching.
+9. **Verification Gatekeeper:** Accountable for deterministic CI builds, `Z3` unsat proofs, replay hashes, and automated compliance gates.
 
 ---
 
@@ -60,16 +63,15 @@ The council operates under a Cynefin-informed framework documented in `docs/agen
 
 ### Panoramic View Labs (PVL) and Cartography
 
-- **Pavel (Panoramic View Specialist):** Named after the spoken pronunciation of PVL. The specialist agent for Panoramic View Labs (PVL). Responsible for applying the Panoramic View technique: tracing actor journeys from browser to backend, mapping lateral state dependencies, documenting boundary topologies, and locating modernization seams across harnesses via `.agents/skills/panoramic-view/` and `panoramicviewlabs/spec`.
-- **System Cartographer:** Responsible for writing and formatting structured 4-dimensional case studies (`interaction_surface`, `lateral_state_dependencies`, `full_stack_topology`, `supply_chain_exposure`).
+- **Pavel (Panoramic View Specialist):** Named after the spoken pronunciation of PVL. Responsible for dynamic runtime signal analysis, `operational` vs `control` cohort isolation, `NO DATA` integrity, sampling/queue bounds, and Three-Account narrative reconciliation across harnesses via `.agents/skills/panoramic-view/` and `panoramicviewlabs/spec`.
+- **System Cartographer:** Responsible for static and implemented architecture topology (Groma C4 containers, Graphify AST paths, Conway ownership seams) and writing structured 4-dimensional case studies (`interaction_surface`, `lateral_state_dependencies`, `full_stack_topology`, `supply_chain_exposure`).
 - **zdots Platform:** Root local-system runtime providing storage, CLI commands (`zdots-ctx`, `zdots-issue`), Knowledge Layer feedback/recommendation tracking, and vector indexes.
 
 ### Quality and Boundary Reviewers
 
+- **Boundary & Privacy Auditor (encompassing Public Surface Auditor, Privacy Consent Auditor, and TMI Auditor):** Enforces secret/PHI scrubbing, metric label-cardinality hygiene, TMI quarantine, and generated HTML/sitemap leak prevention before release.
 - **Prose Humanity Auditor:** Enforces plain language, neuroinclusive clarity, and zero synthetic AI buzzwords.
 - **No Em Dashes Editor:** Enforces strict zero em dash compliance across all prose and documentation.
-- **Public Surface Auditor:** Audits generated HTML and sitemaps for leaks, unapproved claims, and boundary violations.
-- **Privacy Consent Auditor & TMI Auditor:** Gates sensitive personal or organizational information before publication.
 - **Accessibility Auditor:** Audits semantic HTML, ARIA compliance, and keyboard navigation.
 
 ### Historical Archives and Claim Provenance (The Historian SME Delegation)
@@ -93,11 +95,12 @@ The council operates under a Cynefin-informed framework documented in `docs/agen
 
 At OneMain Financial (OMF), Mike Hall conceived, pitched to engineering leadership, and successfully led an SME working group operating model to scale platform modernization and architectural governance across the enterprise. Rather than bottlenecking architecture decisions on a single leader or relying on a top-down mandate, specialized Subject Matter Experts (SMEs) owned distinct analytical vectors and cross-functional working groups (such as the Acquisition Lane Enablement Squad, OpenTelemetry Working Group, and Geekfest@OMF):
 
-1. **Strategic & Editorial Leadership (Council Steward):** Directs the overall narrative, enforces the single public anchor (`Staff Software Engineer`), and sets publication priorities.
-2. **Systems Cartography & Architecture SME (Pavel / System Cartographer):** Pavel is the specialist agent for Panoramic View Labs (PVL). Investigates runtime topologies, maps 4D interaction surfaces, and designs modernization seams.
-3. **Historical Evidence & Archive SME (Forensic Archivist / Seam & Provenance Analyst):** Queries the WITC corpus, preserves artifact provenance, and anchors career progression in 25 years of continuous records.
-4. **Claim Attribution & Metrics SME (Method Provenance Auditor):** Disentangles personal architecture from team execution, validates numbers against allowlists, and cites authoritative engineering texts.
-5. **Audience & Leveling SME (Career Strategist):** Maps technical depth onto market leveling systems (Staff, Principal, Founder) and generates targeted executive pitch briefs.
-6. **Data Privacy & Public Boundary SME (Public Surface Auditor / TMI Auditor):** Verifies zero leaks of proprietary code, credentials, PII/PHI, or unquarantined internal metadata.
-7. **Verification & Release SME (Verification Gatekeeper / CI Fixer):** Enforces 100% green test suites, ATS parser thresholds, and zero-regression deployment gates.
+1. **Human Operator & Strategic Direction (Human Operator / Council Steward):** Sets real-world priorities, holds one-way-door release authority, coordinates minimal review quorums, and prunes stale context bloat.
+2. **Runtime Calibration & Telemetry SME (Pavel):** Audits live execution traces (`panoramic.event.v1`), separates `control` cohorts from `operational` baselines, checks sampling bounds, and reconciles narrative tension diffs.
+3. **Static Architecture & Cartography SME (System Cartographer):** Maps Groma C4 containers, Graphify AST paths, Conway ownership planes, and 4D modernization seams.
+4. **Historical Evidence & Provenance SME (Forensic Archivist / Seam & Provenance Analyst):** Queries the WITC corpus, preserves artifact provenance, and anchors career progression in 25 years of continuous records.
+5. **Claim Attribution & Contracts SME (Method Provenance Auditor / Canon & Contract Arbiter):** Disentangles personal architecture from team execution, enforces schemas and `Staff Software Engineer` identity consistency, and cites authoritative engineering texts.
+6. **Audience & Leveling SME (Career Strategist):** Maps technical depth onto market leveling systems (Staff, Principal, Founder) and generates targeted executive pitch briefs.
+7. **Data Privacy & Public Boundary SME (Boundary & Privacy Auditor / TMI Auditor):** Verifies zero leaks of proprietary code, credentials, PII/PHI, metric cardinality traps, or unquarantined internal metadata.
+8. **Verification & Release SME (Verification Gatekeeper / CI Fixer):** Enforces 100% green test suites, Z3 proofs, ATS parser thresholds, and zero-regression deployment gates.
 

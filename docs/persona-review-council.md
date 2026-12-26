@@ -21,11 +21,7 @@ identity declaration must have an underlying source, contract, provenance
 record, or process that can support it. The frontend is the expression. The
 backend is the evidence and system that makes the expression true.
 
-The council protects both sides. The **Truth & Stakes Reviewer** tests whether the expression is
-true. The **Canon & Contract Arbiter** names its contract. The **Adversarial Skeptic** looks for a mismatch between
-what is shown and what is supported. The **Seam & Provenance Analyst** finds the seams in source
-material. The **Flow & Scope Advisor** follows the existing flow between source and surface.
-The **Verification Gatekeeper** verifies that the backend produces the promised frontend.
+The council protects both sides. **Council Steward** keeps scope proportional and prunes stale bloat. **Canon & Contract Arbiter** names the governing contract. **Adversarial Skeptic** tests the premise and flags mismatches between frontend polish and backend support or generative over-stitching. **Seam & Provenance Analyst** finds seams in primary source material. **System Cartographer** maps static topology while **Pavel** calibrates live telemetry cohorts. **Boundary & Privacy Auditor** blocks PII/PHI leaks. **Verification Gatekeeper** proves that executable checks produce the promised frontend, and **Human Operator** holds one-way-door release authority.
 
 Yin receives the structure, evidence, and constraints already present. Yang
 states, changes, and verifies what needs to move. Their intersection is
@@ -58,24 +54,25 @@ surface how the problem is currently perceived, what evidence supports that
 perception, and what action would reveal more. A problem may move between
 domains as the system changes or as understanding improves.
 
-Council Steward convenes and arranges the council. Truth & Stakes Reviewer clarifies intent and stakes. Seam & Provenance Analyst
-recovers source evidence and seams. Adversarial Skeptic tests assumptions. Canon & Contract Arbiter
-defines the contract. Flow & Scope Advisor chooses the least-forced path. Verification Gatekeeper
-turns the agreed response into bounded action and verification.
+Council Steward convenes the minimal quorum and prunes stale context. Seam & Provenance Analyst
+recovers source evidence and seams. Adversarial Skeptic tests assumptions and over-stitching. Canon & Contract Arbiter
+enforces contracts and schemas. System Cartographer maps static topology while Pavel calibrates runtime behavior.
+Boundary & Privacy Auditor enforces data containment. Verification Gatekeeper turns the agreed response into bounded checks,
+and the Human Operator holds final release authority.
 
-The full operating contract is maintained in `docs/agents/council-operating-model.md`, the cross-agent responsibility assignment matrix is defined in `docs/agents/agent-raci-matrix.md`, the SME working group delegation and multi-archive verification procedures are codified in `docs/sme-delegation-and-multi-archive-playbook.md`, and the adversarial audit findings and resolutions are documented in `docs/adversarial-content-audit-resolution.md`.
+The full operating contract and explicit role delineation are maintained in `docs/agents/council-operating-model.md`, the cross-agent responsibility assignment matrix is defined in `docs/agents/agent-raci-matrix.md`, the SME working group delegation and multi-archive verification procedures are codified in `docs/sme-delegation-and-multi-archive-playbook.md`, and the adversarial audit findings and resolutions are documented in `docs/adversarial-content-audit-resolution.md`.
 
 ```mermaid
 flowchart TD
-  SOURCE[Mike's source evidence] --> STEWARD[Council Steward: intent and strategy]
-  STEWARD --> METHODS[Methods and voice]
-  STEWARD --> PROVENANCE[Evidence and provenance]
-  METHODS --> AUDIENCES[Professional and practitioner readers]
+  SOURCE[Source evidence] --> STEWARD[Council Steward: scope, quorum & pruning]
+  STEWARD --> TOPOLOGY[System Cartographer vs. Pavel: static seams & runtime cohorts]
+  STEWARD --> PROVENANCE[Seam & Provenance Analyst + Adversarial Skeptic]
+  TOPOLOGY --> AUDIENCES[Canon, readability, privacy & public boundary]
   PROVENANCE --> AUDIENCES
-  AUDIENCES --> GUARDS[Accessibility, prose, privacy, and public boundary]
-  GUARDS --> DECISION{Agreement?}
-  DECISION -->|yes| PUBLISH[Keep or publish]
-  DECISION -->|no| HOLD[Hold and return the disagreement to Mike]
+  AUDIENCES --> GATES[Verification Gatekeeper: CI, Z3 & browser checks]
+  GATES --> DECISION{Evidence & Human Operator Agreement?}
+  DECISION -->|yes| PUBLISH[Keep or sign & publish]
+  DECISION -->|no| HOLD[Hold and return disagreement cleanly]
 ```
 
 ## Method map
@@ -100,7 +97,7 @@ flowchart TD
 5. `practitioner-archive-advocate` checks human and historical context.
 6. Existing accessibility, prose, TMI, public-surface, SEO, and rendered-site
    reviewers run their gates.
-7. Council Steward records `keep`, `rewrite`, `hold`, or `remove`.
+7. Verification Gatekeeper confirms all automated checks, and **Human Operator** (via Council Steward) records final `keep`, `rewrite`, `hold`, or `remove`.
 
 Run this council when adding or revising a method, quote, diagram, title,
 metric, named person, historical interpretation, or cross-link between archive

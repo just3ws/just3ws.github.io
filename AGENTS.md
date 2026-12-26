@@ -91,7 +91,7 @@ Use the active specifications in `.agents/skills/` and domain skills in
 
 ## Persona Review Council
 
-Council Steward is the editorial and strategy lead coordinating public identity reviews alongside Pavel (Panoramic View specialist).
+**Council Steward** coordinates public identity and prose reviews alongside the **Human Operator** (one-way-door and release authority) and **Pavel** (Panoramic View runtime specialist).
 The council definition and method map live in
 `docs/persona-review-council.md`. Its independent reviewers protect methods,
 provenance, professional audiences, practitioner audiences, accessibility,
