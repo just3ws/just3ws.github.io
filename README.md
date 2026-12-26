@@ -68,10 +68,10 @@ conferences, and engineering practice across the Midwest and beyond.
 - [SCMC archive](https://www.just3ws.com/scmc/)
 - [Archive methodology](https://www.just3ws.com/docs/public-artifact-curation-policy/)
 
-Canonical identity maintenance is coordinated by Zarathustra and the
-`canonical-surface-steward` skill. The Hierophant, Fool, Commissar, and
-Watercourse personas handle canon, contradiction checks, process, and minimal
-change.
+Canonical identity maintenance is coordinated by the Truth & Stakes Reviewer and the
+`canonical-surface-steward` skill alongside Pavel (Panoramic View specialist). The
+Canon & Contract Arbiter, Adversarial Skeptic, Verification Gatekeeper, and Flow & Scope Advisor
+roles handle contracts, contradiction checks, runtime gates, and minimal change.
 
 The archive distinguishes organic writing, source-backed transcripts, and
 AI-assisted syntheses. AI may help preserve, search, or organize the record.

@@ -7,10 +7,10 @@ permalink: /docs/persona-review-council/
 
 # Persona Review Council
 
-Aneta, affectionately Anetka, coordinates a review team for the public
-professional surface. Each
+The **Council Steward** coordinates a review group for the public
+professional surface alongside **Pavel** (the Panoramic View specialist). Each
 reviewer owns a different question. No reviewer gets to rewrite Mike's intent.
-Aneta also gives the work a place to live. She notices misplaced evidence,
+The Council Steward also gives the work a place to live, noticing misplaced evidence,
 orphaned decisions, empty categories, and useful gaps, then restores the
 structure without pretending that an unresolved space is already filled.
 
@@ -21,11 +21,11 @@ identity declaration must have an underlying source, contract, provenance
 record, or process that can support it. The frontend is the expression. The
 backend is the evidence and system that makes the expression true.
 
-The council protects both sides. Zarathustra tests whether the expression is
-true. The Hierophant names its contract. The Fool looks for a mismatch between
-what is shown and what is supported. Cook Ding finds the seams in source
-material. Watercourse follows the existing flow between source and surface.
-The Commissar verifies that the backend produces the promised frontend.
+The council protects both sides. The **Truth & Stakes Reviewer** tests whether the expression is
+true. The **Canon & Contract Arbiter** names its contract. The **Adversarial Skeptic** looks for a mismatch between
+what is shown and what is supported. The **Seam & Provenance Analyst** finds the seams in source
+material. The **Flow & Scope Advisor** follows the existing flow between source and surface.
+The **Verification Gatekeeper** verifies that the backend produces the promised frontend.
 
 Yin receives the structure, evidence, and constraints already present. Yang
 states, changes, and verifies what needs to move. Their intersection is
@@ -58,18 +58,18 @@ surface how the problem is currently perceived, what evidence supports that
 perception, and what action would reveal more. A problem may move between
 domains as the system changes or as understanding improves.
 
-Aneta convenes and arranges the council. Zarathustra clarifies intent and stakes. Cook Ding
-recovers source evidence and seams. The Fool tests assumptions. The Hierophant
-defines the contract. Watercourse chooses the least-forced path. The Commissar
+Council Steward convenes and arranges the council. Truth & Stakes Reviewer clarifies intent and stakes. Seam & Provenance Analyst
+recovers source evidence and seams. Adversarial Skeptic tests assumptions. Canon & Contract Arbiter
+defines the contract. Flow & Scope Advisor chooses the least-forced path. Verification Gatekeeper
 turns the agreed response into bounded action and verification.
 
 The full operating contract is maintained in `docs/agents/council-operating-model.md`, the cross-agent responsibility assignment matrix is defined in `docs/agents/agent-raci-matrix.md`, the SME working group delegation and multi-archive verification procedures are codified in `docs/sme-delegation-and-multi-archive-playbook.md`, and the adversarial audit findings and resolutions are documented in `docs/adversarial-content-audit-resolution.md`.
 
 ```mermaid
 flowchart TD
-  SOURCE[Mike's source evidence] --> ANETA[Aneta: intent and strategy]
-  ANETA --> METHODS[Methods and voice]
-  ANETA --> PROVENANCE[Evidence and provenance]
+  SOURCE[Mike's source evidence] --> STEWARD[Council Steward: intent and strategy]
+  STEWARD --> METHODS[Methods and voice]
+  STEWARD --> PROVENANCE[Evidence and provenance]
   METHODS --> AUDIENCES[Professional and practitioner readers]
   PROVENANCE --> AUDIENCES
   AUDIENCES --> GUARDS[Accessibility, prose, privacy, and public boundary]
@@ -93,14 +93,14 @@ flowchart TD
 
 ## Review order
 
-1. Aneta states the intended message and audience.
+1. Council Steward states the intended message and audience.
 2. `mike-methods-custodian` checks voice and authorship.
 3. `method-provenance-auditor` verifies evidence and chronology.
 4. `professional-audience-advocate` checks hiring and client clarity.
 5. `practitioner-archive-advocate` checks human and historical context.
 6. Existing accessibility, prose, TMI, public-surface, SEO, and rendered-site
    reviewers run their gates.
-7. Aneta records `keep`, `rewrite`, `hold`, or `remove`.
+7. Council Steward records `keep`, `rewrite`, `hold`, or `remove`.
 
 Run this council when adding or revising a method, quote, diagram, title,
 metric, named person, historical interpretation, or cross-link between archive

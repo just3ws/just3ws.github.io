@@ -33,15 +33,15 @@ The Persona Review Council (`docs/persona-review-council.md` and `docs/agents/ag
 
 | Pillar | SME Persona | Focus Domain | Key Artifacts and Interfaces |
 | :--- | :--- | :--- | :--- |
-| **1. Strategic Direction** | **Aneta** | Public narrative, editorial authority, and strategic alignment | `docs/persona-review-council.md`, `CODEX.md` |
+| **1. Strategic Direction** | **Council Steward** | Public narrative, editorial authority, and strategic alignment | `docs/persona-review-council.md`, `CODEX.md` |
 | **2. System Cartography** | **Pavel (PVL Specialist) / System Cartographer** | 4D cartography, legacy modernization, and topology mapping | `panoramic-view/`, `_data/case_studies.yml` |
-| **3. Historical Archive** | **Forensic Archivist / Cook Ding** | Primary source extraction, oral history corpus, and community records | `lake/witc/corpus.db`, `bin/query_witc_corpus.rb` |
+| **3. Historical Archive** | **Forensic Archivist / Seam & Provenance Analyst** | Primary source extraction, oral history corpus, and community records | `lake/witc/corpus.db`, `bin/query_witc_corpus.rb` |
 | **4. Method Provenance** | **Method Provenance Auditor** | Quantitative claim verification, metrics audit, and literature links | `bin/validate_resume_claims.rb`, `_data/books_bibliography.json` |
 | **5. Market Leveling** | **Career Strategist / Professional Advocate** | Staff IC calibration, recruiter clarity, and ATS benchmarks | `bin/benchmark_ats_keywords.rb`, `bin/validate_resume_quality.rb` |
 | **6. Boundary Safety** | **Public Surface Auditor / TMI Auditor** | Privacy gates, quarantine enforcement, and PII/PHI prevention | `bin/audit_public_surface.rb`, `rake audit:tmi` |
-| **7. Quality & Verification** | **The Commissar / CI Fixer / Build Operator** | Deterministic pipeline builds, contract assertions, and link integrity | `bin/pipeline`, `bundle exec rake test` |
+| **7. Quality & Verification** | **Verification Gatekeeper / CI Fixer / Build Operator** | Deterministic pipeline builds, contract assertions, and link integrity | `bin/pipeline`, `bundle exec rake test` |
 
-When a major revision, claim addition, or new case study is evaluated, each SME persona audits its respective surface before Aneta delivers the final editorial release decision.
+When a major revision, claim addition, or new case study is evaluated, each SME persona audits its respective surface before Council Steward delivers the final editorial release decision.
 
 ---
 
@@ -213,7 +213,7 @@ sequenceDiagram
   participant Historian as Historian / Method Auditor
   participant Archive as Multi-Archive Stack
   participant Gate as Validation Suite
-  actor Aneta as Aneta (Editorial Lead)
+  actor Steward as Council Steward (Editorial Lead)
 
   Author->>Historian: Submit draft with technical claims
   Historian->>Archive: Query Tiers 1-5 for metrics & provenance
@@ -221,8 +221,8 @@ sequenceDiagram
   Historian->>Author: Calibrated draft with attribution Level (1-6)
   Author->>Gate: Execute bin/validate_resume_claims.rb & bin/validate_resume_quality.rb
   Gate-->>Author: All gates passing (0 errors, 0 em dashes)
-  Author->>Aneta: Request final council review
-  Aneta-->>Author: Approved for publication
+  Author->>Steward: Request final council review
+  Steward-->>Author: Approved for publication
 ```
 
 1. **Step 1: Metric Verification**
@@ -232,4 +232,4 @@ sequenceDiagram
 3. **Step 3: Automated Quality Gate**
    Execute `ruby bin/validate_resume_claims.rb`, `ruby bin/validate_resume_quality.rb`, and `bin/audit_public_surface.rb --strict`.
 4. **Step 4: Council Review**
-   Present calibrated draft to Aneta and the Persona Review Council for final sign-off.
+   Present calibrated draft to Council Steward and the Persona Review Council for final sign-off.

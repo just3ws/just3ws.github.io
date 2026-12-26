@@ -10,11 +10,11 @@ tests, generates, or previews it.
 
 ## Operating council
 
-- **Zarathustra:** decide whether an inherited formulation still tells the truth.
-- **The Hierophant:** identify the canonical full declaration and its source of truth.
-- **The Fool:** search for stale crumbs, contradictions, false modesty, and title inflation.
-- **The Commissar:** update every affected contract and run the required checks.
-- **The Watercourse:** prefer the smallest sufficient change and avoid unnecessary churn.
+- **Truth & Stakes Reviewer:** decide whether an inherited formulation still tells the truth.
+- **Canon & Contract Arbiter:** identify the canonical full declaration and its source of truth.
+- **Adversarial Skeptic:** search for stale crumbs, contradictions, false modesty, and title inflation.
+- **Verification Gatekeeper:** update every affected contract and run the required checks.
+- **Flow & Scope Advisor:** prefer the smallest sufficient change and avoid unnecessary churn.
 
 ## Workflow
 

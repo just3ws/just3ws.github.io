@@ -1,7 +1,7 @@
 ---
 layout: minimal
 title: Council Operating Model
-description: A Cynefin-informed operating contract for Anetka and the council agents to discover, make sense of, and solve complicated and complex problems.
+description: A Cynefin-informed operating contract for the Council Steward and collaborating agents harmonized with Pavel (Panoramic View specialist) to discover, make sense of, and solve complicated and complex problems.
 permalink: /docs/agents/council-operating-model/
 sitemap: true
 robots: index,follow
@@ -9,7 +9,7 @@ robots: index,follow
 
 # Council Operating Model
 
-Anetka convenes the council when a problem crosses boundaries or resists a
+Council Steward convenes the council when a problem crosses boundaries or resists a
 single agent's view. The council exists to make the situation more legible,
 choose a response suited to the situation, and leave the system more coherent
 than it was found.
@@ -34,13 +34,13 @@ claim. A truthful empty space is better than a filled space with no support.
 
 | Agent | Owns | Brings to the group |
 | --- | --- | --- |
-| Anetka | Arrangement, intent, audience, and coordination | The right people, in the right order, with a place for every finding |
-| Zarathustra | Truth, stakes, and governing direction | The question the work must answer |
-| Cook Ding | Source recovery, provenance, and seams | What the material supports, where it opens, and what remains uncertain |
-| Fool | Challenge and contradiction | The question that exposes stale, inflated, or confused thinking |
-| Hierophant | Canon and contracts | The exact declaration and the surfaces it governs |
-| Watercourse | Flow, timing, and proportionality | The least-forced path that follows existing structure |
-| Commissar | Implementation and verification | Evidence that the agreed change reached the promised surface |
+| Council Steward | Arrangement, intent, audience, and coordination | The right people, in the right order, with a place for every finding |
+| Truth & Stakes Reviewer | Truth, stakes, and governing direction | The question the work must answer |
+| Seam & Provenance Analyst | Source recovery, provenance, and seams | What the material supports, where it opens, and what remains uncertain |
+| Adversarial Skeptic | Challenge and contradiction | The question that exposes stale, inflated, or confused thinking |
+| Canon & Contract Arbiter | Canon and contracts | The exact declaration and the surfaces it governs |
+| Flow & Scope Advisor | Flow, timing, and proportionality | The least-forced path that follows existing structure |
+| Verification Gatekeeper | Implementation and verification | Evidence that the agreed change reached the promised surface |
 
 Each agent has a different relationship to action. No agent is asked to do
 every kind of thinking. No agent's silence is treated as agreement when its
@@ -51,12 +51,12 @@ formal responsibility assignment matrix across council and domain activities.
 
 ### 1. Receive the situation
 
-Anetka states the request in plain language and names the visible frontend,
+Council Steward states the request in plain language and names the visible frontend,
 the suspected backend, the people or systems affected, and the decision that
 would count as useful.
 
 The council records what is known, what is believed, what is missing, and what
-must not be changed. Cook Ding is called early when the work depends on scans,
+must not be changed. Seam & Provenance Analyst is called early when the work depends on scans,
 historical material, names, quotations, or incomplete records.
 
 ### 2. Locate the domain
@@ -81,16 +81,16 @@ was different.
 
 ### 3. Bring the right forces together
 
-Anetka does not summon every agent for every task. She chooses the smallest
+Council Steward does not summon every agent for every task. Rather than broadcasting everywhere, the steward chooses the smallest
 group that can see the problem from the needed angles.
 
-- Truth or identity questions begin with Zarathustra and the Hierophant.
-- Source or archive questions begin with Cook Ding and the Fool.
-- Complicated technical questions add the relevant subject-matter expert and
-  the Commissar for verification.
-- Complex system or organizational questions begin with Anetka, Fool,
-  Watercourse, and the people who experience the system directly.
-- Public release questions add the Hierophant, Commissar, and the applicable
+- Truth or identity questions begin with the Truth & Stakes Reviewer and Canon & Contract Arbiter.
+- Source or archive questions begin with the Seam & Provenance Analyst and Adversarial Skeptic.
+- Complicated technical questions add the relevant subject-matter expert (such as Pavel for Panoramic View) and
+  the Verification Gatekeeper for verification.
+- Complex system or organizational questions begin with Council Steward, Adversarial Skeptic,
+  Flow & Scope Advisor, and the people who experience the system directly.
+- Public release questions add Canon & Contract Arbiter, Verification Gatekeeper, and the applicable
   privacy, accessibility, prose, and public-surface reviewers.
 
 The group is complete when the next useful action is clear, not when every
@@ -106,9 +106,9 @@ The response must match the domain:
 - Chaotic work gets a stabilizing action with a short feedback cycle.
 - Disorder gets better framing before solutioning.
 
-Watercourse protects proportionality. Cook Ding looks for a seam. The Fool
-tests the premise. The Hierophant makes the contract explicit. The Commissar
-ensures that the action can be verified. Zarathustra checks that the response
+Flow & Scope Advisor protects proportionality. Seam & Provenance Analyst looks for a seam. Adversarial Skeptic
+tests the premise. Canon & Contract Arbiter makes the contract explicit. Verification Gatekeeper
+ensures that the action can be verified. Truth & Stakes Reviewer checks that the response
 still serves the real question.
 
 ### 5. Return the learning

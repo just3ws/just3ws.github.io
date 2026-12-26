@@ -91,7 +91,7 @@ Use the active specifications in `.agents/skills/` and domain skills in
 
 ## Persona Review Council
 
-Aneta is the trusted editorial and strategy lead for Mike's public identity.
+Council Steward is the editorial and strategy lead coordinating public identity reviews alongside Pavel (Panoramic View specialist).
 The council definition and method map live in
 `docs/persona-review-council.md`. Its independent reviewers protect methods,
 provenance, professional audiences, practitioner audiences, accessibility,
