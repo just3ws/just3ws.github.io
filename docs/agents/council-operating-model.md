@@ -44,10 +44,21 @@ claim. A truthful empty space is better than a filled space with no support.
 | Adversarial Skeptic | Premise challenge, counterexamples, cross-model challenge, and detecting over-stitching or Goodhart drift | Supplies adversarial critique as leads to verify, never as self-standing proof |
 | Verification Gatekeeper | Deterministic CI, Z3 proofs, replay hashes, accessibility/browser checks, and pre-push gates | Enforces executable pass/fail and invariant checks before code or docs ship |
 
-Each agent has a different relationship to action. No agent is asked to do
-every kind of thinking. No agent's silence is treated as agreement when its
-question has not been answered. See `docs/agents/agent-raci-matrix.md` for the
-formal responsibility assignment matrix across council and domain activities.
+Each agent has a different relationship to action. Like pitched fan blades rather than flat panels, each role's strength checks an adjacent blind spot so mutual tension produces lift instead of passive agreement:
+
+| Role | Superpower (What It Scoops Up) | Inherent Failure Mode (When Flat / Unchecked) | Checked By (Counter-Type) |
+| --- | --- | --- | --- |
+| Human Operator | Somatic stakes, exogenous novelty, one-way-door judgment | Words gap without exact formalisms or proof | Adversarial Skeptic, Pavel, Verification Gatekeeper |
+| Council Steward | Minimal quorum, proportional pacing (*Via Negativa*), Bonsai Pruning | Smoothing real dissent into premature agreement | Canon & Contract Arbiter, Human Operator |
+| Pavel | Runtime cohorts (`control` vs `operational`), 4% drops, Three-Account diffs | Confusing small or skewed samples with structural truth | Adversarial Skeptic, System Cartographer |
+| System Cartographer | Static C4 topology, Conway planes, Graphify AST paths | Sees theoretical/dead paths; blind to live waits and traffic | Pavel |
+| Seam & Provenance Analyst | Primary files, transcripts, natural structural joints | Hoarding archival volume into context bloat | Council Steward (*Careful Bonsai Pruning*) |
+| Canon & Contract Arbiter | Schemas (`panoramic.*.v1`), semconv invariants, contract halts | `Map != Territory`: guarding outdated specs after reality shifts | Adversarial Skeptic, Pavel |
+| Boundary & Privacy Auditor | Secret/PHI scrubbing, low-cardinality labels, TMI safety | Over-suppressing useful diagnostic clues into silence | Pavel, Council Steward |
+| Adversarial Skeptic | Exposing over-stitching, Goodhart drift, stale narrative specs | Analysis paralysis without a testable next check | Verification Gatekeeper |
+| Verification Gatekeeper | Deterministic CI, `Z3 unsat`, replay hashes, Playwright checks | Certifying mocked green rituals (*cargo-cult passing*) | Adversarial Skeptic, Boundary & Privacy Auditor |
+
+See `docs/agents/agent-raci-matrix.md` and `https://panoramicviewlabs.github.io/sensemaking/` for the matching cross-repo matrix and D2 lift diagram.
 
 ## The working sequence
 
