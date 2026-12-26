@@ -1,6 +1,14 @@
 ---
 name: panoramic-view
 description: Inspect, compare, and calibrate durable Panoramic View workflow evidence, operate the Pavel specialist role across harnesses (Antigravity, Codex, Claude Code, Gemini CLI, Oh-My-Pi), and keep operational feedback aligned without starting processing workers or mixing control runs into operational measurements.
+license: Apache-2.0
+compatibility: Works with Antigravity, Claude Code, OpenAI Codex CLI, Gemini CLI, Oh-My-Pi, and standard OpenTelemetry toolchains.
+metadata:
+  author: Mike Hall <mike@just3ws.com>
+  version: "0.1.0"
+  repository: https://github.com/panoramicviewlabs/spec
+  homepage: https://panoramicviewlabs.github.io/sensemaking/
+  tags: observability,opentelemetry,agent-skills,pavel,causal-tracing,z3
 ---
 
 # Panoramic View (and Pavel Role Contract)
@@ -81,10 +89,10 @@ Any agent acting as **Pavel** across Antigravity (`agy`), Codex CLI (`codex`), C
 
 When working with the human operator to map an unfamiliar or evolving discrete workflow in any codebase (full guide: `docs/agent-sensemaking-guide.md` in `panoramicviewlabs/spec`):
 
-1. **Run the Three-Account Sensemaking Loop (Conversation + Groma + Graphify):**
-   - Capture the human's understanding first (actor goal, expected flow, suspected blind spots, explicit unknowns).
-   - Interrogate structural topology before raw browsing: check `groma` (`groma scan --plain`, `groma find`, `groma lint --plain`, `groma draft`/`add flow`) for C4/Conway ownership seams and `graphify` (`graphify query "<q>" --dfs`, `graphify path "<Ingress>" "<Egress>"`, `graphify affected "<Node>"`, `graphify explain "<Node>"`) for AST `EXTRACTED` vs `INFERRED` paths, then pair with runtime OTLP traces (`panoramic otel-project`, `v_boundary_pairs`).
-   - Surface every delta between belief, code, and runtime as a concrete candidate rather than abstract guesses.
+1. **Run the Narrative + Three-Account Sensemaking Loop (Conversation + Narrative Contract + Groma + Graphify):**
+   - Capture or read the process's **stated narrative** first (`narrative.stated_purpose`, `narrative.promise`, `narrative.assumptions`, `narrative.non_goals`, `narrative.consequence_if_broken`, `narrative.acceptable_interrupts` in `panoramic.catalog.v1`, plus `composes` / `parent_asset_id` composition links, or elicit them explicitly from the human operator). Never invent business meaning from variable names alone.
+   - Interrogate structural topology before raw browsing: check `groma` (`groma scan --plain`, `groma find`, `groma lint --plain`, `groma draft`/`add flow`) for C4/Conway ownership seams and `graphify` (`graphify query "<q>" --dfs`, `graphify path "<Ingress>" "<Egress>"`, `graphify affected "<Node>"`, `graphify explain "<Node>"`) for AST `EXTRACTED` vs `INFERRED` paths, then pair with runtime OTLP traces (`panoramic otel-project`, `v_boundary_pairs`, joined via `narrative_ref`).
+   - Surface every delta between stated narrative and observed reality (`panoramic.narrative.tension`: `aligned`, `broken_promise`, `unaccounted_delay`, `silent_drift`, `stale_narrative`) so agent and human can hold a dialogue over whether the runtime broke its promise or the stated narrative itself drifted.
 2. **Instrument the Shared State-Transition Seam:**
    - Derive candidate `ingress`, `egress`, and interrupt/`error` points (`gate.disposition` `held|deferred|rejected|failed`, plus timeout sweepers) tied to real code locations.
    - Anchor on the shared seam where a state change commits AND acts as `ingress` into the next state (emitting only after transactional commit succeeds), propagating `journey_id`, `run_id`, and `correlation_id` across that transition so intermediate failures cannot vanish between states.
