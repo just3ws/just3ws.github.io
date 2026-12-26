@@ -4,6 +4,7 @@
 **Runtime target:** ~2.5 minutes (`143.4s` rendered locally at `media-pipeline/storage/studio-workbench-watch-through/pvl-feedback-loop-watch-through.mp4`).  
 **Video treatment:** Original PVL SVG/diagram frames (`panoramic-system-as-machine`, `evidence-gated-work-loop`, `panoramic-view-reconciliation`, `geekfest-to-otel-arc`, `otel-circulation-topologies`) + kinetic typography cards. Spoken script stays isolated from evidence notes and reaction prompts. No archival footage or simulated live dashboard.  
 **Narration:** Local synthetic voice (`mlx-community/chatterbox-turbo-fp16` referencing your local voice corpus), visibly disclosed in the opening and closing frame.
+**OBS flow:** Scene 01 Starting Soon (hold the card, no spoken copy) -> Scene 02 Full Camera (host intro) -> Scene 04 Screen Share + Camera PiP (play and react to the clip) -> Scene 02 Full Camera (host close) -> Scene 06 Outro (end card).
 
 ## Editorial question
 
@@ -13,7 +14,13 @@ When Panoramic View and the `media-pipeline` have co-evolved from a manual enter
 
 ### 1. Start with the tension
 
-I want to look at the speed of this work without pretending that speed is the result.
+[OBS Scene 01: Starting Soon. Hold the title card. No spoken intro on this scene.]
+
+[OBS Scene 02: Full Camera.]
+
+Welcome to Studio Workbench. I'm Mike Hall, and we're live at the workbench. Today I'm watching a short synthesis built from our Panoramic View and `media-pipeline` repositories. Its local synthetic narration is labeled on screen.
+
+As we watch, I want to check the story against the record, the code, and the runtime evidence we can actually confirm. Did this fast feedback loop give us clearer shared understanding, or did it produce more material than people can verify? Let's take a look.
 
 Panoramic View began as a way to understand a system across the gap between what people believe, what the code does, and what actually happens when work runs. The media-pipeline came from the same practical pressure: make a complicated media workflow legible enough to operate and improve.
 
@@ -60,6 +67,18 @@ The concept is stronger if the map helps someone make a more accurate decision, 
 
 That is the question I want to bring to the workbench: where should we slow down long enough to know whether this lattice is holding?
 
+### 7. Close on camera
+
+[OBS Scene 02: Full Camera. Return from the screen share after the final reaction prompt.]
+
+Watching that back, I can support the development path in the repository history: the map and the pipeline contracts shaped each other. That shows the pace and the changes. It does not show that the map helped another operator or improved an outcome, and it does not tell us whether the current runtime is healthy.
+
+The next fair test is one bounded workflow, real operational runs, and a person who did not build the map using it to answer a concrete question. We should record what they got right, where they got stuck, and what stayed unknown.
+
+Which workflow should we map next, and what observable result would change your mind? Thanks for joining me live at the workbench. Keep your feedback loops fast, and your code humane.
+
+[OBS Scene 06: Outro. Switch after the spoken sign-off and hold the end card.]
+
 ## Evidence notes for the watch-through
 
 1. **Origin and method:** Panoramic View is the method; Panoramic View Labs is the initiative. `_data/panoramic_view.yml`, `panoramic-view/system-as-machine.md`, and the December 22 lineage article in this repository.
@@ -76,6 +95,7 @@ That is the question I want to bring to the workbench: where should we slow down
 
 ## Reaction prompts
 
+- Use these after switching to Scene 04, Screen Share + Camera PiP, and playing the corresponding clip.
 - Does the feedback loop describe how the work actually developed?
 - Is the lattice framing useful, or does it make context sound more authoritative than it is?
 - Which one workflow and decision would be the fairest first test?
