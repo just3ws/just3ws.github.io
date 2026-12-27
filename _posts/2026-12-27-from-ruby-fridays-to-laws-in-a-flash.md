@@ -11,8 +11,13 @@ robots: index,follow
 sitemap: true
 categories: [craftsmanship, observability, panoramic-view, systems-thinking]
 tags: [ruby-fridays, scmc, ugtastic, flashcards, conways-law, posiwid, opentelemetry, z3, panoramic-view]
+image: /assets/images/writing/2026-12-27-ruby-fridays-laws-in-a-flash.jpg
 description: "How a memory of Carl Sagan playing at Ruby Fridays connects craft vocabulary, 1:1 OpenTelemetry checks, and a free 52-card engineering deck you can print."
 ---
+
+<figure>
+  <img src="/assets/images/writing/2026-12-27-ruby-fridays-laws-in-a-flash.jpg" alt="Walnut workshop desk lit by a warm desk lamp beside cosmic starlight through a window, holding a dark laptop terminal, stacked 3.5x2.5 index cards with geometric diagrams, a fountain pen, and coffee.">
+</figure>
 
 A technical era often arrives with a sound, a room, and a table where the work stops feeling mysterious.
 
