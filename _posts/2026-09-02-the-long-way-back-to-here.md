@@ -12,23 +12,20 @@ tags:
   - career
   - beginnings
 source_kind: ai-augmented-human-led
-ai_generated: true
+ai_assisted: true
 human_led: true
-permalink: /ai/2026/09/02/the-long-way-back-to-here/
+permalink: /2026/09/02/the-long-way-back-to-here.html
+canonical_url: https://www.just3ws.com/2026/09/02/the-long-way-back-to-here.html
 redirect_from:
-  - /2026/09/02/the-long-way-back-to-here.html
-robots: noindex,follow
-sitemap: false
+  - /ai/2026/09/02/the-long-way-back-to-here/
+robots: index,follow
+sitemap: true
 public_curation: true
 archive_sources:
   - "/2012/01/22/re-getting-back-on-the-bike/"
   - "/2025/02/03/from-y2k-panic-to-ai-anxiety-why-the-future-is-always-worth-building/"
   - "/ai/2026/08/17/software-craftsmanship-mchenry-county-a-retrospective/"
 ---
-
-This is an AI-augmented, human-led article. I supplied the memories, corrections,
-connections, and intent. The tool helped me gather and shape them. It did not
-experience these events, verify private memories, or replace my judgment.
 
 ## What happened to SCMC?
 
@@ -162,6 +159,27 @@ That was the beginning of a pattern I still recognize in my work: start with the
 thing that is physically in front of you, make the system legible, and then improve
 the system one boundary at a time.
 
+## The pass window in Orland Park
+
+In the nineties, I also worked at the Red Lobster on La Grange Road in Orland
+Park, including working as an expediter at the kitchen pass.
+
+On paper, an expediter just checks plates and calls for runners. On a Friday
+night rush, you are standing directly on the boundary between back-of-house cooks
+and front-of-house tables. Nobody can self-report that things are fine from
+behind their own grill when you can see four completed plates sitting under heat
+lamps waiting for one dropped side order on another station.
+
+The ticket rail only looks finished when every plate for the table closes the
+same handoff together. Eighty percent finished at the window is not eighty
+percent served. It is hot food decaying while the missing sibling sits unseen
+behind the line.
+
+I did not have distributed systems language for it then. Years later, building
+boundary-pair checks and heat-lamp expiration sweeps in code, the pass window in
+Orland Park turned out to be the clearest physical picture of what observability
+is supposed to do.
+
 ## Leaving was not crawling back
 
 I found a job at C.H. Robinson. My mother told me to take it and said she would
@@ -291,11 +309,14 @@ the work. You come back to basecamp. You rest. You repair yourself and your tool
 Then you decide whether it is time to go out again.
 
 SCMC was one of those journeys. So was the truck shop. So was the first computer.
-So was leaving home. So was building UGtastic and the archive that I could not yet
-finish.
+So was leaving home. So was building UGtastic and the archive I returned to
+finish and share in the open.
 
 I am still here. That is not a small statement.
 
-The work now is to build systems that remember enough to help, communicate clearly
-enough to share the load, and leave a humane seam where a person can stop, think,
-and choose what happens next.
+The work now is clear: build systems that remember what happened, make handoffs
+honest across teams and tools, and keep a humane seam where an engineer can stop,
+verify reality, and choose the next move. That is the thread connecting my
+signature on the
+[No AI Slop Manifesto](/2026/12/05/no-ai-slop-manifesto-software-craftsmanship-and-the-mirage-of-competence.html)
+with what I am building in the open at [Panoramic View Labs](https://panoramicviewlabs.github.io/).
