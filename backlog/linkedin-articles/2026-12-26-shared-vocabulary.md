@@ -86,11 +86,9 @@ What’s something you knew how to do long before you knew what to call it?
 
 ## Companion LinkedIn Post (For Sharing the Article)
 
-My podcast importer saved episode 40. Imagine it crashed before it could save its place. When it starts back up, do I get two copies of episode 40?
+I could be a real stickler about definitions. Sometimes I worried I was being pedantic. Often I was trying to find out whether we meant the same thing.
 
-That’s the difference between two words I wanted in a request for help back in 2023. *Resumable* and *idempotent*.
-
-I wrote about why a largely self-taught developer could be such a stickler about definitions, and how one good word can change the question you ask a teammate or an AI assistant.
+This article starts with two words that changed how I asked for help on a podcast importer: *resumable* and *idempotent*. From there, it follows what shared vocabulary can do for conversations with teammates and AI, and why knowing the label is only a start. Examples and practice help us find out whether we understand the thing.
 
 What’s something you knew how to do before you knew what to call it?
 
