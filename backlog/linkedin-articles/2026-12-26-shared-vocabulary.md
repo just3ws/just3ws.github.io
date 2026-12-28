@@ -60,7 +60,7 @@ Alan Watts takes up this balance in [*Seeing Through the Net*](https://www.organ
 
 That same relation gives us the [Strangler Fig pattern](https://martinfowler.com/bliki/StranglerFigApplication.html). In nature, a strangler fig can start in a host tree’s canopy and send roots down around it, eventually becoming self-supporting ([botanical description](https://ask.ifas.ufl.edu/publication/ST250)). The roots are visible contact points; the plant’s continuation depends on the whole growth pattern. In software, replacement grows at seams between old and new behavior until the old system can be retired.
 
-Botany brings the gooey part: living growth shaped by its surroundings. Software engineering tends to give us prickly terms like seams and boundaries. AI can bring those specialties into the same conversation. That’s an opportunity, and a risk: a vivid match can be wrong. Here, the narrow connection is local contact points enabling a larger growth process. The two systems don’t otherwise work alike.
+Botany brings the gooey part: living growth shaped by its surroundings. Software engineering tends to give us prickly terms like seams and boundaries. A strangler fig’s roots grow down from its start in the canopy; that doesn’t make the software pattern inherently top-down. Its modernization goal may be broad, but replacement happens seam by seam. AI can make cross-domain comparisons easier to find. Broad education gives us more places to look and better questions to ask, but neither a broad education nor a fluent analogy proves the connection. We still have to understand enough of each domain to check what transfers.
 
 ## A word I get to keep
 
@@ -91,7 +91,7 @@ What’s something you knew how to do before you knew what to call it?
 #SoftwareEngineering #SoftwareCraftsmanship #AI
 
 <!-- Pre-publish reference. Exclude this from LinkedIn HTML.
-Article words: 1,278
+Article words: 1,315
 Read time: 6 minutes at 220 words per minute
 Video: https://youtu.be/Z03vEZaRKCE
 Source claims checked: idempotency definition against flash card 67; August 2023 milestone against the public archive chronology; video excerpt against the media-pipeline transcript for asset 694; ontology and OWL distinction against W3C OWL Guide and OWL 2 Primer
