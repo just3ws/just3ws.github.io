@@ -1,5 +1,7 @@
 # You Already Know the Thing. What’s the Word?
 
+![The article’s presentation title slide: “You already know the thing. What changes when you learn the word?”](linkedin-article-cover.jpg)
+
 I could be a real stickler about definitions.
 
 We’d be in the middle of figuring something out and I’d want to stop and ask, “Wait a minute. What do you mean by that?”
@@ -56,6 +58,10 @@ I don’t need to become an ontology engineer to get value from that distinction
 
 AI can help me mine a problem or a conversation for terms I may be missing. Finding the label is the easy part. Learning still takes context, trying the idea on a real example, and coming back to see if I can explain it accurately later.
 
+Richard Feynman drew a distinction between knowing a name and knowing a thing. In [the bird story he told about his father](https://wist.info/feynman-richard/57651/), the name only says what people call the bird; to learn about it, look at what it does. The name still gives us a place to start. It does not explain the behavior for us. ([Feynman’s official quote page](https://www.richardfeynman.com/about/quote.html))
+
+A Caltech colleague later recalled Feynman trying to explain why spin-1/2 particles obey Fermi-Dirac statistics at a freshman level. He couldn’t reduce it that far, and concluded they did not understand it yet. I take the point narrowly: trying to explain an idea can expose the edge of our understanding. That does not make every technical term unnecessary. ([Caltech’s account](https://calteches.library.caltech.edu/4802/1/Feynman100.summer18.pdf#page=1))
+
 Alan Watts takes up this balance in [*Seeing Through the Net*](https://www.organism.earth/library/document/tao-of-philosophy-4). The net is how we break the world’s wiggliness into things we can name, count, and discuss. That’s useful, but those lines are ours; they don’t capture the whole world. His prickles and goo are the sharp edges and the connected, changing reality around them. We need both to understand the world we find ourselves in. Shared terms give us edges; examples and lived context keep those edges from posing as the whole picture.
 
 That same relation gives us the [Strangler Fig pattern](https://martinfowler.com/bliki/StranglerFigApplication.html). In nature, a strangler fig can start in a host tree’s canopy and send roots down around it, eventually becoming self-supporting ([botanical description](https://ask.ifas.ufl.edu/publication/ST250)). The roots are visible contact points; the plant’s continuation depends on the whole growth pattern. In software, replacement grows at seams between old and new behavior until the old system can be retired.
@@ -91,8 +97,8 @@ What’s something you knew how to do before you knew what to call it?
 #SoftwareEngineering #SoftwareCraftsmanship #AI
 
 <!-- Pre-publish reference. Exclude this from LinkedIn HTML.
-Article words: 1,315
-Read time: 6 minutes at 220 words per minute
+Article words: 1,410
+Read time: 7 minutes at 220 words per minute
 Video: https://youtu.be/Z03vEZaRKCE
-Source claims checked: idempotency definition against flash card 67; August 2023 milestone against the public archive chronology; video excerpt against the media-pipeline transcript for asset 694; ontology and OWL distinction against W3C OWL Guide and OWL 2 Primer
+Source claims checked: idempotency definition against flash card 67; August 2023 milestone against the public archive chronology; video excerpt against the media-pipeline transcript for asset 694; ontology and OWL distinction against W3C OWL Guide and OWL 2 Primer; Feynman’s name-versus-thing distinction against the estate quote page; freshman-level explanation anecdote against Caltech’s account
 -->
