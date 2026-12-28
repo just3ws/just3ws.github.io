@@ -56,7 +56,7 @@ I don’t need to become an ontology engineer to get value from that distinction
 
 AI can help me mine a problem or a conversation for terms I may be missing. Finding the label is the easy part. Learning still takes context, trying the idea on a real example, and coming back to see if I can explain it accurately later.
 
-Alan Watts called this tension between crisp distinctions and fuzzier wholes “prickles and goo.” We need both. Shared terms give us edges we can point to; examples and lived context remind us that those edges don’t contain the whole of what we’re trying to understand. That helps a shared understanding stay coherent without getting brittle.
+Alan Watts takes up this balance in [*Seeing Through the Net*](https://www.organism.earth/library/document/tao-of-philosophy-4). The net is how we break the world’s wiggliness into things we can name, count, and discuss. That’s useful, but those lines are ours; they don’t capture the whole world. His prickles and goo are the sharp edges and the connected, changing reality around them. We need both to understand the world we find ourselves in. Shared terms give us edges; examples and lived context keep those edges from posing as the whole picture.
 
 ## A word I get to keep
 
@@ -87,7 +87,7 @@ What’s something you knew how to do before you knew what to call it?
 #SoftwareEngineering #SoftwareCraftsmanship #AI
 
 <!-- Pre-publish reference. Exclude this from LinkedIn HTML.
-Article words: 1,119
+Article words: 1,149
 Read time: 5 minutes at 220 words per minute
 Video: https://youtu.be/Z03vEZaRKCE
 Source claims checked: idempotency definition against flash card 67; August 2023 milestone against the public archive chronology; video excerpt against the media-pipeline transcript for asset 694; ontology and OWL distinction against W3C OWL Guide and OWL 2 Primer
