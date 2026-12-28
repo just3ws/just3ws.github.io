@@ -56,6 +56,8 @@ I don’t need to become an ontology engineer to get value from that distinction
 
 AI can help me mine a problem or a conversation for terms I may be missing. Finding the label is the easy part. Learning still takes context, trying the idea on a real example, and coming back to see if I can explain it accurately later.
 
+Alan Watts called this tension between crisp distinctions and fuzzier wholes “prickles and goo.” We need both. Shared terms give us edges we can point to; examples and lived context remind us that those edges don’t contain the whole of what we’re trying to understand. That helps a shared understanding stay coherent without getting brittle.
+
 ## A word I get to keep
 
 I think of it as a ratchet. The next time I run into this problem, even if it’s in a completely different line of work, I get to start a little further along. So does the person who taught me the word. The next time we talk, we can get right to the interesting part.
@@ -85,7 +87,7 @@ What’s something you knew how to do before you knew what to call it?
 #SoftwareEngineering #SoftwareCraftsmanship #AI
 
 <!-- Pre-publish reference. Exclude this from LinkedIn HTML.
-Article words: 1,064
+Article words: 1,119
 Read time: 5 minutes at 220 words per minute
 Video: https://youtu.be/Z03vEZaRKCE
 Source claims checked: idempotency definition against flash card 67; August 2023 milestone against the public archive chronology; video excerpt against the media-pipeline transcript for asset 694; ontology and OWL distinction against W3C OWL Guide and OWL 2 Primer
