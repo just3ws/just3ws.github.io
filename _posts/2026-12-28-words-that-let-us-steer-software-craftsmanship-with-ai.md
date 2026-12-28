@@ -101,7 +101,14 @@ I made an independent transcript of Weirich's talk as a searchable working recor
 
 The automated run-through uses local macOS Samantha synthetic narration over text-and-diagram slides. It is a narrated rehearsal of the prepared material, not a recording of a live SCMC talk.
 
+<div class="video-embed">
+  <iframe src="https://www.youtube.com/embed/teAyPfVm3KM" title="Words That Let Us Steer: Software Craftsmanship with AI — narrated run-through" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+</div>
+
+[Watch the narrated run-through on YouTube](https://youtu.be/teAyPfVm3KM).
+
 - [Live talk script and discussion guide](/presentations/ai-craft-vocabulary/live-talk-script/)
+- [Timestamped notes on Weirich's original Connascence Examined talk](/presentations/ai-craft-vocabulary/connascence-examined-notes/)
 - Jim Weirich, [*Connascence Examined* (ETE 2012)](https://vimeo.com/43498198) and the [YouTube recording](https://www.youtube.com/watch?v=HQXVKHoUQxY)
 - Jim Weirich, [*The Building Blocks of Modularity* (MountainWest RubyConf 2009)](https://www.youtube.com/watch?v=l780SYuz9DI)
 - Meilir Page-Jones, [“Comparing Techniques by Means of Encapsulation and Connascence”](https://doi.org/10.1145/130994.131004)
