@@ -1,0 +1,92 @@
+# You Already Know the Thing. What’s the Word?
+
+I could be a real stickler about definitions.
+
+We’d be in the middle of figuring something out and I’d want to stop and ask, “Wait a minute. What do you mean by that?”
+
+I’m largely self-taught. What the other person probably didn’t know was how often I was worried that *I* had the wrong end of the stick. I might’ve been doing something for years, heard somebody give it a name, and wondered if we were talking about the same thing.
+
+Sometimes we were. And boy, was that a relief.
+
+Now I had a word I could look up. I could find people who’d spent years working on that particular problem. I could talk to somebody I’d just met and pick up a conversation that, five minutes earlier, I wouldn’t have known how to start.
+
+I’ve been on the other side of that conversation, too. Somebody walks me through a problem they’ve worked out and I get to say, “You know, there’s a name for that.”
+
+[Watch the one-minute Studio Workbench presentation](https://youtu.be/Z03vEZaRKCE)
+
+## Did I just import episode 40 twice?
+
+While reviewing [The Archive I Could Finally Build](https://www.just3ws.com/ai/2026/09/02/the-archive-i-could-finally-build/), I noticed one detail in its timeline: by August 2023, I was asking for help writing a podcast processing script that was *resumable* and *idempotent*.
+
+Here’s why I wanted both.
+
+Say I’ve got 100 episodes to import. I get through 40 and the process dies. I’d like to pick up at 41. That’s what I mean by **resumable**.
+
+Now suppose the script saved episode 40 to the catalog and died before it wrote down that it had finished 40.
+
+Where’s it going to start?
+
+At 40. Which is already in there.
+
+I want the second pass over that same episode to leave me with the same catalog entry I’d have had if I’d processed it once. That’s what I mean by [**idempotent**](https://panoramicviewlabs.github.io/cards/#law-67): repeating the operation has the same intended effect as doing it once. I might have two attempts in the log. I still want one episode in the catalog.
+
+Those two words give me two different questions to ask about the same crash.
+
+## What I’d ask an AI assistant
+
+I could type “Make the import restartable” and get back something that saves its place every time through the loop. It might even pass a test that stops the process neatly between episodes.
+
+I’d rather give it the awkward part.
+
+> Make the import resumable and the catalog update idempotent. Show me a test that stops the process after it saves episode 40 but before it records its progress. Restart it. Check that all 100 episodes are present exactly once.
+
+Now I know where to look when I read the test. Did it actually stop between those two writes?
+
+With AI, ordinary language has become a programming interface. The computer can understand more of our words, but it still acts on the instructions it receives. The words and grammar matter. A shared term can make a request more precise, and a concrete test gives us a way to check the result. As in my [electrician analogy](https://www.just3ws.com/2026/12/05/concert-reconstruction-series-part-7-the-arrow-and-the-moon.html), knowing how to ask for an outlet isn’t the same as knowing what’s live in the panel. AI makes it easier to describe a result; it doesn’t make the check unnecessary.
+
+A teammate who’s spent all week helping me clean duplicates out of a catalog might fill in quite a bit when I say “restartable.” I can’t count on an AI assistant having that history unless I give it the context.
+
+And if I don’t know the word yet, I can start with the mess I’ve got. “I ran this twice and now I’ve got two copies of the same episode. What’s the property I want here?”
+
+That works with people, too.
+
+I had that experience again while building a small AI vocabulary expansion. I ran into **ontology**: a structured description of the kinds of things in a domain and how they relate. Then I learned **OWL**, the W3C Web Ontology Language, which lets people express an ontology in a formal way so software can check consistency and work out what follows. They’re connected, but they aren’t synonyms. I had to learn OWL too. The [W3C OWL Guide](https://www.w3.org/TR/owl-guide/) was the doorway; the later [OWL 2 Primer](https://www.w3.org/TR/owl2-primer/) builds on it with the newer version of the language.
+
+I don’t need to become an ontology engineer to get value from that distinction. Now I can ask a more specific question: what does this system represent, and what rules can it actually reason from? That’s the ratchet: one useful word makes the next conversation easier to start.
+
+AI can help me mine a problem or a conversation for terms I may be missing. Finding the label is the easy part. Learning still takes context, trying the idea on a real example, and coming back to see if I can explain it accurately later.
+
+## A word I get to keep
+
+I think of it as a ratchet. The next time I run into this problem, even if it’s in a completely different line of work, I get to start a little further along. So does the person who taught me the word. The next time we talk, we can get right to the interesting part.
+
+There’s a catch. I wrote about it in [*Darmok*](https://www.just3ws.com/2025/01/24/the-sound-above-bridging-inspiration-and-understanding-in-tech.html). A familiar reference can leave somebody else out of the conversation. If I say “idempotent” and you look at me sideways, it’s on me to tell you about episode 40.
+
+That’s also how I’ve been reworking my [94 free engineering flash cards](https://panoramicviewlabs.github.io/cards/). The new AI vocabulary cards put each word next to a concrete example, name where the analogy stops, and link to a source for more. You can play a round in your browser, export the cards for Anki, or print them.
+
+I borrowed the format from [Jeff Langr](https://www.langrsoft.com/2009/02/04/agile-in-a-flash/) and [Tim Ottinger](https://agileotter.dev/posts/2011-01-20-agile-in-flash.html), who wrote [*Agile in a Flash*](https://agileinaflash.blogspot.com/) together. I also had the pleasure of [talking with Tim about software craftsmanship](https://www.just3ws.com/interviews/tim-ottinger-general/).
+
+The deck is free to use. It still costs a little time and attention, and whatever energy your browser or printer uses. I don’t make anything from it. Try one word against a problem you’ve actually had. That’s how I find out which ones are worth keeping.
+
+What’s something you knew how to do long before you knew what to call it?
+
+---
+
+## Companion LinkedIn Post (For Sharing the Article)
+
+My podcast importer saved episode 40. Imagine it crashed before it could save its place. When it starts back up, do I get two copies of episode 40?
+
+That’s the difference between two words I wanted in a request for help back in 2023. *Resumable* and *idempotent*.
+
+I wrote about why a largely self-taught developer could be such a stickler about definitions, and how one good word can change the question you ask a teammate or an AI assistant.
+
+What’s something you knew how to do before you knew what to call it?
+
+#SoftwareEngineering #SoftwareCraftsmanship #AI
+
+<!-- Pre-publish reference. Exclude this from LinkedIn HTML.
+Article words: 1,064
+Read time: 5 minutes at 220 words per minute
+Video: https://youtu.be/Z03vEZaRKCE
+Source claims checked: idempotency definition against flash card 67; August 2023 milestone against the public archive chronology; video excerpt against the media-pipeline transcript for asset 694; ontology and OWL distinction against W3C OWL Guide and OWL 2 Primer
+-->

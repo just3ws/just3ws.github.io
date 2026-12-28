@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>You Already Know the Thing. What’s the Word?</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<main>
+
+<h1 id="you-already-know-the-thing.-whats-the-word">You Already Know the
+Thing. What’s the Word?</h1>
+<p>I could be a real stickler about definitions.</p>
+<p>We’d be in the middle of figuring something out and I’d want to stop
+and ask, “Wait a minute. What do you mean by that?”</p>
+<p>I’m largely self-taught. What the other person probably didn’t know
+was how often I was worried that <em>I</em> had the wrong end of the
+stick. I might’ve been doing something for years, heard somebody give it
+a name, and wondered if we were talking about the same thing.</p>
+<p>Sometimes we were. And boy, was that a relief.</p>
+<p>Now I had a word I could look up. I could find people who’d spent
+years working on that particular problem. I could talk to somebody I’d
+just met and pick up a conversation that, five minutes earlier, I
+wouldn’t have known how to start.</p>
+<p>I’ve been on the other side of that conversation, too. Somebody walks
+me through a problem they’ve worked out and I get to say, “You know,
+there’s a name for that.”</p>
+<p><a href="https://youtu.be/Z03vEZaRKCE">Watch the one-minute Studio Workbench presentation</a></p>
+<figure class="video-embed">
+<iframe width="560" height="315" src="https://www.youtube.com/embed/Z03vEZaRKCE" title="You Already Know the Thing. What’s the Word? | Studio Workbench" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+<figcaption>One-minute presentation on shared vocabulary, resumable work, and idempotency.</figcaption>
+</figure>
+<h2 id="did-i-just-import-episode-40-twice">Did I just import episode 40
+twice?</h2>
+<p>While reviewing <a
+href="https://www.just3ws.com/ai/2026/09/02/the-archive-i-could-finally-build/">The
+Archive I Could Finally Build</a>, I noticed one detail in its timeline:
+by August 2023, I was asking for help writing a podcast processing
+script that was <em>resumable</em> and <em>idempotent</em>.</p>
+<p>Here’s why I wanted both.</p>
+<p>Say I’ve got 100 episodes to import. I get through 40 and the process
+dies. I’d like to pick up at 41. That’s what I mean by
+<strong>resumable</strong>.</p>
+<p>Now suppose the script saved episode 40 to the catalog and died
+before it wrote down that it had finished 40.</p>
+<p>Where’s it going to start?</p>
+<p>At 40. Which is already in there.</p>
+<p>I want the second pass over that same episode to leave me with the
+same catalog entry I’d have had if I’d processed it once. That’s what I
+mean by <a
+href="https://panoramicviewlabs.github.io/cards/#law-67"><strong>idempotent</strong></a>:
+repeating the operation has the same intended effect as doing it once. I
+might have two attempts in the log. I still want one episode in the
+catalog.</p>
+<p>Those two words give me two different questions to ask about the same
+crash.</p>
+<h2 id="what-id-ask-an-ai-assistant">What I’d ask an AI assistant</h2>
+<p>I could type “Make the import restartable” and get back something
+that saves its place every time through the loop. It might even pass a
+test that stops the process neatly between episodes.</p>
+<p>I’d rather give it the awkward part.</p>
+<blockquote>
+<p>Make the import resumable and the catalog update idempotent. Show me
+a test that stops the process after it saves episode 40 but before it
+records its progress. Restart it. Check that all 100 episodes are
+present exactly once.</p>
+</blockquote>
+<p>Now I know where to look when I read the test. Did it actually stop
+between those two writes?</p>
+<p>With AI, ordinary language has become a programming interface. The
+computer can understand more of our words, but it still acts on the
+instructions it receives. The words and grammar matter. A shared term
+can make a request more precise, and a concrete test gives us a way to
+check the result. As in my <a
+href="https://www.just3ws.com/2026/12/05/concert-reconstruction-series-part-7-the-arrow-and-the-moon.html">electrician
+analogy</a>, knowing how to ask for an outlet isn’t the same as knowing
+what’s live in the panel. AI makes it easier to describe a result; it
+doesn’t make the check unnecessary.</p>
+<p>A teammate who’s spent all week helping me clean duplicates out of a
+catalog might fill in quite a bit when I say “restartable.” I can’t
+count on an AI assistant having that history unless I give it the
+context.</p>
+<p>And if I don’t know the word yet, I can start with the mess I’ve got.
+“I ran this twice and now I’ve got two copies of the same episode.
+What’s the property I want here?”</p>
+<p>That works with people, too.</p>
+<p>I had that experience again while building a small AI vocabulary
+expansion. I ran into <strong>ontology</strong>: a structured description
+of the kinds of things in a domain and how they relate. Then I learned
+<strong>OWL</strong>, the W3C Web Ontology Language, which lets people
+express an ontology in a formal way so software can check consistency
+and work out what follows. They’re connected, but they aren’t synonyms.
+I had to learn OWL too. The <a href="https://www.w3.org/TR/owl-guide/">W3C
+OWL Guide</a> was the doorway; the later <a
+href="https://www.w3.org/TR/owl2-primer/">OWL 2 Primer</a> builds on it
+with the newer version of the language.</p>
+<p>I don’t need to become an ontology engineer to get value from that
+distinction. Now I can ask a more specific question: what does this
+system represent, and what rules can it actually reason from? That’s
+the ratchet: one useful word makes the next conversation easier to
+start.</p>
+<p>AI can help me mine a problem or a conversation for terms I may be
+missing. Finding the label is the easy part. Learning still takes
+context, trying the idea on a real example, and coming back to see if I
+can explain it accurately later.</p>
+<h2 id="a-word-i-get-to-keep">A word I get to keep</h2>
+<p>I think of it as a ratchet. The next time I run into this problem,
+even if it’s in a completely different line of work, I get to start a
+little further along. So does the person who taught me the word. The
+next time we talk, we can get right to the interesting part.</p>
+<p>There’s a catch. I wrote about it in <a
+href="https://www.just3ws.com/2025/01/24/the-sound-above-bridging-inspiration-and-understanding-in-tech.html"><em>Darmok</em></a>.
+A familiar reference can leave somebody else out of the conversation. If
+I say “idempotent” and you look at me sideways, it’s on me to tell you
+about episode 40.</p>
+<p>That’s also how I’ve been reworking my <a
+href="https://panoramicviewlabs.github.io/cards/">94 free engineering
+flash cards</a>. The new AI vocabulary cards put each word next to a
+concrete example, name where the analogy stops, and link to a source for
+more. You can play a round in your browser, export the cards for Anki,
+or print them.</p>
+<p>I borrowed the format from <a
+href="https://www.langrsoft.com/2009/02/04/agile-in-a-flash/">Jeff
+Langr</a> and <a
+href="https://agileotter.dev/posts/2011-01-20-agile-in-flash.html">Tim
+Ottinger</a>, who wrote <a
+href="https://agileinaflash.blogspot.com/"><em>Agile in a Flash</em></a>
+together. I also had the pleasure of <a
+href="https://www.just3ws.com/interviews/tim-ottinger-general/">talking
+with Tim about software craftsmanship</a>.</p>
+<p>The deck is free to use. It still costs a little time and attention,
+and whatever energy your browser or printer uses. I don’t make anything
+from it. Try one word against a problem you’ve actually had. That’s how
+I find out which ones are worth keeping.</p>
+<p>What’s something you knew how to do long before you knew what to call
+it?</p>
+<!-- Pre-publish reference: 1,064 article words; 5-minute read at 220 words per minute. -->
+</main>
+</body>
+</html>
