@@ -1,0 +1,275 @@
+---
+speaker_map:
+  M1:
+    name: Mike Hall
+    role: Host, Studio Workbench
+turns:
+- speaker: M1
+  text: |-
+    I want to start with something that has changed in the day-to-day
+    work, we can now ask a tool to make a change, get a
+    plausible result, and ask for another change before we have
+    fully understood the first one, that is useful, it is also
+    a little weird, the code can move faster than the shared
+    understanding around it, a person can type a request in 10
+    seconds, get a whole patch, and spend the next half hour
+    figuring out what assumptions came along for the ride, the
+    old craft questions still apply, what is this thing
+    supposed to do? what does it depend on? what would count as correct? what
+    evidence would convince us?
+- speaker: M1
+  text: |-
+    those questions can sound
+    academic when changes arrive slowly, when the iteration
+    loop gets short, they become practical, if we can name the
+    property we need, we can give the tool a better request and
+    inspect the result with better questions, I am not making a
+    case for memorizing a larger glossary, I am interested in
+    the moment when a word gives several people a compact way
+    to point at the same behavior, a definition gives the word
+    a boundary,
+    an example
+    gives it somewhere to land, a test or observation gives us
+    a way to ask whether we used it correctly, there is a
+    difference between being able to repeat a definition and
+    being able to use it, if I can say item potent but cannot
+    tell you what I expect after the second attempt, I have the
+    label without the working knowledge, if I can describe the
+    first run, the interrupted run, the retry, and the final
+    state, then the word starts doing useful work, what is a
+    software term you learned that changed how you saw a
+    problem, here is a problem from
+    my own archive work, I wanted an importer to process a long
+    list of episodes, it stopped at episode 40, when it restarted,
+    I did not want to start from the beginning and make a mess,
+    it also wasn't enough to say skip everything that looks
+    done, I needed to know what had actually been written and
+    what the importer had merely started, let's put a little
+    more pressure on the example, the importer writes episode
+    40 to the catalog, then the process crashes before it
+    records that episode 40 is done, when the process comes
+    back, the
+    checkpoint still says 39, it tries episode 40 again, a
+    person looking only at the checkpoint might reasonably say,
+    we should resume from 40, a person looking only at the
+    catalog might say, we should skip 40 because it is already
+    there, those are two different observations, the design has
+    to reconcile them, what should happen, there are two useful
+    properties here, one is that the operation can be safely
+    repeated, the other is that the importer can pick up from a
+    known place, they are related in this example, but
+    they are not the same property, this distinction is small
+    enough to miss and large enough to shape the design, an
+    operation is idempotent when repeating it has the same
+    intended effect as doing it once, in this importer,
+    processing episode 40 twice should leave one catalog entry
+    for episode 40, resumability is about continuing after
+    interruption from a saved point, a checkpoint can help us
+    resume at 41, but a checkpoint by itself does not solve the
+    crash window between writing the episode and saving the
+    checkpoint, that is why
+    the retry needs to be safe too, we need both pieces for
+    this particular workflow, a continuation strategy and a
+    repeat safe effect, the words do not implement the feature,
+    they help us see the separate promises we are making, idempotence
+    does not mean the operation runs once, the operation may be
+    attempted more than once, it means that repeating it does
+    not keep changing the intended result in a way that violates
+    the contract, that distinction matters in queues, payment
+    requests, imports, and any workflow where a call
+    or cannot know whether a timed out request took effect, we
+    can turn those promises into examples, save episode 40,
+    crash before updating the checkpoint, retry, the catalog
+    still has one episode 40, then continue to 41, at the end,
+    every expected episode is present once, that is much better
+    guidance for an AI coding tool than make the importer
+    robust, it gives the tool named properties, a concrete
+    failure point, and observable outcomes, and it gives us a
+    way to review the result,
+    did it preserve the checkpoint, did it handle the duplicate,
+    did the test actually simulate the crash window, we can ask
+    those questions whether a person or a model wrote the
+    change, now let's move from one operation to the
+    relationships around it, connoissance is a word for a
+    particular kind of coupling, two elements are connoissant
+    when a change to one requires a corresponding change to the
+    other to preserve correctness, the word in software design
+    traces to melier page jones, jim wyrick made the idea
+    memorable for many of us through talking about it,
+    consider a caller that sends two strings to a method, the
+    method assumes the first string is a currency code and the
+    second is an amount, if someone reverses them at the call
+    site, the program may still run while doing the wrong thing,
+    the caller and the method share an obligation, they must
+    agree on position, if the meaning or order changes, both
+    sides may need to change together, that shared obligation
+    is the useful thing to notice, the useful thing about the
+    term is that it lets us talk about it,
+    more than whether two files import each other, a change can
+    have consequences even when there is no direct call from
+    one component to another, two parts may depend on the same
+    name, the same ordering, the same meaning, or the same rule,
+    if one part changes and the other part keeps its old
+    assumption, the system can become incorrect while every
+    individual line still looks reasonable, that helps explain
+    why a shared array can be risky, the array might be passed
+    through an api, logged, stored, and read by a worker, each
+    element
+    can be valid data, the fragile part is the agreement that
+    the third value means retry count, a named field makes that
+    agreement visible, the shape of the data is part of the
+    interface, whether or not we gave it an interface name, the
+    term does not mean that coupling is automatically a defect,
+    software elements have to cooperate, the question is what
+    they need to agree on, how strong that agreement is, how
+    far apart the elements are, and how many places carry it,
+    here is the practical turn, if two pieces of code must
+    change,
+    either keep that relationship close and easy to see, or
+    give them a clearer contract that reduces the risk of
+    accidental mismatch, where have you seen two components
+    that looked separate but still had to change together, Wyrick's
+    talks teach two useful design considerations, locality and
+    degree, locality asks how far apart the connoissant
+    elements are, degree asks how much of the system is tied to
+    that same change, if a method and its caller sit together
+    behind one small boundary, their agreement may be easy to
+    see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    to open the room, which term gave you a new way to see an
+    old problem, where has a tool confidently misunderstood a
+    domain word, and what would you want to teach it before it
+    writes the next change? Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is, if a
+    method and its caller sit together behind one small
+    boundary, their agreement may be easy to see and make sense,
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is,
+    where has a tool confidently misunderstood a domain word,
+    and what would you want to teach it before it writes the
+    next change? Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is,
+    where has a tool confidently misunderstood a domain word,
+    and what would you want to teach it before it writes the
+    next change? Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is,
+    where has a tool confidently misunderstood a domain word,
+    and what would you want to teach it before it writes the
+    next change?
+- speaker: M1
+  text: |-
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is,
+    where has a tool confidently misunderstood a domain word,
+    and what would you want to teach it before it writes the
+    next change? Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is,
+    where has a tool confidently misunderstood a domain word,
+    and what would you want to teach it before it writes the
+    next change? Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is,
+    where has a tool confidently misunderstood a domain word,
+    and what would you want to teach it before it writes the
+    next change? Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is,
+    where has a tool confidently misunderstood a domain word,
+    and what would you want to teach it before it writes the
+    next change?
+- speaker: M1
+  text: |-
+    Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is,
+    where has a tool confidently misunderstood a domain word,
+    and what would you want to teach it before it writes the
+    next change? Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is,
+    where has a tool confidently misunderstood a domain word,
+    and what would you want to teach it before it writes the
+    next change? Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is,
+    where has a tool confidently misunderstood a domain word,
+    and what would you want to teach it before it writes the
+    next change? Wyrick's talks teach two useful design considerations, locality
+    and degree, locality asks how far apart the system is,
+    where has a tool confidently misunderstood a domain word,
+    and what would you want to teach it before it writes the
+    next change?
