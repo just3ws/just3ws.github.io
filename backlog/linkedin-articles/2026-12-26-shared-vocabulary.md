@@ -88,7 +88,7 @@ What’s something you knew how to do long before you knew what to call it?
 
 I could be a real stickler about definitions. Sometimes I worried I was being pedantic. Often I was trying to find out whether we meant the same thing.
 
-This article starts with two words that changed how I asked for help on a podcast importer: *resumable* and *idempotent*. From there, it looks at what shared vocabulary can do in conversations with teammates and AI. I also include Feynman retelling his father’s bird lesson: knowing a name doesn’t tell you what the bird does. Examples and practice help us find out whether we understand the thing.
+This article starts with two words that changed how I asked for help on a podcast importer: resumable and idempotent. From there, it looks at what shared vocabulary can do in conversations with teammates and AI. I also include Feynman retelling his father’s bird lesson: knowing a name doesn’t tell you what the bird does. Examples and practice help us find out whether we understand the thing.
 
 What’s something you knew how to do before you knew what to call it?
 
