@@ -58,7 +58,9 @@ AI can help me mine a problem or a conversation for terms I may be missing. Find
 
 Alan Watts takes up this balance in [*Seeing Through the Net*](https://www.organism.earth/library/document/tao-of-philosophy-4). The net is how we break the world’s wiggliness into things we can name, count, and discuss. That’s useful, but those lines are ours; they don’t capture the whole world. His prickles and goo are the sharp edges and the connected, changing reality around them. We need both to understand the world we find ourselves in. Shared terms give us edges; examples and lived context keep those edges from posing as the whole picture.
 
-That same relation gives us the [Strangler Fig pattern](https://martinfowler.com/bliki/StranglerFigApplication.html). In nature, a strangler fig can start in a host tree’s canopy and send roots down around it, eventually becoming self-supporting ([botanical description](https://ask.ifas.ufl.edu/publication/ST250)). The roots are visible contact points; the plant’s continuation depends on the whole growth pattern. In software, replacement grows at seams between old and new behavior until the old system can be retired. The name gives us the picture; the actual seams show where the change can happen.
+That same relation gives us the [Strangler Fig pattern](https://martinfowler.com/bliki/StranglerFigApplication.html). In nature, a strangler fig can start in a host tree’s canopy and send roots down around it, eventually becoming self-supporting ([botanical description](https://ask.ifas.ufl.edu/publication/ST250)). The roots are visible contact points; the plant’s continuation depends on the whole growth pattern. In software, replacement grows at seams between old and new behavior until the old system can be retired.
+
+Botany brings the gooey part: living growth shaped by its surroundings. Software engineering tends to give us prickly terms like seams and boundaries. AI can bring those specialties into the same conversation. That’s an opportunity, and a risk: a vivid match can be wrong. Here, the narrow connection is local contact points enabling a larger growth process. The two systems don’t otherwise work alike.
 
 ## A word I get to keep
 
@@ -89,7 +91,7 @@ What’s something you knew how to do before you knew what to call it?
 #SoftwareEngineering #SoftwareCraftsmanship #AI
 
 <!-- Pre-publish reference. Exclude this from LinkedIn HTML.
-Article words: 1,229
+Article words: 1,278
 Read time: 6 minutes at 220 words per minute
 Video: https://youtu.be/Z03vEZaRKCE
 Source claims checked: idempotency definition against flash card 67; August 2023 milestone against the public archive chronology; video excerpt against the media-pipeline transcript for asset 694; ontology and OWL distinction against W3C OWL Guide and OWL 2 Primer
