@@ -79,7 +79,7 @@ I don't think those objects prove one grand theory. They are experiments that he
 
 That crossing can be an opportunity. AI can make a connection between domains easier to explore. It can also make a weak analogy arrive with a very confident voice. So I want to keep the useful strangeness and make the verification visible. What came from the source? What is my interpretation? What behavior can we check?
 
-That is part of why the presentation itself feels surreal. I am taking a word I once had to look up, drawing on a talk recorded years ago, connecting it to a real archive problem, and using a local pipeline to build an automated run-through for a community conversation. The method is plain. The materials are strange.
+That is part of why the presentation itself feels surreal. I am taking a word I once had to look up, drawing on a talk recorded years ago, connecting it to a real archive problem, and using a local pipeline to build a narrated preview from a model of my voice. A [longer Studio Workbench session from this same stretch of work](https://youtu.be/gDsGftUhO7Q) records some of the surrounding experiments, including an own-voice synthesis segment. The method is plain. The materials are strange.
 
 I like that combination. It keeps me from pretending that learning is a clean straight line.
 
@@ -99,13 +99,13 @@ I made an independent transcript of Weirich's talk as a searchable working recor
 
 ### Watch and explore
 
-The automated run-through uses local macOS Samantha synthetic narration over text-and-diagram slides. It is a narrated rehearsal of the prepared material, not a recording of a live SCMC talk.
+This is an approximately 16-minute narrated preview of the planned SCMC talk, not a recording of the live 32-minute core or its discussion. It uses a local Chatterbox model conditioned on my voice corpus. The narration is synthetic, not my live delivery. The slides use original text and diagrams.
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/teAyPfVm3KM" title="Words That Let Us Steer: Software Craftsmanship with AI — narrated run-through" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+  <iframe src="https://www.youtube.com/embed/JYCLx6Hi-h4" title="Words That Let Us Steer: Software Craftsmanship with AI | Narrated Preview" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
 </div>
 
-[Watch the narrated run-through on YouTube](https://youtu.be/teAyPfVm3KM).
+[Watch the narrated preview on YouTube](https://youtu.be/JYCLx6Hi-h4).
 
 - [Live talk script and discussion guide](/presentations/ai-craft-vocabulary/live-talk-script/)
 - [Timestamped notes on Weirich's original Connascence Examined talk](/presentations/ai-craft-vocabulary/connascence-examined-notes/)
