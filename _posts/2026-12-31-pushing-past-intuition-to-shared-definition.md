@@ -28,7 +28,7 @@ context_wiki:
 
 Over the last week and change, several threads I thought were separate started pulling on the same knot.
 
-On [December 22](/2026/12/22/from-runtime-logs-and-aop-to-panoramic-view-labs.html) and [December 23](https://youtu.be/8f9sP3Lqa3E), we walked live stacks with [**Panoramic View Labs (`PVL`)**](https://panoramicviewlabs.github.io/), pairing OpenTelemetry boundary markers with SQL views and Z3 state checks. A few days later, [From Ruby Fridays to 52 Engineering Law Cards](/2026/12/27/from-ruby-fridays-to-laws-in-a-flash.html) turned into an expanded [94-card deck](https://panoramicviewlabs.github.io/cards/) and [Words That Let Us Steer](/2026/12/28/words-that-let-us-steer-software-craftsmanship-with-ai.html) focused on why exact craft terms like *connascence* and *idempotence* keep AI coding loops grounded.
+On [December 22](/2026/12/22/from-runtime-logs-and-aop-to-panoramic-view-labs.html) and [December 23](https://youtu.be/8f9sP3Lqa3E), I posted live stack demos with [**Panoramic View Labs (`PVL`)**](https://panoramicviewlabs.github.io/), pairing OpenTelemetry boundary markers with SQL views and Z3 state checks. A few days later, [From Ruby Fridays to 52 Engineering Law Cards](/2026/12/27/from-ruby-fridays-to-laws-in-a-flash.html) turned into an expanded [94-card deck](https://panoramicviewlabs.github.io/cards/) and [Words That Let Us Steer](/2026/12/28/words-that-let-us-steer-software-craftsmanship-with-ai.html) focused on why exact craft terms like *connascence* and *idempotence* keep AI coding loops grounded.
 
 When I sat down to prepare for today's live rewatch recording and watched the December 23 demo again, the actual reality of what was happening in that walkthrough didn't feel clear to me, let alone to someone watching it cold. I had jumped straight into cohorts, boundary pairs, and formal checks without isolating the foundational concepts underneath or explaining how they work together to make that kind of analysis and finding possible in the first place.
 
@@ -54,7 +54,7 @@ This 4-minute narrated preview walks through the discrete concepts below before 
 
 You can run a complex system for years on muscle memory. You get good at squinting at logs, asking awkward questions in planning meetings, checking the queue behind the green HTTP chart, and sniffing out where an integration silently swallows errors.
 
-The problem arrives the moment you have to hand that habit to someone else, or step back from your own intuition to find where connective ideas are missing. In our recent talk [Words That Let Us Steer](/2026/12/28/words-that-let-us-steer-software-craftsmanship-with-ai.html), we compared software terms to temperature scales: `70` on Fahrenheit, Celsius, and Kelvin tells you almost nothing until everybody shares the zero point and what the scale points to. Production engineering has the same failure mode, except teams rarely realize they're using different scales for the same label.
+The problem arrives the moment you have to hand that habit to someone else, or step back from your own intuition to find where connective ideas are missing. In my recent talk [Words That Let Us Steer](/2026/12/28/words-that-let-us-steer-software-craftsmanship-with-ai.html), I compared software terms to temperature scales: `70` on Fahrenheit, Celsius, and Kelvin tells you almost nothing until everybody shares the zero point and what the scale points to. Production engineering has the same failure mode, except teams rarely realize they're using different scales for the same label.
 
 Naming discrete behaviors isn't about policing vocabulary. It's about noticing where a conversation skips a load-bearing step because nobody had a crisp word for it.
 
@@ -107,6 +107,6 @@ Everything above sets the baseline for today's live rewatch and workbench sessio
 - **Prior Live Demo Under Rewatch:** [Catching Silent 4% Drops (Live Stack Demo)](https://youtu.be/8f9sP3Lqa3E)
 - **Published Series Timeline:** [Sequential index of published episodes and rewatches](/series/)
 
-During the recording, we'll trace one tiny checkout flow inside OpenPencil where `HTTP 200` sits right beside a dropped handoff, check how naming each behavior changes what we look for, and map those isolated concepts straight back onto live OpenTelemetry boundary pairs and cohort views.
+During the recording, I'll trace one tiny checkout flow inside OpenPencil where `HTTP 200` sits right beside a dropped handoff, check how naming each behavior changes what you look for, and map those isolated concepts straight back onto live OpenTelemetry boundary pairs and cohort views.
 
 I'm still testing and sharpening these definitions in public. If one of these handles snaps something into focus from your own trenches, or if a better term exposes a blind spot I missed, bring it to the stream or compare notes on the repo.
