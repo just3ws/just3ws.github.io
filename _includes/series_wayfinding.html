@@ -29,9 +29,15 @@
             {% endfor %}
           </optgroup>
         {% endfor %}
-        {% if site.data.sound_above_sequence.codas %}
-          <optgroup label="Later Ideas">
+        {% if site.data.sound_above_sequence.codas or site.data.episodes.workbench-panoramic-view-words-and-decisions %}
+          <optgroup label="Later Ideas &amp; Panoramic View">
             <option value="/series/the-sound-above/#series-codas">Possible later extras</option>
+            {% if site.data.episodes.workbench-panoramic-view-words-and-decisions %}
+              <option value="/series/studio-workbench/panoramic-view-words-and-decisions/">
+                Panoramic View: {{ site.data.episodes.workbench-panoramic-view-words-and-decisions.title }}
+              </option>
+            {% endif %}
+            <option value="/series/">Published Episodes Timeline (/series/)</option>
           </optgroup>
         {% endif %}
       </select>

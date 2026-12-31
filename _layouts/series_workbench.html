@@ -11,6 +11,7 @@ layout: none
 {% assign ep_year = dossier.year | default: ep.year %}
 {% assign ep_era = dossier.era_name | default: ep.era_name | default: "The Chicago Workshop" %}
 {% assign ep_inquiry = dossier.narrative.core_inquiry | default: ep.sound_above_inquiry %}
+{% assign ep_source_url = dossier.source_video_url | default: ep.source_video_url %}
 {% assign ep_cues = dossier.rewatch_cues %}
 {% assign ep_receipts = dossier.archival_receipts %}
 {% assign ep_errata = dossier.errata %}
@@ -164,7 +165,7 @@ layout: none
 
   <header class="cockpit-hud" role="banner">
     <div class="hud-title-group">
-      <div class="hud-badge">OBS Workbench // Ep {{ ep_num }}</div>
+      <div class="hud-badge">OBS Workbench // {% if page.dossier_key %}Panoramic View{% else %}Ep {{ ep_num }}{% endif %}</div>
       <div>
         <h1 class="hud-title">{{ ep_title }}</h1>
         <div class="hud-subtitle">The Sound Above · {{ ep_era }} · {{ ep_guest }} ({{ ep_conf }} {{ ep_year }}) · <code>@just3ws-mike</code></div>
@@ -181,7 +182,8 @@ layout: none
       </div>
       <div class="telemetry-item" style="flex-direction: row; gap: 8px; align-items: center;">
         <button id="btn-timer-toggle" class="copy-btn" type="button" style="padding: 6px 12px; font-weight: 700;">START TIMER</button>
-        <a href="/series/the-sound-above/episode-{{ ep_num }}/" class="copy-btn" style="padding: 6px 10px;">Public Page &nearr;</a>
+        <a href="/obs/cockpit/?ep={{ page.dossier_key | default: dossier.episode | default: ep.number }}" class="copy-btn" style="padding: 6px 10px;">Launch Control &nearr;</a>
+        <a href="{% if ep_source_url %}/series/studio-workbench/{{ ep_slug }}/{% else %}/series/the-sound-above/episode-{{ ep_num }}/{% endif %}" class="copy-btn" style="padding: 6px 10px;">Public Page &nearr;</a>
       </div>
     </div>
   </header>
@@ -395,18 +397,18 @@ layout: none
 
         <hr style="border: 0; border-top: 1px solid var(--dash-border); margin: 12px 0;">
 
-        <div class="panel-title" style="margin-bottom: 6px;">Canonical Interview Stage (Hosted)</div>
+        <div class="panel-title" style="margin-bottom: 6px;">Canonical Rewatch Stage</div>
         <div class="callout-warning" style="border-left-color: var(--dash-active); background: rgba(15, 118, 110, 0.06); border-color: rgba(15, 118, 110, 0.25); margin-bottom: 10px; font-size: 0.82rem;">
-          <strong>Single Source of Truth:</strong> All rewatches run through your hosted interview page with chapters &amp; diarized transcript.
+          <strong>Single Source of Truth:</strong> {% if ep_source_url %}Open the source recording directly to watch and react live in Scene 03.{% else %}All rewatches run through your hosted interview page with chapters &amp; diarized transcript.{% endif %}
           <div style="margin-top: 8px; display: flex; gap: 6px;">
-            <button type="button" id="btn-open-canonical" class="textream-btn" style="flex: 1; justify-content: center;">&#x25B6; Open Canonical Interview Window</button>
+            <button type="button" id="btn-open-canonical" class="textream-btn" style="flex: 1; justify-content: center;">&#x25B6; {% if ep_source_url %}Open Source Video{% else %}Open Canonical Interview Window{% endif %}</button>
           </div>
         </div>
         <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;">
           <button type="button" class="copy-btn" data-ep-cmd="play">&#x25B6; Play</button>
           <button type="button" class="copy-btn" data-ep-cmd="pause">&#x23F8; Pause</button>
           <button type="button" class="copy-btn" data-ep-seek="0">&#x23EE; 00:00</button>
-          <a href="/interviews/{{ ep_slug }}/" target="just3ws_canonical_interview" class="copy-btn" style="margin-left: auto;">Chapters &amp; Transcript &nearr;</a>
+          <a href="{% if ep_source_url %}{{ ep_source_url }}{% else %}/interviews/{{ ep_slug }}/{% endif %}" target="just3ws_canonical_interview" class="copy-btn" style="margin-left: auto;">{% if ep_source_url %}Source Recording{% else %}Chapters &amp; Transcript{% endif %} &nearr;</a>
         </div>
 
         {% if ep_cues and ep_cues.size > 0 %}
@@ -424,9 +426,9 @@ layout: none
 
         <div class="panel-title" style="margin-bottom: 8px;">Research &amp; Presentation Tabs</div>
         <div class="live-jump-list">
-          <a href="/interviews/{{ ep_slug }}/" target="_blank" rel="noopener" class="jump-btn">
-            <span>Canonical Interview &amp; Transcript</span>
-            <span style="font-size: 0.72rem; color: var(--dash-active); font-family: var(--font-mono);">LOCAL</span>
+          <a href="{% if ep_source_url %}{{ ep_source_url }}{% else %}/interviews/{{ ep_slug }}/{% endif %}" target="_blank" rel="noopener" class="jump-btn">
+            <span>{% if ep_source_url %}Source Video (Watch &amp; React){% else %}Canonical Interview &amp; Transcript{% endif %}</span>
+            <span style="font-size: 0.72rem; color: var(--dash-active); font-family: var(--font-mono);">{% if ep_source_url %}VIDEO{% else %}LOCAL{% endif %}</span>
           </a>
           {% for att in ep_attachments %}
             {% assign clean_url = att.url | replace: "https://just3ws.com", "" | replace: "https://www.just3ws.com", "" %}
@@ -442,6 +444,7 @@ layout: none
 
         <hr style="border: 0; border-top: 1px solid var(--dash-border); margin: 14px 0;">
 
+        {% if jekyll.environment != 'production' %}
         <div class="command-box">
           <div class="command-header">
             <span class="command-tag">Open Multi-Page .textream File</span>
@@ -449,6 +452,14 @@ layout: none
           </div>
           <div class="command-code">open -a Textream obs/teleprompter/episode-{{ ep_num }}.textream</div>
         </div>
+        {% else %}
+        <div class="live-jump-list">
+          <a href="https://github.com/just3ws/just3ws.github.io/blob/master/obs/teleprompter/episode-{{ ep_num }}.textream" target="_blank" rel="noopener" class="jump-btn">
+            <span>Teleprompter Source (.textream on GitHub)</span>
+            <span style="font-size: 0.72rem; color: var(--dash-active); font-family: var(--font-mono);">GITHUB</span>
+          </a>
+        </div>
+        {% endif %}
       </div>
     </section>
   </main>
@@ -547,7 +558,8 @@ layout: none
       applySceneSelection('02', 'Starting Soon VO -> Monologue');
 
       const CANONICAL_SLUG = {{ ep_slug | jsonify }};
-      const CANONICAL_BASE = '/interviews/' + CANONICAL_SLUG + '/';
+      const SOURCE_VIDEO_URL = {{ ep_source_url | jsonify }};
+      const CANONICAL_BASE = SOURCE_VIDEO_URL || ('/interviews/' + CANONICAL_SLUG + '/');
       const syncChannel = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('just3ws-interview-sync') : null;
       let canonicalWin = null;
 

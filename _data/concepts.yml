@@ -97,7 +97,7 @@
   definition: A disciplined way to map a living system across code, runtime behavior, ownership, and organizational context before changing it.
   url: /2026/08/29/system-cartography-how-to-map-a-ten-year-old-monolith.html
   graph_id: topic-system-cartography
-  related: [conways-law, strangler-fig, opentelemetry, software-craftsmanship, looking-through-the-net, blindsight, ship-of-theseus, process-cinema]
+  related: [panoramic-view, conways-law, strangler-fig, opentelemetry, software-craftsmanship, looking-through-the-net, blindsight, ship-of-theseus, process-cinema]
 
 - slug: software-craftsmanship
   label: Software Craftsmanship
@@ -178,4 +178,84 @@
   url: /series/studio-workbench/
   graph_id: concept-process-cinema
   related: [software-craftsmanship, system-cartography, knowledge-work, ship-of-theseus]
+
+- slug: panoramic-view
+  label: Panoramic View
+  aliases: [Panoramic View, Panoramic View method, Panoramic View technique]
+  definition: A system-cartography method that reconciles stakeholder understanding, implemented decisions, and runtime evidence along real actor journeys.
+  url: /panoramic-view/
+  graph_id: concept-panoramic-view
+  related: [system-cartography, shared-semantic-library, boundary-object, actor-journey, decision-intersection, latitudinal-wave, survivorship-bias, three-account-reconciliation, conceptual-scaffolding, opentelemetry]
+
+- slug: shared-semantic-library
+  label: Shared Semantic Library
+  aliases: [Shared Semantic Library, shared semantic library, shared vocabulary, ubiquitous language]
+  definition: A common set of system terms whose definitions are mutually understood across groups with different perspectives, concerns, and incentives.
+  url: /2026/12/28/words-that-let-us-steer-software-craftsmanship-with-ai.html
+  graph_id: concept-shared-semantic-library
+  related: [boundary-object, words-gap, panoramic-view, conceptual-scaffolding, software-craftsmanship, knowledge-work]
+
+- slug: words-gap
+  label: The Words Gap
+  aliases: [The Words Gap, words gap, behavior before the name]
+  definition: Practicing a working engineering behavior organically before having a shared name for it, which creates friction when aligning human or AI collaborators.
+  url: /2026/12/28/words-that-let-us-steer-software-craftsmanship-with-ai.html
+  graph_id: concept-words-gap
+  related: [shared-semantic-library, boundary-object, panoramic-view, software-craftsmanship, conceptual-scaffolding]
+
+- slug: boundary-object
+  label: Boundary Object
+  aliases: [Boundary Object, boundary object, boundary objects]
+  definition: A shared artifact or definition sturdy enough to anchor multiple groups to the same system reality while letting each group work from its own perspective.
+  url: /panoramic-view/
+  graph_id: concept-boundary-object
+  related: [shared-semantic-library, words-gap, panoramic-view, three-account-reconciliation, system-cartography, conways-law]
+
+- slug: actor-journey
+  label: Actor Journey
+  aliases: [Actor Journey, actor journey, usage path, longitudinal flow]
+  definition: The end-to-end sequence an actor (human, partner, automated service, or AI agent) travels from entering a system to an observed outcome.
+  url: /panoramic-view/
+  graph_id: concept-actor-journey
+  related: [panoramic-view, decision-intersection, latitudinal-wave, survivorship-bias, system-cartography]
+
+- slug: decision-intersection
+  label: Decision Intersection
+  aliases: [Decision Intersection, decision intersection, decision point, tracked decision asset, decision asset]
+  definition: A concrete point where a usage path meets a rule, branch, approval, or state transition, establishing the radius of impact for safe change.
+  url: /panoramic-view/system-as-machine/
+  graph_id: concept-decision-intersection
+  related: [actor-journey, latitudinal-wave, panoramic-view, join-point, instrumentation, conceptual-scaffolding]
+
+- slug: latitudinal-wave
+  label: Latitudinal Analysis
+  aliases: [Latitudinal Analysis, latitudinal analysis, down-and-back wave]
+  definition: Tracing a single interaction vertically from interface through application code, queues, integrations, and storage, and back up to the actor's next state.
+  url: /panoramic-view/
+  graph_id: concept-latitudinal-wave
+  related: [actor-journey, decision-intersection, panoramic-view, instrumentation, opentelemetry]
+
+- slug: survivorship-bias
+  label: Survivorship Bias and Absence as Signal
+  aliases: [Survivorship Bias, survivorship bias, absence as signal, seeing where the holes are not, unclosed boundary pair]
+  definition: Recognizing that healthy logs and HTTP 200 responses only measure requests that survived to report; what the system omits often exposes silent drops.
+  url: /ai/2026/08/30/hunting-the-4-percent-defect-rails-cookie-overflow/
+  graph_id: concept-survivorship-bias
+  related: [panoramic-view, actor-journey, three-account-reconciliation, instrumentation, looking-through-the-net]
+
+- slug: three-account-reconciliation
+  label: Three-Account Reconciliation
+  aliases: [Three-Account Reconciliation, three accounts, model reconciliation, POSIWID]
+  definition: Comparing stakeholder beliefs, the implemented domain model, and observed runtime behavior side by side to expose silent drift and stale assumptions.
+  url: /panoramic-view/
+  graph_id: concept-three-account-reconciliation
+  related: [panoramic-view, boundary-object, survivorship-bias, decision-intersection, synthetic-competence, orientation]
+
+- slug: conceptual-scaffolding
+  label: Conceptual Scaffolding
+  aliases: [Conceptual Scaffolding, conceptual scaffolding, agentic grounding, externalized scaffolding]
+  definition: A shared, evidence-backed map of real journeys and decision points that keeps human teams aligned and grounds AI collaborators in system reality.
+  url: /2026/11/27/integrating-panoramic-view-with-ai-prompts-specs-context-and-proofs.html
+  graph_id: concept-conceptual-scaffolding
+  related: [panoramic-view, shared-semantic-library, decision-intersection, three-account-reconciliation, knowledge-work, synthetic-competence]
 

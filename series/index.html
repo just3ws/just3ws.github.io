@@ -1,0 +1,130 @@
+---
+layout: minimal
+title: "Published Episodes Timeline & Series"
+description: "Sequential, navigable timeline of published video episodes across Studio Workbench, The Sound Above, and Panoramic View."
+permalink: /series/
+breadcrumb: Published Episodes
+body_class: surface-editorial
+---
+
+<article class="page series-overview-page">
+  {% include breadcrumbs.html %}
+
+  <header class="home-header" style="margin-bottom: 2.25rem;">
+    <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-primary, #0f766e); margin-bottom: 0.5rem;">
+      Sequential Broadcast Timeline
+    </div>
+    <h1 style="font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 900; color: var(--color-heading, #0f172a); line-height: 1.15; margin-bottom: 0.75rem;">
+      Published Episodes Timeline
+    </h1>
+    <p class="home-intro" style="font-size: 1.06rem; line-height: 1.7; color: var(--color-text, #1e232a); max-width: 52rem; margin: 0;">
+      Every published video episode ordered sequentially by release date across <em>Studio Workbench</em>, <em>The Sound Above</em>, and <em>Panoramic View</em>, paired with its episode page, video archive record, and preparation cockpit.
+    </p>
+    <div style="margin-top: 1.15rem; display: flex; gap: 0.65rem; flex-wrap: wrap;">
+      <a href="/series/the-sound-above/" class="filter-btn" style="text-decoration: none; font-size: 0.84rem; padding: 0.38rem 0.9rem;">The Sound Above Hub</a>
+      <a href="/series/studio-workbench/" class="filter-btn" style="text-decoration: none; font-size: 0.84rem; padding: 0.38rem 0.9rem;">Studio Workbench Hub</a>
+      <a href="/ai/panoramic-view/presentation-series/" class="filter-btn" style="text-decoration: none; font-size: 0.84rem; padding: 0.38rem 0.9rem;">Panoramic View Series</a>
+      <a href="/obs/cockpit/" class="filter-btn is-active" style="text-decoration: none; font-size: 0.84rem; padding: 0.38rem 0.9rem;">Episode Launch Control Cockpit</a>
+    </div>
+  </header>
+
+  {% assign timeline = site.data.published_episodes %}
+  {% if timeline and timeline.size > 0 %}
+  <nav aria-label="Jump to published episode" style="margin-bottom: 2rem; background: var(--color-bg-card, #ffffff); border: 1px solid var(--color-border, #e3dfd7); border-radius: 10px; padding: 1rem 1.25rem;">
+    <div style="font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-primary, #0f766e); font-family: var(--font-mono, monospace); margin-bottom: 0.6rem;">
+      Quick Jump Sequence ({{ timeline.size }} Published Episodes)
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+      {% for item in timeline %}
+      <a href="#pub-ep-{{ item.seq }}" style="font-family: var(--font-mono, monospace); font-size: 0.78rem; font-weight: 700; text-decoration: none; padding: 0.3rem 0.6rem; border-radius: 6px; background: var(--color-bg-subtle, #f4f0e8); color: var(--color-heading, #0f172a); border: 1px solid var(--color-border, #e3dfd7);">
+        #{{ item.seq | prepend: '00' | slice: -2, 2 }} · {{ item.published_date }}
+      </a>
+      {% endfor %}
+    </div>
+  </nav>
+
+  <ol style="list-style: none; margin: 0 0 3rem; padding: 0; display: grid; gap: 1.25rem;">
+    {% for item in timeline %}
+    <li id="pub-ep-{{ item.seq }}" style="background: var(--color-bg-card, #ffffff); border: 1px solid var(--color-border, #e3dfd7); border-left: 4px solid var(--color-primary, #0f766e); border-radius: 0 10px 10px 0; padding: 1.25rem 1.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem;">
+        <span style="font-family: var(--font-mono, monospace); font-size: 0.78rem; font-weight: 800; color: var(--color-primary, #0f766e); text-transform: uppercase;">
+          Episode #{{ item.seq | prepend: '00' | slice: -2, 2 }} of {{ item.total }} · {{ item.series }}
+        </span>
+        <span style="font-family: var(--font-mono, monospace); font-size: 0.78rem; color: var(--color-text-muted, #525866);">
+          Published {{ item.published_date }}
+        </span>
+      </div>
+
+      <h2 style="font-size: 1.22rem; font-weight: 800; margin: 0 0 0.5rem; color: var(--color-heading, #0f172a);">
+        <a href="{{ item.episode_url }}" style="color: inherit; text-decoration: none;">{{ item.title }}</a>
+      </h2>
+
+      {% if item.summary and item.summary != "" %}
+      <p style="font-size: 0.94rem; line-height: 1.6; color: var(--color-text, #1e232a); margin: 0 0 0.9rem;">
+        {{ item.summary }}
+      </p>
+      {% endif %}
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; font-size: 0.82rem; font-family: var(--font-mono, monospace); border-top: 1px solid var(--color-border-subtle, #eeebe3); padding-top: 0.75rem;">
+        <a href="{{ item.episode_url }}" style="color: var(--color-primary, #0f766e); font-weight: 700; text-decoration: none;">Episode Page &rarr;</a>
+        {% if item.video_page_url and item.video_page_url != item.episode_url %}
+        <a href="{{ item.video_page_url }}" style="color: var(--color-heading, #0f172a); text-decoration: none;">Video Record &rarr;</a>
+        {% endif %}
+        <a href="{{ item.youtube_url }}" target="_blank" rel="noopener" style="color: #b91c1c; font-weight: 700; text-decoration: none;">Watch on YouTube &nearr;</a>
+        {% if item.workbench_url %}
+        <a href="{{ item.workbench_url }}" style="color: var(--color-accent, #b45309); font-weight: 700; text-decoration: none;">3-Pane Workbench &rarr;</a>
+        {% endif %}
+        <a href="{{ item.cockpit_url }}" style="color: var(--color-text-muted, #525866); text-decoration: none;">Launch Control &rarr;</a>
+
+        <span style="margin-left: auto; display: flex; gap: 0.65rem;">
+          {% if item.prev_url %}
+          <a href="#pub-ep-{{ item.seq | minus: 1 }}" style="color: var(--color-text-muted, #525866); text-decoration: none;">&larr; Prev</a>
+          {% endif %}
+          {% if item.next_url %}
+          <a href="#pub-ep-{{ item.seq | plus: 1 }}" style="color: var(--color-primary, #0f766e); font-weight: 700; text-decoration: none;">Next &rarr;</a>
+          {% endif %}
+        </span>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+
+  {% assign pv_next = site.data.episodes.workbench-panoramic-view-words-and-decisions %}
+  {% assign sa_next = site.data.episodes.episode-02 %}
+  <section aria-labelledby="in-production-heading" style="display: grid; gap: 1rem;">
+    {% if pv_next %}
+    <div style="background: var(--color-bg-card, #ffffff); border: 1px solid var(--color-border, #e3dfd7); border-left: 4px solid var(--color-accent, #b45309); border-radius: 0 10px 10px 0; padding: 1.35rem 1.5rem;">
+      <div style="font-family: var(--font-mono, monospace); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--color-accent, #b45309); margin-bottom: 0.35rem;">
+        Next to Record · Panoramic View (In Production)
+      </div>
+      <h2 id="in-production-heading" style="font-size: 1.25rem; font-weight: 800; margin: 0 0 0.5rem; color: var(--color-heading, #0f172a);">
+        <a href="/series/studio-workbench/panoramic-view-words-and-decisions/" style="color: inherit; text-decoration: none;">{{ pv_next.title }}</a>
+      </h2>
+      <p style="font-size: 0.94rem; line-height: 1.6; color: var(--color-text, #1e232a); margin: 0 0 0.85rem;">
+        {{ pv_next.key_claim }}
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.82rem; font-family: var(--font-mono, monospace);">
+        <a href="/series/studio-workbench/panoramic-view-words-and-decisions/" style="color: var(--color-primary, #0f766e); font-weight: 700; text-decoration: none;">Episode Page &rarr;</a>
+        <a href="/obs/cockpit/?ep=workbench-panoramic-view-words-and-decisions" style="color: var(--color-accent, #b45309); font-weight: 700; text-decoration: none;">Launch Control Cockpit &rarr;</a>
+        <a href="/series/studio-workbench/panoramic-view-words-and-decisions/workbench/" style="color: var(--color-heading, #0f172a); text-decoration: none;">3-Pane Workbench &rarr;</a>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if sa_next %}
+    <div style="background: var(--color-bg-card, #ffffff); border: 1px solid var(--color-border, #e3dfd7); border-left: 4px solid var(--color-primary, #0f766e); border-radius: 0 10px 10px 0; padding: 1.2rem 1.5rem;">
+      <div style="font-family: var(--font-mono, monospace); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--color-primary, #0f766e); margin-bottom: 0.35rem;">
+        The Sound Above · Next Scheduled Interview Rewatch (Episode 02)
+      </div>
+      <h3 style="font-size: 1.15rem; font-weight: 800; margin: 0 0 0.45rem; color: var(--color-heading, #0f172a);">
+        <a href="/series/the-sound-above/episode-02/" style="color: inherit; text-decoration: none;">{{ sa_next.title }} ({{ sa_next.interviewee }})</a>
+      </h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.82rem; font-family: var(--font-mono, monospace);">
+        <a href="/series/the-sound-above/episode-02/" style="color: var(--color-primary, #0f766e); font-weight: 700; text-decoration: none;">Episode 02 Outline &rarr;</a>
+        <a href="/obs/cockpit/?ep=2" style="color: var(--color-accent, #b45309); font-weight: 700; text-decoration: none;">Launch Control Cockpit &rarr;</a>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+</article>

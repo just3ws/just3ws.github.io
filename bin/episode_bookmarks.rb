@@ -21,14 +21,15 @@ class EpisodeBookmarks
   CHROMIUM_BOOKMARKS = File.expand_path('~/Library/Application Support/Chromium/Default/Bookmarks')
   STUDIO_CHROMIUM_BOOKMARKS = File.expand_path('~/Library/Application Support/Chromium-TheSoundAbove/Default/Bookmarks')
   SITE = 'https://www.just3ws.localhost'
-  HISTORIAN = 'https://hister.localhost'
+  HISTORIAN = 'https://nogon.localhost'
 
   PRESERVED_BAR_ITEMS = [
     'LAN System Map',
     'Media Pipeline Cockpit',
-    'Hister | Software Craftsmanship & Oral History Research',
+    'Nogon · Software Craftsmanship & Oral History Portal',
     'Mike Hall | Software Engineer - Mike Hall Technical Archive',
-    'YouTube Publishing Pipeline & Overview Dashboard'
+    'YouTube Publishing Pipeline & Overview Dashboard',
+    'Episode Launch Control Cockpit (/obs/cockpit/)'
   ].freeze
 
   def initialize(output = DEFAULT_OUTPUT)
@@ -45,7 +46,7 @@ class EpisodeBookmarks
 
     folders << folder('Operational Cockpits', [
       link('media-pipeline.localhost (Media Pipeline)', 'https://media-pipeline.localhost/'),
-      link('hister.localhost (Search Engine)', HISTORIAN),
+      link('nogon.localhost (Search Engine)', HISTORIAN),
       link('dehum Cockpit (Acoustic Forensics)', "#{SITE}/dehum/dashboard.html"),
       link('LAN System Map (Topology)', 'https://lan.just3ws.com/map')
     ])
@@ -68,6 +69,10 @@ class EpisodeBookmarks
     ])
 
     folders << folder('Datalake & Forensics', [
+      link('Words That Let Us Steer (SCMC AI Talk)', "#{SITE}/2026/12/28/words-that-let-us-steer-software-craftsmanship-with-ai.html"),
+      link('Words Talk Live Script & Notes', "#{SITE}/presentations/ai-craft-vocabulary/live-talk-script/"),
+      link('Knowledge Graph & Intelligence', "#{SITE}/intelligence/"),
+      link('Concept Registry Index (JSON)', "#{SITE}/assets/data/concepts/index.json"),
       link('career_datalake.json (JSON Manifest)', "#{SITE}/career_datalake.json"),
       link('career_datalake.jsonl (JSONL Stream)', "#{SITE}/career_datalake.jsonl"),
       link('Full Career & Project Timeline (1997-2026)', "#{SITE}/timeline/"),
@@ -79,7 +84,22 @@ class EpisodeBookmarks
       link('Agile Manifesto & Craftsmanship Intersection', "#{SITE}/reports/software-craftsmanship-forensics/agile-manifesto-intersection/"),
       link('Speakers Directory', "#{SITE}/speakers/"),
       link('Interview Topics Directory', "#{SITE}/interviews/topics/"),
-      link('LinkedIn Profile Mapping & Export', "#{SITE}/linkedin/")
+      link('LinkedIn Profile Mapping & Export', "#{SITE}/linkedin/"),
+      link('Resume Export (Markdown)', "#{SITE}/exports/resume.md")
+    ])
+
+    folders << folder('Panoramic View & PVL', [
+      link('Panoramic View Method & Map (just3ws.localhost)', "#{SITE}/panoramic-view/"),
+      link('Panoramic View: System as a Machine', "#{SITE}/panoramic-view/system-as-machine/"),
+      link('Panoramic View Presentation Series (Ep 38)', "#{SITE}/ai/panoramic-view/presentation-series/"),
+      link('Media Pipeline: Panoramic View Hub', 'https://media-pipeline.localhost/panoramic'),
+      link('Media Pipeline: 4D Orbit (Tron Mode)', 'https://media-pipeline.localhost/panoramic/orbit?mode=tron'),
+      link('Media Pipeline: Compare Runs', 'https://media-pipeline.localhost/panoramic/compare'),
+      link('Panoramic View Labs Portal (GitHub Pages)', 'https://panoramicviewlabs.github.io/'),
+      link('PVL Live Evidence Viewer', 'https://panoramicviewlabs.github.io/viewer/?preset=comparison&cohort=operational'),
+      link('PVL Concepts & Definitions (41 Clustered Concepts)', 'https://panoramicviewlabs.github.io/concepts/'),
+      link('PVL Sensemaking Guide', 'https://panoramicviewlabs.github.io/sensemaking/'),
+      link('PVL Flash Cards (94-Card Deck)', 'https://panoramicviewlabs.github.io/cards/')
     ])
 
     folders << folder('Package Caches', [
@@ -90,7 +110,24 @@ class EpisodeBookmarks
   end
 
   def build_obs_studio
+    pv_folder = folder('Active Recording: Panoramic View Rewatch', [
+      link('Episode Launch Control Cockpit (/obs/cockpit/)', "#{SITE}/obs/cockpit/?ep=workbench-panoramic-view-words-and-decisions"),
+      link('Episode Page (/series/studio-workbench/panoramic-view-words-and-decisions/)', "#{SITE}/series/studio-workbench/panoramic-view-words-and-decisions/"),
+      link('3-Pane Broadcast Workbench', "#{SITE}/series/studio-workbench/panoramic-view-words-and-decisions/workbench/"),
+      link('Presentation Series Page (just3ws.localhost)', "#{SITE}/ai/panoramic-view/presentation-series/"),
+      link('Source Video: Catching Silent 4% Drops (8f9sP3Lqa3E)', 'https://youtu.be/8f9sP3Lqa3E'),
+      link('PVL Live Evidence Viewer', 'https://panoramicviewlabs.github.io/viewer/?preset=comparison&cohort=operational'),
+      link('Media Pipeline Panoramic Hub', 'https://media-pipeline.localhost/panoramic'),
+      link('Diagram Preview (PNG)', "#{SITE}/assets/diagrams/panoramic-view-foundations-rewatch/one-intention-one-boundary.png"),
+      link('Diagram Source (OpenPencil .fig)', 'file:///Users/mike/github.com/just3ws/just3ws.github.io/assets/diagrams/panoramic-view-foundations-rewatch/one-intention-one-boundary.fig'),
+      link('Teleprompter Rundown', 'file:///Users/mike/github.com/just3ws/just3ws.github.io/obs/teleprompter/workbench-panoramic-view-words-and-decisions-rundown.md'),
+      link('Textream Script', 'file:///Users/mike/github.com/just3ws/just3ws.github.io/obs/teleprompter/workbench-panoramic-view-words-and-decisions.textream'),
+      link('OBS Run Sheet', 'file:///Users/mike/github.com/just3ws/just3ws.github.io/obs/teleprompter/workbench-panoramic-view-words-and-decisions-obs-run-sheet.md')
+    ])
+
     entries = [
+      pv_folder,
+      link('Episode Launch Control Cockpit (/obs/cockpit/)', "#{SITE}/obs/cockpit/"),
       link('Recording Playbook (/obs/)', "#{SITE}/obs/"),
       link('Teleprompter Studio (Web Prompter)', "#{SITE}/youtube/dashboard/#tab-prompter"),
       link('Media Pipeline SSE Stream (Live Telemetry)', 'https://media-pipeline.localhost/stream'),
@@ -125,9 +162,10 @@ class EpisodeBookmarks
   def build_sound_above
     folders = []
     folders << folder('Start here', [
+      link('Published Episodes Timeline (/series/)', "#{SITE}/series/"),
       link('The Sound Above series', "#{SITE}/series/the-sound-above/"),
       link('UGtastic interview archive', "#{SITE}/interviews/"),
-      link('Hister research search', HISTORIAN),
+      link('Nogon research search', HISTORIAN),
       link('Public Support & Credits', "#{SITE}/support/")
     ])
 
@@ -139,7 +177,13 @@ class EpisodeBookmarks
                       interviews.select { |episode| episode.fetch('number') > 17 }
                                 .map { |episode| episode_folder(episode.fetch('number')) })
 
-    codas = @sequence.fetch('codas', []).each_index.map { |index| episode_folder(36 + index) }
+    coda_numbers = @sequence.fetch('codas', []).each_index.map { |index| 36 + index }
+    extra_numbers = Dir[File.join(EPISODES, 'episode-*.yml')].filter_map do |path|
+      num = File.basename(path, '.yml')[/\Aepisode-(\d+)\z/, 1]&.to_i
+      num && num > 35 ? num : nil
+    end
+    post_archive_numbers = (coda_numbers + extra_numbers).uniq.sort
+    codas = post_archive_numbers.map { |number| episode_folder(number) }
     folders << folder('Possible later extras', codas) unless codas.empty?
 
     folder('The Sound Above', folders)
@@ -148,15 +192,16 @@ class EpisodeBookmarks
   def build_studio_workbench
     folders = []
     folders << folder('Start here', [
+      link('Published Episodes Timeline (/series/)', "#{SITE}/series/"),
       link('Studio Workbench Series Hub', "#{SITE}/series/studio-workbench/"),
-      link('Episode 1: The Ship of Theseus', "#{SITE}/series/studio-workbench/episode-01/"),
-      link('Episode 2: Fluffle Cluster (5 Raspberry Pis)', "#{SITE}/series/studio-workbench/fluffle-cluster/"),
-      link('Episode 3: The Lost Coderwall Guides', "#{SITE}/series/studio-workbench/the-lost-coderwall-guides/"),
+      link('Episode 1: Sergio Pereira (Published)', "#{SITE}/series/the-sound-above/episode-01/"),
+      link('Episode 2: Ray Hightower (Scheduled)', "#{SITE}/series/the-sound-above/episode-02/"),
+      link('Panoramic View Rewatch (Up Next)', "#{SITE}/series/studio-workbench/panoramic-view-words-and-decisions/"),
       link('Studio Workbench YouTube Playlist', 'https://www.youtube.com/playlist?list=PLHsdpV47tSqk'),
       link('Media Pipeline Cockpit', 'https://media-pipeline.localhost/'),
       link('Live Broadcast Workbench', "#{SITE}/dehum/dashboard.html"),
       link('YouTube Publishing Pipeline & Overview Dashboard', "#{SITE}/youtube/dashboard/#tab-queue"),
-      link('Hister research search', HISTORIAN)
+      link('Nogon research search', HISTORIAN)
     ])
 
     # 1. Hello, World!
@@ -164,7 +209,7 @@ class EpisodeBookmarks
     folders << folder('Hello, World! (Preparation & Desk Tour)', [
       link('Media Pipeline Architecture & Cockpit', 'https://media-pipeline.localhost/'),
       link('Active Overlay State', "#{SITE}/obs/overlays/overlay-state.json"),
-      link('Hister search results', "#{HISTORIAN}/search?query=#{hw_query}"),
+      link('Nogon search results', "#{HISTORIAN}/search?query=#{hw_query}"),
       link('Studio Workbench Target Specification', "#{SITE}/series/studio-workbench/"),
       link('Site Main Archive', SITE)
     ])
@@ -176,7 +221,7 @@ class EpisodeBookmarks
       link('Live Broadcast Workbench & A/B Listening Test', "#{SITE}/dehum/dashboard.html"),
       link('Source recording (YouTube 7YeFpKn5FbU)', 'https://www.youtube.com/watch?v=7YeFpKn5FbU'),
       link('Interactive Dehum Audio Forensics Lab', "#{SITE}/dehum/"),
-      link('Hister search results', "#{HISTORIAN}/search?query=#{af_query}")
+      link('Nogon search results', "#{HISTORIAN}/search?query=#{af_query}")
     ])
 
     # 3. Fluffle: Five Raspberry Pis and 1K+ Transcript Pairs (Episode 2)
@@ -194,7 +239,7 @@ class EpisodeBookmarks
       link('GitHub: just3ws/fluffle Repository', 'https://github.com/just3ws/fluffle'),
       link('Local WITC Archive Index', 'file:///Volumes/Dock_1TB/WITC/'),
       link('Dead Rabbit Radio Daily Paranormal Podcast', 'https://deadrabbitradio.com'),
-      link('Hister search results', "#{HISTORIAN}/search?query=#{fl_query}")
+      link('Nogon search results', "#{HISTORIAN}/search?query=#{fl_query}")
     ])
 
     # 4. Mirage of Competence
@@ -222,7 +267,7 @@ class EpisodeBookmarks
       link('Software Craftsmanship McHenry County (SCMC Founding)', "#{SITE}/scmc/"),
       link('Panoramic View & 4D System Cartography Framework', "#{SITE}/panoramic-view/"),
       link('Autonomous Media Pipeline Cockpit', 'https://media-pipeline.localhost/'),
-      link('Hister research search', "#{HISTORIAN}/search?query=#{sot_query}")
+      link('Nogon research search', "#{HISTORIAN}/search?query=#{sot_query}")
     ])
 
     # 6. The Lost Coderwall Guides: Open Source, Vagrant, and What Survives
@@ -245,7 +290,7 @@ class EpisodeBookmarks
       link('Active Lower-Third Overlay', "#{SITE}/obs/overlays/lower-third.html"),
       link('Active Overlay State (JSON)', "#{SITE}/obs/overlays/overlay-state.json"),
       link('YouTube Studio Content Manager (Unlock Videos)', 'https://studio.youtube.com/'),
-      link('Hister research search', "#{HISTORIAN}/search?query=#{cw_query}")
+      link('Nogon research search', "#{HISTORIAN}/search?query=#{cw_query}")
     ])
 
     folder('Studio Workbench', folders)
@@ -257,7 +302,7 @@ class EpisodeBookmarks
       link('Active Series Playlist (YouTube)', 'https://www.youtube.com/playlist?list=PLNtb969T2-l0'),
       link('Archive Vault Playlist (YouTube)', 'https://www.youtube.com/playlist?list=PLYCKmHMYvC7s'),
       link('Interviews & Transcripts Full Archive', "#{SITE}/interviews/"),
-      link('Hister research search', HISTORIAN)
+      link('Nogon research search', HISTORIAN)
     ])
 
     folders << folder('Selected Field Notes & Transcripts', [
@@ -272,7 +317,9 @@ class EpisodeBookmarks
     folders << folder('Start here', [
       link('The Sound Above & Series Hub', "#{SITE}/series/the-sound-above/"),
       link('Studio Workbench Hub', "#{SITE}/series/studio-workbench/"),
-      link('Hister research search', HISTORIAN),
+      link('Words That Let Us Steer (SCMC 2026)', "#{SITE}/2026/12/28/words-that-let-us-steer-software-craftsmanship-with-ai.html"),
+      link('Panoramic View Labs (Concepts & Viewer)', 'https://panoramicviewlabs.github.io/concepts/'),
+      link('Nogon research search', HISTORIAN),
       link('YouTube Studio Live Broadcast Deck', 'https://studio.youtube.com/channel/UCAyLLkogK2UnjpGmyCTwjiw/livestreaming')
     ])
 
@@ -397,6 +444,20 @@ class EpisodeBookmarks
 
       bar = b_data['roots']['bookmark_bar']
       preserved_children = bar['children'].select { |c| PRESERVED_BAR_ITEMS.include?(c['name']) }
+      unless preserved_children.any? { |c| c['url'].to_s.start_with?(HISTORIAN) }
+        preserved_children << to_chromium_node(
+          link('Nogon · Software Craftsmanship & Oral History Portal', HISTORIAN),
+          id_gen,
+          timestamp
+        )
+      end
+      unless preserved_children.any? { |c| c['url'].to_s.include?('/obs/cockpit/') }
+        preserved_children << to_chromium_node(
+          link('Episode Launch Control Cockpit (/obs/cockpit/)', "#{SITE}/obs/cockpit/"),
+          id_gen,
+          timestamp
+        )
+      end
 
       bar['children'] = [
         to_chromium_node(build_localhost_ecosystem, id_gen, timestamp),
@@ -459,7 +520,20 @@ class EpisodeBookmarks
       episode_entries << link('Episode page', "#{SITE}/series/the-sound-above/episode-#{format('%02d', number)}/")
     elsif number > 35
       episode_entries << link('Possible later extras in the working outline', "#{SITE}/series/the-sound-above/#series-codas")
-      episode_entries << link('Source recording', "https://www.youtube.com/watch?v=#{dossier['youtube_video_id']}") if dossier['youtube_video_id']
+      video_id = dossier['youtube_video_id'].to_s.strip
+      source_url = dossier['source_video_url'].to_s.strip
+      if !video_id.empty?
+        episode_entries << link('Source recording', "https://www.youtube.com/watch?v=#{video_id}")
+      elsif !source_url.empty?
+        episode_entries << link('Source recording', source_url)
+      end
+      if number == 38
+        episode_entries << link('Episode Launch Control Cockpit', "#{SITE}/obs/cockpit/?ep=38")
+        episode_entries << link('Episode 38 Page', "#{SITE}/series/the-sound-above/episode-38/")
+        episode_entries << link('Ep 38 3-Pane Broadcast Workbench', "#{SITE}/series/the-sound-above/episode-38/workbench/")
+        episode_entries << link('Panoramic View Presentation Series', "#{SITE}/ai/panoramic-view/presentation-series/")
+        episode_entries << link('Diagram Preview (One Intention, One Boundary)', "#{SITE}/assets/diagrams/panoramic-view-foundations-rewatch/one-intention-one-boundary.png")
+      end
     end
 
     rundown_path = File.join(ROOT, 'obs', 'teleprompter', format('episode-%02d-rundown.md', number))
@@ -467,6 +541,9 @@ class EpisodeBookmarks
 
     textream_path = File.join(ROOT, 'obs', 'teleprompter', format('episode-%02d.textream', number))
     episode_entries << link('Textream Teleprompter Script', "file://#{textream_path}") if File.file?(textream_path)
+
+    run_sheet_path = File.join(ROOT, 'obs', 'teleprompter', format('episode-%02d-obs-run-sheet.md', number))
+    episode_entries << link('OBS Run Sheet', "file://#{run_sheet_path}") if File.file?(run_sheet_path)
 
     Array(dossier['archival_receipts']).each do |receipt|
       url = receipt['url'] || receipt['path']
@@ -484,7 +561,7 @@ class EpisodeBookmarks
 
     query = [dossier['interviewee'], dossier['title'], dossier['conference'], dossier['year']].compact.join(' ')
     payload = CGI.escape(JSON.generate(text: query, limit: 12))
-    errata_entries << link('Hister Oral History Deep Research Search', "#{HISTORIAN}/search?query=#{payload}")
+    errata_entries << link('Nogon Oral History Deep Research Search', "#{HISTORIAN}/search?query=#{payload}")
 
     Array(dossier['research_attachments']).each do |attachment|
       url = attachment['url'] || attachment['path']

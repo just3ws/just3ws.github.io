@@ -1,0 +1,84 @@
+---
+speaker_map:
+  M1:
+    name: Mike Hall
+    role: Host, Studio Workbench
+turns:
+- speaker: M1
+  text: |-
+    This is a narrated synthetic voice preview for today's Panoramic
+    View rewatch, using a local voice model conditioned on Mike
+    Hall's voice corpus, not a recording of the live broadcast. Over the last week and change, several threads pulled
+    together, December 22nd and 23rd, live stack demos, the
+    Ruby Fridays essay, a 94-card engineering deck, and words
+    that let us steer on software craftsmanship with AI. Stepping back today means pulling Panoramic View apart from
+    lived intuition into clear, isolated concepts. For years, my habits in production lived ahead of my
+    vocabulary.
+- speaker: M1
+  text: |-
+    You learn to squint past green dashboards, ask awkward
+    questions before touching legacy code, and look behind queues
+    when things feel off. That leaves a words gap. You have the behavior before you
+    have the name for the behavior. Without shared handles, every team and every AI session has
+    to guess what the scale is.
+- speaker: M1
+  text: |-
+    The scale, zero point is. First, is a shared semantic library anchored by boundary
+    objects. Product, operations, engineering, support, and AI tools all
+    sit under different pressures and incentives. You don't need to force everyone into one head.
+- speaker: M1
+  text: |-
+    You need a mutual awareness of definitions and agreement on
+    what a word points to in the system. Saying the gateway returned HTTP 200 and saying checkouts
+    settled stay two separate facts,
+    held apart by a conversation. You don't need to force everyone into one head. You need a mutual awareness of definitions and agreement on
+    what a word points to in the system.
+- speaker: M1
+  text: |-
+    Next are actor journeys and decision intersections. Instead of starting with static box diagrams,
+    follow an actual usage path from start to finish what a
+    person, partner, webhook, worker, or AI agent tries to
+    complete. Along that path sit decision intersections, validation
+    gates, permissions, queue locks, flags, and state changes. Mapping real usages through real decisions builds
+    conceptual scaffolding from the paths actually embedded in
+    the system.
+- speaker: M1
+  text: |-
+    You don't need to force everyone into one head. You don't need to force everyone into one head. You don't need to force everyone into one head. Once you track where work enters and where decisions settle,
+    you can spot what the system doesn't tell you about.
+- speaker: M1
+  text: |-
+    In World War II, Abraham Wald looked at returning bombers
+    and noticed bullet holes across the wings. He pointed out the armor belonged on the engines and cockpits,
+    because planes hit there never returned to be counted. HTTP 200 charts mostly count survivors. Pairing each start with an expected finish exposes silent
+    drops as open pairs.
+- speaker: M1
+  text: |-
+    Trace a tiny checkout example inside one teaching diagram. First, a usage starts and records an ingress marker. Second, it reaches a decision intersection where the
+    gateway answers HTTP 200. Third, the downstream handoff to settle checkout silently
+    fails.
+- speaker: M1
+  text: |-
+    You didn't need more log volume to catch it. You needed clear words that don't confuse answering a
+    request with completing checkout. From there, three-account reconciliation puts three views
+    side-by-side. The stated narrative people expect.
+- speaker: M1
+  text: |-
+    The implemented topology enforced. First-in-code-and-tests, and the observed runtime behavior
+    with synthetic control probes cleanly isolated from
+    customer traffic. The tension between any two accounts shows you exactly
+    where a silent drop or drifted assumption lives. Pre-AI, that conceptual scaffolding, kept human teams from
+    talking past each other,
+    slowed tribal knowledge rot, and exposed blast radius
+    before editing legacy workflows.
+- speaker: M1
+  text: |-
+    With AI collaborators, it becomes the whole foundation. Models move fast, and carry zero institutional memory. Using AI to test definitions, name intersections, and
+    expose missing signals, turns speed from silent drift into
+    shared steering. The meta-commentary essay, launch control cockpit, and
+    updated panoramic view labs concepts are all linked for
+    today's live rewatch.
+- speaker: M1
+  text: |-
+    Let's keep our words clear, our maps tied to real usage
+    paths, and our eyes on what the system isn't telling us.

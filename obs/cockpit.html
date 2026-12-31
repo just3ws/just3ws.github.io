@@ -1,0 +1,852 @@
+---
+layout: none
+permalink: /obs/cockpit/
+sitemap: true
+robots: index,follow
+title: "Episode Preparation & Launch Control Cockpit"
+description: "Episode preparation workflow, baseline context, research links, 6-act teleprompter scripts, and launch sequence across The Sound Above and Panoramic View."
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Episode Preparation &amp; Launch Control Cockpit | Mike Hall</title>
+  <meta name="description" content="Formal 5-stage episode preparation, baseline context, research attachments, 6-act teleprompter scripts, and launch control dashboard.">
+  <link rel="canonical" href="https://www.just3ws.com/obs/cockpit/">
+  <style>
+    :root {
+      --dash-bg: #faf8f5;
+      --dash-panel: #ffffff;
+      --dash-panel-header: #f4f0e8;
+      --dash-border: #e3dfd7;
+      --dash-border-subtle: #eeebe3;
+      --dash-active: #0f766e;
+      --dash-accent: #b45309;
+      --dash-green: #15803d;
+      --dash-red: #b91c1c;
+      --dash-ink: #1e232a;
+      --dash-heading: #0f172a;
+      --dash-muted: #525866;
+      --dash-meta: #64748b;
+      --font-display: "Charter", "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "SF Mono", "Fira Code", Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--dash-bg); color: var(--dash-ink);
+      margin: 0; padding: 0; height: 100vh; display: flex; flex-direction: column;
+      overflow: hidden; font-family: var(--font-sans); font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .cockpit-hud {
+      background: var(--dash-panel); border-bottom: 1px solid var(--dash-border);
+      padding: 10px 20px; display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-shrink: 0; box-shadow: 0 1px 3px rgba(45, 35, 20, 0.04);
+      flex-wrap: wrap;
+    }
+    .hud-title-group { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+    .hud-badge {
+      background: rgba(15, 118, 110, 0.1); border: 1px solid rgba(15, 118, 110, 0.35);
+      color: var(--dash-active); padding: 4px 10px; border-radius: 4px;
+      font-size: 0.76rem; font-weight: 700; font-family: var(--font-mono);
+      letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap;
+    }
+    .hud-badge.ready {
+      background: rgba(21, 128, 61, 0.12); border-color: rgba(21, 128, 61, 0.4); color: var(--dash-green);
+    }
+    .hud-title {
+      font-family: var(--font-display); font-size: 1.18rem; font-weight: 700;
+      color: var(--dash-heading); letter-spacing: -0.015em; margin: 0;
+    }
+    .hud-subtitle { font-size: 0.8rem; color: var(--dash-muted); margin-top: 2px; }
+    .hud-telemetry { display: flex; align-items: center; gap: 14px; flex-shrink: 0; flex-wrap: wrap; }
+    .ep-select {
+      font-family: var(--font-sans); font-size: 0.84rem; font-weight: 600;
+      color: var(--dash-heading); background: var(--dash-bg); border: 1px solid var(--dash-border);
+      border-radius: 6px; padding: 6px 10px; max-width: 320px; cursor: pointer;
+    }
+    .telemetry-item { display: flex; flex-direction: column; align-items: flex-end; }
+    .telemetry-val { font-family: var(--font-mono); font-weight: 700; font-size: 0.98rem; color: var(--dash-accent); }
+    .telemetry-val.rec-time { color: var(--dash-red); display: flex; align-items: center; gap: 6px; }
+    .rec-dot { width: 9px; height: 9px; background: var(--dash-red); border-radius: 50%; animation: rec-pulse 1.2s infinite; }
+    @keyframes rec-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.85); } }
+    .telemetry-label { font-size: 0.68rem; color: var(--dash-meta); text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-mono); }
+
+    .cockpit-grid { display: grid; grid-template-columns: 310px 1fr 410px; gap: 12px; padding: 12px; flex: 1; overflow: hidden; min-height: 0; }
+    .cockpit-panel {
+      background: var(--dash-panel); border: 1px solid var(--dash-border); border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(45, 35, 20, 0.04); display: flex; flex-direction: column; overflow: hidden; min-height: 0;
+    }
+    .panel-header {
+      background: var(--dash-panel-header); border-bottom: 1px solid var(--dash-border);
+      padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
+    }
+    .panel-title {
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--dash-heading); font-family: var(--font-mono);
+    }
+    .panel-body { padding: 14px; overflow-y: auto; flex: 1; }
+
+    .progress-track { height: 6px; background: var(--dash-border-subtle); border-radius: 99px; overflow: hidden; margin-bottom: 12px; }
+    .progress-fill { height: 100%; background: var(--dash-active); width: 0%; transition: width 0.25s ease; }
+
+    .stage-list { display: flex; flex-direction: column; gap: 8px; }
+    .stage-card {
+      background: var(--dash-bg); border: 1px solid var(--dash-border); border-radius: 6px;
+      padding: 10px 12px; cursor: pointer; transition: all 0.18s ease; text-align: left; width: 100%; font-family: inherit;
+    }
+    .stage-card:hover { background: #ffffff; border-color: var(--dash-active); }
+    .stage-card.active { background: #ffffff; border-color: var(--dash-active); border-left: 4px solid var(--dash-active); box-shadow: 0 3px 10px rgba(15, 118, 110, 0.1); }
+    .stage-card.completed { border-left: 4px solid var(--dash-green); }
+    .stage-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: var(--dash-meta); font-family: var(--font-mono); margin-bottom: 4px; }
+    .stage-status { padding: 1px 6px; border-radius: 4px; background: var(--dash-panel-header); color: var(--dash-muted); font-weight: 700; }
+    .stage-card.completed .stage-status { background: rgba(21, 128, 61, 0.12); color: var(--dash-green); }
+    .stage-name { font-family: var(--font-display); font-weight: 700; font-size: 0.98rem; color: var(--dash-heading); }
+    .stage-desc { font-size: 0.78rem; color: var(--dash-muted); margin-top: 4px; line-height: 1.38; }
+
+    .check-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 14px; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 9px 11px;
+      background: var(--dash-bg); border: 1px solid var(--dash-border); border-radius: 6px; cursor: pointer;
+    }
+    .check-item input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--dash-active); cursor: pointer; }
+    .check-item.checked { background: rgba(21, 128, 61, 0.05); border-color: rgba(21, 128, 61, 0.3); }
+    .check-item.checked .check-label { text-decoration: line-through; color: var(--dash-muted); }
+    .check-label { font-size: 0.88rem; line-height: 1.4; color: var(--dash-ink); }
+    .check-sub { display: block; font-size: 0.76rem; color: var(--dash-muted); margin-top: 2px; font-family: var(--font-mono); }
+
+    .context-box {
+      background: rgba(15, 118, 110, 0.06); border: 1px solid rgba(15, 118, 110, 0.25);
+      border-left: 4px solid var(--dash-active); border-radius: 6px; padding: 12px 14px; margin-bottom: 14px;
+    }
+    .context-kicker { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dash-active); margin-bottom: 4px; }
+    .context-lead { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; color: var(--dash-heading); margin-bottom: 6px; }
+    .context-copy { font-size: 0.88rem; line-height: 1.5; color: var(--dash-ink); margin: 0; }
+    .guardrails-list { margin: 8px 0 0; padding-left: 1.2rem; font-size: 0.84rem; color: var(--dash-ink); display: grid; gap: 4px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      font-family: var(--font-mono); font-size: 0.72rem; background: #ffffff;
+      border: 1px solid var(--dash-border); color: var(--dash-ink); padding: 2px 8px; border-radius: 99px;
+    }
+
+    .section-card {
+      background: var(--dash-bg); border: 1px solid var(--dash-border); border-radius: 8px;
+      padding: 14px 16px; margin-bottom: 12px;
+    }
+    .section-card.focused { background: #ffffff; border-color: var(--dash-active); box-shadow: 0 3px 12px rgba(15, 118, 110, 0.1); }
+    .section-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .section-kicker { font-family: var(--font-mono); font-size: 0.72rem; color: var(--dash-accent); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; }
+    .section-title { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; color: var(--dash-heading); margin: 0 0 8px; }
+    .act-body { font-size: 0.9rem; line-height: 1.55; color: var(--dash-ink); }
+
+    .command-box { background: var(--dash-panel-header); border: 1px solid var(--dash-border); border-radius: 6px; padding: 9px 11px; margin-bottom: 8px; }
+    .command-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px; }
+    .command-tag { font-size: 0.68rem; text-transform: uppercase; font-family: var(--font-mono); color: var(--dash-meta); font-weight: 700; }
+    .command-code { font-family: var(--font-mono); font-size: 0.78rem; color: var(--dash-active); word-break: break-all; line-height: 1.38; font-weight: 600; }
+
+    .copy-btn, .textream-btn {
+      display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 0.72rem;
+      font-weight: 700; border-radius: 4px; padding: 4px 9px; cursor: pointer; text-decoration: none;
+    }
+    .copy-btn { background: var(--dash-panel); border: 1px solid var(--dash-border); color: var(--dash-ink); }
+    .copy-btn:hover { background: var(--dash-active); border-color: var(--dash-active); color: #ffffff; }
+    .textream-btn { background: var(--dash-active); border: 1px solid var(--dash-active); color: #ffffff; }
+    .textream-btn:hover { background: #0b5d57; color: #ffffff; }
+    .textream-btn.secondary { background: #ffffff; color: var(--dash-active); }
+
+    .search-input {
+      width: 100%; padding: 8px 10px; font-size: 0.84rem; font-family: var(--font-sans);
+      border: 1px solid var(--dash-border); border-radius: 6px; background: var(--dash-bg); color: var(--dash-ink);
+      margin-bottom: 10px;
+    }
+    .search-input:focus { outline: 2px solid rgba(15, 118, 110, 0.25); border-color: var(--dash-active); background: #ffffff; }
+
+    .bm-group { margin-bottom: 14px; }
+    .bm-group-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
+      padding-bottom: 4px; border-bottom: 1px solid var(--dash-border-subtle);
+    }
+    .bm-group-title { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dash-heading); }
+    .bm-list { display: flex; flex-direction: column; gap: 6px; }
+    .bm-card {
+      background: var(--dash-bg); border: 1px solid var(--dash-border); border-radius: 6px;
+      padding: 8px 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    }
+    .bm-card:hover { background: #ffffff; border-color: var(--dash-active); }
+    .bm-main { min-width: 0; flex: 1; }
+    .bm-title { font-size: 0.84rem; font-weight: 700; color: var(--dash-heading); text-decoration: none; display: block; line-height: 1.3; }
+    .bm-title:hover { color: var(--dash-active); text-decoration: underline; }
+    .bm-ctx { font-size: 0.75rem; color: var(--dash-muted); margin-top: 2px; line-height: 1.35; }
+    .bm-role {
+      font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; padding: 2px 6px;
+      border-radius: 4px; background: var(--dash-panel-header); color: var(--dash-accent); white-space: nowrap;
+    }
+    .run-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 6px; border: 1px solid var(--dash-border); }
+    .run-table th { background: var(--dash-panel-header); text-align: left; padding: 6px 8px; font-family: var(--font-mono); font-size: 0.7rem; color: var(--dash-muted); text-transform: uppercase; border-bottom: 1px solid var(--dash-border); }
+    .run-table td { padding: 7px 8px; border-bottom: 1px solid var(--dash-border-subtle); vertical-align: top; line-height: 1.38; }
+
+    @media (max-width: 1120px) {
+      body { height: auto; overflow-y: auto; }
+      .cockpit-grid { grid-template-columns: 1fr; overflow: visible; }
+      .cockpit-panel { max-height: none; }
+      .panel-body { max-height: 560px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="cockpit-hud" role="banner">
+    <div class="hud-title-group">
+      <div class="hud-badge" id="launch-readiness-badge">PREP // 0 OF 5 STAGES</div>
+      <div>
+        <h1 class="hud-title" id="hud-episode-title">Episode Preparation &amp; Launch Control</h1>
+        <div class="hud-subtitle" id="hud-episode-meta">Episode Context, Baseline &amp; Launch Control · <code>@just3ws-mike</code></div>
+      </div>
+    </div>
+    <div class="hud-telemetry">
+      <label for="episode-selector" style="position:absolute;left:-9999px;">Select active episode</label>
+      <select id="episode-selector" class="ep-select"></select>
+      <div class="telemetry-item">
+        <div class="telemetry-val rec-time"><span class="rec-dot"></span> <span id="timer-display">00:00:00</span></div>
+        <div class="telemetry-label">Session Elapsed</div>
+      </div>
+      <div style="display: flex; gap: 6px; align-items: center;">
+        <button id="btn-timer-toggle" class="copy-btn" type="button" style="padding: 6px 10px;">START TIMER</button>
+        <a href="/series/" class="copy-btn" style="padding: 6px 10px;">Published Timeline &nearr;</a>
+        <a id="btn-ep-workbench" href="/series/the-sound-above/episode-38/workbench/" class="textream-btn">3-Pane Workbench &nearr;</a>
+        {% if jekyll.environment != 'production' %}
+        <a href="https://media-pipeline.localhost/" target="_blank" rel="noopener" class="copy-btn" style="padding: 6px 10px;">Media Pipeline &nearr;</a>
+        {% else %}
+        <a href="/series/the-sound-above/" class="copy-btn" style="padding: 6px 10px;">Series Hub &nearr;</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main class="cockpit-grid" role="main">
+    <!-- Column 1: Formal 5-Stage Launch Control Sequence -->
+    <section class="cockpit-panel" aria-labelledby="heading-sequence">
+      <div class="panel-header">
+        <div class="panel-title" id="heading-sequence">Episode Prep &amp; Launch Sequence</div>
+        <button id="btn-reset-checks" type="button" class="copy-btn">Reset</button>
+      </div>
+      <div class="panel-body">
+        <div class="progress-track"><div class="progress-fill" id="launch-progress-fill"></div></div>
+        <div class="stage-list" id="stage-list">
+          <button type="button" class="stage-card active" data-stage="1">
+            <div class="stage-meta"><span>STAGE 01</span><span class="stage-status" data-stage-status="1">PENDING</span></div>
+            <div class="stage-name">1. Define Baseline &amp; Dossier</div>
+            <div class="stage-desc">Set core inquiry, concepts, guardrails, and zero-em-dash canonical YAML with AI.</div>
+          </button>
+          <button type="button" class="stage-card" data-stage="2">
+            <div class="stage-meta"><span>STAGE 02</span><span class="stage-status" data-stage-status="2">PENDING</span></div>
+            <div class="stage-name">2. Research, Transcripts &amp; Diagrams</div>
+            <div class="stage-desc">Gather interviews, transcripts, Wayback receipts, and teaching diagrams into context.</div>
+          </button>
+          <button type="button" class="stage-card" data-stage="3">
+            <div class="stage-meta"><span>STAGE 03</span><span class="stage-status" data-stage-status="3">PENDING</span></div>
+            <div class="stage-name">3. Compile Prompter &amp; Preflight</div>
+            <div class="stage-desc">Generate rundown + Textream script, verify OBS scenes, mic level, and source audio.</div>
+          </button>
+          <button type="button" class="stage-card" data-stage="4">
+            <div class="stage-meta"><span>STAGE 04</span><span class="stage-status" data-stage-status="4">PENDING</span></div>
+            <div class="stage-name">4. Record &amp; React Live</div>
+            <div class="stage-desc">Start recording first, walk the 6 acts, react to source cues, and drive live demos.</div>
+          </button>
+          <button type="button" class="stage-card" data-stage="5">
+            <div class="stage-meta"><span>STAGE 05</span><span class="stage-status" data-stage-status="5">PENDING</span></div>
+            <div class="stage-name">5. Review &amp; Publish Episode Context</div>
+            <div class="stage-desc">Review recording, stage intake, add final video URL, and keep this episode context live.</div>
+          </button>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--dash-border); margin: 14px 0;">
+        <div class="panel-title" style="margin-bottom: 8px;">Active Stage Gate Checks</div>
+        <div class="check-list" id="active-stage-checks"></div>
+      </div>
+    </section>
+
+    <!-- Column 2: Baseline Context, Narrative, Run Commands & 6-Act Script -->
+    <section class="cockpit-panel" aria-labelledby="heading-context">
+      <div class="panel-header">
+        <div class="panel-title" id="heading-context">Episode Baseline, Research &amp; Script</div>
+        <span id="stage-indicator" style="font-size: 0.72rem; color: var(--dash-accent); font-family: var(--font-mono); font-weight: 700;">STAGE 01: DEFINE BASELINE</span>
+      </div>
+      <div class="panel-body">
+        <div class="context-box" id="episode-context-box">
+          <div class="context-kicker" id="ctx-kicker">Episode Baseline // Core Inquiry &amp; Key Claim</div>
+          <div class="context-lead" id="ctx-inquiry"></div>
+          <p class="context-copy" id="ctx-claim"></p>
+          <p class="context-copy" id="ctx-ai-parallel" style="margin-top: 6px; color: var(--dash-muted);"></p>
+          <ul class="guardrails-list" id="ctx-guardrails"></ul>
+          <div class="chip-row" id="ctx-concepts"></div>
+        </div>
+
+        <div class="section-card focused" id="stage-detail-card"></div>
+
+        <div class="section-card" id="video-embed-card"></div>
+
+        <div class="section-card" id="run-of-show-card">
+          <div class="section-card-head">
+            <div class="section-kicker">Run of Show &amp; Script Launchers</div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <a href="textream://read" id="btn-launch-all-acts" class="textream-btn">&#x25B6; Textream: Full Script</a>
+              <a id="btn-open-source-video" href="https://youtu.be/8f9sP3Lqa3E" target="_blank" rel="noopener" class="textream-btn secondary">Open Source / Interview &nearr;</a>
+            </div>
+          </div>
+          <div id="run-of-show-body"></div>
+        </div>
+
+        <div id="acts-container"></div>
+      </div>
+    </section>
+
+    <!-- Column 3: Episode Context & Ecosystem Launchpad -->
+    <section class="cockpit-panel" aria-labelledby="heading-launchpad">
+      <div class="panel-header">
+        <div class="panel-title" id="heading-launchpad">Episode Context &amp; Research Links</div>
+        <span style="font-size: 0.7rem; color: var(--dash-meta); font-family: var(--font-mono);" id="bm-count-badge">CONTEXTS</span>
+      </div>
+      <div class="panel-body">
+        <input id="bookmark-filter" class="search-input" type="search" placeholder="Filter links (script, transcript, pvl, viewer, diagram)..." autocomplete="off">
+        <div id="launchpad-groups"></div>
+      </div>
+    </section>
+  </main>
+
+  <script id="cockpit-episodes-json" type="application/json">
+  {
+    {% assign ep_keys = "" | split: "" %}
+    {% for pair in site.data.episodes %}
+      {% assign key = pair[0] %}
+      {% if key contains "episode-" or key contains "workbench-" %}
+        {% assign ep_keys = ep_keys | push: key %}
+      {% endif %}
+    {% endfor %}
+    {% assign ep_keys = ep_keys | sort %}
+    {% for key in ep_keys %}
+      {% assign d = site.data.episodes[key] %}
+      {{ key | jsonify }}: {
+        "key": {{ key | jsonify }},
+        "episode": {{ d.episode | jsonify }},
+        "title": {{ d.title | jsonify }},
+        "status": {{ d.status | jsonify }},
+        "interviewee": {{ d.interviewee | jsonify }},
+        "conference": {{ d.conference | jsonify }},
+        "year": {{ d.year | jsonify }},
+        "era_name": {{ d.era_name | jsonify }},
+        "slug": {{ d.slug | jsonify }},
+        "recorded_date": {{ d.recorded_date | jsonify }},
+        "source_video_id": {{ d.source_video_id | jsonify }},
+        "source_video_url": {{ d.source_video_url | jsonify }},
+        "recorded_video_id": {{ d.recorded_video_id | jsonify }},
+        "recorded_video_url": {{ d.recorded_video_url | jsonify }},
+        "recorded_preview_id": {{ d.recorded_preview_id | jsonify }},
+        "recorded_preview_url": {{ d.recorded_preview_url | jsonify }},
+        "youtube_video_id": {{ d.youtube_video_id | jsonify }},
+        "key_claim": {{ d.key_claim | jsonify }},
+        "core_inquiry": {{ d.narrative.core_inquiry | jsonify }},
+        "ai_era_parallel": {{ d.narrative.ai_era_parallel | jsonify }},
+        "guardrails": {{ d.guardrails | jsonify }},
+        "concepts": {{ d.lexicon.key_concepts | jsonify }},
+        "teleprompter_script": {{ d.teleprompter_script | jsonify }},
+        "receipts": {% if jekyll.environment == 'production' %}[{% assign first_r = true %}{% for r in d.archival_receipts %}{% unless r.url contains '.localhost' %}{% unless first_r %},{% endunless %}{{ r | jsonify }}{% assign first_r = false %}{% endunless %}{% endfor %}]{% else %}{{ d.archival_receipts | jsonify }}{% endif %},
+        "attachments": {% if jekyll.environment == 'production' %}[{% assign first_a = true %}{% for a in d.research_attachments %}{% unless a.url contains '.localhost' %}{% unless first_a %},{% endunless %}{{ a | jsonify }}{% assign first_a = false %}{% endunless %}{% endfor %}]{% else %}{{ d.research_attachments | jsonify }}{% endif %}
+      }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  }
+  </script>
+
+  <script>
+    (function () {
+      const episodes = JSON.parse(document.getElementById('cockpit-episodes-json').textContent || '{}');
+      const keys = Object.keys(episodes).sort();
+      const params = new URLSearchParams(window.location.search);
+      const requestedEp = params.get('ep');
+      let requestedKey = null;
+      if (requestedEp) {
+        if (episodes[requestedEp]) {
+          requestedKey = requestedEp;
+        } else {
+          const digits = String(requestedEp).replace(/\D/g, '');
+          if (digits) requestedKey = 'episode-' + digits.padStart(2, '0');
+        }
+      }
+      const defaultKey = episodes['workbench-panoramic-view-words-and-decisions'] ? 'workbench-panoramic-view-words-and-decisions' : keys[keys.length - 1];
+      let activeKey = (requestedKey && episodes[requestedKey]) ? requestedKey : defaultKey;
+      let activeStage = '1';
+
+      const GITHUB_REPO = 'https://github.com/just3ws/just3ws.github.io/blob/master';
+      const IS_LOCALHOST = {% if jekyll.environment != 'production' %}true{% else %}false{% endif %};
+
+      const SHARED_GROUPS = [
+        {
+          id: 'pvl',
+          title: 'Panoramic View & Semantic Context',
+          items: [
+            { title: 'Published Episodes Timeline (/series/)', url: '/series/', role: 'TIMELINE', ctx: 'Sequential chronological index across all published episodes.' },
+            { title: 'Panoramic View Method & Map', url: '/panoramic-view/', role: 'METHOD', ctx: 'Three-account reconciliation, longitudinal/latitudinal wave, and practice areas.' },
+            { title: 'System as a Complicated Machine', url: '/panoramic-view/system-as-machine/', role: 'GUIDE', ctx: 'Nested process boundaries, decision intersections, Z3 proofs, and cost formulas.' },
+            { title: 'Words That Let Us Steer (SCMC Talk)', url: '/2026/12/28/words-that-let-us-steer-software-craftsmanship-with-ai.html', role: 'ESSAY', ctx: 'Why shared words act as handles on behavior for humans and AI.' },
+            { title: 'Knowledge Graph & Concept Wiki', url: '/intelligence/', role: 'GRAPH', ctx: '500-node entity and concept graph linking episodes, interviews, and concepts.' },
+            { title: 'Concept Registry Index (JSON)', url: '/assets/data/concepts/index.json', role: 'DATA', ctx: 'Schema.org DefinedTerm catalog powering inline wiki links and popovers.' },
+            { title: 'PVL Live Evidence Viewer', url: 'https://panoramicviewlabs.github.io/viewer/?preset=comparison&cohort=operational', role: 'VIEWER', ctx: 'Operational vs. control cohorts and open vs. closed boundary pairs.' },
+            { title: 'PVL Concepts & Definitions (41 Clustered)', url: 'https://panoramicviewlabs.github.io/concepts/', role: 'PVL', ctx: 'Seven concept clusters bridging reliability, DevEx, topologies, and epistemology.' },
+            { title: 'PVL Sensemaking Guide', url: 'https://panoramicviewlabs.github.io/sensemaking/', role: 'PVL', ctx: 'Nine-seat role balance and narrative-vs-runtime diff workflow.' },
+            { title: 'PVL Flash Cards (94-Card Deck)', url: 'https://panoramicviewlabs.github.io/cards/', role: 'CARDS', ctx: 'Interactive pocket deck for engineering concepts.' }
+          ]
+        },
+        {
+          id: 'series',
+          title: 'Series Hubs & Published Workbenches',
+          items: [
+            { title: 'The Sound Above Series Hub', url: '/series/the-sound-above/', role: 'SERIES', ctx: 'Full rewatch curriculum, oral-history arc, and episode workbenches.' },
+            { title: 'Panoramic View Presentation Series', url: '/ai/panoramic-view/presentation-series/', role: 'SERIES', ctx: 'Foundations, Deeper Concepts, Modernization decks, and Ep 38 notes.' },
+            { title: 'Studio Workbench Series', url: '/series/studio-workbench/', role: 'SERIES', ctx: 'Ship of Theseus, Fluffle Cluster, and Lost Coderwall Guides.' },
+            { title: 'UGtastic Interview Archive', url: '/interviews/', role: 'ARCHIVE', ctx: 'Searchable interviews, chapters, and diarized transcripts.' },
+            { title: 'Phalanx Duel Architecture', url: '/phalanx-duel/', role: 'GAME', ctx: 'Deterministic card engine and living architecture verification.' }
+          ]
+        }
+      ];
+
+      const LOCAL_ONLY_GROUPS = {% if jekyll.environment != 'production' %}[
+        {
+          id: 'localhost',
+          title: 'Localhost Control Planes & Search',
+          items: [
+            { title: 'zdots Control Plane', url: 'https://zdots.localhost/', role: 'ROOT', ctx: 'Root local platform health, services, and system map.' },
+            { title: 'Media Pipeline Cockpit', url: 'https://media-pipeline.localhost/', role: 'INTAKE', ctx: 'Episode selector, staging queue, Solid Queue, and YouTube upload.' },
+            { title: 'Media Pipeline: Panoramic Hub', url: 'https://media-pipeline.localhost/panoramic', role: 'RUNTIME', ctx: 'Live runs, journey traces, and BPMN subprocess telemetry.' },
+            { title: 'Media Pipeline: 4D Orbit (Tron Mode)', url: 'https://media-pipeline.localhost/panoramic/orbit?mode=tron', role: '4D', ctx: 'Spatial 4D flythrough over operational and control runs.' },
+            { title: 'Nogon Search Engine (1,800 docs)', url: 'https://nogon.localhost/', role: 'SEARCH', ctx: 'Local full-text research engine for transcripts and archive notes.' },
+            { title: 'Dehum Broadcast Workbench', url: '/dehum/dashboard.html', role: 'COCKPIT', ctx: 'Audio forensics and live broadcast cockpit for High-Tension Wires.' },
+            { title: 'LAN System Map', url: 'https://lan.just3ws.com/map', role: 'NET', ctx: 'Local network topology and service map.' }
+          ]
+        },
+        {
+          id: 'obs',
+          title: 'OBS Overlays & Studio Tools',
+          items: [
+            { title: 'Overlay State (JSON)', url: '/obs/overlays/overlay-state.json', role: 'STATE', ctx: 'Active episode metadata read by OBS browser overlays.' },
+            { title: 'Lower Third Overlay', url: '/obs/overlays/lower-third.html', role: 'OBS', ctx: 'Host and episode lower-third browser source.' },
+            { title: 'Now Watching Overlay', url: '/obs/overlays/now-watching.html', role: 'OBS', ctx: 'Source video attribution overlay for Scene 03.' },
+            { title: 'Stream Starting / BRB / Outro', url: '/obs/overlays/stream-starting.html', role: 'OBS', ctx: 'Pre-roll and closing slate sources.' },
+            { title: 'YouTube Web Prompter & Queue', url: '/youtube/dashboard/#tab-prompter', role: 'DASH', ctx: 'Site YouTube dashboard and prompter controls.' },
+            { title: 'YouTube Studio Live Deck', url: 'https://studio.youtube.com/channel/UCAyLLkogK2UnjpGmyCTwjiw/livestreaming', role: 'YT', ctx: 'Remote stream health and broadcast settings.' }
+          ]
+        }
+      ]{% else %}[]{% endif %};
+
+      function episodeContextGroup(ep) {
+        const key = ep.key || 'workbench-panoramic-view-words-and-decisions';
+        const isWorkbench = key.indexOf('workbench-') === 0;
+        const num = ep.episode ? String(ep.episode).padStart(2, '0') : null;
+        const wbUrl = isWorkbench
+          ? ('/series/studio-workbench/' + (ep.slug || key.replace(/^workbench-/, '')) + '/workbench/')
+          : ('/series/the-sound-above/' + key + '/workbench/');
+        const epPageUrl = isWorkbench
+          ? ('/series/studio-workbench/' + (ep.slug || key.replace(/^workbench-/, '')) + '/')
+          : ('/series/the-sound-above/' + key + '/');
+        const labelPrefix = num ? ('Ep ' + num) : (ep.series || 'Studio Workbench');
+
+        const items = [
+          { title: labelPrefix + ' 3-Pane Broadcast Workbench', url: wbUrl, role: 'WORKBENCH', ctx: 'Dedicated 6-act teleprompter, scene cue board, and split-screen launcher.' },
+          { title: 'Canonical Episode Dossier (YAML on GitHub)', url: GITHUB_REPO + '/_data/episodes/' + key + '.yml', role: 'SOURCE', ctx: 'Version-controlled baseline, narrative arc, guardrails, and script.' },
+          { title: 'Teleprompter Rundown (Markdown on GitHub)', url: GITHUB_REPO + '/obs/teleprompter/' + key + '-rundown.md', role: 'SCRIPT', ctx: 'Public readable 6-act rundown compiled from the dossier.' },
+          { title: 'Textream Script File (.textream on GitHub)', url: GITHUB_REPO + '/obs/teleprompter/' + key + '.textream', role: 'TEXTREAM', ctx: 'Public 6-page JSON script loaded into Textream.' }
+        ];
+
+        if (!isWorkbench && num && Number(num) <= 35 && ep.slug) {
+          items.push({ title: 'Canonical Interview & Transcript', url: '/interviews/' + ep.slug + '/', role: 'TRANSCRIPT', ctx: 'Hosted interview video, chapter markers, and diarized transcript.' });
+          items.push({ title: 'Public Episode Page', url: epPageUrl, role: 'EPISODE', ctx: 'Published episode summary, context, and links.' });
+        } else {
+          items.push({ title: 'Public Episode Page', url: epPageUrl, role: 'EPISODE', ctx: 'Published episode context, video embed, and baseline inquiry.' });
+        }
+        if (ep.source_video_url) {
+          items.push({ title: 'Source Video to Watch & React', url: ep.source_video_url, role: 'VIDEO', ctx: 'Primary video cued for live watching and reaction.' });
+        } else if (ep.youtube_video_id) {
+          items.push({ title: 'Source Interview Video (YouTube)', url: 'https://www.youtube.com/watch?v=' + ep.youtube_video_id, role: 'VIDEO', ctx: 'Original YouTube recording for this episode.' });
+        }
+        if (key === 'workbench-panoramic-view-words-and-decisions') {
+          items.push({ title: 'Panoramic View Presentation Series', url: '/ai/panoramic-view/presentation-series/', role: 'NOTES', ctx: 'Overview, source embed, and teaching decks.' });
+          items.push({ title: 'OpenPencil Diagram Preview (PNG)', url: '/assets/diagrams/panoramic-view-foundations-rewatch/one-intention-one-boundary.png', role: 'DIAGRAM', ctx: 'Checkout usage path hitting a decision intersection and dropping after HTTP 200.' });
+          items.push({ title: 'OpenPencil Editable Source (.fig on GitHub)', url: GITHUB_REPO + '/assets/diagrams/panoramic-view-foundations-rewatch/one-intention-one-boundary.fig', role: 'FIG', ctx: 'Editable teaching diagram source.' });
+          items.push({ title: 'OBS Run Sheet (GitHub)', url: GITHUB_REPO + '/obs/teleprompter/' + key + '-obs-run-sheet.md', role: 'RUNSHEET', ctx: 'Public scene assignments and run-of-show sequence.' });
+        }
+        (ep.receipts || []).forEach(function (r) {
+          if (r && r.url) items.push({ title: r.title || 'Archival Receipt', url: r.url, role: 'RECEIPT', ctx: r.summary || 'Primary-source receipt cited during the episode.' });
+        });
+        (ep.attachments || []).forEach(function (a) {
+          if (a && a.url) items.push({ title: a.title || 'Research Source', url: a.url, role: (a.type || 'RESEARCH').toUpperCase().slice(0, 10), ctx: 'Research context attached to this episode baseline.' });
+        });
+
+        return { id: 'ep_active', title: 'Episode ' + num + ' Context, Scripts & Research', items: items };
+      }
+
+      function stageDefs(ep) {
+        const key = ep.key || 'workbench-panoramic-view-words-and-decisions';
+        const isEpTarget = key === 'workbench-panoramic-view-words-and-decisions';
+        const num = ep.episode ? String(ep.episode).padStart(2, '0') : null;
+        const epTargetPath = isEpTarget
+          ? '/series/studio-workbench/panoramic-view-words-and-decisions/'
+          : ('/series/the-sound-above/' + key + '/');
+        return {
+          '1': {
+            kicker: 'Stage 01 // Define Baseline & Dossier',
+            title: 'Collaborate with AI to lock the baseline inquiry, concepts, and guardrails',
+            summary: 'Start every episode by naming the core question, discrete concepts, and guardrails in _data/episodes/' + key + '.yml so both human and AI share the same baseline before writing or recording.',
+            checks: [
+              { id: 's1_dossier', text: 'Reviewed baseline inquiry, guardrails, and concepts in _data/episodes/' + key + '.yml', sub: 'Keep discrete concepts named cleanly before connecting them.' },
+              { id: 's1_validate', text: 'Verified zero em dashes and clean YAML schema', sub: IS_LOCALHOST ? (num ? ('ruby bin/episode_workbench.rb show ' + Number(num)) : ('_data/episodes/' + key + '.yml')) : 'Public dossier link in right pane' }
+            ],
+            commands: IS_LOCALHOST ? [
+              { tag: 'Inspect Dossier', cmd: num ? ('ruby bin/episode_workbench.rb show ' + Number(num)) : ('cat _data/episodes/' + key + '.yml | head -n 60') },
+              { tag: 'Audit Knowledge Graph', cmd: 'ruby bin/audit_knowledge_graph.rb' }
+            ] : []
+          },
+          '2': {
+            kicker: 'Stage 02 // Research, Transcripts & Diagrams',
+            title: 'Attach interviews, transcripts, Wayback captures, and teaching diagrams',
+            summary: 'Pull the primary sources into the episode dossier so viewers can inspect the exact same transcripts, receipts, and diagrams shown during the stream.',
+            checks: [
+              { id: 's2_sources', text: 'Verified source video, transcript, and research attachments', sub: 'All research links appear in the Episode Context pane on the right.' },
+              { id: 's2_diagram', text: isEpTarget ? 'Checked one-intention-one-boundary.fig / .png legibility at 1080p' : 'Verified archival receipts and Wayback captures', sub: isEpTarget ? 'assets/diagrams/panoramic-view-foundations-rewatch/' : 'Check chapters and transcripts' }
+            ],
+            commands: IS_LOCALHOST && num ? [
+              { tag: 'Regenerate Prompter Package', cmd: 'ruby bin/episode_workbench.rb prepare ' + Number(num) + ' --force' }
+            ] : []
+          },
+          '3': {
+            kicker: 'Stage 03 // Compile Prompter & Pre-Flight',
+            title: 'Load Textream script, verify OBS scenes, audio routing, and Chromium windows',
+            summary: 'Generate the readable rundown and Textream script, confirm mic and application audio meters, and verify the Split Screen Research Window target.',
+            checks: [
+              { id: 's3_prompter', text: 'Loaded 6-act teleprompter script in Textream or reviewed rundown', sub: 'Use the Textream act buttons below or the GitHub .textream link.' },
+              { id: 's3_preflight', text: 'Checked OBS scenes (Monologue, Reaction, Split Screen), Focus/DND, and 5s audio test', sub: 'Confirm Chromium audio meter before starting.' }
+            ],
+            commands: IS_LOCALHOST ? [
+              { tag: 'Run Broadcast Preflight', cmd: 'ruby bin/broadcast --preflight' },
+              { tag: 'Open in Textream', cmd: 'open -a Textream obs/teleprompter/' + key + '.textream' },
+              { tag: 'Refresh Chromium Bookmarks', cmd: 'ruby bin/episode_bookmarks.rb --install' }
+            ] : []
+          },
+          '4': {
+            kicker: 'Stage 04 // Record & React Live',
+            title: 'Start Recording first, walk the 6 acts, and react cleanly to source video cues',
+            summary: 'Keep a local safety recording running alongside any stream. Pause Chromium playback cleanly before switching back to full-camera monologue.',
+            checks: [
+              { id: 's4_rec', text: 'Started local recording before going live and started session timer', sub: 'Track pacing with the HUD timer.' },
+              { id: 's4_react', text: 'Walked Acts 1-6 and surfaced source video / live viewer / diagram transitions', sub: 'Keep this dashboard open for live viewer context.' }
+            ],
+            commands: IS_LOCALHOST ? [
+              { tag: 'Workstation Go-Live Prep', cmd: './obs/scripts/go-live-prep.sh -t "' + (ep.title || key) + '" -s "' + (ep.series || 'Studio Workbench') + '"' }
+            ] : []
+          },
+          '5': {
+            kicker: 'Stage 05 // Review & Publish Episode Context',
+            title: 'Review recording, stage intake, and publish the final video URL beside this context',
+            summary: 'Stop streaming, wait 5 seconds, then stop recording. Review locally before staging for processing, then record the published video URL back into the episode dossier so this page remains the permanent companion.',
+            checks: [
+              { id: 's5_stop', text: 'Stopped stream, waited 5s, stopped recording, and reviewed local file', sub: IS_LOCALHOST ? './obs/scripts/go-live-prep.sh --off' : 'Local post-recording check' },
+              { id: 's5_publish', text: 'Set recorded_video_id and recorded_video_url in _data/episodes/' + key + '.yml so the episode page embeds it', sub: 'Re-embeds the recorded YouTube video right on ' + epTargetPath + ' for self-reference.' }
+            ],
+            commands: IS_LOCALHOST ? [
+              { tag: 'Restore Workstation', cmd: './obs/scripts/go-live-prep.sh --off' },
+              { tag: 'Check Media Pipeline Status', cmd: './bin/pipeline media status' }
+            ] : []
+          }
+        };
+      }
+
+      function storageKey() { return 'just3ws_launch_checks_' + activeKey; }
+      function loadChecks() {
+        try { return JSON.parse(localStorage.getItem(storageKey()) || '{}'); } catch (e) { return {}; }
+      }
+      function saveChecks(obj) {
+        try { localStorage.setItem(storageKey(), JSON.stringify(obj)); } catch (e) {}
+      }
+
+      function cleanSpoken(raw) {
+        return String(raw || '')
+          .split(/\r?\n/)
+          .filter(function (line) { return !/^\s*\[(?:SCENE|PAUSE|SHOW|FREEFORM|REWATCH)[^\]]*\]\s*$/i.test(line); })
+          .join('\n')
+          .replace(/\n{3,}/g, '\n\n')
+          .trim();
+      }
+
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      }
+
+      function renderEpisodeSelector() {
+        const sel = document.getElementById('episode-selector');
+        const orderedKeys = keys.slice().sort(function (a, b) {
+          const da = episodes[a], db = episodes[b];
+          const rank = function (d) {
+            if (d.status === 'in_production') return 0;
+            if (d.recorded_video_id || d.status === 'published') return 1;
+            if (d.status === 'scheduled') return 2;
+            return 3;
+          };
+          const ra = rank(da), rb = rank(db);
+          if (ra !== rb) return ra - rb;
+          return String(db.recorded_date || a).localeCompare(String(da.recorded_date || b));
+        });
+        sel.innerHTML = orderedKeys.map(function (k) {
+          const d = episodes[k];
+          const prefix = d.episode ? ('Ep ' + String(d.episode).padStart(2, '0')) : (d.series || 'Workbench');
+          const tag = d.recorded_video_id ? (' [PUB ' + (d.recorded_date || '') + ']') : (d.status === 'in_production' ? ' [IN PROD]' : (d.status === 'scheduled' ? ' [NEXT]' : ''));
+          return '<option value="' + esc(k) + '"' + (k === activeKey ? ' selected' : '') + '>' + esc(prefix + tag + ': ' + d.title) + '</option>';
+        }).join('');
+      }
+
+      function renderStage() {
+        const ep = episodes[activeKey] || {};
+        const defs = stageDefs(ep);
+        const def = defs[activeStage];
+        const saved = loadChecks();
+
+        document.getElementById('stage-indicator').textContent = def.kicker.toUpperCase();
+
+        let completedStages = 0;
+        Object.keys(defs).forEach(function (st) {
+          const allDone = defs[st].checks.every(function (c) { return !!saved[c.id]; });
+          if (allDone) completedStages += 1;
+          const card = document.querySelector('.stage-card[data-stage="' + st + '"]');
+          const badge = document.querySelector('[data-stage-status="' + st + '"]');
+          if (card) {
+            card.classList.toggle('active', st === activeStage);
+            card.classList.toggle('completed', allDone);
+          }
+          if (badge) badge.textContent = allDone ? 'READY' : 'PENDING';
+        });
+
+        const pct = Math.round((completedStages / 5) * 100);
+        document.getElementById('launch-progress-fill').style.width = pct + '%';
+        const hudBadge = document.getElementById('launch-readiness-badge');
+        hudBadge.textContent = completedStages === 5 ? 'LAUNCH READY // 5 OF 5 STAGES' : ('PREP // ' + completedStages + ' OF 5 STAGES');
+        hudBadge.classList.toggle('ready', completedStages === 5);
+
+        const checksHost = document.getElementById('active-stage-checks');
+        checksHost.innerHTML = def.checks.map(function (c) {
+          const isChecked = !!saved[c.id];
+          return '<label class="check-item' + (isChecked ? ' checked' : '') + '">' +
+            '<input type="checkbox" data-check-id="' + esc(c.id) + '"' + (isChecked ? ' checked' : '') + '>' +
+            '<span class="check-label">' + esc(c.text) + '<span class="check-sub">' + esc(c.sub) + '</span></span>' +
+            '</label>';
+        }).join('');
+
+        checksHost.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+          cb.addEventListener('change', function () {
+            const next = loadChecks();
+            next[cb.getAttribute('data-check-id')] = cb.checked;
+            saveChecks(next);
+            renderStage();
+          });
+        });
+
+        const detail = document.getElementById('stage-detail-card');
+        detail.innerHTML = '<div class="section-card-head"><div class="section-kicker">' + esc(def.kicker) + '</div></div>' +
+          '<h2 class="section-title">' + esc(def.title) + '</h2>' +
+          '<p class="context-copy" style="margin-bottom: ' + (def.commands.length ? '10px' : '0') + ';">' + esc(def.summary) + '</p>' +
+          def.commands.map(function (cmd) {
+            return '<div class="command-box"><div class="command-header"><span class="command-tag">' + esc(cmd.tag) + '</span>' +
+              '<button type="button" class="copy-btn" data-copy="' + esc(cmd.cmd) + '">Copy</button></div>' +
+              '<div class="command-code">' + esc(cmd.cmd) + '</div></div>';
+          }).join('');
+
+        bindCopyButtons(detail);
+      }
+
+      function renderEpisode() {
+        const ep = episodes[activeKey] || {};
+        const key = ep.key || activeKey;
+        const isWorkbench = key.indexOf('workbench-') === 0;
+        const num = ep.episode ? String(ep.episode).padStart(2, '0') : null;
+        const labelPrefix = num ? ('Ep ' + num) : (ep.series || 'Panoramic View');
+        document.getElementById('hud-episode-title').textContent = labelPrefix + ': ' + (ep.title || 'Episode Preparation');
+        document.getElementById('hud-episode-meta').textContent =
+          (ep.era_name || 'The Sound Above') + ' · ' + (ep.interviewee || 'Mike Hall') + ' (' + (ep.conference || 'Live Stream') + ' ' + (ep.year || 2026) + ')';
+
+        const wbHref = isWorkbench
+          ? ('/series/studio-workbench/' + (ep.slug || key.replace(/^workbench-/, '')) + '/workbench/')
+          : ('/series/the-sound-above/episode-' + num + '/workbench/');
+        document.getElementById('btn-ep-workbench').setAttribute('href', wbHref);
+        const srcUrl = ep.source_video_url || (ep.youtube_video_id ? ('https://www.youtube.com/watch?v=' + ep.youtube_video_id) : (ep.slug ? ('/interviews/' + ep.slug + '/') : '/series/the-sound-above/'));
+        document.getElementById('btn-open-source-video').setAttribute('href', srcUrl);
+
+        document.getElementById('ctx-inquiry').textContent = ep.core_inquiry || ep.key_claim || ep.title || '';
+        document.getElementById('ctx-claim').textContent = ep.key_claim ? ('Key Claim: ' + ep.key_claim) : '';
+        document.getElementById('ctx-ai-parallel').textContent = ep.ai_era_parallel ? ('Pre-AI to AI Bridge: ' + ep.ai_era_parallel) : '';
+        document.getElementById('ctx-guardrails').innerHTML = (ep.guardrails || []).map(function (g) {
+          return '<li>' + esc(g) + '</li>';
+        }).join('');
+        document.getElementById('ctx-concepts').innerHTML = (ep.concepts || []).map(function (c) {
+          return '<span class="chip">' + esc(c) + '</span>';
+        }).join('');
+
+        const videoCard = document.getElementById('video-embed-card');
+        let videoHtml = '';
+        if (ep.recorded_video_id) {
+          videoHtml += '<div class="section-card-head"><div class="section-kicker">Recorded Episode // Self-Reference Embed</div>' +
+            '<a href="https://youtu.be/' + esc(ep.recorded_video_id) + '" target="_blank" rel="noopener" class="copy-btn">Watch on YouTube &nearr;</a></div>' +
+            '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:6px;border:1px solid var(--dash-border);margin-bottom:14px;">' +
+            '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(ep.recorded_video_id) + '" title="' + esc(ep.title || 'Recorded episode') + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>' +
+            '</div>';
+        }
+        if (ep.recorded_preview_id) {
+          videoHtml += '<div class="section-card-head"><div class="section-kicker">Voice-Model Preview // Synthetic Narration Context</div>' +
+            '<a href="https://youtu.be/' + esc(ep.recorded_preview_id) + '" target="_blank" rel="noopener" class="copy-btn">Preview on YouTube &nearr;</a></div>' +
+            '<p class="context-copy" style="margin-bottom:8px;">Synthetic voice-model preview (Chatterbox Turbo conditioned on Mike Hall\'s voice corpus) preparing context ahead of live broadcast.</p>' +
+            '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:6px;border:1px solid var(--dash-border);margin-bottom:14px;">' +
+            '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(ep.recorded_preview_id) + '" title="Voice-model preview: ' + esc(ep.title || 'Episode preview') + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>' +
+            '</div>';
+        }
+        if (ep.source_video_id) {
+          videoHtml += '<div class="section-card-head"><div class="section-kicker">Source Video (Watch &amp; React) // ' + (ep.recorded_video_id ? 'Baseline Reference' : 'Recording Self-Embed Pending') + '</div>' +
+            (ep.recorded_video_id ? '<a href="https://youtu.be/' + esc(ep.source_video_id) + '" target="_blank" rel="noopener" class="copy-btn">Source on YouTube &nearr;</a>' : '<span class="bm-role">SET recorded_video_id AFTER PUBLISH</span>') + '</div>' +
+            '<p class="context-copy" style="margin-bottom:8px;">Source video cued below for reaction. ' + (ep.recorded_video_id ? '' : 'Once recorded and published, set <code>recorded_video_id</code> in <code>_data/episodes/' + esc(key) + '.yml</code> to embed it on the episode page for self-reference.') + '</p>' +
+            '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:6px;border:1px solid var(--dash-border);">' +
+            '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(ep.source_video_id) + '" title="' + esc(ep.title || 'Source video') + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>' +
+            '</div>';
+        } else if (!videoHtml) {
+          videoHtml = '<div class="section-card-head"><div class="section-kicker">Episode Recording Embed</div><span class="bm-role">SELF-REFERENCE HOOK</span></div>' +
+            '<p class="context-copy">After recording and publishing, set <code>recorded_video_id</code> in <code>_data/episodes/' + esc(key) + '.yml</code> so the finished YouTube video embeds automatically here and on the public episode page.</p>';
+        }
+        videoCard.innerHTML = videoHtml;
+
+        const rosBody = document.getElementById('run-of-show-body');
+        if (ep.key === 'workbench-panoramic-view-words-and-decisions') {
+          rosBody.innerHTML = '<table class="run-table"><thead><tr><th style="width: 82px;">Window</th><th style="width: 155px;">OBS Scene</th><th>Beat &amp; Context</th></tr></thead><tbody>' +
+            '<tr><td><code>0:00-2:00</code></td><td><code>02. Monologue</code></td><td>Words gap: having the behavior organically before the name; why step back to first principles.</td></tr>' +
+            '<tr><td><code>2:00-4:00</code></td><td><code>03. Reaction</code></td><td>Rewatch generated demo (<code>8f9sP3Lqa3E</code>) through survivorship bias (seeing where the bullet holes aren\'t).</td></tr>' +
+            '<tr><td><code>4:00-7:30</code></td><td><code>02. Monologue</code></td><td>Isolate shared semantic library, boundary objects, actor journeys, decision intersections, absence, 3 accounts.</td></tr>' +
+            '<tr><td><code>7:30-10:00</code></td><td><code>04. Split Screen</code></td><td>Walk OpenPencil checkout diagram (<code>one-intention-one-boundary.fig</code>): HTTP 200 vs. dropped handoff.</td></tr>' +
+            '<tr><td><code>10:00-13:30</code></td><td><code>03. Reaction</code></td><td>Return to live viewer: map cohorts, <code>pair_id</code>, gates, Z3; pre-AI alignment to AI collaboration scaffolding.</td></tr>' +
+            '<tr><td><code>13:30+</code></td><td><code>02. Monologue</code></td><td>Invite missing names and survivorship-bias stories from the room.</td></tr>' +
+            '</tbody></table>';
+        } else {
+          rosBody.innerHTML = '<p class="context-copy">Use the <strong>3-Pane Workbench</strong> button above for rewatch cue timestamps, or launch individual Textream acts directly below.</p>';
+        }
+
+        const script = ep.teleprompter_script || {};
+        const actKeys = ['act_1', 'act_2', 'act_3', 'act_4', 'act_5', 'act_6'];
+        const fullSpoken = actKeys.map(function (k) { return cleanSpoken(script[k]); }).filter(Boolean).join('\n\n');
+        document.getElementById('btn-launch-all-acts').setAttribute('href', fullSpoken ? ('textream://read?text=' + encodeURIComponent(fullSpoken)) : 'textream://read');
+
+        const actsHost = document.getElementById('acts-container');
+        const renderedActs = actKeys.map(function (k, idx) {
+          const text = script[k];
+          if (!text) return '';
+          const spoken = cleanSpoken(text);
+          const href = spoken ? ('textream://read?text=' + encodeURIComponent(spoken)) : 'textream://read';
+          return '<div class="section-card"><div class="section-card-head">' +
+            '<div class="section-kicker">Act ' + (idx + 1) + ' // Teleprompter Script</div>' +
+            '<a href="' + href + '" class="textream-btn">&#x25B6; Textream: Act ' + (idx + 1) + '</a>' +
+            '</div><div class="act-body">' + esc(text).replace(/\n/g, '<br>') + '</div></div>';
+        }).join('');
+        actsHost.innerHTML = renderedActs || '<div class="section-card"><div class="section-kicker">Script Status</div><p class="context-copy">No custom 6-act script in dossier yet. Use the 3-Pane Workbench or dossier tools to draft from narrative prompts.</p></div>';
+
+        renderStage();
+        renderLaunchpad(document.getElementById('bookmark-filter').value);
+      }
+
+      function renderLaunchpad(query) {
+        const ep = episodes[activeKey] || {};
+        const groups = [episodeContextGroup(ep)].concat(SHARED_GROUPS, LOCAL_ONLY_GROUPS);
+        const q = String(query || '').trim().toLowerCase();
+        const host = document.getElementById('launchpad-groups');
+        let totalShown = 0;
+
+        host.innerHTML = groups.map(function (group) {
+          const matched = group.items.filter(function (item) {
+            if (!q) return true;
+            return (item.title + ' ' + item.ctx + ' ' + (item.url || item.copy || '') + ' ' + item.role).toLowerCase().includes(q);
+          });
+          if (matched.length === 0) return '';
+          totalShown += matched.length;
+          return '<div class="bm-group"><div class="bm-group-head"><span class="bm-group-title">' + esc(group.title) + '</span>' +
+            '<span style="font-size:0.68rem;color:var(--dash-meta);font-family:var(--font-mono);">' + matched.length + '</span></div>' +
+            '<div class="bm-list">' + matched.map(function (item) {
+              const titleEl = item.url
+                ? '<a class="bm-title" href="' + esc(item.url) + '" target="_blank" rel="noopener">' + esc(item.title) + ' &nearr;</a>'
+                : '<span class="bm-title">' + esc(item.title) + '</span>';
+              const actionEl = item.copy
+                ? '<button type="button" class="copy-btn" data-copy="' + esc(item.copy) + '">' + esc(item.role) + '</button>'
+                : '<span class="bm-role">' + esc(item.role) + '</span>';
+              return '<div class="bm-card"><div class="bm-main">' + titleEl + '<div class="bm-ctx">' + esc(item.ctx) + '</div></div>' + actionEl + '</div>';
+            }).join('') + '</div></div>';
+        }).join('');
+
+        document.getElementById('bm-count-badge').textContent = totalShown + ' CONTEXTS';
+        bindCopyButtons(host);
+      }
+
+      function bindCopyButtons(scope) {
+        (scope || document).querySelectorAll('[data-copy]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            navigator.clipboard.writeText(btn.getAttribute('data-copy') || '');
+            const prev = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(function () { btn.textContent = prev; }, 1100);
+          });
+        });
+      }
+
+      document.querySelectorAll('.stage-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          activeStage = card.getAttribute('data-stage');
+          renderStage();
+        });
+      });
+
+      document.getElementById('episode-selector').addEventListener('change', function (e) {
+        activeKey = e.target.value;
+        const ep = episodes[activeKey];
+        if (ep && window.history && window.history.replaceState) {
+          const url = new URL(window.location.href);
+          url.searchParams.set('ep', String(ep.episode || ep.key));
+          window.history.replaceState({}, '', url.toString());
+        }
+        renderEpisode();
+      });
+
+      document.getElementById('btn-reset-checks').addEventListener('click', function () {
+        saveChecks({});
+        renderStage();
+      });
+
+      document.getElementById('bookmark-filter').addEventListener('input', function (e) {
+        renderLaunchpad(e.target.value);
+      });
+
+      let timerRunning = false, startTime = 0, timerInterval = null;
+      const timerDisplay = document.getElementById('timer-display');
+      const timerBtn = document.getElementById('btn-timer-toggle');
+      timerBtn.addEventListener('click', function () {
+        if (!timerRunning) {
+          timerRunning = true; startTime = Date.now();
+          timerBtn.textContent = 'STOP TIMER'; timerBtn.style.background = 'var(--dash-red)'; timerBtn.style.color = '#ffffff';
+          timerInterval = setInterval(function () {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const h = String(Math.floor(elapsed / 3600)).padStart(2, '0');
+            const m = String(Math.floor((elapsed % 3600) / 60)).padStart(2, '0');
+            const s = String(elapsed % 60).padStart(2, '0');
+            timerDisplay.textContent = h + ':' + m + ':' + s;
+          }, 1000);
+        } else {
+          timerRunning = false; clearInterval(timerInterval);
+          timerBtn.textContent = 'START TIMER'; timerBtn.style.background = 'var(--dash-panel)'; timerBtn.style.color = 'var(--dash-ink)';
+        }
+      });
+
+      renderEpisodeSelector();
+      renderEpisode();
+    })();
+  </script>
+</body>
+</html>

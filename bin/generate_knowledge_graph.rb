@@ -219,6 +219,20 @@ class KnowledgeGraphGenerator
       end
     end
 
+    def link_episode_concepts(links, node_ids, concepts, ep_id, ep)
+      Array(ep["concepts"]).each do |c_slug|
+        slug_str = c_slug.to_s
+        concept_entry = concepts.find { |candidate| candidate["slug"] == slug_str }
+        candidates = [
+          concept_entry&.fetch("graph_id", nil),
+          "concept-#{slug_str}",
+          "topic-#{slug_str}"
+        ].compact
+        target_node = candidates.find { |candidate| node_ids.include?(candidate) }
+        add_link(links, ep_id, target_node, "explores_concept", 3) if target_node
+      end
+    end
+
     # 3. Process Episode Dossiers (The Sound Above, Studio Workbench & Errata)
     Dir[File.join("_data/episodes", "*.yml")].sort.each do |ep_path|
       ep = YAML.load_file(ep_path, permitted_classes: [Date, Time], aliases: true) rescue next
@@ -239,8 +253,14 @@ class KnowledgeGraphGenerator
         src_int = (ep["slug"] || ep["source_interview_id"]).to_s
         if !src_int.empty? && node_ids.include?(src_int)
           add_link(links, ep_id, src_int, "rewatches_interview", 3)
-        elsif node_ids.include?("concept-software-craftsmanship")
-          add_link(links, ep_id, "concept-software-craftsmanship", "explores_concept", 2)
+        end
+
+        link_episode_concepts(links, node_ids, concepts, ep_id, ep)
+
+        unless links.any? { |l| l[:source] == ep_id || l[:target] == ep_id }
+          if node_ids.include?("concept-software-craftsmanship")
+            add_link(links, ep_id, "concept-software-craftsmanship", "explores_concept", 2)
+          end
         end
       elsif basename.start_with?("workbench-")
         ep_id = basename
@@ -257,12 +277,7 @@ class KnowledgeGraphGenerator
         add_node(nodes, node_ids, ep_id, ep_label, "Episode", 9, ep_url, val: 18, description: ep_desc.to_s)
 
         # Bi-directional concept connections
-        Array(ep["concepts"]).each do |c_slug|
-          cid = "concept-#{c_slug}"
-          tid = "topic-#{c_slug}"
-          target_node = node_ids.include?(cid) ? cid : (node_ids.include?(tid) ? tid : nil)
-          add_link(links, ep_id, target_node, "explores_concept", 3) if target_node
-        end
+        link_episode_concepts(links, node_ids, concepts, ep_id, ep)
 
         # Community connections (SCMC)
         if node_ids.include?("ug-scmc--mchenry-county-")

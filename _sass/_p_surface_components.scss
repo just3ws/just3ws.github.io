@@ -273,6 +273,10 @@ body.ats-resume {
       transform: translateY(-2px);
       box-shadow: var(--shadow-md, 0 8px 24px rgba(30, 35, 42, 0.08));
     }
+
+    &.is-hidden {
+      display: none;
+    }
   }
 
   /* Speaker Profile Cards */

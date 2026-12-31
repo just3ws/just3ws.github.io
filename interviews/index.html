@@ -66,7 +66,7 @@ breadcrumb: UGtastic Interviews
   {% include public-archive-note.html %}
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
+    (function () {
       const buttons = document.querySelectorAll('.archive-filters [data-filter]');
       const cards = document.querySelectorAll('.editorial-card');
       const urlParams = new URLSearchParams(window.location.search);
@@ -90,13 +90,13 @@ breadcrumb: UGtastic Interviews
         btn.addEventListener('click', () => {
           activeFilter = btn.getAttribute('data-filter');
 
-          // Update active state
           buttons.forEach(b => b.classList.remove('is-active'));
           btn.classList.add('is-active');
 
           applyFilters();
         });
       });
-    });
+    })();
+  </script>
   </script>
 </article>

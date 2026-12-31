@@ -110,11 +110,11 @@ permalink: /assets/data/site-search-index.json
     "keywords": "media pipeline maildir intake whisper transcribing youtube publishing solidqueue 3000"
   },
   {
-    "title": "Hister: Software Craftsmanship & Oral History Search",
-    "url": "https://hister.localhost/",
-    "badge": "hister.localhost",
+    "title": "Nogon: Software Craftsmanship & Oral History Search",
+    "url": "https://nogon.localhost/",
+    "badge": "nogon.localhost",
     "icon": "🔍",
-    "keywords": "hister search engine local corpus oral history craftsmanship fulltext 4433"
+    "keywords": "nogon search engine local corpus oral history craftsmanship fulltext panoramic view"
   },
   {
     "title": "OpenObserve: Local Cluster Telemetry & Spans",
@@ -128,7 +128,21 @@ permalink: /assets/data/site-search-index.json
     "url": "/dashboard/",
     "badge": "Dashboard",
     "icon": "⚡",
-    "keywords": "control plane dashboard platform link hub hister openobserve llama gemstash local ecosystem services"
+    "keywords": "control plane dashboard platform link hub nogon openobserve llama gemstash local ecosystem services"
+  },
+  {
+    "title": "Published Episodes Timeline (All Series Chronological)",
+    "url": "/series/",
+    "badge": "Timeline",
+    "icon": "🧭",
+    "keywords": "published episodes timeline sound above studio workbench panoramic view chronological index"
+  },
+  {
+    "title": "Episode Launch Control Cockpit (Prep, OBS & Textream)",
+    "url": "/obs/cockpit/",
+    "badge": "Launch Control",
+    "icon": "🚀",
+    "keywords": "launch control cockpit obs teleprompter textream episode preparation live broadcast bookmarks nogon"
   },
   {
     "title": "Episode 01 Live Broadcast Workbench (3-Pane Cockpit)",
@@ -229,10 +243,18 @@ permalink: /assets/data/site-search-index.json
     "icon": "🎙️",
     "keywords": "interviews ugtastic whois tech community oral history archive podcast developer community chicago speakers transcripts"
   },
+  {% assign indexed_ep_keys = "|" %}
   {% for ep in site.data.sound_above_sequence.episodes %}
     {% assign ep_num = ep.number | prepend: "00" | slice: -2, 2 %}
+    {% assign ep_key = "episode-" | append: ep_num %}
+    {% assign indexed_ep_keys = indexed_ep_keys | append: ep_key | append: "|" %}
+    {% assign ep_dossier = site.data.episodes[ep_key] %}
     {% assign ep_title = "The Sound Above: Episode " | append: ep.number | append: " · " | append: ep.title %}
-    {% assign ep_kw = "the sound above oral history rewatch episode " | append: ep.number | append: " episode " | append: ep_num | append: " " | append: ep.title | append: " " | append: ep.interviewee | append: " " | append: ep.conference | append: " " | append: ep.year | append: " " | append: ep.movement %}
+    {% assign ep_kw = "the sound above oral history rewatch episode " | append: ep.number | append: " episode " | append: ep_num | append: " " | append: ep.title | append: " " | append: ep.interviewee | append: " " | append: ep.conference | append: " " | append: ep.year | append: " " | append: ep.movement | append: " " | append: ep.sound_above_inquiry %}
+    {% if ep_dossier %}
+      {% assign ep_concepts_str = ep_dossier.concepts | join: " " %}
+      {% assign ep_kw = ep_kw | append: " " | append: ep_dossier.key_claim | append: " " | append: ep_concepts_str | append: " " | append: ep_dossier.status | append: " " | append: ep_dossier.recorded_video_id %}
+    {% endif %}
     {% if ep.number == 1 %}
       {% assign ep_kw = ep_kw | append: " chicago alt.net redpoint sears tower nhaml spark adam tybor derik whittaker john nuechterlein jdn eduardo scoz twatio fishbowl db4o just3ws/ccs signatory 592 photo booth textream" %}
     {% endif %}
@@ -243,6 +265,42 @@ permalink: /assets/data/site-search-index.json
       "icon": "📺",
       "keywords": {{ ep_kw | jsonify }}
     },
+    {% if ep_dossier %}
+    {
+      "title": {{ ep_title | append: " (Broadcast Workbench)" | jsonify }},
+      "url": "/series/the-sound-above/episode-{{ ep_num }}/workbench/",
+      "badge": "Workbench Ep {{ ep_num }}",
+      "icon": "🎛️",
+      "keywords": {{ ep_kw | append: " broadcast workbench textream obs cockpit 3-pane" | jsonify }}
+    },
+    {% endif %}
+  {% endfor %}
+  {% for ep_pair in site.data.episodes %}
+    {% assign ep_key = ep_pair[0] %}
+    {% assign ep_dossier = ep_pair[1] %}
+    {% assign ep_needle = "|" | append: ep_key | append: "|" %}
+    {% if ep_key contains "episode-" and ep_dossier.episode %}
+      {% unless indexed_ep_keys contains ep_needle %}
+        {% assign ep_num = ep_dossier.episode | prepend: "00" | slice: -2, 2 %}
+        {% assign ep_title = "The Sound Above: Episode " | append: ep_dossier.episode | append: " · " | append: ep_dossier.title %}
+        {% assign ep_concepts_str = ep_dossier.concepts | join: " " %}
+        {% assign ep_kw = "the sound above oral history rewatch episode " | append: ep_dossier.episode | append: " episode " | append: ep_num | append: " " | append: ep_dossier.title | append: " " | append: ep_dossier.interviewee | append: " " | append: ep_dossier.conference | append: " " | append: ep_dossier.year | append: " " | append: ep_dossier.key_claim | append: " " | append: ep_concepts_str | append: " " | append: ep_dossier.status | append: " " | append: ep_dossier.recorded_video_id %}
+        {
+          "title": {{ ep_title | jsonify }},
+          "url": "/series/the-sound-above/{{ ep_key }}/",
+          "badge": "Ep {{ ep_num }}",
+          "icon": "📺",
+          "keywords": {{ ep_kw | jsonify }}
+        },
+        {
+          "title": {{ ep_title | append: " (Broadcast Workbench)" | jsonify }},
+          "url": "/series/the-sound-above/{{ ep_key }}/workbench/",
+          "badge": "Workbench Ep {{ ep_num }}",
+          "icon": "🎛️",
+          "keywords": {{ ep_kw | append: " broadcast workbench textream obs cockpit 3-pane" | jsonify }}
+        },
+      {% endunless %}
+    {% endif %}
   {% endfor %}
   {
     "title": "Chicago Community Timeline (Rewatch Context)",
@@ -314,54 +372,48 @@ permalink: /assets/data/site-search-index.json
     "icon": "🎛️",
     "keywords": "studio workbench series hub episodes recordings technical demonstrations software architecture mike hall"
   },
-  {
-    "title": "Studio Workbench: Ep 01 · The Ship of Theseus (Walkthrough & Recursive HUD)",
-    "url": "/series/studio-workbench/ship-of-theseus/",
-    "badge": "Episode",
-    "icon": "🚀",
-    "keywords": "studio workbench ship of theseus episode 01 walkthrough recursive hud wooden boat space station 5 planks posix threads coderwall zdots fluffle media pipeline obs"
-  },
-  {
-    "title": "Studio Workbench: The Ship of Theseus (Briefing & Dialectic)",
-    "url": "/docs/studio-workbench-ship-of-theseus-briefing/",
-    "badge": "Workbench",
-    "icon": "⛵",
-    "keywords": "studio workbench ship of theseus wooden boat space station briefing dialectic objection ai augmented development continuity of care sbar handoff"
-  },
+  {% for ep_pair in site.data.episodes %}
+    {% assign wb_key = ep_pair[0] %}
+    {% assign wb = ep_pair[1] %}
+    {% if wb_key contains "workbench-" and wb.title %}
+      {% if wb_key == "workbench-hello-world" %}
+        {% assign wb_url = "/series/studio-workbench/" %}
+      {% elsif wb_key == "workbench-ship-of-theseus" %}
+        {% assign wb_url = "/series/studio-workbench/ship-of-theseus/" %}
+      {% elsif wb_key == "workbench-coderwall-open-source-transition" %}
+        {% assign wb_url = "/series/studio-workbench/the-lost-coderwall-guides/" %}
+      {% elsif wb_key == "workbench-fluffle-cluster" %}
+        {% assign wb_url = "/series/studio-workbench/fluffle-cluster/" %}
+      {% else %}
+        {% assign wb_url = "/series/studio-workbench/" | append: wb.slug | append: "/" %}
+      {% endif %}
+      {% assign wb_series = wb.series | default: "Studio Workbench" %}
+      {% assign wb_title = wb_series | append: ": " | append: wb.title %}
+      {% assign wb_concepts = wb.concepts | join: " " %}
+      {% assign wb_lex = wb.lexicon.key_concepts | join: " " %}
+      {% assign wb_kw = wb_key | append: " " | append: wb_series | append: " " | append: wb.title | append: " " | append: wb.interviewee | append: " " | append: wb.key_claim | append: " " | append: wb.narrative.theme | append: " " | append: wb.narrative.core_inquiry | append: " " | append: wb_concepts | append: " " | append: wb_lex | append: " " | append: wb.recorded_video_id | append: " " | append: wb.recorded_preview_id | append: " " | append: wb.source_video_id %}
+      {
+        "title": {{ wb_title | jsonify }},
+        "url": {{ wb_url | jsonify }},
+        "badge": {{ wb_series | jsonify }},
+        "icon": "🎬",
+        "keywords": {{ wb_kw | jsonify }}
+      },
+      {
+        "title": {{ wb_title | append: " (Launch Control Cockpit)" | jsonify }},
+        "url": "/obs/cockpit/?ep={{ wb_key }}",
+        "badge": "Cockpit",
+        "icon": "🚀",
+        "keywords": {{ wb_kw | append: " cockpit obs launch control teleprompter textream" | jsonify }}
+      },
+    {% endif %}
+  {% endfor %}
   {
     "title": "Public Support, GitHub Sponsors & Patreon",
     "url": "/support/",
     "badge": "Support",
     "icon": "🤝",
     "keywords": "support backers credits github sponsors patreon just3ws mike hall community"
-  },
-  {
-    "title": "Studio Workbench: Ep 02 · Fluffle Cluster (5 Raspberry Pis & 1K+ Transcript Pairs)",
-    "url": "/series/studio-workbench/fluffle-cluster/",
-    "badge": "Episode",
-    "icon": "🍓",
-    "keywords": "studio workbench fluffle cluster episode 02 raspberry pi whisper.cpp dead rabbit radio jason carpenter maildir dotfiles 79 commits canvas architecture"
-  },
-  {
-    "title": "Studio Workbench: Fluffle 7-Perspective Mermaid Briefing Dossier",
-    "url": "/docs/studio-workbench-fluffle-theseus-briefing/",
-    "badge": "Workbench",
-    "icon": "🗺️",
-    "keywords": "studio workbench fluffle theseus briefing 7 perspective mermaid dossier raspberry pi cluster"
-  },
-  {
-    "title": "Studio Workbench: Ep 03 · The Lost Coderwall Guides (Open Source, Vagrant & What Survives)",
-    "url": "/series/studio-workbench/the-lost-coderwall-guides/",
-    "badge": "Episode",
-    "icon": "🏺",
-    "keywords": "studio workbench lost coderwall guides episode 03 vagrant virtualbox google hangouts youtube lockdown assembly 634 commits"
-  },
-  {
-    "title": "Studio Workbench: The Lost Coderwall Guides (Briefing & Archaeology)",
-    "url": "/docs/studio-workbench-coderwall-briefing/",
-    "badge": "Workbench",
-    "icon": "🏺",
-    "keywords": "studio workbench lost coderwall guides open source vagrant virtualbox google hangouts youtube bit rot assembly transition 2014 developer onboarding"
   },
   {% for p in site.pages %}
     {% if p.title and p.url %}
