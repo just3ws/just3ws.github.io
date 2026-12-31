@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panoramic View: One Intention, One Boundary</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #101820; color: #f4f5f6; font-family: Inter, Avenir, Arial, sans-serif; }
+    main { width: 1600px; height: 900px; padding: 70px 90px; background: #101820; }
+    .eyebrow { color: #87d4c5; font-size: 20px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+    h1 { margin: 18px 0 12px; font-size: 58px; line-height: 1.08; letter-spacing: -1px; }
+    .subtitle { margin: 0; color: #c5cdd3; font-size: 25px; }
+    .lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 58px; }
+    .card { min-height: 128px; padding: 22px 24px; border: 1px solid #52616b; border-radius: 14px; background: #1b2832; }
+    .card span { display: block; margin-bottom: 10px; color: #87d4c5; font-size: 17px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .card strong { font-size: 27px; line-height: 1.25; }
+    .boundary { margin-top: 38px; padding: 25px 30px 32px; border: 2px solid #87d4c5; border-radius: 18px; }
+    .boundary-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .boundary-head strong { font-size: 27px; }
+    .boundary-head span { color: #c5cdd3; font-size: 18px; }
+    .flow { display: grid; grid-template-columns: 1fr 48px 1.2fr 48px 1fr; align-items: center; gap: 10px; }
+    .step { min-height: 110px; display: flex; flex-direction: column; justify-content: center; padding: 16px 20px; border-radius: 12px; background: #263743; }
+    .step b { font-size: 24px; }
+    .step small { margin-top: 8px; color: #c5cdd3; font-size: 17px; }
+    .arrow { text-align: center; color: #87d4c5; font-size: 38px; }
+    .gap { margin: 22px 0 0 40%; padding: 13px 18px; border-left: 4px solid #f0b45a; color: #ffd799; font-size: 19px; }
+    .footer { display: flex; justify-content: space-between; margin-top: 32px; color: #aab7c0; font-size: 17px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Panoramic View · Foundations</div>
+    <h1>One intention. One boundary.<br>Evidence of what happened.</h1>
+    <p class="subtitle">A small map for asking whether the result matches the outcome we meant.</p>
+    <section class="lanes" aria-label="Three questions">
+      <div class="card"><span>1 · Intention</span><strong>What useful outcome<br>does someone need?</strong></div>
+      <div class="card"><span>2 · Boundary</span><strong>Where does this work<br>begin and complete?</strong></div>
+      <div class="card"><span>3 · Evidence</span><strong>What did the running<br>system actually record?</strong></div>
+    </section>
+    <section class="boundary" aria-label="Checkout example">
+      <div class="boundary-head"><strong>Example: complete checkout</strong><span>scope the claim before judging success</span></div>
+      <div class="flow">
+        <div class="step"><b>Ingress</b><small>request accepted</small></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>Service decision</b><small>response says 200</small></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>Next step</b><small>handoff and outcome observed</small></div>
+      </div>
+      <div class="gap">A successful response does not by itself prove the whole checkout completed.</div>
+    </section>
+    <div class="footer"><span>Teaching diagram, not runtime evidence</span><span>Mike Hall · just3ws.com</span></div>
+  </main>
+</body>
+</html>

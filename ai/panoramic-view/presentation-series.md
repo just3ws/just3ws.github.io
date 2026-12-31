@@ -15,6 +15,16 @@ sitemap: false
 
 The three presentations build from a small set of questions to a practical method for understanding and changing complex systems. Each deck stands on its own.
 
+## Current episode: revisiting the foundations
+
+The December 23 live demo, [“Catching Silent 4% Drops”](https://youtu.be/8f9sP3Lqa3E), moves quickly from a hidden gap to cohorts, telemetry, and proof-oriented checks. The companion rewatch is being prepared to explain the starting model first: **intention, boundary, and runtime evidence**. It uses a small checkout example and an OpenPencil diagram, then returns to the original viewer to show where the implementation details fit.
+
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8f9sP3Lqa3E" title="Panoramic View Labs: Catching Silent 4% Drops (Live Stack Demo)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+The response recording will be added here after it is recorded and reviewed. The [diagram preview](/assets/diagrams/panoramic-view-foundations-rewatch/one-intention-one-boundary.png) is available now.
+
+Recording materials: [six-act rundown](/obs/teleprompter/episode-38-rundown.md), [Textream prompter](/obs/teleprompter/episode-38.textream), [OBS run sheet](/obs/teleprompter/episode-38-obs-run-sheet.md), and [editable OpenPencil source](/assets/diagrams/panoramic-view-foundations-rewatch/one-intention-one-boundary.fig). The episode dossier is stored at `_data/episodes/episode-38.yml` as the source for the generated prompter files.
+
 ## 1. Foundations
 
 Before, During, After, and What if? State names belong to each system. Every change has a before, a transition, and an after.
