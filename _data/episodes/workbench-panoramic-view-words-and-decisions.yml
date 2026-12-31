@@ -117,9 +117,11 @@ teleprompter_script:
     [SCENE: Full camera]
     I want to catch up on what I didn't cover in the first Panoramic View videos, both to sharpen how I explain it and to sharpen my own understanding.
 
-    When I watch back last week's demo, I can see what happened. I jumped straight into cohorts, telemetry, boundary pairs, and formal checks. Those tools work, and they showed a real silent drop. But I rushed past the ground they stand on.
+    When I watch back last week's demo, I have to be honest: the actual reality of what was happening in that walkthrough wasn't clear to me, and it probably wasn't clear to anyone watching either. I jumped straight into cohorts, telemetry, boundary pairs, and Z3 checks without first naming how the concepts underneath come together to make that kind of analysis and finding possible.
 
-    Panoramic View is an amalgamation of things I learned organically by working on production systems for years. For a long time, I had the behavior before I had the words for the behavior. And when you don't have the right words, you end up with gaps in understanding, even when your instincts are right.
+    Panoramic View is an amalgamation of things I learned organically by working on production systems for years. Even Z3 is a recent find for me. I hadn't used formal proofing tools before, though for years I verified state-machine completeness by hand as carefully as I could. So I knew what I was trying to prove, learned Z3 to prove out an algorithm or state machine, and now feed those findings back into my test suite to write the right tests and validate capability.
+
+    For a long time, I had the behavior before I had the words for the behavior. And when you don't have the right words, you end up with gaps in understanding, even when your instincts are right. Pushing on this terminology and concept mapping is how we make the analysis legible.
 
     So today I want to go back to first principles. Let's break the big ball of experience into separate concepts you can hold one at a time, name the connective tissue between them, and then tie it all back to why this mattered before AI and why it's foundational for working with AI now.
   act_2: |-
@@ -162,7 +164,7 @@ teleprompter_script:
     [SCENE: Return to the prior viewer]
     Now bring those isolated concepts back to the live viewer from last week, and everything has a place to land.
 
-    The operational cohort shows real users walking the usage path. The control cohort gives us a known baseline without polluting production numbers. Boundary pairs match each ingress against an explicit egress or error, turning survivorship bias into an open pair you can query. Gates and waits mark decision intersections where work pauses or branches. And formal checks like Z3 verify that the state model itself doesn't leave dead ends.
+    The operational cohort shows real users walking the usage path. The control cohort gives us a known baseline without polluting production numbers. Boundary pairs match each ingress against an explicit egress or error, turning survivorship bias into an open pair you can query. Gates and waits mark decision intersections where work pauses or branches. And Z3 checks let me prove whether a state machine is complete instead of doing it only by hand, then feed any missing transitions straight back into automated tests so the test suite validates real capability.
 
     [SHOW: Compare operational and control examples in the live viewer]
     Here is why this matters to me so much. Pre-AI, building this conceptual scaffolding out of real journeys and decision intersections was how you kept human teams from talking past each other, stopped tribal knowledge from rotting, and changed legacy systems without guessing.
