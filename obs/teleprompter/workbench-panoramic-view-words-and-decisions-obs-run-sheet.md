@@ -7,7 +7,7 @@
 - **Source episode:** [Catching Silent 4% Drops](https://youtu.be/8f9sP3Lqa3E)
 - **Diagram source:** `assets/diagrams/panoramic-view-foundations-rewatch/one-intention-one-boundary.fig`
 - **Diagram preview:** `assets/diagrams/panoramic-view-foundations-rewatch/one-intention-one-boundary.png`
-- **Response recording:** add the video URL after recording and review
+- **Response recording:** [Published on YouTube (`NsLPOy8A46s`)](https://youtu.be/NsLPOy8A46s)
 
 ## Prepare OBS
 

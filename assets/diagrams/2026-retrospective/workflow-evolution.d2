@@ -1,0 +1,43 @@
+direction: right
+
+q1: "Q1 2026: Manual Single-Turn & Fragmented Surfaces" {
+  style.fill: "#162c38"
+  style.stroke: "#f59e0b"
+  style.font-color: "#ffffff"
+
+  human_q1: "Mike (Manual Context Switching)"
+  chat_q1: "Ad-Hoc Single-Turn Prompts\n(Arcade Token Cliffhangers)"
+  files_q1: "Scattered Brand Wrappers\n(UGtastic / WHOIS / Resume)"
+  check_q1: "Manual Hand-Checking\n(State Machines & Audio)"
+
+  human_q1 -> chat_q1: "Copy/paste fragments"
+  chat_q1 -> files_q1: "Plausible output\n(unchecked drift)"
+  files_q1 -> check_q1: "Slow manual audit"
+}
+
+shift: "2026 Inflection:\nPhysics Over Plausibility\n+ Doing It Scared (Nov 8)\n+ Ponytail Principle" {
+  shape: diamond
+  style.fill: "#0f766e"
+  style.font-color: "#ffffff"
+}
+
+q4: "Q4 2026 -> 2027: Observable Local Control Plane" {
+  style.fill: "#162c38"
+  style.stroke: "#5eead4"
+  style.font-color: "#ffffff"
+
+  zdots: "zdots / adots / vdots / my\n(Root Personal OS & Context Bus)"
+  agents: "Governed CLI Agents + MCP\n(Pavel, Cartographer, Skeptic)"
+  lake: "Career & Ecosystem Datalake\n(SQLite FTS5, DuckDB, Nogon, Graphify)"
+  media: "media-pipeline + ztranscribe + dehum\n(Rails 8, OTel, Whisper Metal, 60 Hz DSP)"
+  proofs: "Deterministic Gates\n(Z3 -> Tests, Jekyll A11y, PVL Semconv)"
+  seed: "Living Markdown & 2027 Seed\n(Recursive episode_workbench.rb iterate)"
+
+  zdots -> agents: "Shared semantic library"
+  agents -> lake: "Primary-source queries"
+  agents -> media: "Traceparent & AV grades"
+  media -> proofs: "Open pairs & Z3 checks"
+  proofs -> seed: "Verified artifacts -> next cycle"
+}
+
+q1 -> shift -> q4

@@ -129,8 +129,9 @@ a hold, not an invitation to invent a smoother explanation.
 26. `technical-scriptwriter` ✓ - Author and structure authentic spoken teleprompter rundowns, narrative plotting, intro hooks, and actionable outro takeaways across all media archetypes.
 27. `editorial-fact-checker` ✓ - Audit and verify technical claims, historical dates, conference venues, software names, and audio/DSP contracts against ground truth across video scripts, dossiers, and site documentation.
 28. `career-datalake-researcher` ✓ - Query the local knowledge system, video transcripts, and CareerOS datalake across 218 transcribed interviews, 28 engineering roles, 185 writings, and 132 technologies.
-29. `ecosystem-datalake-steward` ✓ - Manage, query, and maintain the ecosystem datalake across SQLite3 FTS5, DuckDB analytical views, JSONL streams, and timeline events spanning all 4 GitHub organizations (@just3ws, @ugtastic, @wwworkremote, @phalanxduel).
+29. `ecosystem-datalake-steward` ✓ - Manage, query, and maintain the ecosystem datalake across SQLite3 FTS5, DuckDB analytical views, JSONL streams, and timeline events spanning all 5 GitHub organizations (@just3ws, @ugtastic, @wwworkremote, @phalanxduel, @panoramicviewlabs).
 30. `concert-multicam-supercut` ✓ - Curate, synchronize, restore, render, and publish time-locked multi-perspective concert reconstructions with full attribution, strict version incrementing, and Google Drive / `media-pipeline` integration (`docs/agents/concert-reconstruction-archivist.md`).
+31. `studio-workbench-iterator` ✓ - Recursively iterate Studio Workbench and Panoramic View episodes using pre-recorded watch-throughs, live reaction pauses, Semantic Drift Audits, Things Left Unspoken harvests, and interactive visual labs (`bin/episode_workbench.rb iterate`), recording OBS masters to `/Volumes/Dock_1TB/obs-recordings/`.
 
 
 ## Career Datalake & MCP Server Interface

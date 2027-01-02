@@ -1,20 +1,25 @@
-#set page(width: 16in, height: 9in, margin: 0.7in, fill: rgb("#10212a"))
-#set text(font: "Helvetica Neue", size: 30pt, fill: rgb("#f2f4ed"))
+#import "../_theme/digital-patina.typ": *
+
+#set page(width: 16in, height: 9in, margin: (x: 1.1in, y: 0.9in), fill: paper-subtle)
+#set text(font: font-sans, size: 28pt, fill: ink-main)
 #set par(leading: 0.55em)
-#let mint = rgb("#8de1c3")
-#let gold = rgb("#f4c26b")
-#let muted = rgb("#aab8bb")
+#let mint = teal-craftsman
+#let gold = amber-accent
+#let muted = ink-muted
 #let slide(title, body, label: "SCMC · SOFTWARE CRAFTSMANSHIP", break_after: true) = {
   set align(left)
-  text(size: 15pt, weight: "medium", fill: mint)[#label]
-  v(0.55in)
-  text(size: 42pt, weight: "bold")[#title]
   v(0.35in)
-  text(size: 25pt, fill: muted)[#body]
+  text(font: font-mono, size: 13pt, weight: "bold", fill: mint, tracking: 0.08em)[#label]
+  v(0.28in)
+  line(length: 1.4in, stroke: 3pt + gold)
+  v(0.45in)
+  text(font: font-serif, size: 48pt, weight: "bold", fill: ink-heading)[#title]
+  v(0.35in)
+  text(size: 26pt, fill: muted)[#body]
   v(1fr)
-  line(length: 100%, stroke: (paint: rgb("#38515a"), thickness: 1pt))
+  line(length: 100%, stroke: (paint: border-book, thickness: 1pt))
   v(0.15in)
-  text(size: 13pt, fill: muted)[Words That Let Us Steer · Mike Hall · synthetic narration using a local model of Mike's voice]
+  text(font: font-mono, size: 11.5pt, fill: muted)[Words That Let Us Steer · Mike Hall · synthetic narration using a local model of Mike's voice]
   if break_after { pagebreak() }
 }
 

@@ -29,14 +29,25 @@
             {% endfor %}
           </optgroup>
         {% endfor %}
-        {% if site.data.sound_above_sequence.codas or site.data.episodes.workbench-panoramic-view-words-and-decisions %}
+        {% if site.data.sound_above_sequence.codas or site.data.episodes.workbench-panoramic-view-words-and-decisions or site.data.episodes.workbench-panoramic-perspective-and-paths or site.data.episodes.workbench-2026-retrospective %}
           <optgroup label="Later Ideas &amp; Panoramic View">
             <option value="/series/the-sound-above/#series-codas">Possible later extras</option>
-            {% if site.data.episodes.workbench-panoramic-view-words-and-decisions %}
-              <option value="/series/studio-workbench/panoramic-view-words-and-decisions/">
-                Panoramic View: {{ site.data.episodes.workbench-panoramic-view-words-and-decisions.title }}
+            {% if site.data.episodes.workbench-2026-retrospective %}
+              <option value="/series/studio-workbench/2026-retrospective/">
+                Panoramic View (2026 Retrospective): {{ site.data.episodes.workbench-2026-retrospective.title }}
               </option>
             {% endif %}
+            {% if site.data.episodes.workbench-panoramic-perspective-and-paths %}
+              <option value="/series/studio-workbench/panoramic-perspective-and-paths/">
+                Panoramic View (Jan 1): {{ site.data.episodes.workbench-panoramic-perspective-and-paths.title }}
+              </option>
+            {% endif %}
+            {% if site.data.episodes.workbench-panoramic-view-words-and-decisions %}
+              <option value="/series/studio-workbench/panoramic-view-words-and-decisions/">
+                Panoramic View (Dec 31): {{ site.data.episodes.workbench-panoramic-view-words-and-decisions.title }}
+              </option>
+            {% endif %}
+            <option value="/panoramic-view/perspective-and-silence/">Perspective &amp; Silence Visual Lab</option>
             <option value="/series/">Published Episodes Timeline (/series/)</option>
           </optgroup>
         {% endif %}

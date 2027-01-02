@@ -21,7 +21,7 @@ All spoken copy must reflect authentic, grounded engineering practice. It is wri
 1. **Short, Cadenced Sentences**: Spoken phrasing uses short declarative sentences with natural breath pauses. Avoid run-on academic clauses.
 2. **First-Person Grounded Authority**: Speak from 20 years of real engineering practice across Chicago user groups, consulting, distributed systems, and Staff+ leadership.
 3. **No Corporate PR Fluff or AI Hype**: Never use synthetic buzzwords like "delve", "game-changer", "transformative journey", "paradigm shift", or "uncharted waters".
-4. **Zero Em-Dash Compliance**: Never use em dashes (`—` or ` -- `). Use semicolons, colons, commas, or separate sentences instead.
+4. **Zero Em-Dash Compliance**: Never use em dashes (`\u2014` or double-hyphen `--`). Use semicolons, colons, commas, or separate sentences instead.
 
 ---
 
@@ -63,14 +63,27 @@ All spoken copy must reflect authentic, grounded engineering practice. It is wri
   - *Deterministic Solution*: Demonstrate the verified, working solution or filter with exact reproducible steps.
   - *Defensive Rule of Thumb*: Provide the core engineering takeaway to prevent this failure in production, with direct links to repository code on just3ws.com.
 
+### 4. Recursive Workbench Iterations: Studio Workbench & Panoramic View (`PLHsdpV47tSqk`)
+- **Intent**: Sequential episodes (`_data/episodes/workbench-<slug>.yml`) where each session builds recursively on the preceding episode, reiterates ideas that genuinely surfaced on camera, isolates discrete concepts, and tests them against curated articles, UGtastic interviews, and interactive visual labs.
+- **Standard 6-Act Iterative Arc**:
+  - *Act 1 (Reiterate Preceding Episode Reality)*: Pull concrete threads from the prior episode's spoken transcript (off-prompter clarifications, analogies, dialect collisions) before introducing new examples.
+  - *Acts 2-5 (Discrete Concept Blocks + Reaction Watches + Visuals)*: Dedicate each middle act to one isolated concept (such as *Actor Journey*, *Decision Intersection*, *Bistable Perspectives*, or *Survivorship Bias*) paired with live article walkthroughs, verified interview clips, or interactive browser diagrams.
+  - *Act 6 (Refined Synthesis & Continuing Thread)*: Connect what changed back to human alignment and AI collaboration, share the published visual/research links, and leave the next iteration seam open for refinement.
+
 ---
 
 ## 🛠️ Tooling & Integration Commands
 
 ```sh
-# Workshopping episode dossiers and teleprompter scripts
+# Scaffolding a recursive successor episode from a previous dossier
+bin/episode_workbench.rb iterate <prev_slug_or_number> --slug <next_slug> --title "..." --date YYYY-MM-DD
+
+# Workshopping episode dossiers and compiling rundowns / Textream files
+bin/episode_workbench.rb prepare <slug_or_N> --force
 bin/pipeline media episode compile <N> --markdown
 bin/pipeline media episode workshop <N> --prompt "..."
+bin/episode_workbench.rb cue <slug_or_N>
+bin/episode_workbench.rb validate
 
 # Generating native Textream teleprompter documents
 bin/pipeline media textream <N> --open

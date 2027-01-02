@@ -152,7 +152,7 @@ def main() -> None:
         audio_sequence.append(end_silence)
         concat_audio(audio_sequence, final_audio, work)
 
-        run([TYPST, "compile", "--ppi", "120", str(ROOT / "slides.typ"), str(work / "slide-{n}.png")])
+        run([TYPST, "compile", "--root", str(ROOT.parent), "--ppi", "120", str(ROOT / "slides.typ"), str(work / "slide-{n}.png")])
         slides = sorted(work.glob("slide-*.png"), key=lambda item: int(item.stem.split("-")[-1]))
         if len(slides) != 9:
             raise ValueError(f"Expected nine text slides, found {len(slides)}")

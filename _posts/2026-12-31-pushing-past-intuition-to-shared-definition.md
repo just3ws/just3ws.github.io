@@ -40,6 +40,16 @@ So ahead of [today's Studio Workbench episode](/series/studio-workbench/panorami
 
 > **Narrated Preview & AI Collaboration Disclosure:** To test this framing aloud before the live camera session, I generated and published a companion narrated slide preview using `Chatterbox Turbo` (`mlx-community/chatterbox-turbo-fp16`) conditioned on my voice corpus (`h2n-calm-reflective-ref.wav`). The narration is synthetic speech generated from text I wrote and reviewed, not a recording of the live broadcast. AI assistance also helped decompose and stress-test the draft concepts; all architectural claims, definitions, and repository links remain human-led under [`just3ws.github.io` content provenance](/panoramic-view/).
 
+## Published Live Session (December 31, 2026)
+
+I recorded the unscripted 48-minute workbench session in OBS walking through both the prepared handles and the real-time realizations behind Panoramic View: why *Actor Journey* works like a rolling ollie rather than a standing trick, how Old Guard and New Guard dialects miss each other until anchored on a concrete ID and acknowledgment, and how open boundary pairs catch silent gaps.
+
+<div class="video-embed" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; margin: 1.25rem 0;">
+  <iframe src="https://www.youtube-nocookie.com/embed/NsLPOy8A46s" title="Panoramic View: Words, Decision Intersections, and What the System Doesn't Tell You" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+</div>
+
+[Watch the December 31 session on YouTube](https://youtu.be/NsLPOy8A46s) · [Continue to the Friday, January 1, 2027 iteration prep](/2026/12/31/from-actor-journeys-to-unspoken-angles.html).
+
 ## Voice-Model Preview Video
 
 This 4-minute narrated preview walks through the discrete concepts below before the live broadcast. Narration was synthesized locally using a model of Mike Hall's voice conditioned on his voice corpus (`h2n-calm-reflective-ref.wav`), not recorded live on camera.
@@ -102,7 +112,8 @@ Wait until *after* code generation to clarify your words, and speed merely manuf
 
 Everything above sets the baseline for today's live rewatch and workbench session:
 
-- **Live Episode Dossier:** [Panoramic View: Words, Decision Intersections, and What the System Doesn't Tell You](/series/studio-workbench/panoramic-view-words-and-decisions/)
+- **Live Episode Dossier:** [Panoramic View: Words, Decision Intersections, and What the System Doesn't Tell You](/series/studio-workbench/panoramic-view-words-and-decisions/) ([Watch published session](https://youtu.be/NsLPOy8A46s))
+- **Next Iteration (Friday, Jan 1, 2027):** [From Actor Journeys to Unspoken Angles](/2026/12/31/from-actor-journeys-to-unspoken-angles.html) and [Interactive Perspective & Silence Lab](/panoramic-view/perspective-and-silence/)
 - **Episode Launch Control Cockpit:** [Interactive prep links, OpenPencil teaching diagram, scripts, and Nogon search cockpit](/obs/cockpit/?ep=workbench-panoramic-view-words-and-decisions)
 - **Prior Live Demo Under Rewatch:** [Catching Silent 4% Drops (Live Stack Demo)](https://youtu.be/8f9sP3Lqa3E)
 - **Published Series Timeline:** [Sequential index of published episodes and rewatches](/series/)

@@ -22,12 +22,16 @@ class EcosystemDatalake
   DUCKDB_PATH = File.join(LAKE_DIR, 'ecosystem.duckdb')
   MANIFEST_PATH = File.join(LAKE_DIR, 'ecosystem_manifest.json')
 
-  ORGANIZATIONS = %w[just3ws ugtastic wwworkremote phalanxduel].freeze
+  ORGANIZATIONS = %w[just3ws ugtastic wwworkremote phalanxduel panoramicviewlabs].freeze
 
   LOCAL_REPOSITORIES = {
     'just3ws/just3ws.github.io' => ROOT,
     'just3ws/ccs' => '/Users/mike/github.com/just3ws/ccs',
     'just3ws/dehum' => '/Users/mike/github.com/just3ws/dehum',
+    'just3ws/media-pipeline' => '/Users/mike/github.com/just3ws/media-pipeline',
+    'just3ws/ztranscribe' => '/Users/mike/github.com/just3ws/ztranscribe',
+    'panoramicviewlabs/spec' => '/Users/mike/github.com/panoramicviewlabs/spec',
+    'panoramicviewlabs/panoramicviewlabs.github.io' => '/Users/mike/github.com/panoramicviewlabs/panoramicviewlabs.github.io',
     'just3ws/hallway' => '/Users/mike/github.com/just3ws/hallway',
     'just3ws/bastion' => '/Users/mike/github.com/just3ws/bastion',
     'just3ws/uglst-geosrv' => '/Users/mike/github.com/just3ws/uglst-geosrv',

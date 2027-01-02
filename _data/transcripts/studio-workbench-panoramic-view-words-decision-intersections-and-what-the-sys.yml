@@ -1,0 +1,740 @@
+---
+speaker_map:
+  M1:
+    name: Mike Hall
+    role: Host, Studio Workbench
+turns:
+- speaker: M1
+  text: |-
+    I want to catch up on what I didn't cover in the first Panoramic
+    View videos, both to sharpen how I explain it and to
+    sharpen my own understanding. When I watched back last week's video, I have to be honest,
+    the actual reality of what was happening in that walkthrough
+    wasn't clear to me, and it probably wasn't clear to anyone
+    watching either. I jumped straight into cohorts, telemetry, boundary pairs,
+    and Z3 checks, without first naming how the concepts
+    underneath come together to make that kind of analysis and
+    finding possible. Panoramic View is an amalgamation of things I learned organically
+    by working on production systems for years.
+- speaker: M1
+  text: |-
+    Even Z3 is a
+    recent find for me. I've used a lot of proofing tools before, though for years
+    I've verified state machine completeness by hand as
+    carefully as I could. So I knew what I was trying to prove, learned Z3 to prove
+    out an algorithm or state machine, and now feed those
+    findings back into my test suite to write the right tests
+    and validate capability. For a long time, I had the behavior before I had the words
+    for the behavior.
+- speaker: M1
+  text: |-
+    And when you don't have the right words, you end up with
+    gaps in understanding, even when your instincts are right. Pushing on this terminology and concept mapping is how we
+    make the analysis legible. So today I want to go back to first principles. Let's break the big ball of experience into separate
+    concepts you can hold one at a time, name the connective
+    tissue between them,
+    and tie it all back to why this mattered before AI and why
+    it's foundational for working with AI now.
+- speaker: M1
+  text: |-
+    Let's take a look at a quick clip from last week's video
+    catching silent 4% drops. Look at what's actually happening there. The service returns HTTP 200. I'm going to pause the teleprompter here.
+- speaker: M1
+  text: |-
+    And say, you know, I went through and I created this. Let me let me bring up the screen for what I want to
+    actually share here. Hello. Hi, I'm Mike.
+- speaker: M1
+  text: |-
+    So I've been reading off a script that I put together for
+    this episode. Yes, I'm using AI heavily with this. I'm going to go and stop texturing right there. You can see there's the script.
+- speaker: M1
+  text: Look at what's actually happening here. The service returns HTTP 200. The
+    edge of the screen. This is supposed to be a go back and rewatching a video.
+- speaker: M1
+  text: |-
+    But I'm going to pause that one there. And I'm going to go to another video that I had
+    specifically created for this episode. And really looking at what I was trying to describe as what
+    is this, you know,
+    silliness, this panoramic view thing that I'm talking about
+    anyway. And why does it matter is it's just a word.
+- speaker: M1
+  text: |-
+    It's just a name. It's just the thing that I've used for a group of tools
+    that I've been able to use to get some good value out of. So, reasoning with systems that I was new to before AI was
+    a thing. I had started to formalize them into a structured process
+    already then.
+- speaker: M1
+  text: |-
+    And over this last year with AI agents and building out the
+    experience of interacting with them,
+    I've found more and more value. Leaning into these concepts. So, I want to learn more about them myself. That I want to take it from just being here's some like
+    ideas that are kind of like gut based or intuition based or
+    experience based and turn them into more.
+- speaker: M1
+  text: |-
+    Like what were the foundational principles behind them? And again, all of this goes back to even this whole sound
+    above. Project that I'm doing here is, you know, the sound above
+    being what influenced the artists that you that you like to
+    listen to. So, which musicians did your favorite musician listen to
+    and what was the context in which they wrote their music?
+- speaker: M1
+  text: |-
+    What was influencing them in the world? You know, the sound above. And what was fun is, you know, finding out even that that
+    was, you know, the sound above. And what was fun is, you know, finding out even that that
+    was, you know, the sound above.
+- speaker: M1
+  text: |-
+    And what was fun is, you know, finding out even that that
+    was, you know, the sound above. And what was fun is, you know, finding out even that that
+    was, you know, the sound above. And what was fun is, you know, finding out even that that
+    was, you know, the sound above. that that was a pet term that had come up in in a podcast
+    and I just I just loved it you know so
+    much uh it's kind of stuck so when I started to really use
+    the AI tools here that was you know
+    this this panoramic view concept of mapping boundaries um
+    you know that that came from
+    you know being exposed to your functional programming and
+    then that came from being
+    exposed to things like AOP um aspect-oriented programming
+    um and you know love of logic
+    and seeing um you know like it was always about how can I
+    better understand the system I'm working
+    in um you know and catch uh logs that had a before and an
+    after state so I could always see
+    how things changed almost like a you know watch
+    you know watch
+    you know watch
+    that ticker tape of of a uh of the old uh stock brokers you
+    know they got that ticker tape and
+    they're and they're reading along and they know everything
+    that's happening just by following the
+    stream um so panoramic view was the collection of all of
+    all of that um and then some other um
+    um sense making concepts so again taking all of that
+    from those first videos I'm recognizing that I'm in the
+    process of learning the words while trying to learn what I
+    can do with AI to um take something I understand and find
+    the words and can I start to map that to
+    larger learning um like um
+    how to expand one's own domain knowledge and and how to um
+    make kind of leaps in in um connection
+    and concepts without getting trapped in um hallucination
+    limbo um so it's it's a lot of
+    trying to get a sense of like what do I know for a fact
+    because of a practical experience
+    so that way when I go and I say hey tell me more about this
+    concept because I just
+    kind of
+    stream of consciousness into the AI tool about whatever I'm
+    I'm facing um you know in in
+    the system as I'm working through it um what what what are
+    the concepts that behind that
+    what are laws and then being able to then use that just
+    like a hop and a skip over to
+    a new concept um and then find actual true novelty um and
+    actually grow total awareness
+    I know I it sounded awkward when I said it too but let me
+    play this here is that watch this what this
+    is is I've been playing around and building these videos
+    and I've even gone to the point of recording
+    a um my own voice and then using a chatterbox uh to build a
+    model of of my own voice so at least
+    that way when I'm being
+    read something by the computer it's it's me that's speaking
+    um at least um synthetically so this is
+    going to be uh pushing past intuition to share definition
+    panoramic view rewatch voice model
+    preview okay so this should be playing here give this a
+    listen this was I I I I presented
+    um that general predicament I I described of how do I go
+    from an idea that I can describe the practice
+    I did to what are the words for it and then what what what
+    definitions and what larger concepts do
+    do those um map too so here let's see survivorship bias and
+    absence as signal
+    okay let's hear what that what I have to say here this is a
+    narrated synthetic
+    voice preview for today's panoramic this is a narrated
+    synthetic voice preview for today's
+    panoramic view rewatch using a local voice model
+    conditioned on Mike Hall's voice corpus not a
+    recording of the live broadcast over the last week and
+    change several threads pulled together December
+    22nd and 23rd live
+    back demos the Ruby Friday's essay and 94 card engineering
+    deck and words that let us steer on
+    software craftsmanship with AI stepping back okay so that
+    um the boundary pairs was me discussing
+    around where where when you when you're mapping a domain
+    where do you find the start and stop of of
+    a of a process um and Z3 proofs that is the tool for
+    see that's the thing where I'm like starting to expose
+    myself to newer and broader concepts than
+    what I've traditionally been working with but through AI
+    saying okay I've got the state machine
+    that I know is is got a number of states it can be and I
+    want to prove out the workflows
+    and find permutations that I hadn't thought of before
+    and then turn those into something that I can own inside
+    the code base without adding in a
+    transparency on Z3 so anyway the point was I started off
+    saying I know I have a state machine
+    and I uh want to be able to verify all of its permutations
+    are there tools that can help me do
+    that yes and there's these these concepts called SMT and a
+    tool called Z3 then I work through a
+    number of of state machine proofs and this and got back the
+    report that said okay you know here's
+    this pair this movement this sequence you know was you know
+    should be permitted was not permitted
+    here's the permutation of every state this this this state
+    machine can be in okay now feed that
+    back in to build tests to validate uh in the code base you
+    know things like that um where
+    this is also part of like what the risks are I think of of
+    of AI is that you can also
+    start to use tools that you only kind of have a loose grasp
+    on what they do and how they operate
+    um and always leaves me a little bit of the anxiety of like
+    am I really using this tool
+    properly um you know it might seem to be uh doing um um
+    what I expected to do and I'm sure it is but
+    um um how to get to that level of confidence
+    um with the tool that's unfamiliar that's going beyond your
+    you know your current um current skill
+    set um and then Rudy Friday's was a look back on some
+    historical events but then um towards that
+    very idea of of how do I start to take um and and break
+    down the concepts that that the components
+    that are um uh are relevant for this you know panoramic
+    view idea and uh um I had interviewed
+    him on sure a long time ago and he's been a friend of of SCMC
+    for forever um but uh I just it's like
+    I can't this is where like you can do stuff with the AI
+    where you just kind of have an idea and I
+    don't know how much of that is is from what I've set up
+    from like what the tool would just do on
+    its own or would it have done something even better if I
+    was not in the you know in there
+    so anyway I I come up with this um set of of of laws that
+    that I agreed on um and had to generate
+    uh uh an article even before at night and I
+    published an article on LinkedIn so uh you know it's it's
+    about trying to say do I have the words
+    to describe the concept that I need to communicate um and
+    here's a bunch of words that that uh are
+    related to relatively complicated concepts but when you
+    start to mush them all together
+    uh they form a coherent um concept uh description
+    and yeah that that's the words that let us steer software
+    across mission with AI
+    okay so yeah these were recent articles um and then here we
+    are today December 31st
+    returning to first principles before today's rewatch today
+    means pulling panoramic view
+    apart from lived intuition into clear isolated concepts for
+    years my habits
+    in production lived ahead of my vocabulary you learn to squint
+    past screen dashboards
+    ask awkward questions before touching Legacy code and look
+    behind cues when things feel off
+    that leaves a words Gap you have the behavior before you
+    have the name for the behavior
+    so this has been a lot of me trying to talk through
+    trying to take um
+    um you know what are what our
+    practices and and and you don't necessarily have the words
+    for and and or I didn't necessarily have
+    the words for uh because I mean I I so many times it was
+    even if I had a word for like have you ever
+    read a book and uh you've you've only ever read a word in
+    it and it was there was this you know one
+    word you know like you know uh zafroid bebelbrox you know
+    let's let's talk about um nerdy references
+    here uh z-a-p-h-o-d uh b-e-e-b-l-e the box I I don't
+    remember but the point is is that um
+    you've only ever seen it written and then you meet other
+    people and they start and you hear them say
+    that word and it doesn't match how you would have said it
+    um or however you imagined it would sound
+    or you realize one they say it that it isn't that maybe you
+    hadn't even imagined uh how it
+    was pronounced um just because it it was just the word in
+    the story um so it didn't have
+    that extra Dimension you know
+    that shared Dimension the spoken uh Dimension um
+    and that it would be sometimes like that I realized working
+    in a uh in a system working
+    with lots of different teams even as well where it was just
+    we'd have the same basic concept but
+    it would be just different words for the same thing and it
+    would make things awkward like
+    is it the sre team is it the EMC team is it the monitoring
+    team with the observability
+    team it's like it didn't matter the point was is you know
+    we didn't have a shared consensus on on
+    what these terms when I had a need for something we didn't
+    always have a clear mapping to a shared
+    definition of the word so I I spent I've spent a lot of
+    time thinking about this um so having
+    the behavior before having them let me shut up and let the
+    computer me um say it again
+    that leaves a words gap you have the behavior before you
+    have the name for the behavior without
+    shared handles every team and every AI session has to guess
+    what the scale zero point is
+    first is a shared semantic library anchored by boundary
+    objects product operations engineering
+    support and AI tools all sit under different pressures and
+    incentives
+    you don't need to force everyone into one head you need a
+    mutual awareness
+    of definitions and agreement on what a word point okay I
+    worked in an organization I've worked in a
+    bunch of organizations where there would be kind of the old
+    guard and the new guard and the old
+    guard worked on the same exact systems that the new guard
+    was working but one was usually pointing
+    it as being like the integrator and the other one was well
+    the integrity the core system usually um
+    um and you know it isn't just one company but there would
+    be
+    um almost like different dialects of the English language
+    between different groups and they'd be
+    talking about the same thing but because of cultural
+    boundaries it wouldn't even be
+    like there would regularly be confusion about one system um
+    in particular to deal with
+    because it was just like this
+    weird oh that's the core systems we we don't really know
+    what's going on there so we would
+    regularly use the wrong term and then get corrected about
+    you know oh no it's not a it's B well okay
+    fine B or A doesn't matter I gotta talk one of them has to
+    do the thing that needed to do um you
+    know it but it wasn't always easy to get that information
+    because it wasn't easy to always you
+    know map it back to something concrete um
+    um the point was is that it was not easy uh but it was
+    necessary and I did spend a good amount of
+    time um mapping those terminologies uh so that way um I
+    would use the right term when speaking
+    to somebody from that group and if they referred to us I
+    also knew kind of how the old terms were
+    how the group that I was responsible for was referred to
+    because over decades the the relationship
+    had changed but the basic needs really hadn't um uh so
+    getting to a point where we had that I had
+    that ability to to kind of start using the right words when
+    I'm talking to the other group and
+    understanding that their their
+    dialect better made it easier also to find you know where
+    handoff points were in this system and
+    being able to say okay my system Maps this ID coming in
+    here with this time stamp and then your
+    system then has a corresponding act let's say whatever uh
+    that you know gives me the ID back
+    okay now I know that if I track what ID I hand it off to
+    you know that last you know ID that's sent
+    over into your system
+    um and then you'll know that the last ID that I sent you is
+    authoritatively the last ID in my
+    sequences as far as you're concerned um you know like uh
+    being able to to map those those those
+    seams became very useful in being able to find those right
+    shared words to talk about um but
+    I've also seen where
+    um not having the same shared vocabulary was used
+    politically too a little bit um so there's
+    there's also sometimes you have to know what the terms the
+    other group is is using
+    um so that way um you're never hung up what by using the
+    wrong term so I've you know seen it
+    where again where the uh
+    um the newer group is is using the newer terminology the
+    more in Vogue terminology
+    but the older group isn't so the newer group which has
+    usually been selling pretty hard to
+    the executive group um everybody's using the new terms now
+    because everybody wants to be using the
+    new terms because the new terms are in Vogue right we all
+    want to be in Vogue um but there's critical
+    things that need to be concerned about
+    um and if you want to effectively be able to be heard
+    inside of of that ecosystem you have to
+    use the invoke terms so keeping up with terminology is also
+    a challenge
+    um so yeah so building this semantic library is about
+    trying to say okay recognizing that
+    in a domain there's going to be different perspectives on
+    the same thing that because of
+    history or context we'll use different words but if we can
+    move towards having a shared uh definition
+    at least as you know engineering which is usually sitting
+    at the intersection of of
+    execution which usually is tied to the machine that gets
+    older and older every day so
+    the uh the embedded groups and concepts inside of there
+    will
+    need to have that map
+    out to uh the organization but also you can get it out to
+    the organization so that way we can all
+    they can then also ingest uh these concepts because you
+    know they want to find the right
+    words too um so here back back to this again let's let's
+    let's do it everyone into one's
+    engineering support and AI tool AI session has to guess
+    with the scale zero point off
+    my habits in production lived ahead of my vocabulary you
+    learn to squint past screen
+    dashboards ask awkward questions before touching Legacy
+    code and look behind cues when things feel
+    off that leaves a words Gap you have the behavior before
+    you have the name for the behavior without
+    shared handles every team and every AI session has to guess
+    what the scale zero point is
+    first is a shared semantic library anchored by boundary
+    objects product
+    operations engineering support and AI tools all sit under
+    different pressures and incentives
+    you don't need to force everyone into one head you need a
+    mutual awareness of definitions and
+    agreement on what a word points to in the system saying the
+    Gateway returned
+    http200 and saying check out settled stay two separate
+    facts held apart by a concrete boundary
+    object okay so that one went fast saying the http200
+    returns
+    uh example Gateway returned http200 and check out settled
+    say distinct facts instead of collapsing
+    into one vague story so yeah the Gateway returned 200 that's
+    you know for the engineer but what is
+    it really saying it's saying this check out settled stay
+    two separate facts held apart
+    by a concrete boundary object next are actor journeys and
+    decision intersections instead of
+    starting with static box diagrams follow an actual usage
+    path from start to finish what a person
+    partner webhook worker or AI agent tries to complete along
+    that path sit decision intersections
+    validation gates permissions cue locks flags and state
+    changes so that actor Journey is the
+    you know what is the starting state of the system for a
+    person making their first request into that
+    what happens inside of the system to what is finally uh how
+    does that resolve for for the uh the
+    actor in the system so it's just walking that as they're
+    moving along a sequence of steps
+    uh across the system and um just settling on the term for
+    it is um I've been struggling to to say
+    locate is this a user Journey is this a um um a customer
+    Journey mapping um because I'm like it
+    isn't always a customer that I want to be able to to track
+    it's it's you know it's an actor I want
+    I have and it's what I kept coming back to but this is like
+    just for me also coming to um a term
+    that I'm going to be adopting going forward when I'm
+    referring to the panoramic view
+    concept and one of the key things is the actor Journey the
+    usage path follow what a customer
+    partner webhook worker or AI agent tries to finish end to
+    end rather than starting with static
+    component boxes what is the goal what is the actor's
+    Journey uh and again also from the left
+    to the right you know whatever um so actor Journey okay
+    follow up with a customer partner webhook
+    worker or AI agent tries to finish end to end rather than
+    starting with static component boxes
+    right I'm thinking about it in in usage what does it there
+    was just always just one thing
+    about skateboarding is uh you could learn how to skateboard
+    how to
+    standing still you know which you know you're still ollieing
+    you're but you're you're in a
+    static position if you really want to do anything you have
+    to be rolling so you have to have you
+    know motion you know forward or backwards and you have to
+    do rolling ollie to be able to go over
+    something um so um you know i i look at just the slice uh
+    you know top down is that just the
+    flat ground ollie just static but you have to be moving
+    through the ollie and see uh
+    goes up and goes down whatever uh actor journey actor
+    journey okay so i'm going to be
+    consolidating the language around around these terms a
+    decision intersection
+    decision intersection every point where a live path meets
+    validation permissions q locks feature
+    flat
+    or state transitions yes and that is where something went
+    from unknown to known it's
+    on you know a decision was made something changed um so
+    decision intersection
+    conceptual scaffolding mapping real actor journeys across
+    decision decision intersections
+    reveals true blast radius and grounds architecture and how
+    the system actually runs
+    flags and state intersections that worker or AI agent tries
+    to complete along that path sit
+    decision intersections validation gates permissions cue
+    locks flags and state changes mapping real
+    usages through real decisions builds conceptual scaffolding
+    from the paths actually embedded in
+    the system once you track where work enters and where
+    decisions settle you can spot what the
+    system doesn't tell you about and I want to be clear I'm
+    not trying to like get anybody else to
+    use these terms this is me learning in public to um you
+    know taking something that I have done you
+    know for money and like all these processes and I've done
+    them you know in production systems
+    under pressure um in trying to
+    define these words so you know I'm not trying to make these
+    like a thing these are just the
+    words that I'm using because I gotta continue drilling in
+    and saying you know how well what
+    does actor journey really map to what does decision um uh
+    intersection what concepts does
+    that do those map to in a broader scheme of of
+    understanding software engineering systems engineering
+    um so here we go pick back up scaffolding from the paths
+    actually embedded in the system
+    once you track where work enters and where decisions settle
+    you can spot what the system
+    doesn't tell you about in World War II Abraham Wald looked
+    at returning bombers and noticed
+    bullet holes across the wings he pointed out the armor
+    belonged on the engines and cockpits because
+    planes hit there never returned to be counted http 200
+    charts mostly count survivors pairing each
+    affected finish exposes silent drops as open pairs trace a
+    tiny checkout example okay so that silent
+    traps is open pairs is but um it's it said you could start
+    a pair and there has to be a second
+    end you know it was Ingress egress was the term I was going
+    with and um then there's also error state
+    you know so it either went from A to B or what a to error
+    um you know exception some some interrupt
+    some something happened where it's it's abnormal behavior
+    or or something happened whatever it just
+    a known interrupt uh for for this pair but there's times
+    where neither happens
+    uh and being able to identify that open pair that uh we
+    started but
+    something happened uh where
+    we never got an error and we never got to a closing
+    statement so there's a branch
+    somewhere in that system that it is leaking out into um
+    somewhere else and we can now go
+    look for that so that's what what I meant by open pair
+    there
+    or two Abraham Wald looked at returning bombers and noticed
+    bullet holes across the wings he pointed
+    out the armor belonged on the engines and cockpits because
+    planes hit there never returned to be
+    counted http 200 charts mostly count survivors pairing each
+    start with an expected finish exposes
+    silent drops as open pairs trace a tiny checkout example
+    inside one teaching.com
+    diagram first a usage starts and records an ingress marker
+    second it reaches a decision
+    intersection where the Gateway answers http 200.
+- speaker: M1
+  text: |-
+    third the
+    downstream handoff to settle checkout
+    silently fails you didn't need more log volume to catch it
+    you needed clear words that don't confuse
+    answering a request with completing checkout from there
+    three account reconciliation puts three views
+    side by side the stated narrative people expect the
+    implemented topology enforced in code and
+    tests and the Observe runtime behavior with synthetic
+    control probes cleanly isolated from
+    customer traffic the tension between any two accounts shows
+    you exactly where a silent drop
+    or drifted assumption lives pre-ai that conceptual scaffolding
+    kept human teams from talking past
+    each other slowed tribal knowledge rot and exposed blast
+    radius
+    for editing Legacy workflows with AI collaborators it
+    becomes the whole foundation models move fast
+    and carry zero institutional memory using AI to test
+    definitions name intersections and expose
+    missing signals turn speed from silent drift into shared
+    steering the meta commentary essay launch
+    control cockpit and updated panoramic view Labs concepts
+    are all linked for today's live rewatch
+    paths and our eyes on what the system isn't telling us
+    so
+    I I worked through this skill set in in the panoramic view
+    Labs GitHub IO um
+    basically I had taken the instrumentation I had done it a
+    few different uh apps
+    I'd said
+    pull that
+    all out turn it into libraries and then re-instrument those
+    systems with the panoramic view Labs
+    and then start working on um helping me to come up with a
+    better um words
+    to better articulate these concepts um and I feed those
+    conversations in like you can see over here
+    that um
+    I feed those conversations in to uh the AI to generate the
+    scripts it uses tooling that I
+    have in in this repo um and in the media pipeline and Z
+    transcribe to generate a video and publish
+    it onto YouTube and then I I and then embed it in this uh
+    script um that you know walks me through uh
+    here I even have an outro uh to read off to uh let me uh
+    restart it like I'll bring it up here in a
+    second but I'm I'm used to these tools to like have this
+    this loop um and and iterating on on
+    what I'm learning as I'm going um here's the article that
+    was generated for this this video
+    um and it's um going to be you know up on and I host
+    everything on local host here
+    it might already be up on oh it's not up yet I'll have to
+    push it but um
+    you know I I go through the concepts
+    I update articles and um I say okay this is what I want to
+    talk about in the next um video
+    generate um this article generate the video um
+    from the article have my own uh voice uh which is using the
+    h2n com reflective reference um corpus
+    um because I did a very calm sounding uh and the microphone
+    was h2n calm reflective
+    and it does the read back for me and I I sit here and I
+    listen to um you know basically the same
+    stuff that went into building this essay and uh you know
+    with these definitions here now and um and
+    again not not saying that these are all my definitions here
+    this is survivorship bias
+    this is recognizing up an existing concept here uh but you
+    know as I go through this I'll be
+    continue to refine this but this is kind of feedback loop
+    now that I've got going um with
+    these tools and it's like I don't know it's
+    there's a lot that's possible with these tools and um
+    I'm trying to figure out again how much of this is
+    the concept I'm bringing here um because again I know that
+    I've worked with enough people to
+    know that what I'm talking about here isn't like
+    universally known I'm also aware that it's it's
+    actually useful
+    um I it's not um
+    it's it's not something that I think is um
+    um
+    when I say groundbreaking it's it's it's already well
+    established there's people that have that
+    do this you know before they they they know all the theory
+    and all of that but um that's uh still
+    it's worth sharing um because I do know that again these
+    are not universally known concepts and
+    that's thinking about these uh um ideas has I've seen in
+    other people help them
+    reason with the stuff that they're dealing with and in
+    working with the AI uh bringing these concepts
+    directly into conversations with it
+    um and and saying okay you know build the skills out and
+    consider these things when you're building
+    out a test suite you know what will be the actor's journey
+    you know I you know I'd like to say the
+    panoramic view because then you can just go and get the
+    skills and then you get everything and
+    you know that'd be cool and then it could you know refine
+    over time but the point is is that these uh
+    concepts map to broader ideas that are well-established
+    in the software industry and that this isn't totally you
+    know new or groundbreaking it's just uh
+    a path to connecting a lot of of of concepts that that that
+    um are related um and and they're worth
+    pursuing so when folks are looking at the AI
+    tools is just like being for brain rot I think there's a
+    way to use them for learning as well
+    and that's what I'm trying to do here and some of those
+    experimental videos you might have seen
+    me put out um um in the rambling and Amblin um and uh some
+    of those um the clips that are being
+    automatically generated are me building out these tool
+    chains and learning um about
+    you know what is possible here without just um letting
+    everything be uh generated via Dolly
+    um or uh you know what what can these tools do and yeah it
+    might be a little bit like a
+    weird video but seeing the video syncing up for unique
+    streams based off of the sound wave and
+    um it collects them all onto one unified video imperfect or
+    not uh it's that's you know that's
+    something to think about what these tools are capable of
+    doing um as an experiment you know
+    to understand it as well so that's that's like kind of like
+    where I'm at too um but anyway
+    uh yeah I'm gonna actually you know I'm gonna I'm gonna use
+    this as a as a chance to go ahead and
+    use that outro here let the uh let the tool save me okay so
+    it's gonna launch launch the outro and
+    text stream here so you can see here now bring those
+    isolated concepts back to the live viewer
+    from last week and everything has a place
+    to land the operational cohorts shows real users walking
+    the usage path the control cohort gives
+    us a known baseline without polluting production numbers
+    boundary pairs match each ingress against
+    an explicit egress or error turning survivorship bias into
+    an open pair you can query
+    Gates and weights Mark decision intersections where work pauses
+    or branches
+    and z3 checks let me prove whether a state machine is
+    complete instead of doing it only by hand then
+    feed any missing transitions straight back into automated
+    tests so the test suite validates real
+    capability here is why this matters to me so much pre-ai
+    building this conceptual scaffolding out of
+    real journeys and this isn't
+    Intersections was how you kept human teams from talking
+    past each other, stopped tribal knowledge from rotting, and
+    changed legacy systems without guessing. With AI, that same scaffolding isn't nice to have anymore. It's the whole foundation. An AI collaborator moves fast, carries zero institutional
+    history, and has different failure modes than a human
+    teammate.
+- speaker: M1
+  text: |-
+    If you and the AI don't share the same semantic library,
+    and the same map of where usages intersect, decisions speed,
+    just manufacturers drift faster. When both human and AI work off the same grounded scaffolding,
+    everybody can steer the same system. I'm still refining these words myself. That's part of doing
+    this in public.
+- speaker: M1
+  text: |-
+    Pulling apart habits that worked in the trenches, naming
+    the system, missing connective pieces, and checking whether
+    the explanation actually holds up. If one of these concepts still feels fuzzy, or if you have
+    a better word for a behavior you've been using for years
+    without a name,
+    tell me. And if you've got a story where a system looked green
+    because of survivorship bias while real work was silently
+    dropping, I'd love to hear it. The original demo, the concept notes, and this diagram are
+    all linked in the series notes.
+- speaker: M1
+  text: |-
+    I'll post the response recording once it's reviewed. Thanks for working through the first principles with me. On my call, let's keep our words clear, our maps tied to
+    real paths, and our eyes on what the system isn't telling
+    us. Thank you very much.
+- speaker: M1
+  text: That was generated by Gemini Hydrogen. I was reading it for the first time,
+    if you couldn't tell. I'll just go ahead and drink my drink. I should have drank
+    that beforehand.
+- speaker: M1
+  text: |-
+    But, yeah, that's: for better or for worse, I don't know. Like, it read better than I expected, but I've gone through
+    a couple iterations on this, and it's kind of getting the sibilance
+    and things like that that I can pronounce better. That's something I had to work with the AI when it builds
+    out the scripts to make sure that it: it will trip me up on the list. So: or be a tongue twister that I have too much trouble
+    with.
+- speaker: M1
+  text: So, yeah, doing that all with largely $20 subscriptions. All right. Gone on
+    long enough. Happy New Year, everybody.
+- speaker: M1
+  text: Take care. Bye. Doing the outro. Doing the outro.
+- speaker: M1
+  text: Doing the outro. All right. Bye, everybody. I'm going to stop doing the outro.

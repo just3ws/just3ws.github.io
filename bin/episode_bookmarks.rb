@@ -110,7 +110,48 @@ class EpisodeBookmarks
   end
 
   def build_obs_studio
-    pv_folder = folder('Active Recording: Panoramic View Rewatch', [
+    retro_folder = folder('Jan 1 Kickoff: 2026 Supercut & Recursive Year in Review', [
+      link('2026 Recursive Review Cockpit (/obs/cockpit/)', "#{SITE}/obs/cockpit/?ep=workbench-2026-retrospective"),
+      link('PRIMARY Supercut of Supercuts (14m 34s, i50h_ZULCp8)', 'https://youtu.be/i50h_ZULCp8'),
+      link('Dynamic Visual Lab (OpenPencil 4x4, D2, Mermaid & Telemetry)', "#{SITE}/series/studio-workbench/2026-retrospective/visual-lab/"),
+      link('OpenPencil 4x4 Executive Board (1920x1080 PNG)', "#{SITE}/assets/diagrams/2026-retrospective/executive-swimlane-board.png"),
+      link('4-Layer Recursive Research Plan & Stratigraphy', "#{SITE}/series/studio-workbench/2026-retrospective/research-plan/"),
+      link('Living 2027 Baseline Seed (Next Cycle Input)', "#{SITE}/series/studio-workbench/2026-retrospective/2027-seed/"),
+      link('Companion 3m 45s Synthetic Brief (imybshTIpus)', 'https://youtu.be/imybshTIpus'),
+      link('2026 Retrospective Executive Essay', "#{SITE}/2026/12/31/2026-retrospective-from-tokens-to-ontology.html"),
+      link('Interactive Perspective & Silence Visual Lab', "#{SITE}/panoramic-view/perspective-and-silence/"),
+      link('2026 Recursive Episode Page', "#{SITE}/series/studio-workbench/2026-retrospective/"),
+      link('2026 Recursive 3-Pane Workbench', "#{SITE}/series/studio-workbench/2026-retrospective/workbench/"),
+      link('2026 Live Rundown (6 Acts)', 'file:///Users/mike/github.com/just3ws/just3ws.github.io/obs/teleprompter/workbench-2026-retrospective-rundown.md'),
+      link('2026 Live Textream Script', 'file:///Users/mike/github.com/just3ws/just3ws.github.io/obs/teleprompter/workbench-2026-retrospective.textream'),
+      link('2026 OBS Live Run Sheet', 'file:///Users/mike/github.com/just3ws/just3ws.github.io/obs/teleprompter/workbench-2026-retrospective-obs-run-sheet.md')
+    ])
+
+    jan1_folder = folder('Next Recording (Fri Jan 1): Actor Journeys & Unspoken Angles', [
+      link('Jan 1 Launch Control Cockpit (/obs/cockpit/)', "#{SITE}/obs/cockpit/?ep=workbench-panoramic-perspective-and-paths"),
+      link('Interactive Perspective & Silence Visual Lab', "#{SITE}/panoramic-view/perspective-and-silence/"),
+      link('Jan 1 Episode Page', "#{SITE}/series/studio-workbench/panoramic-perspective-and-paths/"),
+      link('Jan 1 3-Pane Broadcast Workbench', "#{SITE}/series/studio-workbench/panoramic-perspective-and-paths/workbench/"),
+      link('Prior Dec 31 Video (NsLPOy8A46s)', 'https://youtu.be/NsLPOy8A46s'),
+      link('Ontology Essay (Signal & Noise x Panoramic View)', "#{SITE}/2026/12/31/ontology-shared-meaning-and-panoramic-view.html"),
+      link('Signal & Noise Prep Brief (Site)', "#{SITE}/series/studio-workbench/panoramic-perspective-and-paths/signal-and-noise-prep/"),
+      link('Signal & Noise: Is Ontology the AI Breakthrough (upVkmKSH2Ds)', 'https://youtu.be/upVkmKSH2Ds'),
+      link('Signal & Noise: Philosophy of Being One in a Krillion (OJlYcUbB6WE)', 'https://youtu.be/OJlYcUbB6WE'),
+      link('Jan 1 Prep Guide Post', "#{SITE}/2026/12/31/from-actor-journeys-to-unspoken-angles.html"),
+      link('Reaction: Browser-to-Backend Inventory (7 Seams)', "#{SITE}/ai/2026/08/20/system-cartography-part-2-browser-to-backend-inventory/"),
+      link('Reaction: Bill Scott (WebVisions 2013)', 'https://youtu.be/jH67SQDdOyQ'),
+      link('Reaction: Dan North (GOTO 2013)', 'https://youtu.be/Bp2lAiqGEMk'),
+      link('Reaction: Michael T. Nygard (GOTO 2014)', 'https://youtu.be/FwqdaF4lmzk'),
+      link('Reaction: Restoring a Hidden 4%', "#{SITE}/ai/2026/08/30/hunting-the-4-percent-defect-rails-cookie-overflow/"),
+      link('Reaction: Gil Tene (GOTO 2015)', 'https://youtu.be/Y8VYOpJ5LMo'),
+      link("Reaction: The Dashboard That Couldn't Hear", 'https://youtu.be/f9bJCB_ToYk'),
+      link('Reaction: Tea Leaves, Runes, and the Elephant', "#{SITE}/2026/12/05/tea-leaves-runes-and-the-elephant-the-fractal-feedback-loop-of-ai.html"),
+      link('Jan 1 Teleprompter Rundown', 'file:///Users/mike/github.com/just3ws/just3ws.github.io/obs/teleprompter/workbench-panoramic-perspective-and-paths-rundown.md'),
+      link('Jan 1 Textream Script', 'file:///Users/mike/github.com/just3ws/just3ws.github.io/obs/teleprompter/workbench-panoramic-perspective-and-paths.textream'),
+      link('Jan 1 OBS Run Sheet', 'file:///Users/mike/github.com/just3ws/just3ws.github.io/obs/teleprompter/workbench-panoramic-perspective-and-paths-obs-run-sheet.md')
+    ])
+
+    pv_folder = folder('Dec 31 Recording: Panoramic View Rewatch', [
       link('Episode Launch Control Cockpit (/obs/cockpit/)', "#{SITE}/obs/cockpit/?ep=workbench-panoramic-view-words-and-decisions"),
       link('Episode Page (/series/studio-workbench/panoramic-view-words-and-decisions/)', "#{SITE}/series/studio-workbench/panoramic-view-words-and-decisions/"),
       link('3-Pane Broadcast Workbench', "#{SITE}/series/studio-workbench/panoramic-view-words-and-decisions/workbench/"),
@@ -126,6 +167,8 @@ class EpisodeBookmarks
     ])
 
     entries = [
+      retro_folder,
+      jan1_folder,
       pv_folder,
       link('Episode Launch Control Cockpit (/obs/cockpit/)', "#{SITE}/obs/cockpit/"),
       link('Recording Playbook (/obs/)', "#{SITE}/obs/"),
@@ -196,7 +239,9 @@ class EpisodeBookmarks
       link('Studio Workbench Series Hub', "#{SITE}/series/studio-workbench/"),
       link('Episode 1: Sergio Pereira (Published)', "#{SITE}/series/the-sound-above/episode-01/"),
       link('Episode 2: Ray Hightower (Scheduled)', "#{SITE}/series/the-sound-above/episode-02/"),
-      link('Panoramic View Rewatch (Up Next)', "#{SITE}/series/studio-workbench/panoramic-view-words-and-decisions/"),
+      link('Jan 1 Iteration: Actor Journeys & Unspoken Angles', "#{SITE}/series/studio-workbench/panoramic-perspective-and-paths/"),
+      link('Interactive Perspective & Silence Visual Lab', "#{SITE}/panoramic-view/perspective-and-silence/"),
+      link('Dec 31 Session: Words & Decision Intersections', "#{SITE}/series/studio-workbench/panoramic-view-words-and-decisions/"),
       link('Studio Workbench YouTube Playlist', 'https://www.youtube.com/playlist?list=PLHsdpV47tSqk'),
       link('Media Pipeline Cockpit', 'https://media-pipeline.localhost/'),
       link('Live Broadcast Workbench', "#{SITE}/dehum/dashboard.html"),

@@ -107,7 +107,7 @@ def main() -> None:
     try:
         # 1. Render Typst slides -> 1920x1080 PNGs
         slide_pattern = work / "slide-{p}.png"
-        run([TYPST, "compile", "--format", "png", "--ppi", "120", str(SLIDES_TYP), str(slide_pattern)])
+        run([TYPST, "compile", "--root", str(SLIDES_TYP.parent.parent), "--format", "png", "--ppi", "120", str(SLIDES_TYP), str(slide_pattern)])
         slides = sorted(work.glob("slide-*.png"), key=lambda p: int(p.stem.split("-")[1]))
         if len(slides) != len(NARRATION):
             raise RuntimeError(f"Expected {len(NARRATION)} slides, Typst produced {len(slides)}")

@@ -40,6 +40,7 @@ This matrix governs task ownership, review obligations, and decision authority a
 | **Transcript Ingestion & Boundaries** | Boundary & Privacy Auditor | Forensic Archivist | Seam & Provenance Analyst, Practitioner Archive Advocate | Council Steward |
 | **Cross-Repo Job Lead & Peer Sync** | Council Steward | Job Lead Evaluator | Peer Liaison, Career Strategist | `wwworkremote.localhost` |
 | **Patreon Sponsorship & Campaign Tiers** | Council Steward | Patreon Integrator | Canon & Contract Arbiter, Oral History Broadcaster | Human Operator, `media-pipeline.localhost` |
+| **Recursive Episode Iteration & Reaction-Watch Prep** | Council Steward | Studio Workbench Iterator (`studio-workbench-iterator`) | Pavel, Seam & Provenance Analyst, Editorial Fact Checker, Accessibility Auditor, No Em Dashes Editor | Human Operator, Oral History Broadcaster, `media-pipeline.localhost` |
 
 ---
 

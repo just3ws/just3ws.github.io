@@ -335,6 +335,34 @@ class ObsSetupValidator
         fail("Theme drift on '#{token}': site #{site_hex} vs OBS #{obs_hex}")
       end
     end
+
+    typ_theme_path = File.join(ROOT, 'presentations', '_theme', 'digital-patina.typ')
+    if File.file?(typ_theme_path)
+      typ = File.read(typ_theme_path)
+      SHARED_THEME_TOKENS.each do |token|
+        site_hex = scss[/^\$#{Regexp.escape(token)}:\s*(#[0-9a-fA-F]{6})/, 1]
+        typ_hex = typ[/^#let #{Regexp.escape(token)}\s*=\s*rgb\("(#[0-9a-fA-F]{6})"\)/, 1]
+        if site_hex.nil? || typ_hex.nil?
+          fail("Theme token '#{token}' missing in site SCSS or presentations/_theme/digital-patina.typ")
+        elsif site_hex.downcase == typ_hex.downcase
+          pass("Typst theme token '#{token}' matches site (#{site_hex.downcase})")
+        else
+          fail("Typst theme drift on '#{token}': site #{site_hex} vs Typst #{typ_hex}")
+        end
+      end
+    else
+      fail("Shared Typst theme missing: #{typ_theme_path}")
+    end
+
+    retired_hex = /#(?:10212a|162c38|162d39|5eead4)/i
+    deck_files = Dir.glob(File.join(ROOT, 'presentations', '**', '*.{typ,py}')) +
+                 [File.join(ROOT, 'assets', 'diagrams', '2026-retrospective', 'executive-swimlane-board.html')]
+    leaks = deck_files.select { |p| File.file?(p) && File.read(p).match?(retired_hex) }
+    if leaks.empty?
+      pass("Zero retired off-brand palette hex codes in presentations/ and executive swimlane board")
+    else
+      fail("Retired off-brand palette found in: #{leaks.map { |p| p.sub("#{ROOT}/", '') }.join(', ')}")
+    end
   end
 
   def validate_curation_manifest

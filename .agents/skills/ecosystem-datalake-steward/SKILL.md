@@ -1,6 +1,6 @@
 ---
 name: ecosystem-datalake-steward
-description: Manages, queries, and maintains the ecosystem datalake across SQLite3 FTS5, DuckDB analytical views, JSONL streams, and timeline events spanning all 4 GitHub organizations (@just3ws, @ugtastic, @wwworkremote, @phalanxduel). Use when querying cross-repository commits, exploring historical milestones, running DuckDB queries, or updating datalake schemas.
+description: Manages, queries, and maintains the ecosystem datalake across SQLite3 FTS5, DuckDB analytical views, JSONL streams, and timeline events spanning all 5 GitHub organizations (@just3ws, @ugtastic, @wwworkremote, @phalanxduel, @panoramicviewlabs). Use when querying cross-repository commits, exploring historical milestones, running DuckDB queries, or updating datalake schemas.
 ---
 
 # /ecosystem-datalake-steward: Ecosystem Datalake & Control Plane

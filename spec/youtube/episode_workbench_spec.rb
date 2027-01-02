@@ -128,6 +128,45 @@ RSpec.describe 'Episode Semantic Dossier & Workbench (TASK-287)' do
     end
   end
 
+  describe 'Recursive workbench iteration and validation' do
+    it 'lists and inspects workbench iterations cleanly' do
+      stdout, _stderr, status = Open3.capture3(workbench_bin, 'list')
+      expect(status.success?).to be true
+      expect(stdout).to include('STUDIO WORKBENCH & PANORAMIC VIEW ITERATIONS')
+      expect(stdout).to include('workbench-panoramic-perspective-and-paths')
+
+      show_out, _err, show_status = Open3.capture3(workbench_bin, 'show', 'workbench-panoramic-perspective-and-paths')
+      expect(show_status.success?).to be true
+      expect(show_out).to include('Iterates On: workbench-panoramic-view-words-and-decisions')
+    end
+
+    it 'scaffolds a recursive successor dossier with iterate in a temp directory' do
+      require 'tmpdir'
+      Dir.mktmpdir do |tmpdir|
+        ep_dir = File.join(tmpdir, 'episodes')
+        tp_dir = File.join(tmpdir, 'teleprompter')
+        stdout, stderr, status = Open3.capture3(
+          workbench_bin, 'iterate', 'workbench-panoramic-perspective-and-paths',
+          '--slug', 'test-recursive-followup',
+          '--title', 'Test Recursive Followup',
+          '--date', '2027-01-02',
+          '--episodes-dir', ep_dir,
+          '--teleprompter-dir', tp_dir
+        )
+        expect(status.success?).to be(true), stderr
+        expect(stdout).to include('Scaffolded recursive iteration workbench-test-recursive-followup')
+
+        yml = YAML.safe_load(File.read(File.join(ep_dir, 'workbench-test-recursive-followup.yml')))
+        expect(yml['iterates_on']).to eq('workbench-panoramic-perspective-and-paths')
+        expect(yml['related_episodes']).to include('workbench-panoramic-perspective-and-paths', 'workbench-panoramic-view-words-and-decisions')
+        expect(yml['scheduled_date']).to eq('2027-01-02')
+        expect(File.exist?(File.join(tp_dir, 'workbench-test-recursive-followup.textream'))).to be true
+        expect(File.exist?(File.join(tp_dir, 'workbench-test-recursive-followup-rundown.md'))).to be true
+        expect(File.exist?(File.join(tp_dir, 'workbench-test-recursive-followup-obs-run-sheet.md'))).to be true
+      end
+    end
+  end
+
   describe 'Pipeline wrapper integration' do
     it 'delegates episode subcommand from bin/pipeline' do
       pipeline_bin = File.join(root_dir, 'bin', 'pipeline')

@@ -1,10 +1,12 @@
+#import "../_theme/digital-patina.typ": *
+
 #set page(
   width: 16in,
   height: 9in,
   margin: (top: 0.55in, bottom: 0.75in, left: 0.75in, right: 0.75in),
-  fill: rgb("#10212a"),
+  fill: paper-canvas,
   footer: [
-    #set text(size: 13pt, fill: rgb("#9ab0bc"))
+    #set text(font: font-mono, size: 11.5pt, fill: ink-muted)
     #grid(
       columns: (1fr, auto),
       [Synthetic voice preview (Chatterbox Turbo conditioned on Mike Hall's voice corpus) · Not a live broadcast recording],
@@ -12,26 +14,28 @@
     )
   ],
 )
-#set text(font: "Helvetica Neue", size: 23pt, fill: rgb("#f2f4ed"))
+#set text(font: font-sans, size: 23pt, fill: ink-main)
 #set par(leading: 0.48em)
 
 #let slide_eyebrow(label) = {
-  text(size: 14pt, weight: "bold", fill: rgb("#ffd28a"), tracking: 0.08em)[#upper(label)]
+  text(font: font-mono, size: 12pt, weight: "bold", fill: amber-accent, tracking: 0.08em)[#upper(label)]
   v(0.15em)
 }
 
 #let slide_title(t) = {
-  text(size: 36pt, weight: "bold", fill: rgb("#ffffff"))[#t]
+  text(font: font-serif, size: 37pt, weight: "bold", fill: ink-heading)[#t]
+  v(0.15em)
+  line(length: 100%, stroke: 1.5pt + border-book)
   v(0.25em)
 }
 
-#let callout(body, accent: "#ffd28a") = {
+#let callout(body, accent: "#0f766e") = {
   box(
     width: 100%,
-    fill: rgb("#162d39"),
-    stroke: (left: 5pt + rgb(accent), rest: 1pt + rgb("#27495b")),
+    fill: paper-card,
+    stroke: (left: 4pt + rgb(accent), rest: 1pt + border-book),
     inset: 16pt,
-    radius: 6pt,
+    radius: 4pt,
     body,
   )
 }
@@ -97,7 +101,7 @@ Example: `"Gateway returned HTTP 200"` and `"Checkout settled"` stay distinct fa
 - *Actor Journey (Usage Path):* Follow what a customer, partner webhook, worker, or AI agent tries to finish end to end, rather than starting with static component boxes.
 - *Decision Intersection:* Every point where a live path meets validation, permissions, queue locks, feature flags, or state transitions.
 #v(0.35em)
-#callout(accent: "#ffd28a")[
+#callout(accent: "#b45309")[
   *Conceptual Scaffolding:* Mapping real actor journeys across decision intersections reveals true blast radius and grounds architecture in how the system actually runs.
 ]
 
@@ -129,7 +133,7 @@ Example: `"Gateway returned HTTP 200"` and `"Checkout settled"` stay distinct fa
     Actor submits checkout. \
     `ingress` recorded with `pair_id`.
   ],
-  callout(accent: "#ffd28a")[
+  callout(accent: "#b45309")[
     *2. Decision Intersection* \
     Edge gateway answers `HTTP 200`. \
     Do not stop counting here.
@@ -172,7 +176,7 @@ Keep three separate accounts in view beside one another:
     *Pre-AI Reality* \
     Conceptual scaffolding aligned human silos, slowed tribal-knowledge rot, and exposed blast radius before changing legacy flows.
   ],
-  callout(accent: "#ffd28a")[
+  callout(accent: "#b45309")[
     *With AI Collaborators* \
     Models arrive fast with zero institutional memory. Shared definitions and decision maps stop rapid code generation from manufacturing silent drift.
   ],

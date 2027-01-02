@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-31T12:34:22-06:00",
-  "total_nodes": 505,
-  "total_links": 919,
+  "generated_at": "2027-01-01T19:34:52-06:00",
+  "total_nodes": 510,
+  "total_links": 970,
   "clusters": {
     "Conference": {
       "color": "#0284c7",
@@ -510,6 +510,15 @@
       "description": "A system-cartography method that reconciles stakeholder understanding, implemented decisions, and runtime evidence along real actor journeys."
     },
     {
+      "id": "concept-ontology",
+      "label": "Ontology",
+      "type": "Concept",
+      "group": 7,
+      "url": "/2026/12/31/ontology-shared-meaning-and-panoramic-view.html",
+      "val": 14,
+      "description": "A shared model of what exists in a domain or system, what those terms point to, how things relate, and what state transitions or actions are permitted."
+    },
+    {
       "id": "concept-shared-semantic-library",
       "label": "Shared Semantic Library",
       "type": "Concept",
@@ -652,6 +661,24 @@
       "url": "/ai/2026/09/02/what-aspect-oriented-programming-is/",
       "val": 16,
       "description": "A plain-language introduction to aspects, join points, pointcuts, advice, and cross-cutting concerns, grounded in Mike Hall's PostSharp work."
+    },
+    {
+      "id": "article-2026-12-31-2026-retrospective-from-tokens-to-ontology",
+      "label": "2026 Retrospective: Where I Started, What Broke, and Where We Landed Entering 2027",
+      "type": "Archive Article",
+      "group": 8,
+      "url": "/2026/12/31/2026-retrospective-from-tokens-to-ontology.html",
+      "val": 16,
+      "description": "An evidence-backed 2026 retrospective across git commits, 96 essays, and 273 videos: starting from arcade token hype and scattered portfolio files to consolidated identity, autonomous local tools, and falsifiable ontology entering 2027."
+    },
+    {
+      "id": "article-2026-12-31-ontology-shared-meaning-and-panoramic-view",
+      "label": "What Is Ontology, Really? What Is and Isn't Working Between Signal & Noise and Panoramic View",
+      "type": "Archive Article",
+      "group": 8,
+      "url": "/2026/12/31/ontology-shared-meaning-and-panoramic-view.html",
+      "val": 16,
+      "description": "Ingesting and analyzing two Signal & Noise videos (TechWithCorey on operational AI ontologies and Dawson Pate on stepping out of the swarm): what is and isn't working toward an ontology, and how the concept influences everything pulled into Panoramic View ahead of Friday, January 1, 2027."
     },
     {
       "id": "article-2026-12-31-pushing-past-intuition-to-shared-definition",
@@ -4497,6 +4524,15 @@
       "description": "Deterministic Game Engines, Server Authority & Software Craftsmanship"
     },
     {
+      "id": "workbench-2026-retrospective",
+      "label": "Panoramic View: 2026 Recursive Year in Review: From Arcade Tokens to Living 2027 Seeds",
+      "type": "Episode",
+      "group": 9,
+      "url": "/series/studio-workbench/",
+      "val": 18,
+      "description": "Recursive Multi-Source Year in Review -> Living 2027 Seed Architecture"
+    },
+    {
       "id": "workbench-audio-fix-power-lines",
       "label": "Studio Workbench: Testing the Audio Fix Under the Power Lines",
       "type": "Episode",
@@ -4540,6 +4576,15 @@
       "url": "/series/studio-workbench/",
       "val": 18,
       "description": "Setting up the workbench and choosing process cinema over the auteur posture"
+    },
+    {
+      "id": "workbench-panoramic-perspective-and-paths",
+      "label": "Panoramic View: Actor Journeys, Decision Intersections, and Unspoken Angles",
+      "type": "Episode",
+      "group": 9,
+      "url": "/series/studio-workbench/",
+      "val": 18,
+      "description": "Actor Journeys, Decision Intersections, Survivorship Bias, and Bistable Perspectives"
     },
     {
       "id": "workbench-panoramic-ui-to-4d",
@@ -5166,7 +5211,61 @@
     },
     {
       "source": "concept-panoramic-view",
+      "target": "concept-ontology",
+      "relationship": "related_concept",
+      "weight": 2
+    },
+    {
+      "source": "concept-panoramic-view",
       "target": "proj-opentelemetry",
+      "relationship": "related_concept",
+      "weight": 2
+    },
+    {
+      "source": "concept-ontology",
+      "target": "concept-panoramic-view",
+      "relationship": "related_concept",
+      "weight": 2
+    },
+    {
+      "source": "concept-ontology",
+      "target": "concept-shared-semantic-library",
+      "relationship": "related_concept",
+      "weight": 2
+    },
+    {
+      "source": "concept-ontology",
+      "target": "concept-boundary-object",
+      "relationship": "related_concept",
+      "weight": 2
+    },
+    {
+      "source": "concept-ontology",
+      "target": "concept-actor-journey",
+      "relationship": "related_concept",
+      "weight": 2
+    },
+    {
+      "source": "concept-ontology",
+      "target": "concept-decision-intersection",
+      "relationship": "related_concept",
+      "weight": 2
+    },
+    {
+      "source": "concept-ontology",
+      "target": "concept-survivorship-bias",
+      "relationship": "related_concept",
+      "weight": 2
+    },
+    {
+      "source": "concept-ontology",
+      "target": "concept-three-account-reconciliation",
+      "relationship": "related_concept",
+      "weight": 2
+    },
+    {
+      "source": "concept-ontology",
+      "target": "concept-conceptual-scaffolding",
       "relationship": "related_concept",
       "weight": 2
     },
@@ -5617,6 +5716,114 @@
     {
       "source": "article-2026-09-02-what-aspect-oriented-programming-is",
       "target": "proj-opentelemetry",
+      "relationship": "explains",
+      "weight": 3
+    },
+    {
+      "source": "article-2026-12-31-2026-retrospective-from-tokens-to-ontology",
+      "target": "concept-panoramic-view",
+      "relationship": "explains",
+      "weight": 3
+    },
+    {
+      "source": "article-2026-12-31-2026-retrospective-from-tokens-to-ontology",
+      "target": "concept-ontology",
+      "relationship": "explains",
+      "weight": 3
+    },
+    {
+      "source": "article-2026-12-31-2026-retrospective-from-tokens-to-ontology",
+      "target": "concept-shared-semantic-library",
+      "relationship": "explains",
+      "weight": 3
+    },
+    {
+      "source": "article-2026-12-31-2026-retrospective-from-tokens-to-ontology",
+      "target": "concept-actor-journey",
+      "relationship": "explains",
+      "weight": 3
+    },
+    {
+      "source": "article-2026-12-31-2026-retrospective-from-tokens-to-ontology",
+      "target": "concept-decision-intersection",
+      "relationship": "explains",
+      "weight": 3
+    },
+    {
+      "source": "article-2026-12-31-2026-retrospective-from-tokens-to-ontology",
+      "target": "concept-survivorship-bias",
+      "relationship": "explains",
+      "weight": 3
+    },
+    {
+      "source": "article-2026-12-31-2026-retrospective-from-tokens-to-ontology",
+      "target": "concept-three-account-reconciliation",
+      "relationship": "explains",
+      "weight": 3
+    },
+    {
+      "source": "article-2026-12-31-2026-retrospective-from-tokens-to-ontology",
+      "target": "concept-conceptual-scaffolding",
+      "relationship": "explains",
+      "weight": 3
+    },
+    {
+      "source": "article-2026-12-31-2026-retrospective-from-tokens-to-ontology",
+      "target": "concept-software-craftsmanship",
+      "relationship": "explains",
+      "weight": 3
+    },
+    {
+      "source": "article-2026-12-31-ontology-shared-meaning-and-panoramic-view",
+      "target": "concept-ontology",
+      "relationship": "explains",
+      "weight": 3
+    },
+    {
+      "source": "article-2026-12-31-ontology-shared-meaning-and-panoramic-view",
+      "target": "concept-panoramic-view",
+      "relationship": "explains",
+      "weight": 3
+    },
+    {
+      "source": "article-2026-12-31-ontology-shared-meaning-and-panoramic-view",
+      "target": "concept-shared-semantic-library",
+      "relationship": "explains",
+      "weight": 3
+    },
+    {
+      "source": "article-2026-12-31-ontology-shared-meaning-and-panoramic-view",
+      "target": "concept-boundary-object",
+      "relationship": "explains",
+      "weight": 3
+    },
+    {
+      "source": "article-2026-12-31-ontology-shared-meaning-and-panoramic-view",
+      "target": "concept-actor-journey",
+      "relationship": "explains",
+      "weight": 3
+    },
+    {
+      "source": "article-2026-12-31-ontology-shared-meaning-and-panoramic-view",
+      "target": "concept-decision-intersection",
+      "relationship": "explains",
+      "weight": 3
+    },
+    {
+      "source": "article-2026-12-31-ontology-shared-meaning-and-panoramic-view",
+      "target": "concept-survivorship-bias",
+      "relationship": "explains",
+      "weight": 3
+    },
+    {
+      "source": "article-2026-12-31-ontology-shared-meaning-and-panoramic-view",
+      "target": "concept-three-account-reconciliation",
+      "relationship": "explains",
+      "weight": 3
+    },
+    {
+      "source": "article-2026-12-31-ontology-shared-meaning-and-panoramic-view",
+      "target": "concept-conceptual-scaffolding",
       "relationship": "explains",
       "weight": 3
     },
@@ -9719,6 +9926,78 @@
       "weight": 2
     },
     {
+      "source": "workbench-2026-retrospective",
+      "target": "concept-ontology",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-2026-retrospective",
+      "target": "concept-actor-journey",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-2026-retrospective",
+      "target": "concept-decision-intersection",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-2026-retrospective",
+      "target": "concept-survivorship-bias",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-2026-retrospective",
+      "target": "concept-boundary-object",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-2026-retrospective",
+      "target": "concept-shared-semantic-library",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-2026-retrospective",
+      "target": "concept-three-account-reconciliation",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-2026-retrospective",
+      "target": "concept-conceptual-scaffolding",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-2026-retrospective",
+      "target": "topic-system-cartography",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-2026-retrospective",
+      "target": "concept-panoramic-view",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-2026-retrospective",
+      "target": "concept-software-craftsmanship",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-2026-retrospective",
+      "target": "ug-scmc--mchenry-county-",
+      "relationship": "grounded_in_community",
+      "weight": 2
+    },
+    {
       "source": "workbench-audio-fix-power-lines",
       "target": "ug-scmc--mchenry-county-",
       "relationship": "grounded_in_community",
@@ -9810,6 +10089,78 @@
     },
     {
       "source": "workbench-hello-world",
+      "target": "ug-scmc--mchenry-county-",
+      "relationship": "grounded_in_community",
+      "weight": 2
+    },
+    {
+      "source": "workbench-panoramic-perspective-and-paths",
+      "target": "concept-ontology",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-panoramic-perspective-and-paths",
+      "target": "concept-actor-journey",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-panoramic-perspective-and-paths",
+      "target": "concept-decision-intersection",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-panoramic-perspective-and-paths",
+      "target": "concept-survivorship-bias",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-panoramic-perspective-and-paths",
+      "target": "concept-boundary-object",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-panoramic-perspective-and-paths",
+      "target": "concept-shared-semantic-library",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-panoramic-perspective-and-paths",
+      "target": "concept-three-account-reconciliation",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-panoramic-perspective-and-paths",
+      "target": "concept-conceptual-scaffolding",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-panoramic-perspective-and-paths",
+      "target": "topic-system-cartography",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-panoramic-perspective-and-paths",
+      "target": "concept-panoramic-view",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-panoramic-perspective-and-paths",
+      "target": "concept-software-craftsmanship",
+      "relationship": "explores_concept",
+      "weight": 3
+    },
+    {
+      "source": "workbench-panoramic-perspective-and-paths",
       "target": "ug-scmc--mchenry-county-",
       "relationship": "grounded_in_community",
       "weight": 2

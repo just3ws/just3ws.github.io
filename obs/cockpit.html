@@ -373,7 +373,9 @@ description: "Episode preparation workflow, baseline context, research links, 6-
           if (digits) requestedKey = 'episode-' + digits.padStart(2, '0');
         }
       }
-      const defaultKey = episodes['workbench-panoramic-view-words-and-decisions'] ? 'workbench-panoramic-view-words-and-decisions' : keys[keys.length - 1];
+      const defaultKey = episodes['workbench-panoramic-perspective-and-paths']
+        ? 'workbench-panoramic-perspective-and-paths'
+        : (episodes['workbench-panoramic-view-words-and-decisions'] ? 'workbench-panoramic-view-words-and-decisions' : keys[keys.length - 1]);
       let activeKey = (requestedKey && episodes[requestedKey]) ? requestedKey : defaultKey;
       let activeStage = '1';
 
@@ -474,6 +476,26 @@ description: "Episode preparation workflow, baseline context, research links, 6-
           items.push({ title: 'OpenPencil Editable Source (.fig on GitHub)', url: GITHUB_REPO + '/assets/diagrams/panoramic-view-foundations-rewatch/one-intention-one-boundary.fig', role: 'FIG', ctx: 'Editable teaching diagram source.' });
           items.push({ title: 'OBS Run Sheet (GitHub)', url: GITHUB_REPO + '/obs/teleprompter/' + key + '-obs-run-sheet.md', role: 'RUNSHEET', ctx: 'Public scene assignments and run-of-show sequence.' });
         }
+        if (key === 'workbench-panoramic-perspective-and-paths') {
+          items.push({ title: 'Essay: What Is Ontology, Really? (Signal & Noise x PV)', url: '/2026/12/31/ontology-shared-meaning-and-panoramic-view.html', role: 'ESSAY', ctx: 'Full analysis of what is and isn\'t working toward an ontology across Panoramic View and Signal & Noise.' });
+          items.push({ title: 'Signal & Noise Prep Brief & Transcript Cues', url: '/series/studio-workbench/panoramic-perspective-and-paths/signal-and-noise-prep/', role: 'PREP', ctx: 'Chaptered transcription and cue brief for upVkmKSH2Ds (Ontology) and OJlYcUbB6WE (Krill Swarm).' });
+          items.push({ title: 'Interactive Perspective & Silence Visual Lab', url: '/panoramic-view/perspective-and-silence/', role: 'LAB', ctx: 'Bistable Rubin Vase, Necker Cube, and 4-Angle HTTP 200 live toggles.' });
+          items.push({ title: 'Companion Prep Guide (Dec 31 -> Jan 1)', url: '/2026/12/31/from-actor-journeys-to-unspoken-angles.html', role: 'ESSAY', ctx: 'Reiterates Dec 31 findings and lists queued reaction-watch articles & videos.' });
+          items.push({ title: 'OBS Run Sheet (GitHub)', url: GITHUB_REPO + '/obs/teleprompter/' + key + '-obs-run-sheet.md', role: 'RUNSHEET', ctx: 'Public scene assignments and reaction-watch run of show.' });
+          items.push({ title: 'Prior Session (Dec 31): Words & Decisions', url: '/obs/cockpit/?ep=workbench-panoramic-view-words-and-decisions', role: 'PRIOR', ctx: 'Thursday December 31, 2026 launch cockpit & recording.' });
+        }
+        if (key === 'workbench-2026-retrospective') {
+          items.push({ title: 'Dynamic Visual Lab (Animated Telemetry, D2, Mermaid & OpenPencil)', url: '/series/studio-workbench/2026-retrospective/visual-lab/', role: 'VISUALS', ctx: 'Interactive Q1-Q4 scrubber, OpenPencil 4x4 swimlane board (.fig/.png/.svg), D2 Q1 vs Q4, Mermaid & Vega-Lite v5.' });
+          items.push({ title: 'OpenPencil 4x4 Executive Swimlane Board (1920x1080 PNG)', url: '/assets/diagrams/2026-retrospective/executive-swimlane-board.png', role: 'BOARD', ctx: 'Compiled 4 dimensions x 4 quarters executive canvas exported via @open-pencil/cli.' });
+          items.push({ title: '4-Layer Recursive Research Plan & Stratigraphy', url: '/series/studio-workbench/2026-retrospective/research-plan/', role: 'PLAN', ctx: 'Chronological vs. conceptual stratigraphy, quiet git valleys, unified stream, 3-pass loop, KEXP/Lake, and rewatch queue.' });
+          items.push({ title: '2027 Living Baseline Seed (Output -> Next Cycle Input)', url: '/series/studio-workbench/2026-retrospective/2027-seed/', role: 'SEED', ctx: 'Distilled 2027 principles, Pit of Success, catalog governance targets, 3 strategic inflections, and prompt seeds.' });
+          items.push({ title: 'Signal & Noise Pre-AI Foundations Synthesis (9 Talks, 38.6K Words)', url: '/series/studio-workbench/foundations-synthesis/', role: 'KB', ctx: 'Hickey, Woods, Watts, Cook, Beer, 4D, Homology, Union-Find, and Emergence mapped to Panoramic View.' });
+          items.push({ title: 'Retrospective Executive Essay (Jan 2026 -> 2027)', url: '/2026/12/31/2026-retrospective-from-tokens-to-ontology.html', role: 'ESSAY', ctx: 'Executive root synthesis linking down into stratigraphy, case studies, and 2027 seeds.' });
+          items.push({ title: 'Interactive Perspective & Silence Visual Lab', url: '/panoramic-view/perspective-and-silence/', role: 'LAB', ctx: 'Bistable Rubin Vase, Necker Cube, and 4-Angle HTTP 200 live toggles for Act 4.' });
+          items.push({ title: 'Typst Rewatch Slide Source (GitHub)', url: GITHUB_REPO + '/presentations/2026-retrospective/slides.typ', role: 'SLIDES', ctx: '10-slide 1920x1080 Typst deck rendered cleanly with zero em dashes.' });
+          items.push({ title: 'Chatterbox Turbo Render Pipeline (GitHub)', url: GITHUB_REPO + '/presentations/2026-retrospective/render_video.py', role: 'SCRIPT', ctx: 'Voice synthesis + FFmpeg concatenation producing imybshTIpus.' });
+          items.push({ title: 'OBS Run Sheet (GitHub)', url: GITHUB_REPO + '/obs/teleprompter/' + key + '-obs-run-sheet.md', role: 'RUNSHEET', ctx: 'Public scene assignments and 6-act live rewatch run of show.' });
+        }
         (ep.receipts || []).forEach(function (r) {
           if (r && r.url) items.push({ title: r.title || 'Archival Receipt', url: r.url, role: 'RECEIPT', ctx: r.summary || 'Primary-source receipt cited during the episode.' });
         });
@@ -481,15 +503,18 @@ description: "Episode preparation workflow, baseline context, research links, 6-
           if (a && a.url) items.push({ title: a.title || 'Research Source', url: a.url, role: (a.type || 'RESEARCH').toUpperCase().slice(0, 10), ctx: 'Research context attached to this episode baseline.' });
         });
 
-        return { id: 'ep_active', title: 'Episode ' + num + ' Context, Scripts & Research', items: items };
+        return { id: 'ep_active', title: (num ? ('Episode ' + num) : labelPrefix) + ' Context, Scripts & Research', items: items };
       }
 
       function stageDefs(ep) {
-        const key = ep.key || 'workbench-panoramic-view-words-and-decisions';
+        const key = ep.key || 'workbench-panoramic-perspective-and-paths';
+        const isWorkbench = key.indexOf('workbench-') === 0;
         const isEpTarget = key === 'workbench-panoramic-view-words-and-decisions';
+        const isJan1Target = key === 'workbench-panoramic-perspective-and-paths';
+        const isRetroTarget = key === 'workbench-2026-retrospective';
         const num = ep.episode ? String(ep.episode).padStart(2, '0') : null;
-        const epTargetPath = isEpTarget
-          ? '/series/studio-workbench/panoramic-view-words-and-decisions/'
+        const epTargetPath = isWorkbench
+          ? ('/series/studio-workbench/' + (ep.slug || key.replace(/^workbench-/, '')) + '/')
           : ('/series/the-sound-above/' + key + '/');
         return {
           '1': {
@@ -511,7 +536,7 @@ description: "Episode preparation workflow, baseline context, research links, 6-
             summary: 'Pull the primary sources into the episode dossier so viewers can inspect the exact same transcripts, receipts, and diagrams shown during the stream.',
             checks: [
               { id: 's2_sources', text: 'Verified source video, transcript, and research attachments', sub: 'All research links appear in the Episode Context pane on the right.' },
-              { id: 's2_diagram', text: isEpTarget ? 'Checked one-intention-one-boundary.fig / .png legibility at 1080p' : 'Verified archival receipts and Wayback captures', sub: isEpTarget ? 'assets/diagrams/panoramic-view-foundations-rewatch/' : 'Check chapters and transcripts' }
+              { id: 's2_diagram', text: isRetroTarget ? 'Verified 2026 Research Plan metrics, Typst slides, and YouTube rewatch video (imybshTIpus)' : (isJan1Target ? 'Verified /panoramic-view/perspective-and-silence/ toggles and reaction links' : (isEpTarget ? 'Checked one-intention-one-boundary.fig / .png legibility at 1080p' : 'Verified archival receipts and Wayback captures')), sub: isRetroTarget ? '/series/studio-workbench/2026-retrospective/research-plan/' : (isJan1Target ? 'Test Rubin Vase, Necker Cube, and 4-Angle HTTP 200 switches' : (isEpTarget ? 'assets/diagrams/panoramic-view-foundations-rewatch/' : 'Check chapters and transcripts')) }
             ],
             commands: IS_LOCALHOST && num ? [
               { tag: 'Regenerate Prompter Package', cmd: 'ruby bin/episode_workbench.rb prepare ' + Number(num) + ' --force' }

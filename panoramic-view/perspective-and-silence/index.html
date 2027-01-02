@@ -1,0 +1,337 @@
+---
+layout: minimal
+title: "Actor Journeys, Decision Intersections & Unspoken Angles | Interactive Visual Lab"
+description: "Interactive visual lab for Friday, January 1, 2027: bistable figure-ground perception, perspective flips, rolling actor journeys, decision intersections, and survivorship bias."
+breadcrumb: "Perspective & Silence Lab"
+breadcrumb_parent_name: "Panoramic View"
+breadcrumb_parent_url: "/panoramic-view/"
+permalink: /panoramic-view/perspective-and-silence/
+body_class: surface-editorial
+---
+
+<article class="page pv-perspective-page">
+  {% include breadcrumbs.html %}
+
+  <header class="pv-lab-hero">
+    <p class="pv-lab-kicker">Iteration Prep &middot; Friday, January 1, 2027 (Building on Dec 31, 2026)</p>
+    <h1>Multiple Angles in One Artifact, and What Silence Leaves Out</h1>
+    <p class="pv-lab-lede">
+      In Thursday's recording, several handles clicked in real time: <em>Actor Journey</em> as a rolling ollie rather than a standing trick, <em>Decision Intersection</em> as the moment unknown turns to known, <em>Open Pairs</em> for unclosed branches, and different team dialects talking past each other over the same seam. This interactive visual page turns those ideas into four inspection lenses you can toggle live on screen.
+    </p>
+    <div class="pv-lab-actions">
+      <a class="pv-lab-btn primary" href="/obs/cockpit/?ep=workbench-panoramic-perspective-and-paths">Open Jan 1 Launch Control Cockpit</a>
+      <a class="pv-lab-btn" href="/series/studio-workbench/panoramic-perspective-and-paths/">Jan 1 Episode Page</a>
+      <a class="pv-lab-btn" href="/2026/12/31/from-actor-journeys-to-unspoken-angles.html">Read Companion Guide</a>
+    </div>
+  </header>
+
+  <section class="pv-lab-section" aria-labelledby="rubin-heading">
+    <div class="pv-lab-section-head">
+      <p class="pv-lab-kicker">01 &middot; Figure, Ground &amp; Negative Space</p>
+      <h2 id="rubin-heading">Same Pixels, Two Realities (Rubin's Vase &amp; Absence as Signal)</h2>
+      <p>
+        When our eyes lock onto the bright center shape, everything around it fades into empty background. Flip figure and ground, and the silent margin turns out to hold the faces staring across the gap. Monitoring that only counts returning HTTP 200 responses makes the exact same mistake.
+      </p>
+    </div>
+
+    <div class="pv-lab-card pv-bistable-grid">
+      <div class="pv-bistable-stage">
+        <svg id="rubin-svg" viewBox="0 0 420 280" width="420" height="280" role="img" aria-labelledby="rubin-svg-title rubin-svg-desc" class="pv-svg-frame" data-mode="vase">
+          <title id="rubin-svg-title">Bistable vase and two faces optical illusion</title>
+          <desc id="rubin-svg-desc">Symmetric silhouette forming either a white chalice in the center or two dark faces in profile looking across the middle gap.</desc>
+          <rect x="0" y="0" width="420" height="280" class="rubin-bg" />
+          <!-- Left profile (negative space face) -->
+          <path class="rubin-faces" d="M0,0 L125,0 C112,26 116,44 134,58 C148,68 150,82 138,94 C132,100 132,110 144,122 C156,134 156,144 142,150 C138,153 144,160 150,165 C154,169 148,176 142,179 C147,184 146,192 136,196 C126,200 126,216 142,232 C156,246 154,264 128,280 L0,280 Z" />
+          <!-- Right profile (negative space face) -->
+          <path class="rubin-faces" d="M420,0 L295,0 C308,26 304,44 286,58 C272,68 270,82 282,94 C288,100 288,110 276,122 C264,134 264,144 278,150 C282,153 276,160 270,165 C266,169 272,176 278,179 C273,184 274,192 284,196 C294,200 294,216 278,232 C264,246 266,264 292,280 L420,280 Z" />
+          <!-- Center vase contour highlight -->
+          <path class="rubin-vase-outline" d="M125,0 C112,26 116,44 134,58 C148,68 150,82 138,94 C132,100 132,110 144,122 C156,134 156,144 142,150 C138,153 144,160 150,165 C154,169 148,176 142,179 C147,184 146,192 136,196 C126,200 126,216 142,232 C156,246 154,264 128,280 L292,280 C266,264 264,246 278,232 C294,216 294,200 284,196 C274,192 273,184 278,179 C272,176 266,169 270,165 C276,160 282,153 278,150 C264,144 264,134 276,122 C288,110 288,100 282,94 C270,82 272,68 286,58 C304,44 308,26 295,0 Z" fill="none" stroke-width="2" />
+        </svg>
+      </div>
+      <div class="pv-bistable-controls">
+        <div class="pv-toggle-row" role="group" aria-label="Rubin figure-ground viewing mode">
+          <button type="button" class="pv-toggle-btn is-active" data-rubin="vase" aria-pressed="true">View A: See the Vase (Foreground)</button>
+          <button type="button" class="pv-toggle-btn" data-rubin="faces" aria-pressed="false">View B: See the Faces (Negative Space)</button>
+          <button type="button" class="pv-toggle-btn" data-rubin="split" aria-pressed="false">Overlay: Boundary Edge</button>
+        </div>
+        <div id="rubin-caption" class="pv-caption-box" aria-live="polite">
+          <strong>Foreground Lock (The Vase):</strong> Your dashboard highlights completed requests (the white center). You stop seeing the outer profiles because the brain treats margins as empty noise.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pv-lab-section" aria-labelledby="necker-heading">
+    <div class="pv-lab-section-head">
+      <p class="pv-lab-kicker">02 &middot; Shared Artifact, Competing Anchors</p>
+      <h2 id="necker-heading">Necker Cube Perspective Flip (Same 12 Lines, Two Dialects)</h2>
+      <p>
+        Yesterday's recording touched on Old Guard and New Guard teams looking at the same production system with different vocabularies. Neither side is inventing data: they are anchoring on different faces of the exact same wireframe.
+      </p>
+    </div>
+
+    <div class="pv-lab-card pv-bistable-grid">
+      <div class="pv-bistable-stage">
+        <svg id="necker-svg" viewBox="0 0 420 280" width="420" height="280" role="img" aria-labelledby="necker-svg-title neck-svg-desc" class="pv-svg-frame" data-face="front-low">
+          <title id="necker-svg-title">Necker cube bistable wireframe illusion</title>
+          <desc id="neck-svg-desc">Transparent wireframe cube whose apparent front face flips between lower-left and upper-right.</desc>
+          <rect x="0" y="0" width="420" height="280" fill="#faf8f5" />
+          <!-- Lower-left square -->
+          <polygon class="necker-face-a" points="105,105 245,105 245,235 105,235" />
+          <!-- Upper-right square -->
+          <polygon class="necker-face-b" points="175,45 315,45 315,175 175,175" />
+          <!-- Connecting wireframe edges -->
+          <g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linejoin="round">
+            <rect x="105" y="105" width="140" height="130" />
+            <rect x="175" y="45" width="140" height="130" />
+            <line x1="105" y1="105" x2="175" y2="45" />
+            <line x1="245" y1="105" x2="315" y2="45" />
+            <line x1="245" y1="235" x2="315" y2="175" />
+            <line x1="105" y1="235" x2="175" y2="175" />
+          </g>
+        </svg>
+      </div>
+      <div class="pv-bistable-controls">
+        <div class="pv-toggle-row" role="group" aria-label="Necker cube perspective anchor">
+          <button type="button" class="pv-toggle-btn is-active" data-necker="front-low" aria-pressed="true">Anchor A: Lower-Left Face Forward</button>
+          <button type="button" class="pv-toggle-btn" data-necker="front-high" aria-pressed="false">Anchor B: Upper-Right Face Forward</button>
+          <button type="button" class="pv-toggle-btn" data-necker="neutral" aria-pressed="false">Raw Wireframe (No Shading)</button>
+        </div>
+        <div id="necker-caption" class="pv-caption-box" aria-live="polite">
+          <strong>Anchor A (Integrator Dialect):</strong> The cube tilts down toward you. Every metric inside the front face looks first-order, while the upper-right core system sits behind the wall.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pv-lab-section" aria-labelledby="angles-heading">
+    <div class="pv-lab-section-head">
+      <p class="pv-lab-kicker">03 &middot; Actor Journey &times; Decision Intersection</p>
+      <h2 id="angles-heading">One HTTP 200 Event Under Four Different Perspectives</h2>
+      <p>
+        Follow the rolling Actor Journey left-to-right across decision intersections where unknown turns to known. Switch the observer lens below to see how four honest teams read the same silent 4% drop completely differently until shared boundary pairs anchor them to one path.
+      </p>
+    </div>
+
+    <div class="pv-lab-card">
+      <div class="pv-toggle-row" role="group" aria-label="Select observer lens on checkout path" style="margin-bottom: 1rem;">
+        <button type="button" class="pv-toggle-btn is-active" data-lens="gateway" aria-pressed="true">1. Gateway Engineer</button>
+        <button type="button" class="pv-toggle-btn" data-lens="product" aria-pressed="false">2. Product Analytics</button>
+        <button type="button" class="pv-toggle-btn" data-lens="actor" aria-pressed="false">3. Customer (Actor Journey)</button>
+        <button type="button" class="pv-toggle-btn" data-lens="boundary" aria-pressed="false">4. Boundary Pair &amp; Silence</button>
+      </div>
+
+      <div class="pv-path-strip" id="path-strip" data-lens="gateway">
+        <div class="pv-node" data-step="ingress">
+          <span class="pv-node-tag">INGRESS</span>
+          <strong>Submit Application</strong>
+          <small>Actor clicks submit (rolling path begins)</small>
+        </div>
+        <div class="pv-arrow" aria-hidden="true">&rarr;</div>
+        <div class="pv-node" data-step="gateway">
+          <span class="pv-node-tag">DECISION INTERSECTION</span>
+          <strong>Gateway Check &rarr; HTTP 200</strong>
+          <small>Signature &amp; auth accepted; edge returns 200</small>
+        </div>
+        <div class="pv-arrow" aria-hidden="true">&rarr;</div>
+        <div class="pv-node" data-step="seam">
+          <span class="pv-node-tag">SEAM / COOKIE / QUEUE</span>
+          <strong>4,096-Byte / Handoff Gap</strong>
+          <small>Session truncated or handoff silently dropped</small>
+        </div>
+        <div class="pv-arrow" aria-hidden="true">&rarr;</div>
+        <div class="pv-node" data-step="egress">
+          <span class="pv-node-tag">EXPECTED EGRESS</span>
+          <strong>Loan Settled or Explicit Error</strong>
+          <small>Terminal outcome recorded cleanly</small>
+        </div>
+      </div>
+
+      <div id="lens-detail" class="pv-caption-box" style="margin-top: 1rem;" aria-live="polite">
+        <strong>Gateway Engineer Lens:</strong> "My intersection checked auth and returned HTTP 200 in 38ms. Zero 500s in my logs." Accurate inside the gateway box, blind to what dropped right after.
+      </div>
+    </div>
+  </section>
+
+  <section class="pv-lab-section" aria-labelledby="reactions-heading">
+    <div class="pv-lab-section-head">
+      <p class="pv-lab-kicker">04 &middot; Curated Reaction-Watch Shelf (Friday, Jan 1, 2027)</p>
+      <h2 id="reactions-heading">Articles &amp; Videos Queued for Live Reaction</h2>
+    </div>
+
+    <div class="pv-reaction-grid">
+      <article class="pv-reaction-card">
+        <span>Actor Journey</span>
+        <h3>Follow the Rolling Path</h3>
+        <ul>
+          <li><a href="/ai/2026/08/20/system-cartography-part-2-browser-to-backend-inventory/">Article: Browser-to-Backend Inventory (7 Seams)</a></li>
+          <li><a href="/interviews/bill-scott-general/">Video: Bill Scott (WebVisions 2013): Customer-centric perspective &amp; goodwill tokens</a></li>
+          <li><a href="https://youtu.be/0KNxXyQhVXo" target="_blank" rel="noopener">Video: Scattered Logs &amp; AOP Seams to a 4D+ Map</a></li>
+        </ul>
+      </article>
+
+      <article class="pv-reaction-card">
+        <span>Decision Intersection</span>
+        <h3>Where Unknown Turns to Known</h3>
+        <ul>
+          <li><a href="/interviews/interview-with-dan-north-general/">Video: Dan North (GOTO 2013): Words, dogma, and conversations</a></li>
+          <li><a href="/interviews/michael-t-nygard-goto-conference-2014/">Video: Michael T. Nygard (GOTO 2014): Fragmented metrics vs. customer transactions</a></li>
+          <li><a href="/2026/12/28/words-that-let-us-steer-software-craftsmanship-with-ai.html">Article: Words That Let Us Steer</a></li>
+        </ul>
+      </article>
+
+      <article class="pv-reaction-card">
+        <span>Survivorship Bias &amp; Silence</span>
+        <h3>Measuring What Didn't Return</h3>
+        <ul>
+          <li><a href="/ai/2026/08/30/hunting-the-4-percent-defect-rails-cookie-overflow/">Article: Restoring a Hidden 4% of Customer Applications</a></li>
+          <li><a href="/interviews/gil-tene-goto-conference-2015/">Video: Gil Tene (GOTO 2015): Stalls, pauses &amp; omitted samples</a></li>
+          <li><a href="/videos/ramblin-aimblin-the-dashboard-that-couldnt-hear/">Video: The Dashboard That Couldn't Hear</a></li>
+        </ul>
+      </article>
+
+      <article class="pv-reaction-card">
+        <span>Multiple Angles</span>
+        <h3>One Reality, Different Sides</h3>
+        <ul>
+          <li><a href="/2026/12/05/tea-leaves-runes-and-the-elephant-the-fractal-feedback-loop-of-ai.html">Article: Tea Leaves, Runes, and the Elephant</a></li>
+          <li><a href="https://youtu.be/NsLPOy8A46s" target="_blank" rel="noopener">Dec 31 Video: Words, Decision Intersections &amp; What the System Doesn't Tell You</a> (<a href="/series/studio-workbench/panoramic-view-words-and-decisions/">Episode Dossier</a>)</li>
+          <li><a href="https://panoramicviewlabs.github.io/sensemaking/" target="_blank" rel="noopener">PVL Guide: Nine-Seat Counterbalancing Perspectives</a></li>
+        </ul>
+      </article>
+
+      <article class="pv-reaction-card" style="grid-column: 1 / -1;">
+        <span>Ontology &times; Signal &amp; Noise</span>
+        <h3>What Is &amp; Isn't Working Toward an Ontology</h3>
+        <ul>
+          <li><a href="/2026/12/31/ontology-shared-meaning-and-panoramic-view.html">Essay: What Is Ontology, Really? What Is and Isn't Working Between Signal &amp; Noise and Panoramic View</a></li>
+          <li><a href="https://youtu.be/upVkmKSH2Ds" target="_blank" rel="noopener">Signal &amp; Noise Video: TechWithCorey on AI Ontologies ("MCP gives phone numbers, not the org chart")</a></li>
+          <li><a href="https://youtu.be/OJlYcUbB6WE" target="_blank" rel="noopener">Signal &amp; Noise Companion: Dawson Pate on Stepping Out of the Swarm ("See? I end here.")</a></li>
+          <li><a href="https://panoramicviewlabs.github.io/cards/#law-75" target="_blank" rel="noopener">Flashcards: Card 75 (Ontology) &amp; Card 76 (OWL)</a> &middot; <a href="https://github.com/just3ws/media-pipeline/blob/main/docs/panoramic-governance-catalog.md" target="_blank" rel="noopener">Panoramic Governance Catalog Audit</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</article>
+
+<style>
+.pv-perspective-page { max-width: 72rem; margin: 0 auto; }
+.pv-lab-hero { background: var(--color-surface, #ffffff); border: 1px solid var(--color-border, #e3dfd7); border-radius: 14px; padding: clamp(1.35rem, 3vw, 2.4rem); margin-bottom: 2.25rem; }
+.pv-lab-kicker { font-family: var(--font-mono, monospace); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-primary, #0f766e); margin: 0 0 0.45rem; }
+.pv-lab-hero h1 { font-size: clamp(1.85rem, 4vw, 2.75rem); line-height: 1.12; margin: 0 0 0.75rem; color: var(--color-heading, #0f172a); }
+.pv-lab-lede { font-size: 1.04rem; line-height: 1.65; color: var(--color-text, #1e232a); max-width: 68ch; margin: 0 0 1.25rem; }
+.pv-lab-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.pv-lab-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0.45rem 0.95rem; border-radius: 8px; border: 1px solid var(--color-border, #cbd5e1); background: var(--color-bg-subtle, #f4f0e8); color: var(--color-heading, #0f172a); font-size: 0.86rem; font-weight: 700; text-decoration: none; transition: box-shadow 150ms ease-out, scale 150ms ease-out; }
+.pv-lab-btn.primary { background: var(--color-primary, #0f766e); border-color: var(--color-primary, #0f766e); color: #ffffff; }
+.pv-lab-btn:hover { box-shadow: 0 2px 8px rgb(0 0 0 / 0.14); }
+.pv-lab-btn:focus-visible, .pv-toggle-btn:focus-visible { outline: 2px solid CanvasText; outline-offset: 3px; }
+.pv-lab-section { margin-bottom: 2.5rem; }
+.pv-lab-section-head h2 { font-size: clamp(1.35rem, 2.8vw, 1.85rem); margin: 0 0 0.5rem; color: var(--color-heading, #0f172a); }
+.pv-lab-section-head p:last-child { max-width: 70ch; line-height: 1.62; color: var(--color-text-muted, #525866); margin: 0 0 1.1rem; }
+.pv-lab-card { background: var(--color-surface, #ffffff); border: 1px solid var(--color-border, #e3dfd7); border-radius: 12px; padding: 1.25rem; }
+.pv-bistable-grid { display: grid; grid-template-columns: minmax(280px, 420px) 1fr; gap: 1.25rem; align-items: center; }
+.pv-svg-frame { width: 100%; height: auto; border: 1px solid var(--color-border, #cbd5e1); border-radius: 10px; display: block; }
+#rubin-svg .rubin-bg { fill: #ffffff; transition: fill 200ms ease; }
+#rubin-svg .rubin-faces { fill: #0f172a; transition: fill 200ms ease, opacity 200ms ease; }
+#rubin-svg .rubin-vase-outline { stroke: transparent; transition: stroke 200ms ease; }
+#rubin-svg[data-mode="vase"] .rubin-bg { fill: #ffffff; }
+#rubin-svg[data-mode="vase"] .rubin-faces { fill: #0f172a; opacity: 0.94; }
+#rubin-svg[data-mode="faces"] .rubin-bg { fill: #1e293b; }
+#rubin-svg[data-mode="faces"] .rubin-faces { fill: #f59e0b; opacity: 1; }
+#rubin-svg[data-mode="split"] .rubin-bg { fill: #f8fafc; }
+#rubin-svg[data-mode="split"] .rubin-faces { fill: #0f766e; opacity: 0.25; }
+#rubin-svg[data-mode="split"] .rubin-vase-outline { stroke: #b45309; }
+.necker-face-a, .necker-face-b { fill: transparent; transition: fill 200ms ease; }
+#necker-svg[data-face="front-low"] .necker-face-a { fill: rgba(15, 118, 110, 0.24); }
+#necker-svg[data-face="front-high"] .necker-face-b { fill: rgba(180, 83, 9, 0.24); }
+.pv-toggle-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.95rem; }
+.pv-toggle-btn { min-height: 40px; padding: 0.45rem 0.85rem; border-radius: 8px; border: 1px solid var(--color-border, #cbd5e1); background: var(--color-bg-subtle, #f4f0e8); color: var(--color-heading, #0f172a); font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: box-shadow 150ms ease-out, scale 150ms ease-out, background-color 150ms ease-out; }
+.pv-toggle-btn:hover { box-shadow: 0 2px 6px rgb(0 0 0 / 0.12); }
+.pv-toggle-btn:active { scale: 0.97; }
+.pv-toggle-btn.is-active { background: var(--color-primary, #0f766e); border-color: var(--color-primary, #0f766e); color: #ffffff; }
+.pv-caption-box { padding: 0.95rem 1.05rem; border-radius: 8px; background: var(--color-bg-subtle, #f4f0e8); border-left: 4px solid var(--color-primary, #0f766e); line-height: 1.6; font-size: 0.95rem; }
+.pv-path-strip { display: flex; align-items: stretch; gap: 0.6rem; overflow-x: auto; padding-bottom: 0.25rem; }
+.pv-node { flex: 1 1 180px; border: 2px solid var(--color-border, #cbd5e1); border-radius: 10px; padding: 0.85rem; background: var(--color-bg-subtle, #faf8f5); display: flex; flex-direction: column; gap: 0.25rem; transition: border-color 180ms ease, background-color 180ms ease; }
+.pv-node-tag { font-family: var(--font-mono, monospace); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; color: var(--color-primary, #0f766e); }
+.pv-node small { color: var(--color-text-muted, #525866); line-height: 1.4; }
+.pv-arrow { display: flex; align-items: center; font-weight: 800; color: var(--color-text-muted, #64748b); }
+.pv-path-strip[data-lens="gateway"] [data-step="gateway"] { border-color: #15803d; background: rgba(21, 128, 61, 0.09); }
+.pv-path-strip[data-lens="gateway"] [data-step="seam"], .pv-path-strip[data-lens="gateway"] [data-step="egress"] { opacity: 0.45; }
+.pv-path-strip[data-lens="product"] [data-step="ingress"], .pv-path-strip[data-lens="product"] [data-step="egress"] { border-color: #b45309; background: rgba(180, 83, 9, 0.09); }
+.pv-path-strip[data-lens="product"] [data-step="seam"] { opacity: 0.38; }
+.pv-path-strip[data-lens="actor"] .pv-node { border-color: #0f766e; background: rgba(15, 118, 110, 0.07); }
+.pv-path-strip[data-lens="actor"] [data-step="seam"] { border-color: #b91c1c; background: rgba(185, 28, 28, 0.08); }
+.pv-path-strip[data-lens="boundary"] [data-step="ingress"], .pv-path-strip[data-lens="boundary"] [data-step="egress"] { border-color: #0f766e; background: rgba(15, 118, 110, 0.09); }
+.pv-path-strip[data-lens="boundary"] [data-step="seam"] { border-color: #b91c1c; border-style: dashed; background: rgba(185, 28, 28, 0.11); }
+.pv-reaction-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.pv-reaction-card { background: var(--color-surface, #ffffff); border: 1px solid var(--color-border, #e3dfd7); border-radius: 10px; padding: 1.15rem; }
+.pv-reaction-card > span { font-family: var(--font-mono, monospace); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--color-accent, #b45309); }
+.pv-reaction-card h3 { margin: 0.25rem 0 0.65rem; font-size: 1.12rem; }
+.pv-reaction-card ul { margin: 0; padding-left: 1.15rem; line-height: 1.6; font-size: 0.92rem; }
+@media (max-width: 820px) { .pv-bistable-grid, .pv-reaction-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .pv-toggle-btn, .pv-lab-btn, #rubin-svg *, #necker-svg * { transition: none !important; } }
+</style>
+
+<script>
+(function () {
+  function setActiveGroup(buttons, activeBtn) {
+    buttons.forEach(function (btn) {
+      var isOn = btn === activeBtn;
+      btn.classList.toggle('is-active', isOn);
+      btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    });
+  }
+
+  var rubinSvg = document.getElementById('rubin-svg');
+  var rubinCaption = document.getElementById('rubin-caption');
+  var rubinBtns = Array.prototype.slice.call(document.querySelectorAll('[data-rubin]'));
+  var rubinCopy = {
+    vase: '<strong>Foreground Lock (The Vase):</strong> Your dashboard highlights completed requests (the white center). You stop seeing the outer profiles because the brain treats margins as empty noise.',
+    faces: '<strong>Negative Space (Two Faces):</strong> Shift focus to the quiet space outside the chalice, and two faces appear looking across the boundary. In systems, that is where dropped work hides.',
+    split: '<strong>Shared Boundary Edge:</strong> The exact same curve draws the outer profile of the faces and the inner wall of the vase. One boundary object holds both views without erasing either.'
+  };
+  rubinBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var mode = btn.getAttribute('data-rubin');
+      rubinSvg.setAttribute('data-mode', mode);
+      rubinCaption.innerHTML = rubinCopy[mode] || '';
+      setActiveGroup(rubinBtns, btn);
+    });
+  });
+
+  var neckerSvg = document.getElementById('necker-svg');
+  var neckerCaption = document.getElementById('necker-caption');
+  var neckerBtns = Array.prototype.slice.call(document.querySelectorAll('[data-necker]'));
+  var neckerCopy = {
+    'front-low': '<strong>Anchor A (Integrator Dialect):</strong> The cube tilts down toward you. What your team calls primary traffic sits in front while the core system hides in back.',
+    'front-high': '<strong>Anchor B (Core System Dialect):</strong> The exact same 12 lines flip upward. The core system is now in front, and the caller looks downstream.',
+    'neutral': '<strong>Raw Wireframe (Shared Schema):</strong> Without forcing a single viewpoint, teams name which vertices and edges correspond across both dialects.'
+  };
+  neckerBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var face = btn.getAttribute('data-necker');
+      neckerSvg.setAttribute('data-face', face);
+      neckerCaption.innerHTML = neckerCopy[face] || '';
+      setActiveGroup(neckerBtns, btn);
+    });
+  });
+
+  var pathStrip = document.getElementById('path-strip');
+  var lensDetail = document.getElementById('lens-detail');
+  var lensBtns = Array.prototype.slice.call(document.querySelectorAll('[data-lens]'));
+  var lensCopy = {
+    gateway: '<strong>Gateway Engineer Lens:</strong> "My intersection checked auth and returned HTTP 200 in 38ms. Zero 500s in my logs." Accurate inside the gateway box, blind to what dropped right after.',
+    product: '<strong>Product Analytics Lens:</strong> "4% of users abandoned right before signing." Only sees customers who disappeared between two funnel steps and assumes hesitation.',
+    actor: '<strong>Customer (Actor Journey Lens):</strong> "I submitted the step, got no error, and my entire application snapped back to blank." Feels the rolling path across every seam.',
+    boundary: '<strong>Boundary Pair &amp; Silence Lens:</strong> "Ingress opened, decision intersection answered 200, expected egress never settled and no explicit error fired -> OPEN PAIR." Turns silence into a concrete signal.'
+  };
+  lensBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var lens = btn.getAttribute('data-lens');
+      pathStrip.setAttribute('data-lens', lens);
+      lensDetail.innerHTML = lensCopy[lens] || '';
+      setActiveGroup(lensBtns, btn);
+    });
+  });
+})();
+</script>

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Verified 2026 monthly just3ws.github.io commit velocity vs published essays, highlighting Quiet Valleys (Mar, Jun) and Surges (Feb, Aug, Oct).",
+  "width": 760,
+  "height": 340,
+  "background": "#10212a",
+  "config": {
+    "axis": { "labelColor": "#dbe7ee", "titleColor": "#5eead4", "gridColor": "#284b5c" },
+    "legend": { "labelColor": "#dbe7ee", "titleColor": "#f59e0b" },
+    "title": { "color": "#ffffff" }
+  },
+  "data": {
+    "values": [
+      { "month": "2026-01", "commits": 15,  "essays": 0,  "note": "Career hygiene & vdots baseline" },
+      { "month": "2026-02", "commits": 344, "essays": 0,  "note": "Phalanx Duel starts Feb 9; site surge" },
+      { "month": "2026-03", "commits": 4,   "essays": 0,  "note": "Quiet Valley #1 (off-site career focus)" },
+      { "month": "2026-04", "commits": 222, "essays": 1,  "note": "The Sound of Tokens (Apr 4)" },
+      { "month": "2026-05", "commits": 194, "essays": 2,  "note": "207 UGtastic transcript audits" },
+      { "month": "2026-06", "commits": 23,  "essays": 0,  "note": "Quiet Valley #2 (Schema.org VideoObject)" },
+      { "month": "2026-07", "commits": 137, "essays": 0,  "note": "Monolith archaeology ramps up" },
+      { "month": "2026-08", "commits": 414, "essays": 30, "note": "Peak Surge: Cartography, 4% drop, Coderwall" },
+      { "month": "2026-09", "commits": 235, "essays": 16, "note": "zdots / adots / vdots / my quartet" },
+      { "month": "2026-10", "commits": 346, "essays": 8,  "note": "Ramblin', dehum 60Hz, Fluffle, media-pipeline" },
+      { "month": "2026-11", "commits": 226, "essays": 12, "note": "Doing It Scared, ztranscribe, Sound Above, Salt Shed" },
+      { "month": "2026-12", "commits": 200, "essays": 27, "note": "Concert Supercut, PVL, 94 Cards, Audio Lab, Ontology" }
+    ]
+  },
+  "layer": [
+    {
+      "mark": { "type": "bar", "color": "#0f766e", "cornerRadiusTopLeft": 4, "cornerRadiusTopRight": 4 },
+      "encoding": {
+        "x": { "field": "month", "type": "ordinal", "title": "Month (2026)" },
+        "y": { "field": "commits", "type": "quantitative", "title": "just3ws.github.io Commits" },
+        "tooltip": [
+          { "field": "month", "title": "Month" },
+          { "field": "commits", "title": "Site Commits" },
+          { "field": "essays", "title": "Published Essays" },
+          { "field": "note", "title": "Inflection" }
+        ]
+      }
+    },
+    {
+      "mark": { "type": "line", "color": "#f59e0b", "strokeWidth": 3, "point": { "filled": true, "fill": "#f59e0b", "size": 70 } },
+      "encoding": {
+        "x": { "field": "month", "type": "ordinal" },
+        "y": { "field": "essays", "type": "quantitative", "title": "Published Essays" }
+      }
+    }
+  ],
+  "resolve": { "scale": { "y": "independent" } }
+}

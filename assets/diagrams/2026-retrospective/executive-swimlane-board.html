@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>2026 Year in Review: 4x4 Executive Swimlane Board (OpenPencil Source)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      background: #faf8f5;
+      color: #1e232a;
+      font-family: "Inter", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    }
+    .canvas {
+      width: 1920px;
+      height: 1080px;
+      background: #faf8f5;
+      padding: 36px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #e3dfd7;
+      padding-bottom: 14px;
+    }
+    .kicker { font-family: "FiraCode Nerd Font Mono", Menlo, monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0f766e; margin-bottom: 6px; }
+    h1 { font-family: "Charter", "Iowan Old Style", Georgia, serif; font-size: 34px; font-weight: 700; color: #0f172a; }
+    .meta { font-family: "FiraCode Nerd Font Mono", Menlo, monospace; font-size: 12.5px; color: #b45309; font-weight: 700; text-align: right; }
+    .grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 220px repeat(4, 1fr);
+      grid-template-rows: 46px repeat(4, 1fr);
+      gap: 12px;
+    }
+    .col-head {
+      background: #f4f0e8;
+      border: 1px solid #e3dfd7;
+      border-top: 3px solid #0f766e;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Charter", Georgia, serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .col-head.q4 { border-top-color: #b45309; }
+    .row-head {
+      background: #f4f0e8;
+      border: 1px solid #e3dfd7;
+      border-left: 4px solid #b45309;
+      border-radius: 6px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+    .row-head strong { font-family: "Charter", Georgia, serif; font-size: 15.5px; color: #0f766e; }
+    .row-head span { font-size: 12px; color: #525866; }
+    .cell {
+      background: #ffffff;
+      border: 1px solid #e3dfd7;
+      border-radius: 6px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(30, 35, 42, 0.04);
+    }
+    .cell h3 { font-family: "Charter", Georgia, serif; font-size: 14.5px; color: #b45309; font-weight: 700; }
+    .cell p { font-size: 13.5px; line-height: 1.42; color: #1e232a; }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      font-family: "FiraCode Nerd Font Mono", Menlo, monospace;
+      font-size: 11.5px;
+      color: #525866;
+      border-top: 1px solid #e3dfd7;
+      padding-top: 10px;
+    }
+    footer strong { color: #0f766e; }
+  </style>
+</head>
+<body>
+<div class="canvas">
+  <header>
+    <div>
+      <div class="kicker">2026 Year in Review · Four Analytical Dimensions x Four Quarters</div>
+      <h1>From Manual Prompting &amp; Arcade Tokens to Observable Local Control Planes</h1>
+    </div>
+    <div class="meta">67 Repos · 2,360 Site Commits · 2,210 zdots · 2,232 Phalanx Duel · 96 Essays · 273 Videos</div>
+  </header>
+
+  <main class="grid">
+    <div></div>
+    <div class="col-head">Q1 2026 · Baseline &amp; Rules</div>
+    <div class="col-head">Q2 2026 · Tokens &amp; Truth</div>
+    <div class="col-head">Q3 2026 · Seams &amp; Drops</div>
+    <div class="col-head q4">Q4 2026 -> 2027 · Control Plane &amp; Ontology</div>
+
+    <div class="row-head"><strong>1. Capability Shifts</strong><span>The "What" (Internal + Macro)</span></div>
+    <div class="cell"><h3>Deterministic Baseline</h3><p>vdots Jan 2 cleanup, career_history.md (15 Jan commits), Phalanx Duel initialized Feb 9 (2,232 commits) as frontier coding agents entered daily loops.</p></div>
+    <div class="cell"><h3>Token Economics &amp; ASR</h3><p>Apr 4 Sound of Tokens named LLM context cliffhangers. Local Whisper + Schema.org VideoObject grounded 207 UGtastic transcripts.</p></div>
+    <div class="cell"><h3>Cartography &amp; MCP</h3><p>MCP standardization expanded alongside 414 Aug commits, 30 essays, 7-seam System Cartography, Coderwall security, and 4-repo OS quartet.</p></div>
+    <div class="cell"><h3>Local Media, KEXP &amp; PVL</h3><p>dehum (60 Hz), Fluffle (5 Pis), media-pipeline, ztranscribe, KEXP/Salt Shed DSP, Audio Lab, PVL OTel semconv, Z3 proofs, and 94 cards.</p></div>
+
+    <div class="row-head"><strong>2. Workflow Patterns</strong><span>The "How" (Execution Loop)</span></div>
+    <div class="cell"><h3>Manual Single-Turn</h3><p>Ad-hoc prompting and copy/paste context switching while writing resume schemas and tabletop card turns by hand.</p></div>
+    <div class="cell"><h3>Primary-Audio Verification</h3><p>Cross-checking fluent AI transcript edits word-for-word against raw conference recordings (Hickey, Bedra, Jones, Kiyoto).</p></div>
+    <div class="cell"><h3>Cross-Repo Playbooks</h3><p>Peer CareerOS sync (just3ws <-> wwworkremote), Jekyll a11y hooks, and browser-to-backend seam inventory.</p></div>
+    <div class="cell"><h3>Governed Agent Pipelines</h3><p>zdots-ctx bus, Pavel + Nine-Seat Council, Nogon search, Graphify/Groma maps, OBS cockpits, and recursive episode_workbench.rb iterate.</p></div>
+
+    <div class="row-head"><strong>3. Friction &amp; Governance</strong><span>The "Resistance"</span></div>
+    <div class="cell"><h3>Quiet Valley #1 (Mar = 4)</h3><p>Off-site career focus and fragmented brand umbrellas (UGtastic, WHOIS) split energy across separate silos.</p></div>
+    <div class="cell"><h3>Fluent Hallucinations</h3><p>Models invented domain names (Koans, Fluentd); June quiet valley (23 commits) signaled schema consolidation pressure.</p></div>
+    <div class="cell"><h3>Silent HTTP 200 Drops</h3><p>4% Rails session cookie overflows vanished behind green logs; retiring wwworkremote taught focus over duplicate peer tools.</p></div>
+    <div class="cell"><h3>Physics &amp; Open Debt</h3><p>Disproved AI quartz-drift story with FFT; owned open 2027 debt: catalog overlap, Unassigned stewards, FileProvider, 20 GiB SSD.</p></div>
+
+    <div class="row-head"><strong>4. Measurable Impact</strong><span>The "So What"</span></div>
+    <div class="cell"><h3>Unambiguous Specs</h3><p>Implicit career facts and card-table habits turned into diffable Markdown and deterministic TypeScript state transitions.</p></div>
+    <div class="cell"><h3>Evidence-First Rule</h3><p>Locked a permanent boundary: fluent text proves nothing without primary audio, diffs, or reproducible local checks.</p></div>
+    <div class="cell"><h3>Seams Over Boxes</h3><p>Shifted permanently from isolated components to ingress/egress pairs and negative-space signals.</p></div>
+    <div class="cell"><h3>Unified Identity &amp; Seeds</h3><p>Doing It Scared (Nov 8) unified under just3ws.com; 510-node Knowledge Graph + 2027 Living Seed turn outputs into next-year inputs.</p></div>
+  </main>
+
+  <footer>
+    <span><strong>OpenPencil Editable Board:</strong> assets/diagrams/2026-retrospective/executive-swimlane-board.fig</span>
+    <span>just3ws.com/series/studio-workbench/2026-retrospective/visual-lab/ · Sole Author: Mike Hall</span>
+  </footer>
+</div>
+</body>
+</html>

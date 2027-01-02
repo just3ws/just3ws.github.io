@@ -406,8 +406,22 @@ permalink: /assets/data/site-search-index.json
         "icon": "🚀",
         "keywords": {{ wb_kw | append: " cockpit obs launch control teleprompter textream" | jsonify }}
       },
+      {
+        "title": {{ wb_title | append: " (3-Pane Workbench)" | jsonify }},
+        "url": {{ wb_url | append: "workbench/" | jsonify }},
+        "badge": "Workbench",
+        "icon": "🎛️",
+        "keywords": {{ wb_kw | append: " workbench 3-pane prompter textream obs" | jsonify }}
+      },
     {% endif %}
   {% endfor %}
+  {
+    "title": "Perspective & Silence Visual Lab (Rubin Vase, Necker Cube, 4-Angle HTTP 200)",
+    "url": "/panoramic-view/perspective-and-silence/",
+    "badge": "Interactive Lab",
+    "icon": "👁️",
+    "keywords": "panoramic view bistable rubin vase two faces necker cube actor journey decision intersection survivorship bias negative space unspoken perspectives"
+  },
   {
     "title": "Public Support, GitHub Sponsors & Patreon",
     "url": "/support/",

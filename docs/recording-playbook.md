@@ -68,12 +68,20 @@ bin/broadcast --status
 
 Replace `1` with the episode number. The repo cue command accepts the curated rewatch range shown by `--list`, including the supported codas. It does not select an OBS scene or start a stream.
 
-Prepare one or several episode scripts from their existing dossiers:
+Prepare one or several episode scripts from their existing dossiers, or scaffold a recursive successor episode from the preceding recording:
 
 ```sh
 bin/episode_workbench.rb prepare 1
 bin/episode_workbench.rb prepare 1 2 3
 bin/episode_workbench.rb prepare --all
+
+# Recursive Studio Workbench / Panoramic View episode iterations:
+bin/episode_workbench.rb iterate workbench-panoramic-view-words-and-decisions \
+  --slug panoramic-perspective-and-paths \
+  --title "Actor Journeys, Decision Intersections, and Unspoken Angles" \
+  --date 2027-01-01
+bin/episode_workbench.rb prepare workbench-panoramic-perspective-and-paths --force
+bin/episode_workbench.rb cue workbench-panoramic-perspective-and-paths
 ```
 
 Each package includes the full six-part Markdown rundown and matching Textream pages under `obs/teleprompter/prepared/`. Episode details come from its dossier, so the command needs only episode numbers. Existing packages are kept unless `--force` is supplied. Add `--cue` for one episode to update the OBS overlay state as part of preparation; a batch can create many packages, while OBS can show only one active episode cue.
