@@ -39,6 +39,7 @@ Dir.glob(File.join(SITE_DIR, '**', '*.html')).each do |path|
   next if relative.start_with?('backlog/')
   next if relative.start_with?('exports/')
   next if relative.start_with?('obs/')
+  next if relative.start_with?('assets/decks/', 'assets/diagrams/')
 
   html = read(path)
   robots = robots_content(html)

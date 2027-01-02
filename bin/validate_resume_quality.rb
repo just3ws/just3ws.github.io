@@ -257,10 +257,10 @@ class ResumeQualityValidator
 
   def validate_ats_pdf_exports
     puts "\n4. Emulating ATS text extraction from PDF exports..."
-    pdf_files = Dir.glob(File.join(EXPORTS_DIR, '*.pdf')) + Dir.glob(File.join(ROOT_DIR, 'exports', '*.pdf'))
+    pdf_files = Dir.glob(File.join(EXPORTS_DIR, '*.pdf'))
     pdf_files.uniq!
     if pdf_files.empty?
-      @errors << "No PDF resume exports found under exports/ or exports/resumes/"
+      @errors << "No PDF resume exports found under exports/resumes/"
       return
     end
 

@@ -191,7 +191,12 @@ namespace :validate do
   task all: [:fast, :artifacts, :content, :rendered_site]
 
   desc 'Run the fastest fail-fast hygiene and syntax checks'
-  task :fast => [:repo_hygiene, :markdown_lint, :data_uniqueness, :data_integrity]
+  task :fast => [:repo_hygiene, :markdown_lint, :data_uniqueness, :data_integrity, :obs_setup]
+
+  desc 'Validate OBS setup and Digital Patina theme parity across overlays and Typst decks'
+  task :obs_setup do
+    sh 'ruby ./bin/validate_obs_setup.rb'
+  end
 
   desc 'Validate committed generated data before expensive prose and site checks'
   task :artifacts => [
