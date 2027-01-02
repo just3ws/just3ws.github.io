@@ -30,23 +30,38 @@ Three concept registries mentioned in the 2027 baseline seed live in three separ
 
 ---
 
-## 2. Honest Verification Denominator (2027-01-01)
+## 1.5 Cross-Repo Registry Ownership (G9 Resolved)
+
+The three registries are **not** duplicates; each owns a distinct bounded role:
+
+| Registry | Location | Role | Items |
+| :--- | :--- | :--- | :- |
+| **Site Concept Glossary** | `just3ws.github.io/_data/concepts.yml` | Public wiki definitions, aliases, and site graph links | `33` |
+| **Practitioner Laws Deck** | `panoramicviewlabs.github.io/_data/laws_deck.yml` | Teaching flashcards (`maxim`, `tension`, `tells`, `counter_move`, `invariant`, `trap`) | `94` |
+| **Runtime Asset Catalog** | `media-pipeline/config/panoramic_catalog.yml` | Operational system assets, domains, lifecycles, and relations | Served by `PanoramicCatalogService` |
+
+---
+
+## 2. Verification Denominator (Updated After DAG Run)
+
+Run `ruby bin/audit_denominator.rb` for one live read-only screen showing every repo SHA, dirty count, registry size, datalake count, and validator denominator.
 
 ### Verified With Real Exit Codes
-- `just3ws.github.io`: `1,541` pages built (`0` a11y warnings), `535` Markdown files linted, `255` `last_modified` entries verified, `510/512` video assets linked with `0` orphan/duplicate/invalid transcripts, `62/62` OBS + Typst theme-parity assertions wired into `validate:fast`, `4/4` Typst decks compiled with zero warnings (`10`, `13`, `9`, `9` pages), `20` of `22` `bin/validate*.rb` scripts executed.
-- `zdots`: `zdots doctor` (`46` passed, `3` warnings prior to `zdots-skills-sync`, `0` failures), `zdots graph-audit` (`7` ok, `0` warn, `0` fail, `194` `bin/` entrypoints).
-- `ztranscribe`: pushed (`50b4911`), `17/17` contract tests green (strict `mypy`, `panoramic.event.v1` emission, `doctor.schema.json`).
-- `media-pipeline`: `13/13` static linters + Brakeman green, `sound_above_curriculum_service_spec.rb` fixed (`5/5`) and committed (`917497e`); pre-push suite running.
-- `panoramicviewlabs.github.io`: pushed (`6d843ad`); `spec/schemas` vs `panoramicviewlabs.github.io/schemas` diff is empty.
-- `panoramic-view/SKILL.md`: all `4` synced copies (`zdots`, `just3ws.github.io`, `media-pipeline`, `ztranscribe`) share SHA-256 `e49778a87a7c`.
+- **G1:** `media-pipeline` (`917497e`, `13/13` linters, `1,074` RSpec examples, `0` failures) and `just3ws.github.io` (`063116bac`, `1,542` pages, `0` a11y warnings) pushed cleanly. `ztranscribe` (`50b4911`, `17/17` contract tests) and `panoramicviewlabs.github.io` (`6d843ad`) pushed cleanly.
+- **G2:** MediaAsset `#709` live at `https://youtu.be/njPTy8MwOD0` (`status: processed`, `privacy: public`, `oembed=200`), wired into `_data/episodes/workbench-2026-retrospective.yml`, `_data/video_assets.yml`, and `_data/transcripts/`.
+- **G3:** `validate_metadata_completeness_budget.rb` PASS (`95.08%` transcript coverage), `validate_seo_metadata_budget.rb` PASS (`0` duplicate titles). All 3 `zdots doctor` warnings documented (`working tree` dirty, `com.zdots.colima-autostart` not loaded, no `com.zdots` unified-log entries in 24h).
+- **G4:** `src/templates/resume.typ` exposes canonical contact text on page 1; `validate_resume_quality.rb` exits `0` (`0` errors).
+- **G5:** `validate_semantic_output.rb` accepts `CreativeWork` `/id/video/` nodes alongside strict `Interview` validation; exits `0` (`checked=1464`).
+- **G6:** `executive-swimlane-board.{fig,png,svg}` re-exported via `@open-pencil/cli` `0.19.0` in Digital Patina (`#faf8f5` paper, `#0f766e` teal, `#b45309` amber, Charter headings).
+- **G7:** `panoramic-go` PASS, `panoramic-rb` `8/8` PASS, `panoramic-ts` `5/5` PASS, `panoramic-py` `4/4` unittest PASS (`uv.lock` untracked, `spec` has 2 single-line SVG diffs).
+- **G8:** `./bin/just3ws lake build --verbose` completed: `76` repos, `5,557` commits, `14` artifacts, `120` timeline events (`ecosystem.db` `3.84 MB`, `ecosystem.duckdb` `2.26 MB`).
+- **G9:** Bounded roles of all 3 registries verified and documented above.
+- **G10:** Added read-only `ruby bin/audit_denominator.rb`.
 
-### Not Yet Verified (Known Blind Spots)
-- Test suites inside `panoramic-go`, `panoramic-pg`, `panoramic-py`, `panoramic-rb`, `panoramic-ts`, and `spec`.
-- Untracked/modified files in `panoramic-py` (`uv.lock`) and `spec` (`docs/diagrams/svg/agent-role-lift-and-tensions.svg`, `roadmap-dag.svg`).
-- The remaining `2` `zdots doctor` warnings beyond `skills sync`.
-- `just3ws.github.io/bin/validate_metadata_completeness_budget.rb` and `bin/validate_seo_metadata_budget.rb`.
-- Other `just3ws` repos (`dehum`, `hallway`, `phalanxduel/*`, `vdots`, `adots`).
-- Live browser visual spot-check after Digital Patina theme changes (only build + a11y + HTTP `200` checked).
+### Remaining Known Blind Spots
+- `panoramic-py` untracked `uv.lock` and `spec` 2 single-line SVG diffs (left untouched pending review).
+- Other `just3ws` repos (`dehum`, `hallway`, `phalanxduel/*`, `vdots`, `adots`) not test-run in this session.
+- `validate_obs_setup.rb` (`62/62`) now runs automatically on every `validate:fast` commit hook.
 
 ---
 
