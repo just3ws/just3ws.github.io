@@ -111,7 +111,7 @@ body_class: surface-editorial
 
   <h2>6. Honest Gaps</h2>
   <ul style="max-width: 74ch;">
-    <li><strong>The closest published cousin is not ingested yet.</strong> Nancy Leveson's STAMP/STPA (<code>cbaYX_Diu1s</code>) models accidents where no single component failed, only the control loop between them. It is queued for local transcription and should be read before claiming anything about Decision Intersections as novel.</li>
+    <li><strong>The closest published cousin is now ingested.</strong> Nancy Leveson's STAMP/STPA (<code>cbaYX_Diu1s</code>, <code>9,126</code> words, <code>0.998</code> unique cue ratio) is now transcribed locally. Her framing ("the software didn't fail. Pilots didn't fail. It's system engineering") models failures in feedback control loops and behavioral constraints where no single component crashed. Read it directly against Decision Intersections before claiming novelty.</li>
     <li><strong>The primitives are not new, and that is fine.</strong> Every row in the table above already has an older name. What is specific to this work is the integration: applying the same six invariants across prose, code, video, telemetry, and AI collaborators, on one operator's machine, with receipts.</li>
     <li><strong>Some surfaces were not tested tonight.</strong> <code>hallway</code> has four stale scaffold test failures, and its Tailwind build was killed mid-run. The live denominator is always available via <code>ruby bin/audit_denominator.rb</code>.</li>
   </ul>

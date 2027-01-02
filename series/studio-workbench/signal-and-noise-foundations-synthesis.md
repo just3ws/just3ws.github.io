@@ -1,7 +1,7 @@
 ---
 layout: minimal
 title: "Signal & Noise Foundations Synthesis: Pre-AI Roots Behind Panoramic View"
-description: "Synthesis of 9 ingested pre-AI and foundational Signal & Noise transcripts (38,623 words) connecting Pit of Success, Cook, Woods, Hickey, Beer, Watts, Homology, Union-Find, and Emergence directly into Panoramic View."
+description: "Synthesis of 10 ingested pre-AI and foundational Signal & Noise transcripts (47,749 words) connecting Pit of Success, Leveson STAMP/STPA, Cook, Woods, Hickey, Beer, Watts, Homology, Union-Find, and Emergence directly into Panoramic View."
 permalink: /series/studio-workbench/foundations-synthesis/
 breadcrumb: "Foundations Synthesis"
 breadcrumb_parent_name: "Studio Workbench"
@@ -14,7 +14,7 @@ body_class: surface-editorial
 
   <header style="margin-bottom: 2rem;">
     <p style="font-family: var(--font-mono, monospace); font-size: 0.76rem; font-weight: 800; text-transform: uppercase; color: var(--color-primary, #0f766e); margin: 0 0 0.4rem;">
-      Pre-AI &amp; 2nd/3rd-Degree Conceptual Synthesis &middot; 9 Transcripts (38,623 Words)
+      Pre-AI &amp; 2nd/3rd-Degree Conceptual Synthesis &middot; 10 Transcripts (47,749 Words)
     </p>
     <h1 style="margin: 0 0 0.65rem;">Foundational Roots Behind Panoramic View &amp; the Pit of Success</h1>
     <p style="max-width: 74ch; line-height: 1.65;">
@@ -30,7 +30,7 @@ body_class: surface-editorial
     Across both pre-AI teams and modern AI coding agents, established names anchor this habit: <strong>Pit of Success</strong> (Rico Mariani / Brad Abrams), <strong>Poka-Yoke</strong> (Shigeo Shingo, mistake-proofing at the seam), and <strong>Affordance / Choice Architecture</strong> (Don Norman). Moving OBS to <code>/Volumes/Dock_1TB/obs-recordings/</code>, enforcing <code>unique_cue_ratio</code> inside <code>auto_grade</code>, and pinning <code>--max-context 0</code> inside <code>ztranscribe</code> are all Pit-of-Success upgrades: fixing the seam beats writing longer prose warnings.
   </p>
 
-  <h2>1. Nine Ingested Transcripts Mapped to Panoramic View</h2>
+  <h2>1. Ten Ingested Transcripts Mapped to Panoramic View</h2>
   <table>
     <thead>
       <tr>
@@ -44,6 +44,11 @@ body_class: surface-editorial
         <td><strong>Rich Hickey: Simple Made Easy</strong> (<code>SxdOUGdseq4</code>, 2011)</td>
         <td><code>10,770</code></td>
         <td>Separates <em>simple</em> (unbraided / low connascence) from <em>easy</em> (near at hand). Direct foundation for <em>The Word Is a Handle, Not a Badge</em> and avoiding AI-generated "easy" complected patches.</td>
+      </tr>
+      <tr>
+        <td><strong>Nancy Leveson: STAMP / STPA</strong> (<code>cbaYX_Diu1s</code>, Purdue)</td>
+        <td><code>9,126</code></td>
+        <td>Ingested locally via <code>ztranscribe</code> (<code>0.998</code> unique cue ratio). <em>"The software didn't fail. Pilots didn't fail. It's system engineering."</em> Reframes safety as enforcing behavioral constraints over a feedback control loop between components, the closest published cousin to Panoramic View's Decision Intersections.</td>
       </tr>
       <tr>
         <td><strong>David Woods: Resilience &amp; Graceful Extensibility</strong> (<code>Toxd-hogCtQ</code>)</td>
@@ -91,7 +96,6 @@ body_class: surface-editorial
   <h2>2. Next Local <code>ztranscribe -mc 0</code> Queue (No Native Captions Available)</h2>
   <ul>
     <li><code>PUv66718DII</code>: <strong>Bret Victor: Inventing on Principle</strong> (CUSEC 2012)</li>
-    <li><code>cbaYX_Diu1s</code>: <strong>Nancy Leveson: STAMP / STPA</strong> (Purdue Distinguished Lecture)</li>
     <li><code>EbLh7rZ3rhU</code>: <strong>Russell Ackoff: Systems Thinking Speech</strong></li>
     <li><code>Sir59K8ZDPU</code>: <strong>Frank Coyle (UC Berkeley): Why Agentic Systems Need Ontologies</strong></li>
     <li><code>WvBtBy011Ww</code>: <strong>Your AI Doesn't Need More Agents. It Needs 1970s Unix</strong></li>
