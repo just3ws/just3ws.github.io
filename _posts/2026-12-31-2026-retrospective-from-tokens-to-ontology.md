@@ -38,6 +38,13 @@ Looking cleanly at git logs, dated posts, and video ledgers from January 2026 to
   </p>
 </div>
 
+<div style="margin: 1.5rem 0;">
+  <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/njPTy8MwOD0" title="2026 Recursive Year in Review: From Arcade Tokens to Living 2027 Seeds | Studio Workbench" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+  <p style="font-size: 0.9rem; color: var(--color-muted, #525866); margin-top: 0.5rem;">
+    <strong>New Year's Day live rewatch (1h 48m 50s, recorded January 1, 2027):</strong> <a href="https://youtu.be/njPTy8MwOD0" target="_blank" rel="noopener">Watch on YouTube (<code>njPTy8MwOD0</code>)</a> &middot; Follow-up: <a href="/series/studio-workbench/2026-retrospective/synthesis/">Six Invariants, Their Older Names, and What Went Unspoken</a>.
+  </p>
+</div>
+
 ## Q1 (January to March): Cleaning Up My Own Floor First
 
 At the start of 2026, I wasn't building an open-semantics lab or an autonomous YouTube studio. I was organizing my own work history.

@@ -98,6 +98,7 @@ body_class: surface-editorial
   </ul>
   <p>
     Cross-links:
+    <a href="/series/studio-workbench/2026-retrospective/synthesis/">Six Invariants Synthesis (Jan 1, 2027)</a> &middot;
     <a href="/series/studio-workbench/2026-retrospective/2027-seed/">Living 2027 Baseline Seed</a> &middot;
     <a href="/series/studio-workbench/2026-retrospective/research-plan/">4-Layer Recursive Research Plan</a> &middot;
     <a href="/series/studio-workbench/2026-retrospective/visual-lab/">2026 Dynamic Visual Lab</a> &middot;
