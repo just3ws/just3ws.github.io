@@ -63,7 +63,8 @@ manifest_path = File.join(ROOT, 'lake/ecosystem/ecosystem_manifest.json')
 puts "\n=== ECOSYSTEM DATALAKE ==="
 if File.file?(manifest_path)
   m = JSON.parse(File.read(manifest_path))
-  puts "  repos=#{m['repositories_count'] || m['repositories'] || '?'} commits=#{m['commits_count'] || m['commits'] || '?'} artifacts=#{m['artifacts_count'] || m['artifacts'] || '?'} built=#{m['generated_at'] || m['built_at'] || '?'}"
+  metrics = m['metrics'] || {}
+  puts "  orgs=#{(m['organizations'] || []).size} repos=#{metrics['repositories_indexed'] || '?'} commits=#{metrics['commits_indexed'] || '?'} artifacts=#{metrics['historical_artifacts'] || '?'} events=#{metrics['timeline_events'] || '?'} built=#{m['generated_at'] || '?'}"
 else
   puts '  MISSING (run ./bin/just3ws lake build)'
 end
