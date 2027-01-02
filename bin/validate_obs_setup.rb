@@ -72,8 +72,12 @@ class ObsSetupValidator
     validate_curation_manifest
     validate_scripts
     validate_path_portability
-    validate_macos_environment
-    validate_installed_state
+    if RUBY_PLATFORM.include?('darwin') && !ENV['CI']
+      validate_macos_environment
+      validate_installed_state
+    else
+      pass('Skipped macOS-only OBS app and ~/Library checks on non-macOS/CI runner')
+    end
     probe_live_obs if @live_mode
 
     print_summary
