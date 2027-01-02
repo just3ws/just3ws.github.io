@@ -158,8 +158,14 @@ def interview_semantic_node?(node)
   end
 end
 
+def archive_video_semantic_node?(node)
+  return false unless node.is_a?(Hash) && node_has_type?(node, 'CreativeWork')
+
+  node['@id'].to_s.include?('/id/video/')
+end
+
 def validate_interview_json_ld(nodes:, context:, errors:)
-  interview_nodes = nodes.select { |node| interview_semantic_node?(node) }
+  interview_nodes = nodes.select { |node| interview_semantic_node?(node) || archive_video_semantic_node?(node) }
   if interview_nodes.empty?
     errors << "#{context} missing Interview semantics JSON-LD"
     return
