@@ -1,7 +1,7 @@
 ---
 layout: minimal
 title: "Signal & Noise Foundations Synthesis: Pre-AI Roots Behind Panoramic View"
-description: "Synthesis of 10 ingested pre-AI and foundational Signal & Noise transcripts (47,749 words) connecting Pit of Success, Leveson STAMP/STPA, Cook, Woods, Hickey, Beer, Watts, Homology, Union-Find, and Emergence directly into Panoramic View."
+description: "Synthesis of 11 ingested pre-AI and foundational Signal & Noise + TIB AV-Portal transcripts (50,087 words) connecting Pit of Success, G-OWL (Semiotic Clarity), Leveson STAMP/STPA, Cook, Woods, Hickey, Beer, Watts, Homology, Union-Find, and Emergence directly into Panoramic View."
 permalink: /series/studio-workbench/foundations-synthesis/
 breadcrumb: "Foundations Synthesis"
 breadcrumb_parent_name: "Studio Workbench"
@@ -14,7 +14,7 @@ body_class: surface-editorial
 
   <header style="margin-bottom: 2rem;">
     <p style="font-family: var(--font-mono, monospace); font-size: 0.76rem; font-weight: 800; text-transform: uppercase; color: var(--color-primary, #0f766e); margin: 0 0 0.4rem;">
-      Pre-AI &amp; 2nd/3rd-Degree Conceptual Synthesis &middot; 10 Transcripts (47,749 Words)
+      Pre-AI &amp; 2nd/3rd-Degree Conceptual Synthesis &middot; 11 Transcripts (50,087 Words)
     </p>
     <h1 style="margin: 0 0 0.65rem;">Foundational Roots Behind Panoramic View &amp; the Pit of Success</h1>
     <p style="max-width: 74ch; line-height: 1.65;">
@@ -30,7 +30,7 @@ body_class: surface-editorial
     Across both pre-AI teams and modern AI coding agents, established names anchor this habit: <strong>Pit of Success</strong> (Rico Mariani / Brad Abrams), <strong>Poka-Yoke</strong> (Shigeo Shingo, mistake-proofing at the seam), and <strong>Affordance / Choice Architecture</strong> (Don Norman). Moving OBS to <code>/Volumes/Dock_1TB/obs-recordings/</code>, enforcing <code>unique_cue_ratio</code> inside <code>auto_grade</code>, and pinning <code>--max-context 0</code> inside <code>ztranscribe</code> are all Pit-of-Success upgrades: fixing the seam beats writing longer prose warnings.
   </p>
 
-  <h2>1. Ten Ingested Transcripts Mapped to Panoramic View</h2>
+  <h2>1. Eleven Ingested Transcripts Mapped to Panoramic View</h2>
   <table>
     <thead>
       <tr>
@@ -44,6 +44,11 @@ body_class: surface-editorial
         <td><strong>Rich Hickey: Simple Made Easy</strong> (<code>SxdOUGdseq4</code>, 2011)</td>
         <td><code>10,770</code></td>
         <td>Separates <em>simple</em> (unbraided / low connascence) from <em>easy</em> (near at hand). Direct foundation for <em>The Word Is a Handle, Not a Badge</em> and avoiding AI-generated "easy" complected patches.</td>
+      </tr>
+      <tr>
+        <td><strong>Michel H&eacute;on: G-OWL Visual Notation</strong> (TIB <a href="https://doi.org/10.5446/47956" target="_blank" rel="noopener"><code>10.5446/47956</code></a>, VIVO 2020, CC BY-NC 3.0 DE)</td>
+        <td><code>2,338</code></td>
+        <td>First non-YouTube TIB AV-Portal ingest (<code>1.000</code> unique cue ratio via open VTT API). <em>"Whether visual or textual, semiotic clarity and semiotic completeness are essential criteria for a coherent language."</em> Directly grounds differentiating video deck templates, diagram notations, and the 3-registry boundary.</td>
       </tr>
       <tr>
         <td><strong>Nancy Leveson: STAMP / STPA</strong> (<code>cbaYX_Diu1s</code>, Purdue)</td>
